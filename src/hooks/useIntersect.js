@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from 'react';
 
 export const useIntersect = ({ root = null, rootMargin, threshold = 0 }) => {
   const [entry, setEntry] = useState({});
@@ -9,14 +9,11 @@ export const useIntersect = ({ root = null, rootMargin, threshold = 0 }) => {
   useEffect(() => {
     if (observer.current) observer.current.disconnect();
 
-    observer.current = new window.IntersectionObserver(
-      ([entry]) => setEntry(entry),
-      {
-        root,
-        rootMargin,
-        threshold,
-      }
-    );
+    observer.current = new window.IntersectionObserver(([entry]) => setEntry(entry), {
+      root,
+      rootMargin,
+      threshold,
+    });
 
     if (node) observer.current(node);
     return () => {

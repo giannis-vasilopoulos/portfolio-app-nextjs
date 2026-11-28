@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { LoaderContainer, DualRing } from "./loader.styles";
+import { useState, useEffect } from 'react';
+import { LoaderContainer, DualRing } from './loader.styles';
 
 function Loader() {
   const [isLoaded, setLoaded] = useState(false);
