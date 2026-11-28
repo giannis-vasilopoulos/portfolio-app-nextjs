@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C · Readout — system</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#fcb442}a:hover{color:#e1e9ed}
+</style>
+</helmet>
+<div style="width: 1440px; height: 2760px; box-sizing: border-box; padding: 80px; display: flex; flex-direction: column; gap: 72px; background: #040d10; color: #e1e9ed; font-family: Inter, system-ui, sans-serif">
+<header style="display: flex; flex-direction: column; gap: 16px; padding-bottom: 40px; border-bottom: 1px solid #223036">
+<div style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #fcb442">Direction C — dark instrument panel</div>
+<h1 style="margin: 0; font-family: Archivo, 'Arial Black', system-ui, sans-serif; font-stretch: 125%; font-weight: 850; font-size: 112px; line-height: 0.9; text-transform: uppercase">Readout</h1>
+<p style="margin: 0; max-width: 880px; font-size: 22px; line-height: 1.45; color: #93a5ab; text-wrap: pretty">The site as a calibrated instrument: modular channels, live readouts and status LEDs on deep slate, one amber signal trace. Shows the workflow is running — and that agents can plug straight in.</p>
+</header>
+<section style="display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-weight: 500; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: #fcb442">Color · OKLCH, dark-first</h2>
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: #93a5ab">{{m.label}}</div>
+<div style="display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{m.swatches}}" as="s" hint-placeholder-count="10">
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<div style="height: 64px; border-radius: 4px; border: 1px solid #223036; background: {{s.hex}}"></div>
+<div style="font-size: 13px; font-weight: 600">{{s.name}}</div>
+<div style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; line-height: 1.4; color: #93a5ab">{{s.oklch}}</div>
+<div style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; color: #93a5ab">{{s.hex}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</section>
+<section style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-weight: 500; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: #fcb442">Contrast · WCAG 2.2, every text pair</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; border-top: 1px solid #223036">
+<div style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: #93a5ab; padding: 10px 0">{{m.label}}</div>
+<sc-for list="{{m.contrast}}" as="p" hint-placeholder-count="11">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 120px 56px; gap: 12px; padding: 7px 0; border-top: 1px solid #223036; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 14px">
+<span>{{p.pair}}</span><span style="color: #93a5ab; text-align: right">{{p.ratio}}</span><span style="color: #fcb442; text-align: right">{{p.level}}</span>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-weight: 500; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: #fcb442">Type</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<div style="border: 1px solid #223036; border-radius: 4px; background: #09161a; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid #223036; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #93a5ab"><span>CH.A</span><span style="color: #fcb442">Display</span></div>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: Archivo, 'Arial Black', system-ui, sans-serif; font-stretch: 125%; font-weight: 850; font-size: 56px; line-height: 0.95; text-transform: uppercase">Ships.<br><span style="color: #fcb442">10 yrs</span></div>
+<div style="font-size: 18px; font-weight: 600">Archivo · wdth 125 · 700–900</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #93a5ab">Expanded caps for names, section labels and big readout numerals. 40–96px, tracking −0.01em.</p>
+</div>
+</div>
+<div style="border: 1px solid #223036; border-radius: 4px; background: #09161a; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid #223036; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #93a5ab"><span>CH.B</span><span style="color: #fcb442">UI sans</span></div>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-family: Inter, system-ui, sans-serif; font-size: 19px; line-height: 1.5">Next.js App Router, RSC, TypeScript. Measured, then shipped.</p>
+<div style="font-size: 18px; font-weight: 600">Inter · 400 / 500 / 600</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #93a5ab">Body and controls, 15–18px. Tabular numerals on (tnum) so readouts never jitter.</p>
+</div>
+</div>
+<div style="border: 1px solid #223036; border-radius: 4px; background: #09161a; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid #223036; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #93a5ab"><span>CH.C</span><span style="color: #fcb442">Mono</span></div>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 17px; line-height: 1.6">GET /mcp → 200<br><span style="color: #fcb442">●</span> agent link ready</div>
+<div style="font-size: 18px; font-weight: 600">JetBrains Mono · 400 / 500 / 700</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #93a5ab">Code, channel labels, endpoints, status lines. Uppercase labels at 11–12px, +0.1em.</p>
+</div>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-weight: 500; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: #fcb442">Components · card, buttons, code</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+<div style="background: {{m.bg}}; color: {{m.text}}; border: 1px solid #223036; border-radius: 4px; padding: 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: {{m.muted}}">{{m.label}}</div>
+<article style="border: 1px solid {{m.border}}; border-radius: 4px; background: {{m.surface}}; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-bottom: 1px solid {{m.border}}; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: {{m.muted}}"><span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{m.ok}}"></span>Project · 01</span><span>[YEAR]</span></div>
+<div style="padding: 20px 16px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: Archivo, 'Arial Black', system-ui, sans-serif; font-stretch: 125%; font-weight: 800; font-size: 26px; line-height: 1.05; text-transform: uppercase">Agent-readable portfolio</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: {{m.muted}}">This site, rebuilt on the App Router with an MCP server, WebMCP tools and llms.txt — so recruiter agents can query it directly.</p>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid {{m.border}}; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace">
+<div style="padding: 12px 16px; border-right: 1px solid {{m.border}}"><dt style="font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: {{m.muted}}">Role</dt><dd style="margin: 4px 0 0; font-size: 13px">Lead</dd></div>
+<div style="padding: 12px 16px; border-right: 1px solid {{m.border}}"><dt style="font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: {{m.muted}}">Stack</dt><dd style="margin: 4px 0 0; font-size: 13px">Next · RSC</dd></div>
+<div style="padding: 12px 16px"><dt style="font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: {{m.muted}}">Result</dt><dd style="margin: 4px 0 0; font-size: 13px; color: {{m.accentText}}">[METRIC]</dd></div>
+</dl>
+<a href="#" style="display: flex; justify-content: space-between; align-items: center; min-height: 48px; box-sizing: border-box; padding: 0 16px; border-top: 1px solid {{m.border}}; text-decoration: none; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: {{m.text}}"><span>Open log</span><span aria-hidden="true" style="color: {{m.accentText}}">→</span></a>
+</article>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<button type="button" style="height: 48px; padding: 0 20px; border: 0; border-radius: 4px; background: {{m.accent}}; color: {{m.onAccent}}; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer">Open work log</button>
+<button type="button" style="height: 48px; padding: 0 20px; border: 1px solid {{m.muted}}; border-radius: 4px; background: transparent; color: {{m.text}}; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer">Connect an agent</button>
+</div>
+<div style="border: 1px solid {{m.codeBorder}}; border-radius: 4px; background: {{m.code}}; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 4px 4px 16px; border-bottom: 1px solid {{m.codeBorder}}; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: {{m.codeMuted}}"><span>TTY0 · mcp/tools.ts</span><button type="button" aria-label="Copy code" style="height: 36px; padding: 0 12px; border: 0; background: transparent; color: {{m.codeMuted}}; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">Copy</button></div>
+<pre style="margin: 0; padding: 16px; font-size: 14px; line-height: 1.7; color: {{m.codeText}}; white-space: pre; overflow-x: auto"><code><span style="color: {{m.codeMuted}}">// tools an agent can call on this site</span>
+server.tool(<span style="color: {{m.codeStr}}">"list_projects"</span>, { tag: z.string().optional() },
+  <span style="color: {{m.codeAccent}}">async</span> ({ tag }) =&gt; ({
+    content: <span style="color: {{m.codeAccent}}">await</span> getProjects({ tag }),
+  }),
+);</code></pre>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+<section style="display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; padding-top: 32px; border-top: 1px solid #223036">
+<h2 style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-weight: 500; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: #fcb442">Motion</h2>
+<p style="margin: 0; font-size: 22px; line-height: 1.5; text-wrap: pretty">Instrument response: 90ms snaps for state changes, readout numerals tick up once on load, LEDs pulse a single time, and a slow amber waveform sweeps the footer — with prefers-reduced-motion everything settles to its final value instantly.</p>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2760}}'>
+class Component extends DCLogic {
+renderVals() {
+return { modes: [{"bg": "#040d10", "surface": "#09161a", "border": "#223036", "text": "#e1e9ed", "muted": "#93a5ab", "accent": "#fcb442", "accentText": "#fcb442", "onAccent": "#061116", "str": "#78dca9", "code": "#020709", "ok": "#61da92", "label": "Dark (default)", "codeText": "#e1e9ed", "codeMuted": "#93a5ab", "codeStr": "#78dca9", "codeAccent": "#fcb442", "codeBorder": "#223036", "swatches": [{"name": "bg", "hex": "#040d10", "oklch": "oklch(0.15 0.016 222)"}, {"name": "surface", "hex": "#09161a", "oklch": "oklch(0.19 0.02 222)"}, {"name": "border", "hex": "#223036", "oklch": "oklch(0.3 0.022 222)"}, {"name": "text", "hex": "#e1e9ed", "oklch": "oklch(0.93 0.01 222)"}, {"name": "text-muted", "hex": "#93a5ab", "oklch": "oklch(0.71 0.022 222)"}, {"name": "accent", "hex": "#fcb442", "oklch": "oklch(0.82 0.15 75)"}, {"name": "accent-ink", "hex": "#fcb442", "oklch": "oklch(0.82 0.15 75)"}, {"name": "on-accent", "hex": "#061116", "oklch": "oklch(0.17 0.02 222)"}, {"name": "code-string", "hex": "#78dca9", "oklch": "oklch(0.82 0.12 160)"}, {"name": "code-bg", "hex": "#020709", "oklch": "oklch(0.12 0.014 222)"}, {"name": "signal-ok", "hex": "#61da92", "oklch": "oklch(0.8 0.15 155)"}], "contrast": [{"pair": "text on bg", "ratio": "16.02:1", "level": "AAA"}, {"pair": "text-muted on bg", "ratio": "7.68:1", "level": "AAA"}, {"pair": "text on surface", "ratio": "15.02:1", "level": "AAA"}, {"pair": "text-muted on surface", "ratio": "7.20:1", "level": "AAA"}, {"pair": "accent-ink on bg", "ratio": "11.03:1", "level": "AAA"}, {"pair": "accent-ink on surface", "ratio": "10.34:1", "level": "AAA"}, {"pair": "on-accent on accent", "ratio": "10.71:1", "level": "AAA"}, {"pair": "text on code-bg", "ratio": "16.54:1", "level": "AAA"}, {"pair": "text-muted on code-bg", "ratio": "7.93:1", "level": "AAA"}, {"pair": "code-string on code-bg", "ratio": "12.19:1", "level": "AAA"}, {"pair": "accent-ink on code-bg", "ratio": "11.39:1", "level": "AAA"}, {"pair": "focus ring = accent, 2px", "ratio": "≥3:1 vs bg", "level": "UI"}]}, {"bg": "#f4f7f9", "surface": "#fcfefe", "border": "#c9d3d7", "text": "#0e1a1f", "muted": "#4b5b61", "accent": "#fcb442", "accentText": "#995600", "onAccent": "#061116", "str": "#0c6944", "code": "#020709", "ok": "#0fa05c", "label": "Light", "codeText": "#e1e9ed", "codeMuted": "#93a5ab", "codeStr": "#78dca9", "codeAccent": "#fcb442", "codeBorder": "#223036", "swatches": [{"name": "bg", "hex": "#f4f7f9", "oklch": "oklch(0.975 0.004 222)"}, {"name": "surface", "hex": "#fcfefe", "oklch": "oklch(0.995 0.002 222)"}, {"name": "border", "hex": "#c9d3d7", "oklch": "oklch(0.86 0.012 222)"}, {"name": "text", "hex": "#0e1a1f", "oklch": "oklch(0.21 0.02 222)"}, {"name": "text-muted", "hex": "#4b5b61", "oklch": "oklch(0.46 0.022 222)"}, {"name": "accent", "hex": "#fcb442", "oklch": "oklch(0.82 0.15 75)"}, {"name": "accent-ink", "hex": "#995600", "oklch": "oklch(0.52 0.12 62)"}, {"name": "on-accent", "hex": "#061116", "oklch": "oklch(0.17 0.02 222)"}, {"name": "code-string", "hex": "#0c6944", "oklch": "oklch(0.46 0.1 160)"}, {"name": "code-bg", "hex": "#0e1a1f", "oklch": "oklch(0.21 0.02 222)"}, {"name": "signal-ok", "hex": "#0fa05c", "oklch": "oklch(0.62 0.15 155)"}], "contrast": [{"pair": "text on bg", "ratio": "16.44:1", "level": "AAA"}, {"pair": "text-muted on bg", "ratio": "6.58:1", "level": "AA"}, {"pair": "text on surface", "ratio": "17.41:1", "level": "AAA"}, {"pair": "text-muted on surface", "ratio": "6.97:1", "level": "AA"}, {"pair": "accent-ink on bg", "ratio": "5.31:1", "level": "AA"}, {"pair": "accent-ink on surface", "ratio": "5.63:1", "level": "AA"}, {"pair": "on-accent on accent", "ratio": "10.71:1", "level": "AAA"}, {"pair": "code block (stays dark)", "ratio": "dark pairs", "level": "AA+"}, {"pair": "focus ring = accent, 2px", "ratio": "≥3:1 vs bg", "level": "UI"}]}] };
+}
+}
+</script>
+</body>
+</html>

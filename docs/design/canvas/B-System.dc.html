@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B · Drafting Table — system</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#81b4f6}a:hover{color:#f1ebde}
+</style>
+</helmet>
+<div style="width: 1440px; height: 2760px; box-sizing: border-box; padding: 80px; display: flex; flex-direction: column; gap: 72px; background: #1b1611; color: #f1ebde; font-family: 'IBM Plex Sans', system-ui, sans-serif">
+<header style="display: flex; flex-direction: column; gap: 16px; padding-bottom: 40px; border-bottom: 1px solid #403932">
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #81b4f6">Direction B — warm technical paper</div>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif; font-weight: 750; font-size: 120px; line-height: 0.92; letter-spacing: -0.045em">Drafting Table</h1>
+<p style="margin: 0; max-width: 880px; font-size: 22px; line-height: 1.45; color: #b6ad9f; text-wrap: pretty">An engineer’s notebook: graph-paper grid, figure labels, footnotes and a drawing title block. Warm, considered and human — proof of thinking, not just output — with one blueprint-blue line of ink.</p>
+</header>
+<section style="display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.02em">Color · OKLCH, dark-first</h2>
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: #b6ad9f">{{m.label}}</div>
+<div style="display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{m.swatches}}" as="s" hint-placeholder-count="10">
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<div style="height: 64px; border-radius: 10px; border: 1px solid #403932; background: {{s.hex}}"></div>
+<div style="font-size: 13px; font-weight: 600">{{s.name}}</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 11px; line-height: 1.4; color: #b6ad9f">{{s.oklch}}</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 11px; color: #b6ad9f">{{s.hex}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</section>
+<section style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.02em">Contrast · WCAG 2.2, every text pair</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; border-top: 1px solid #403932">
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: #b6ad9f; padding: 10px 0">{{m.label}}</div>
+<sc-for list="{{m.contrast}}" as="p" hint-placeholder-count="11">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 120px 56px; gap: 12px; padding: 7px 0; border-top: 1px solid #403932; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 14px">
+<span>{{p.pair}}</span><span style="color: #b6ad9f; text-align: right">{{p.ratio}}</span><span style="color: #81b4f6; text-align: right">{{p.level}}</span>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.02em">Type</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<div style="border: 1px solid #403932; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 14px; background: #251f19">
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: #b6ad9f">fig. a — display</div>
+<div style="font-family: 'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif; font-weight: 700; font-size: 68px; line-height: 0.95; letter-spacing: -0.035em">Drawn to scale.</div>
+<div style="font-size: 18px; font-weight: 600">Bricolage Grotesque · 500–800, opsz</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #b6ad9f">Headlines at 56–112px, optical size on, tracking −0.03em. Its ink-trap quirks carry the playfulness.</p>
+</div>
+<div style="border: 1px solid #403932; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 14px; background: #251f19">
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: #b6ad9f">fig. b — UI sans</div>
+<p style="margin: 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 19px; line-height: 1.55">Design systems, performance and accessibility — written down, then shipped.</p>
+<div style="font-size: 18px; font-weight: 600">IBM Plex Sans · 400 / 500 / 600</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #b6ad9f">Body, nav, buttons. 17–19px body at 1.6 line-height. Engineering heritage, humane curves.</p>
+</div>
+<div style="border: 1px solid #403932; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 14px; background: #251f19">
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: #b6ad9f">fig. c — mono</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 17px; line-height: 1.6">¹ see ADR-014<br><span style="font-style: italic">// note: ship it small</span></div>
+<div style="font-size: 18px; font-weight: 600">IBM Plex Mono · 400 / 500, italic</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #b6ad9f">Code, footnotes, figure labels and margin annotations. Lowercase, never shouted.</p>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.02em">Components · card, buttons, code</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+<div style="background: {{m.bg}}; color: {{m.text}}; border: 1px solid #403932; border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: {{m.muted}}">{{m.label}}</div>
+<article style="position: relative; border: 1px solid {{m.border}}; border-radius: 10px; background: {{m.surface}}; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<span aria-hidden="true" style="position: absolute; top: -10px; right: 36px; width: 72px; height: 20px; background: {{m.border}}; opacity: 0.7; transform: rotate(4deg)"></span>
+<div style="height: 140px; border-radius: 6px; border: 1px dashed {{m.muted}}; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: {{m.muted}}">[SCREENSHOT — project]</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: {{m.muted}}">fig. 03 · [YEAR] · lead engineer</div>
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif; font-weight: 700; font-size: 32px; line-height: 1.05; letter-spacing: -0.03em">An agent-readable portfolio<sup style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-weight: 400; font-size: 14px; color: {{m.accentText}}">1</sup></h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: {{m.muted}}">This site, rebuilt on the App Router with an MCP server, WebMCP tools and llms.txt — readable by recruiters and their agents alike.</p>
+<p style="margin: 0; padding-top: 10px; border-top: 1px dashed {{m.border}}; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; line-height: 1.5; color: {{m.muted}}"><span style="color: {{m.accentText}}">1</span> Next.js · RSC · TypeScript · Playwright</p>
+<a href="#" style="align-self: flex-start; min-height: 44px; display: flex; align-items: center; gap: 8px; color: {{m.accentText}}; font-weight: 500; text-decoration: underline; text-underline-offset: 4px">Read the case study <span aria-hidden="true">↗</span></a>
+</article>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<button type="button" style="height: 48px; padding: 0 22px; border: 0; border-radius: 8px; background: {{m.accent}}; color: {{m.onAccent}}; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 16px; font-weight: 600; cursor: pointer">See the work</button>
+<button type="button" style="height: 48px; padding: 0 22px; border: 1.5px solid {{m.text}}; border-radius: 8px; background: transparent; color: {{m.text}}; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 16px; font-weight: 500; cursor: pointer">Download CV</button>
+</div>
+<div style="border: 1px solid {{m.codeBorder}}; border-radius: 10px; background: {{m.code}}; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 6px 4px 16px; border-bottom: 1px dashed {{m.codeBorder}}; font-size: 12px; color: {{m.codeMuted}}"><span style="font-style: italic">fig. 04 — .claude/hooks/pre-pr.sh</span><button type="button" aria-label="Copy code" style="height: 36px; padding: 0 12px; border: 0; background: transparent; color: {{m.codeMuted}}; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; cursor: pointer">copy</button></div>
+<div style="display: grid; grid-template-columns: 44px minmax(0, 1fr)">
+<pre aria-hidden="true" style="margin: 0; padding: 16px 10px 16px 0; text-align: right; font-size: 14px; line-height: 1.7; color: {{m.codeMuted}}; border-right: 1px solid {{m.codeBorder}}">1
+2
+3
+4
+5</pre>
+<pre style="margin: 0; padding: 16px; font-size: 14px; line-height: 1.7; color: {{m.codeText}}; white-space: pre; overflow-x: auto"><code><span style="color: {{m.codeMuted}}; font-style: italic"># keep PRs reviewable: fail over 400 lines</span>
+lines=$(git diff --stat main | tail -1 | awk <span style="color: {{m.codeStr}}">'{print $4}'</span>)
+<span style="color: {{m.codeAccent}}">if</span> [ <span style="color: {{m.codeStr}}">"$lines"</span> -gt 400 ]; <span style="color: {{m.codeAccent}}">then</span>
+  echo <span style="color: {{m.codeStr}}">"split this PR"</span>; exit 1
+<span style="color: {{m.codeAccent}}">fi</span></code></pre>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+<section style="display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; padding-top: 32px; border-top: 1px solid #403932">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.02em">Motion</h2>
+<p style="margin: 0; font-size: 22px; line-height: 1.5; text-wrap: pretty">Hand-drawn: dimension lines and underlines draw in as 400ms ease-out strokes, footnote markers and figure labels settle with a 2° rotate-in, the tape on cards lifts 1px on hover — the page itself never slides around.</p>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2760}}'>
+class Component extends DCLogic {
+renderVals() {
+return { modes: [{"bg": "#1b1611", "surface": "#251f19", "border": "#403932", "text": "#f1ebde", "muted": "#b6ad9f", "accent": "#75aef5", "accentText": "#81b4f6", "onAccent": "#1b1611", "str": "#9fcc95", "code": "#13100c", "grid": "#26211a", "label": "Dark (default)", "codeText": "#f1ebde", "codeMuted": "#b6ad9f", "codeStr": "#9fcc95", "codeAccent": "#81b4f6", "codeBorder": "#403932", "swatches": [{"name": "bg", "hex": "#1b1611", "oklch": "oklch(0.205 0.012 70)"}, {"name": "surface", "hex": "#251f19", "oklch": "oklch(0.245 0.014 70)"}, {"name": "border", "hex": "#403932", "oklch": "oklch(0.35 0.016 70)"}, {"name": "text", "hex": "#f1ebde", "oklch": "oklch(0.94 0.018 85)"}, {"name": "text-muted", "hex": "#b6ad9f", "oklch": "oklch(0.75 0.022 78)"}, {"name": "accent", "hex": "#75aef5", "oklch": "oklch(0.74 0.12 255)"}, {"name": "accent-ink", "hex": "#81b4f6", "oklch": "oklch(0.76 0.11 255)"}, {"name": "on-accent", "hex": "#1b1611", "oklch": "oklch(0.205 0.012 70)"}, {"name": "code-string", "hex": "#9fcc95", "oklch": "oklch(0.8 0.09 140)"}, {"name": "code-bg", "hex": "#13100c", "oklch": "oklch(0.175 0.01 70)"}, {"name": "grid-line", "hex": "#26211a", "oklch": "oklch(0.25 0.014 70)"}], "contrast": [{"pair": "text on bg", "ratio": "15.04:1", "level": "AAA"}, {"pair": "text-muted on bg", "ratio": "8.05:1", "level": "AAA"}, {"pair": "text on surface", "ratio": "13.63:1", "level": "AAA"}, {"pair": "text-muted on surface", "ratio": "7.29:1", "level": "AAA"}, {"pair": "accent-ink on bg", "ratio": "8.36:1", "level": "AAA"}, {"pair": "accent-ink on surface", "ratio": "7.58:1", "level": "AAA"}, {"pair": "on-accent on accent", "ratio": "7.78:1", "level": "AAA"}, {"pair": "text on code-bg", "ratio": "15.92:1", "level": "AAA"}, {"pair": "text-muted on code-bg", "ratio": "8.52:1", "level": "AAA"}, {"pair": "code-string on code-bg", "ratio": "10.47:1", "level": "AAA"}, {"pair": "accent-ink on code-bg", "ratio": "8.85:1", "level": "AAA"}, {"pair": "focus ring = accent, 2px", "ratio": "≥3:1 vs bg", "level": "UI"}]}, {"bg": "#f8f3e8", "surface": "#f1eadc", "border": "#d3c9b9", "text": "#2a1f17", "muted": "#675849", "accent": "#1f53b8", "accentText": "#1f53b8", "onAccent": "#fdfaf3", "str": "#2c6330", "code": "#f1eadc", "grid": "#ebe2d1", "label": "Light", "codeText": "#2a1f17", "codeMuted": "#675849", "codeStr": "#2c6330", "codeAccent": "#1f53b8", "codeBorder": "#d3c9b9", "swatches": [{"name": "bg", "hex": "#f8f3e8", "oklch": "oklch(0.965 0.016 88)"}, {"name": "surface", "hex": "#f1eadc", "oklch": "oklch(0.94 0.02 85)"}, {"name": "border", "hex": "#d3c9b9", "oklch": "oklch(0.84 0.025 80)"}, {"name": "text", "hex": "#2a1f17", "oklch": "oklch(0.25 0.022 60)"}, {"name": "text-muted", "hex": "#675849", "oklch": "oklch(0.47 0.03 65)"}, {"name": "accent", "hex": "#1f53b8", "oklch": "oklch(0.47 0.17 262)"}, {"name": "accent-ink", "hex": "#1f53b8", "oklch": "oklch(0.47 0.17 262)"}, {"name": "on-accent", "hex": "#fdfaf3", "oklch": "oklch(0.985 0.01 88)"}, {"name": "code-string", "hex": "#2c6330", "oklch": "oklch(0.45 0.1 145)"}, {"name": "code-bg", "hex": "#f1eadc", "oklch": "oklch(0.94 0.02 85)"}, {"name": "grid-line", "hex": "#ebe2d1", "oklch": "oklch(0.915 0.025 85)"}], "contrast": [{"pair": "text on bg", "ratio": "14.51:1", "level": "AAA"}, {"pair": "text-muted on bg", "ratio": "6.21:1", "level": "AA"}, {"pair": "text on surface", "ratio": "13.47:1", "level": "AAA"}, {"pair": "text-muted on surface", "ratio": "5.76:1", "level": "AA"}, {"pair": "accent-ink on bg", "ratio": "6.37:1", "level": "AA"}, {"pair": "accent-ink on surface", "ratio": "5.91:1", "level": "AA"}, {"pair": "on-accent on accent", "ratio": "6.75:1", "level": "AA"}, {"pair": "text on code-bg", "ratio": "13.47:1", "level": "AAA"}, {"pair": "text-muted on code-bg", "ratio": "5.76:1", "level": "AA"}, {"pair": "code-string on code-bg", "ratio": "5.97:1", "level": "AA"}, {"pair": "accent-ink on code-bg", "ratio": "5.91:1", "level": "AA"}, {"pair": "focus ring = accent, 2px", "ratio": "≥3:1 vs bg", "level": "UI"}]}] };
+}
+}
+</script>
+</body>
+</html>
