@@ -19,3 +19,6 @@ updates:
     ignore:
       - dependency-name: '*'
         update-types: ['version-update:semver-patch']
+      # Node 24 LTS: keep @types/node on 24.x
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
