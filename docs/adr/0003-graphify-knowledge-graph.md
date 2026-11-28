@@ -1,6 +1,6 @@
 # ADR-0003: Commit a graphify knowledge graph and publish it at `/graph`
 
-- **Status:** Accepted, amended 2026-11-28 (the `/graph` page was removed, see below)
+- **Status:** Superseded by option A on 2026-11-28 (the graph is no longer committed, see the last amendment)
 - **Date:** 2026-11-28
 - **Related:** [ADR-0002](0002-toolchain-and-quality-gates.md), [docs/redesign/README.md](../redesign/README.md)
 
@@ -58,3 +58,9 @@ git config merge.graphify.driver "graphify merge-driver %O %A %B"
 ```
 
 Without it, git falls back to a normal conflict; rerun `pnpm graph` after the rebase. Also corrected: `.graphify_root` holds the relative root (`.`), not an absolute path. It stays ignored because graphify infers the root without it.
+
+## Amendment (2026-11-28): graph no longer committed (option A)
+
+Committing the graph cost more than it gave. Every PR carried a `graphify-out/` refresh, so the real change was buried in generated diffs, two open PRs always touched the same files, and the merge driver needed a one-time setup per clone. With the `/graph` page gone, no visitor saw the committed files either.
+
+`graphify-out/` is now fully gitignored and `.gitattributes` (which held only the graphify rules) is deleted. The agent rules in `AGENTS.md` and the `PreToolUse` hook stay: each clone builds its own graph with `pnpm graph`, and the hook and queries work against that local copy. Curated community names (`.graphify_labels.json`) are now local too, so a fresh clone gets newly generated names.
