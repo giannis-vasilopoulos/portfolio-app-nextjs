@@ -4,7 +4,7 @@ description: Plan a task or split an oversized branch into ordered PRs of at mos
 argument-hint: '[base branch, default master] or [task / phase to plan]'
 ---
 
-Every PR must pass the "PR size" check: at most 200 changed lines, counted by `bash ~/.claude/scripts/pr-size.sh [base]` (same exclusions as `.github/workflows/pr-size.yml`: tests, Markdown, YAML, lock files, `docs/`, `graphify-out/` and skills don't count). The goal is that the owner can read and understand each PR in full.
+Every PR must pass the "PR size" check: at most 200 changed lines, counted by `bash ~/.claude/scripts/pr-size.sh [base]` (same exclusions as `.github/workflows/pr-size.yml`: tests, Markdown, YAML, lock files, `docs/` and skills don't count). The goal is that the owner can read and understand each PR in full.
 
 ## Mode A: planning new work (a task or redesign step)
 
@@ -29,7 +29,6 @@ Every PR must pass the "PR size" check: at most 200 changed lines, counted by `b
 - **Order by dependency**: data/types → utilities → primitives → components → pages → deletion of legacy.
 - **One concern per PR**: the title says it in one conventional-commit line.
 - Tests, stories and docs ride with the code they cover (they don't count toward the limit).
-- `graphify-out/` refreshes (`pnpm graph`) ride with the change that caused them.
 - **Unsplittable changes** (several shadcn components added by `pnpm dlx shadcn add`, generated code, pure moves/renames): their own PR, containing only that part. Mark the row `override` in the table, and tell the owner: it's over the limit by N lines, why it can't be split, and to push it with the `size/override` label. Say the same in the PR description.
 
 ## Output

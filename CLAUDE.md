@@ -10,7 +10,7 @@ pnpm lint:fix
 pnpm format         # oxfmt
 pnpm format:check
 pnpm typecheck      # next typegen && tsc --noEmit
-pnpm graph          # refresh graphify-out/ after code changes
+pnpm graph          # rebuild the local graphify knowledge graph
 bash ~/.claude/scripts/pr-size.sh origin/master   # counted PR size (limit 200)
 ```
 
@@ -30,7 +30,7 @@ The site is moving to App Router + Tailwind v4 + shadcn/ui on Base UI. Read befo
 - [docs/redesign/README.md](docs/redesign/README.md): audit, features, design brief
 - [ADR-0001](docs/adr/0001-ui-component-strategy.md): UI components (shadcn on Base UI + custom signature components)
 - [ADR-0002](docs/adr/0002-toolchain-and-quality-gates.md): oxlint, oxfmt, commitlint, pr-size, Vitest, Playwright
-- [ADR-0003](docs/adr/0003-graphify-knowledge-graph.md): committed knowledge graph
+- [ADR-0003](docs/adr/0003-graphify-knowledge-graph.md): graphify knowledge graph (local only)
 - [docs/redesign/dependencies.md](docs/redesign/dependencies.md): which deps the redesign removes
 
 Don't add new code to the legacy Pages Router stack (Bootstrap, Emotion, `react-scroll`, `facepaint`, `prop-types`) beyond minimal fixes; it gets deleted.
@@ -38,6 +38,6 @@ Don't add new code to the legacy Pages Router stack (Bootstrap, Emotion, `react-
 ## Conventions
 
 - **Conventional Commits**, enforced by commitlint on commits (husky) and on PR titles (CI).
-- **PRs ≤ 200 counted lines** (tests, Markdown, YAML, lock files, `docs/`, `graphify-out/` excluded). Plan splits with `/split-prs`. An unsplittable PR (generated code, pure moves) needs the `size/override` label, which the owner adds.
+- **PRs ≤ 200 counted lines** (tests, Markdown, YAML, lock files, `docs/` excluded). Plan splits with `/split-prs`. An unsplittable PR (generated code, pure moves) needs the `size/override` label, which the owner adds.
 - CI on every PR: format:check, lint, typecheck, build, PR size, commitlint.
 - Architecture decisions go in `docs/adr/NNNN-short-title.md` (Status, Context, Decision, Consequences).
