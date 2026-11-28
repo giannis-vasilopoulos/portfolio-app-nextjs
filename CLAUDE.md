@@ -2,19 +2,10 @@
 
 ## Commands
 
-```bash
-pnpm dev            # dev server (localhost:3000)
-pnpm build          # production build; fetches from Contentful, needs .env.local
-pnpm lint           # oxlint --deny-warnings (type-aware)
-pnpm lint:fix
-pnpm format         # oxfmt
-pnpm format:check
-pnpm typecheck      # next typegen && tsc --noEmit
-pnpm graph          # rebuild the local graphify knowledge graph
-bash ~/.claude/scripts/pr-size.sh origin/master   # counted PR size (limit 200)
-```
+See `scripts` in `package.json` (pnpm). Beyond those:
 
-Copy `.env.local.example` to `.env.local` and fill in real Contentful credentials before `dev` or `build`.
+- `dev` and `build` fetch from Contentful: copy `.env.local.example` to `.env.local` with real credentials first.
+- PR size: `bash ~/.claude/scripts/pr-size.sh origin/master` (limit 200).
 
 ## Stack today
 
