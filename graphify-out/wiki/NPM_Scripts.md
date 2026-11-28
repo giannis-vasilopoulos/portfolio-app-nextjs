@@ -1,12 +1,13 @@
 # NPM Scripts
 
-> 6 nodes · cohesion 0.33
+> 7 nodes · cohesion 0.29
 
 ## Key Concepts
 
-- **scripts** (6 connections) — `package.json`
+- **scripts** (7 connections) — `package.json`
 - **build** (1 connections) — `package.json`
 - **dev** (1 connections) — `package.json`
+- **graph** (1 connections) — `package.json`
 - **lint** (1 connections) — `package.json`
 - **prepare** (1 connections) — `package.json`
 - **start** (1 connections) — `package.json`
@@ -21,7 +22,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

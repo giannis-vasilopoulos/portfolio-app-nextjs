@@ -2,7 +2,7 @@
 
 > God node · 9 connections · `src/components/Footer/index.jsx`
 
-**Community:** [Footer and Breakpoints](Footer_and_Breakpoints.md)
+**Community:** [Loader and Layout](Loader_and_Layout.md)
 
 ## Connections by Relation
 

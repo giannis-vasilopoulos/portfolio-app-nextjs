@@ -1,16 +1,25 @@
 # Loader and Layout
 
-> 12 nodes · cohesion 0.26
+> 21 nodes · cohesion 0.19
 
 ## Key Concepts
 
+- **footer.styles.js** (10 connections) — `src/components/Footer/footer.styles.js`
+- **Footer/index.jsx** (10 connections) — `src/components/Footer/index.jsx`
+- **Footer()** (9 connections) — `src/components/Footer/index.jsx`
 - **MainLayout.jsx** (9 connections) — `src/layouts/MainLayout.jsx`
 - **Loader/index.jsx** (6 connections) — `src/components/Loader/index.jsx`
 - **loader.styles.js** (6 connections) — `src/components/Loader/loader.styles.js`
 - **Loader()** (5 connections) — `src/components/Loader/index.jsx`
 - **MainLayout()** (5 connections) — `src/layouts/MainLayout.jsx`
+- **CopyrightText** (4 connections) — `src/components/Footer/footer.styles.js`
 - **@next/third-parties** (3 connections) — `package.json`
 - **prop-types** (3 connections) — `package.json`
+- **ContactContainer** (3 connections) — `src/components/Footer/footer.styles.js`
+- **CopyrightContainer** (3 connections) — `src/components/Footer/footer.styles.js`
+- **SocialContainer** (3 connections) — `src/components/Footer/footer.styles.js`
+- **SocialList** (3 connections) — `src/components/Footer/footer.styles.js`
+- **VersionStyle** (3 connections) — `src/components/Footer/footer.styles.js`
 - **DualRing** (3 connections) — `src/components/Loader/loader.styles.js`
 - **LoaderContainer** (3 connections) — `src/components/Loader/loader.styles.js`
 - **@next/third-parties@^16.2.6** (2 connections) — `package.json`
@@ -19,22 +28,23 @@
 
 ## Relationships
 
-- [Project Dependencies](Project_Dependencies.md) (6 shared connections)
-- [Footer and Breakpoints](Footer_and_Breakpoints.md) (3 shared connections)
-- [Home Fold Section](Home_Fold_Section.md) (2 shared connections)
-- [Contentful Data Fetching](Contentful_Data_Fetching.md) (2 shared connections)
-- [About and Skills](About_and_Skills.md) (1 shared connections)
+- [Home Fold Section](Home_Fold_Section.md) (6 shared connections)
+- [Project Dependencies](Project_Dependencies.md) (4 shared connections)
+- [Package Dependencies](Package_Dependencies.md) (3 shared connections)
+- [Contentful Data Fetching](Contentful_Data_Fetching.md) (3 shared connections)
 
 ## Source Files
 
 - `package.json`
+- `src/components/Footer/footer.styles.js`
+- `src/components/Footer/index.jsx`
 - `src/components/Loader/index.jsx`
 - `src/components/Loader/loader.styles.js`
 - `src/layouts/MainLayout.jsx`
 
 ## Audit Trail
 
-- EXTRACTED: 31 (100%)
+- EXTRACTED: 56 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,12 +1,13 @@
 # Next.js Config
 
-> 3 nodes · cohesion 0.67
+> 4 nodes · cohesion 0.50
 
 ## Key Concepts
 
-- **next.config.ts** (2 connections) — `next.config.ts`
+- **next.config.ts** (3 connections) — `next.config.ts`
 - **next** (1 connections) — `next`
 - **nextConfig** (1 connections) — `next.config.ts`
+- **ADR-0003** (1 connections) — `next.config.ts`
 
 ## Relationships
 
@@ -19,7 +20,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

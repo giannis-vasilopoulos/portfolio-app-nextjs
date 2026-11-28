@@ -7,6 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "graph": "graphify update . && graphify label . --missing-only && graphify export wiki && node scripts/publish-graph.mjs",
     "lint": "eslint --max-warnings=0 .",
     "prepare": "husky"
   },

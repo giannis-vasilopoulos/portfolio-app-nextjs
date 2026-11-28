@@ -33,11 +33,11 @@
 
 ## Relationships
 
-- [Project Dependencies](Project_Dependencies.md) (11 shared connections)
-- [Home Fold Section](Home_Fold_Section.md) (4 shared connections)
+- [Package Dependencies](Package_Dependencies.md) (10 shared connections)
+- [Home Fold Section](Home_Fold_Section.md) (3 shared connections)
+- [Project Dependencies](Project_Dependencies.md) (3 shared connections)
 - [Loader and Layout](Loader_and_Layout.md) (2 shared connections)
-- [About and Skills](About_and_Skills.md) (1 shared connections)
-- [Footer and Breakpoints](Footer_and_Breakpoints.md) (1 shared connections)
+- [Contentful Data Fetching](Contentful_Data_Fetching.md) (1 shared connections)
 - [NPM Scripts](NPM_Scripts.md) (1 shared connections)
 
 ## Source Files
