@@ -5,24 +5,25 @@
 ## Key Concepts
 
 - **MainLayout.jsx** (9 connections) — `src/layouts/MainLayout.jsx`
+- **@emotion/react** (6 connections) — `package.json`
 - **Loader/index.jsx** (6 connections) — `src/components/Loader/index.jsx`
 - **loader.styles.js** (6 connections) — `src/components/Loader/loader.styles.js`
 - **Loader()** (5 connections) — `src/components/Loader/index.jsx`
 - **MainLayout()** (5 connections) — `src/layouts/MainLayout.jsx`
-- **@next/third-parties** (3 connections) — `package.json`
 - **prop-types** (3 connections) — `package.json`
 - **DualRing** (3 connections) — `src/components/Loader/loader.styles.js`
 - **LoaderContainer** (3 connections) — `src/components/Loader/loader.styles.js`
-- **@next/third-parties@^16.4.6** (2 connections) — `package.json`
+- **@emotion/react@^11.14.0** (2 connections) — `package.json`
 - **prop-types@^15.8.1** (2 connections) — `package.json`
 - **AnimateDualRing** (1 connections) — `src/components/Loader/loader.styles.js`
 
 ## Relationships
 
-- [Project Dependencies](Project_Dependencies.md) (6 shared connections)
-- [Home Fold Section](Home_Fold_Section.md) (3 shared connections)
+- [Project Dependencies](Project_Dependencies.md) (7 shared connections)
+- [Home Fold Section](Home_Fold_Section.md) (4 shared connections)
 - [Loader and Layout](Loader_and_Layout.md) (3 shared connections)
 - [Contentful Data Fetching](Contentful_Data_Fetching.md) (2 shared connections)
+- [About and Skills](About_and_Skills.md) (1 shared connections)
 
 ## Source Files
 
@@ -33,7 +34,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 31 (100%)
+- EXTRACTED: 34 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
