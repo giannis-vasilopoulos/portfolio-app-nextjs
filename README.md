@@ -14,3 +14,9 @@ To refresh the graph after code changes (needs [graphify](https://graphify.com) 
 ```bash
 pnpm graph   # update graph, name new communities, rebuild wiki
 ```
+
+Once per clone, register the merge driver so parallel PRs don't conflict on `graph.json`:
+
+```bash
+git config merge.graphify.driver "graphify merge-driver %O %A %B"
+```
