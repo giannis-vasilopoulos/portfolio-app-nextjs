@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GV System — 1 Primitives</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 3600px; box-sizing: border-box; padding: 80px; display: flex; flex-direction: column; gap: 64px; background-color: #f9f5ee; background-image: linear-gradient(oklch(0.24 0.018 60 / 0.04) 1px, transparent 1px), linear-gradient(90deg, oklch(0.24 0.018 60 / 0.04) 1px, transparent 1px); background-size: 24px 24px; color: #261d17; font-family: 'IBM Plex Sans', system-ui, sans-serif">
+<header style="display: flex; flex-direction: column; gap: 14px; padding-bottom: 32px; border-bottom: 1px solid #d7d0c6">
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 14px; color: #2454b3">GV System · Tokens · sheet 1</div>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif; font-weight: 800; font-size: 88px; line-height: 0.9; letter-spacing: -0.05em">Primitives</h1>
+<p style="margin: 0; max-width: 68ch; font-size: 20px; line-height: 1.55; color: #65584d">Raw scales. UI code never uses these directly — it uses the semantic tier. Kept so ramps, tints and charts stay on-palette.</p>
+</header>
+<section style="display: flex; flex-direction: column; gap: 0"><div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif; font-weight: 700; font-size: 40px; line-height: 1.05; letter-spacing: -0.03em">Color ramps · OKLCH</h2><p style="margin: 0; max-width: 68ch; font-size: 16px; line-height: 1.55; color: #65584d">Every chip: L C H, hex, and contrast against the light bg (L, paper-100) and the dark bg (D, neutral-950). Approved Drafting Table values sit on exact steps; new steps are interpolated and gamut-clamped to sRGB.</p></div><div style="display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-top: 1px solid #d7d0c6">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 15px; font-weight: 500">--color-neutral-*</div><div style="font-size: 13px; line-height: 1.45; color: #65584d">Graphite — the dark theme’s ramp. Warm hue 75–85, chroma ≤ 0.012.</div></div>
+<div style="display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 8px"><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #fdfcf9"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">0</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.99 0.003 85<br>#fdfcf9<br>L 1.1 · D 17.4</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #f7f5f1"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">50</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.97 0.006 85<br>#f7f5f1<br>L 1.0 · D 16.4</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #efebe2"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">100</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.94 0.012 85<br>#efebe2<br>L 1.1 · D 15.0</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #d8d4cc"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">200</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.87 0.011 82<br>#d8d4cc<br>L 1.4 · D 12.1</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #b2ada6"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">300</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.75 0.011 80<br>#b2ada6<br>L 2.1 · D 8.0</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #97938d"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">400</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.665 0.01 78<br>#97938d<br>L 2.8 · D 5.9</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #78746f"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">500</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.56 0.009 76<br>#78746f<br>L 4.3 · D 3.8</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #5b5753"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">600</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.46 0.008 75<br>#5b5753<br>L 6.6 · D 2.5</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #484440"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">700</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.39 0.008 75<br>#484440<br>L 8.9 · D 1.9</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #3b3935"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">750</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.345 0.007 75<br>#3b3935<br>L 10.6 · D 1.6</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #302d2b"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">800</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.3 0.006 75<br>#302d2b<br>L 12.6 · D 1.3</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #292724"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">850</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.275 0.006 75<br>#292724<br>L 13.7 · D 1.2</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #211f1d"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">900</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.24 0.005 75<br>#211f1d<br>L 15.2 · D 1.1</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #181715"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">950</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.205 0.004 75<br>#181715<br>L 16.5 · D 1.0</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #12100f"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">1000</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.175 0.004 75<br>#12100f<br>L 17.5 · D 1.1</div>
+</div></div>
+</div><div style="display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-top: 1px solid #d7d0c6">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 15px; font-weight: 500">--color-paper-*</div><div style="font-size: 13px; line-height: 1.45; color: #65584d">Paper — the light theme’s ramp. Hue 90 → 60, a touch more chroma.</div></div>
+<div style="display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 8px"><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #fffefc"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">0</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.998 0.003 90<br>#fffefc<br>L 1.1 · D 17.8</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #fefcf9"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">50</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.992 0.005 90<br>#fefcf9<br>L 1.1 · D 17.5</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #f9f5ee"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">100</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.972 0.011 88<br>#f9f5ee<br>L 1.0 · D 16.5</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #f1ece3"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">150</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.945 0.013 85<br>#f1ece3<br>L 1.1 · D 15.3</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #e5dfd5"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">200</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.905 0.015 82<br>#e5dfd5<br>L 1.2 · D 13.5</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #d7d0c6"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">300</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.86 0.016 80<br>#d7d0c6<br>L 1.4 · D 11.7</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #8e8479"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">400</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.62 0.02 72<br>#8e8479<br>L 3.4 · D 4.9</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #766b60"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">500</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.535 0.022 68<br>#766b60<br>L 4.8 · D 3.5</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #65584d"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">600</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.47 0.024 65<br>#65584d<br>L 6.3 · D 2.6</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #4b4037"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">700</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.38 0.022 62<br>#4b4037<br>L 9.3 · D 1.8</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #362c24"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">800</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.3 0.02 60<br>#362c24<br>L 12.6 · D 1.3</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #261d17"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">900</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.24 0.018 60<br>#261d17<br>L 15.2 · D 1.1</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #19120d"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">950</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.19 0.015 60<br>#19120d<br>L 17.1 · D 1.0</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #0f0a06"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">1000</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.15 0.012 60<br>#0f0a06<br>L 18.2 · D 1.1</div>
+</div></div>
+</div><div style="display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-top: 1px solid #d7d0c6">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 15px; font-weight: 500">--color-brand-*</div><div style="font-size: 13px; line-height: 1.45; color: #65584d">Blueprint blue. 300/400/450 serve dark mode, 650/700 light mode.</div></div>
+<div style="display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 8px"><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #f1f7ff"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">50</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.975 0.012 255<br>#f1f7ff<br>L 1.0 · D 16.7</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #e4f0ff"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">100</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.95 0.024 255<br>#e4f0ff<br>L 1.1 · D 15.5</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #c3ddff"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">200</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.89 0.054 255<br>#c3ddff<br>L 1.3 · D 12.9</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #84b7f9"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">300</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.77 0.11 255<br>#84b7f9<br>L 1.9 · D 8.7</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #75aef5"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">400</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.74 0.12 255<br>#75aef5<br>L 2.1 · D 7.8</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #74a7e8"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">450</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.72 0.11 255<br>#74a7e8<br>L 2.3 · D 7.2</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #4885df"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">500</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.62 0.15 258<br>#4885df<br>L 3.4 · D 4.9</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #346ecd"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">600</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.55 0.16 260<br>#346ecd<br>L 4.6 · D 3.6</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #305eb7"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">650</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.5 0.15 262<br>#305eb7<br>L 5.7 · D 2.9</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #2454b3"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">700</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.47 0.16 262<br>#2454b3<br>L 6.5 · D 2.6</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #163f8e"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">800</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.39 0.14 262<br>#163f8e<br>L 9.1 · D 1.8</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #0e2c67"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">900</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.31 0.11 262<br>#0e2c67<br>L 12.3 · D 1.3</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #081c44"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">950</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.24 0.08 262<br>#081c44<br>L 15.3 · D 1.1</div>
+</div></div>
+</div><div style="display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-top: 1px solid #d7d0c6">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 15px; font-weight: 500">--color-success-*</div><div style="font-size: 13px; line-height: 1.45; color: #65584d">Status online.</div></div>
+<div style="display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 8px"><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #eafaec"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">50</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.97 0.025 150<br>#eafaec<br>L 1.0 · D 16.6</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #d7f4dc"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">100</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.94 0.045 150<br>#d7f4dc<br>L 1.1 · D 15.3</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #b2e7bc"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">200</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.88 0.08 150<br>#b2e7bc<br>L 1.3 · D 12.8</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #68ca80"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">300</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.76 0.14 150<br>#68ca80<br>L 1.9 · D 8.8</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #54b66e"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">400</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.7 0.14 150<br>#54b66e<br>L 2.3 · D 7.1</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #399d57"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">500</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.62 0.14 150<br>#399d57<br>L 3.2 · D 5.2</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #2d8949"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">600</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.56 0.13 150<br>#2d8949<br>L 4.0 · D 4.1</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #146d34"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">700</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.47 0.12 150<br>#146d34<br>L 6.0 · D 2.8</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #095727"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">800</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.4 0.105 150<br>#095727<br>L 8.1 · D 2.0</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #0d3d1c"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">900</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.32 0.077 150<br>#0d3d1c<br>L 11.3 · D 1.5</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #092912"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">950</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.25 0.056 150<br>#092912<br>L 14.5 · D 1.1</div>
+</div></div>
+</div><div style="display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-top: 1px solid #d7d0c6">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 15px; font-weight: 500">--color-warning-*</div><div style="font-size: 13px; line-height: 1.45; color: #65584d">Status idle.</div></div>
+<div style="display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 8px"><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #fef3e6"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">50</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.97 0.021 72<br>#fef3e6<br>L 1.0 · D 16.4</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #ffe7cb"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">100</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.94 0.045 72<br>#ffe7cb<br>L 1.1 · D 15.0</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #f9d09d"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">200</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.88 0.08 72<br>#f9d09d<br>L 1.3 · D 12.4</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #e6b55d"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">300</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.8 0.12 80<br>#e6b55d<br>L 1.7 · D 9.5</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #d38e22"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">400</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.7 0.14 72<br>#d38e22<br>L 2.5 · D 6.5</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #b67703"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">500</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.62 0.132 72<br>#b67703<br>L 3.4 · D 4.8</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #b26f06"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">600</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.6 0.13 68<br>#b26f06<br>L 3.8 · D 4.4</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #8f520d"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">700</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.5 0.11 62<br>#8f520d<br>L 5.7 · D 2.9</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #643e00"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">800</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.4 0.087 72<br>#643e00<br>L 8.6 · D 1.9</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #492b00"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">900</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.32 0.073 72<br>#492b00<br>L 11.8 · D 1.4</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #321c00"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">950</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.25 0.056 72<br>#321c00<br>L 14.9 · D 1.1</div>
+</div></div>
+</div><div style="display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-top: 1px solid #d7d0c6">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 15px; font-weight: 500">--color-danger-*</div><div style="font-size: 13px; line-height: 1.45; color: #65584d">Status error.</div></div>
+<div style="display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 8px"><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #fef2f0"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">50</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.97 0.013 28<br>#fef2f0<br>L 1.0 · D 16.4</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #fee4e0"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">100</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.94 0.029 28<br>#fee4e0<br>L 1.1 · D 14.9</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #fec9c1"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">200</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.88 0.062 28<br>#fec9c1<br>L 1.4 · D 12.2</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #ffa194"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">300</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.8 0.114 28<br>#ffa194<br>L 1.8 · D 9.2</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #ef675a"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">400</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.68 0.17 28<br>#ef675a<br>L 2.9 · D 5.8</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #e24a3f"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">500</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.62 0.19 28<br>#e24a3f<br>L 3.7 · D 4.5</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #c93029"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">600</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.55 0.19 28<br>#c93029<br>L 4.9 · D 3.4</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #a9231e"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">700</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.48 0.171 28<br>#a9231e<br>L 6.6 · D 2.5</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #841915"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">800</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.4 0.143 28<br>#841915<br>L 9.1 · D 1.8</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #5d1511"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">900</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.32 0.105 28<br>#5d1511<br>L 12.2 · D 1.3</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #3f0e0b"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">950</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.25 0.076 28<br>#3f0e0b<br>L 15.1 · D 1.1</div>
+</div></div>
+</div><div style="display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-top: 1px solid #d7d0c6">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 15px; font-weight: 500">--color-info-*</div><div style="font-size: 13px; line-height: 1.45; color: #65584d">Status info (new). Hue 232 — distinct from brand 255–262.</div></div>
+<div style="display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 8px"><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #eaf7ff"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">50</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.97 0.017 232<br>#eaf7ff<br>L 1.0 · D 16.5</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #d5f0ff"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">100</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.94 0.035 232<br>#d5f0ff<br>L 1.1 · D 15.1</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #a9e0fe"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">200</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.88 0.07 232<br>#a9e0fe<br>L 1.3 · D 12.7</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #6ec3eb"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">300</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.78 0.1 230<br>#6ec3eb<br>L 1.8 · D 9.1</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #3fabdc"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">400</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.7 0.12 232<br>#3fabdc<br>L 2.4 · D 6.9</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #1b92c2"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">500</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.62 0.12 232<br>#1b92c2<br>L 3.3 · D 5.0</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #037bab"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">600</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.55 0.116 235<br>#037bab<br>L 4.4 · D 3.8</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #00668e"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">700</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.48 0.102 235<br>#00668e<br>L 5.9 · D 2.8</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #004f6c"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">800</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.4 0.082 232<br>#004f6c<br>L 8.3 · D 2.0</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #00384e"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">900</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.32 0.066 232<br>#00384e<br>L 11.5 · D 1.4</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #032535"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">950</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.25 0.048 232<br>#032535<br>L 14.7 · D 1.1</div>
+</div></div>
+</div><div style="display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-top: 1px solid #d7d0c6">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 15px; font-weight: 500">--color-sage-*</div><div style="font-size: 13px; line-height: 1.45; color: #65584d">Code strings (approved values).</div></div>
+<div style="display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 8px"><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #9fcc95"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">300</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.8 0.09 140<br>#9fcc95<br>L 1.7 · D 9.9</div>
+</div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="height: 52px; border-radius: 6px; border: 1px solid #d7d0c6; background: #2c6330"></div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500">700</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: #65584d">0.45 0.1 145<br>#2c6330<br>L 6.6 · D 2.5</div>
+</div></div>
+</div></section>
+<section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 16px"><div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif; font-weight: 700; font-size: 40px; line-height: 1.05; letter-spacing: -0.03em">Spacing · 4px base</h2><p style="margin: 0; max-width: 68ch; font-size: 16px; line-height: 1.55; color: #65584d">Tailwind v4 single multiplier: <code>--spacing: 0.25rem</code>. p-4 = 16px. Use only these steps.</p></div><div style="display: flex; flex-direction: column; gap: 8px"><div style="display: grid; grid-template-columns: 70px 70px minmax(0, 1fr); align-items: center; gap: 12px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px"><span>0</span><span style="color: #65584d">0px</span><span style="display: block; height: 12px; width: 1px; background: #305eb7"></span></div><div style="display: grid; grid-template-columns: 70px 70px minmax(0, 1fr); align-items: center; gap: 12px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px"><span>1</span><span style="color: #65584d">4px</span><span style="display: block; height: 12px; width: 4px; background: #305eb7"></span></div><div style="display: grid; grid-template-columns: 70px 70px minmax(0, 1fr); align-items: center; gap: 12px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px"><span>2</span><span style="color: #65584d">8px</span><span style="display: block; height: 12px; width: 8px; background: #305eb7"></span></div><div style="display: grid; grid-template-columns: 70px 70px minmax(0, 1fr); align-items: center; gap: 12px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px"><span>3</span><span style="color: #65584d">12px</span><span style="display: block; height: 12px; width: 12px; background: #305eb7"></span></div><div style="display: grid; grid-template-columns: 70px 70px minmax(0, 1fr); align-items: center; gap: 12px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px"><span>4</span><span style="color: #65584d">16px</span><span style="display: block; height: 12px; width: 16px; background: #305eb7"></span></div><div style="display: grid; grid-template-columns: 70px 70px minmax(0, 1fr); align-items: center; gap: 12px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px"><span>5</span><span style="color: #65584d">20px</span><span style="display: block; height: 12px; width: 20px; background: #305eb7"></span></div><div style="display: grid; grid-template-columns: 70px 70px minmax(0, 1fr); align-items: center; gap: 12px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px"><span>6</span><span style="color: #65584d">24px</span><span style="display: block; height: 12px; width: 24px; background: #305eb7"></span></div><div style="display: grid; grid-template-columns: 70px 70px minmax(0, 1fr); align-items: center; gap: 12px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px"><span>8</span><span style="color: #65584d">32px</span><span style="display: block; height: 12px; width: 32px; background: #305eb7"></span></div><div style="display: grid; grid-template-columns: 70px 70px minmax(0, 1fr); align-items: center; gap: 12px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px"><span>10</span><span style="color: #65584d">40px</span><span style="display: block; height: 12px; width: 40px; background: #305eb7"></span></div><div style="display: grid; grid-template-columns: 70px 70px minmax(0, 1fr); align-items: center; gap: 12px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px"><span>12</span><span style="color: #65584d">48px</span><span style="display: block; height: 12px; width: 48px; background: #305eb7"></span></div><div style="display: grid; grid-template-columns: 70px 70px minmax(0, 1fr); align-items: center; gap: 12px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px"><span>14</span><span style="color: #65584d">56px</span><span style="display: block; height: 12px; width: 56px; background: #305eb7"></span></div><div style="display: grid; grid-template-columns: 70px 70px minmax(0, 1fr); align-items: center; gap: 12px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px"><span>16</span><span style="color: #65584d">64px</span><span style="display: block; height: 12px; width: 64px; background: #305eb7"></span></div><div style="display: grid; grid-template-columns: 70px 70px minmax(0, 1fr); align-items: center; gap: 12px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px"><span>20</span><span style="color: #65584d">80px</span><span style="display: block; height: 12px; width: 80px; background: #305eb7"></span></div><div style="display: grid; grid-template-columns: 70px 70px minmax(0, 1fr); align-items: center; gap: 12px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px"><span>24</span><span style="color: #65584d">96px</span><span style="display: block; height: 12px; width: 96px; background: #305eb7"></span></div><div style="display: grid; grid-template-columns: 70px 70px minmax(0, 1fr); align-items: center; gap: 12px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px"><span>32</span><span style="color: #65584d">128px</span><span style="display: block; height: 12px; width: 128px; background: #305eb7"></span></div><div style="display: grid; grid-template-columns: 70px 70px minmax(0, 1fr); align-items: center; gap: 12px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px"><span>40</span><span style="color: #65584d">160px</span><span style="display: block; height: 12px; width: 160px; background: #305eb7"></span></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px"><div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif; font-weight: 700; font-size: 40px; line-height: 1.05; letter-spacing: -0.03em">Radius</h2></div><div style="display: flex; gap: 20px; flex-wrap: wrap"><div style="display: flex; flex-direction: column; gap: 6px; align-items: center; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px"><div style="width: 72px; height: 72px; border: 1.5px solid #261d17; border-radius: 2px; background: #fefcf9"></div><span>xs</span><span style="color: #65584d">2px</span></div><div style="display: flex; flex-direction: column; gap: 6px; align-items: center; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px"><div style="width: 72px; height: 72px; border: 1.5px solid #261d17; border-radius: 4px; background: #fefcf9"></div><span>sm</span><span style="color: #65584d">4px</span></div><div style="display: flex; flex-direction: column; gap: 6px; align-items: center; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px"><div style="width: 72px; height: 72px; border: 1.5px solid #261d17; border-radius: 6px; background: #fefcf9"></div><span>md</span><span style="color: #65584d">6px</span></div><div style="display: flex; flex-direction: column; gap: 6px; align-items: center; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px"><div style="width: 72px; height: 72px; border: 1.5px solid #261d17; border-radius: 8px; background: #fefcf9"></div><span>lg</span><span style="color: #65584d">8px</span></div><div style="display: flex; flex-direction: column; gap: 6px; align-items: center; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px"><div style="width: 72px; height: 72px; border: 1.5px solid #261d17; border-radius: 10px; background: #fefcf9"></div><span>xl</span><span style="color: #65584d">10px</span></div><div style="display: flex; flex-direction: column; gap: 6px; align-items: center; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px"><div style="width: 72px; height: 72px; border: 1.5px solid #261d17; border-radius: 12px; background: #fefcf9"></div><span>2xl</span><span style="color: #65584d">12px</span></div><div style="display: flex; flex-direction: column; gap: 6px; align-items: center; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px"><div style="width: 72px; height: 72px; border: 1.5px solid #261d17; border-radius: 36px; background: #fefcf9"></div><span>full</span><span style="color: #65584d">9999px</span></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 16px"><div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif; font-weight: 700; font-size: 40px; line-height: 1.05; letter-spacing: -0.03em">Borders · strokes · dashes</h2></div><div style="display: flex; gap: 28px; flex-wrap: wrap"><div style="display: flex; flex-direction: column; gap: 6px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px"><span style="display: block; width: 160px; height: 0; border-top: 1px solid #261d17"></span><span>border-width-hairline · 1px</span></div><div style="display: flex; flex-direction: column; gap: 6px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px"><span style="display: block; width: 160px; height: 0; border-top: 1.5px solid #261d17"></span><span>border-width-regular · 1.5px</span></div><div style="display: flex; flex-direction: column; gap: 6px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px"><span style="display: block; width: 160px; height: 0; border-top: 2px solid #261d17"></span><span>border-width-bold · 2px</span></div></div><div style="display: flex; gap: 28px; flex-wrap: wrap"><div style="display: flex; flex-direction: column; gap: 6px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px"><svg width="160" height="6" aria-hidden="true"><path d="M0 3H160" stroke="#305eb7" stroke-width="1.5" stroke-dasharray="5 4"></path></svg><span>dash-placeholder · 5 4</span></div><div style="display: flex; flex-direction: column; gap: 6px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px"><svg width="160" height="6" aria-hidden="true"><path d="M0 3H160" stroke="#305eb7" stroke-width="1.5" stroke-dasharray="2 3"></path></svg><span>dash-leader · 2 3</span></div></div><p style="margin: 0; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: #65584d">stroke-hairline 1px · stroke-regular 1.5px · stroke-bold 2px (SVG strokes mirror border widths)</p></div>
+<div style="display: flex; flex-direction: column; gap: 16px"><div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif; font-weight: 700; font-size: 40px; line-height: 1.05; letter-spacing: -0.03em">Blur</h2></div><div style="display: flex; gap: 20px"><div style="display: flex; flex-direction: column; gap: 6px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px"><div style="position: relative; width: 120px; height: 64px; border: 1px solid #d7d0c6; overflow: hidden; background: #fefcf9"><span style="position: absolute; left: 14px; top: 18px; font-family: 'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif; font-weight: 700; font-size: 26px; filter: blur(4px)">Fig. 1</span></div><span>blur-sm · 4px</span></div><div style="display: flex; flex-direction: column; gap: 6px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px"><div style="position: relative; width: 120px; height: 64px; border: 1px solid #d7d0c6; overflow: hidden; background: #fefcf9"><span style="position: absolute; left: 14px; top: 18px; font-family: 'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif; font-weight: 700; font-size: 26px; filter: blur(8px)">Fig. 1</span></div><span>blur-md · 8px</span></div><div style="display: flex; flex-direction: column; gap: 6px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px"><div style="position: relative; width: 120px; height: 64px; border: 1px solid #d7d0c6; overflow: hidden; background: #fefcf9"><span style="position: absolute; left: 14px; top: 18px; font-family: 'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif; font-weight: 700; font-size: 26px; filter: blur(16px)">Fig. 1</span></div><span>blur-lg · 16px</span></div></div></div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 20px"><div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif; font-weight: 700; font-size: 40px; line-height: 1.05; letter-spacing: -0.03em">Elevation · dark-mode aware</h2><p style="margin: 0; max-width: 68ch; font-size: 16px; line-height: 1.55; color: #65584d">One --color-shadow per theme: warm ink at 8% on paper; black at 50% on graphite, where shadows read as depth rather than haze. Cards sit at xs; menus md; dialogs xl.</p></div><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px"><div style="background: #f9f5ee; color: #261d17; border: 1px solid #d7d0c6; border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 20px; min-width: 0"><div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: #65584d">Light · paper</div><div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px"><div style="height: 96px; border-radius: 10px; background: #fffefc; box-shadow: 0 1px 0 0 oklch(0.24 0.018 60 / 0.08); display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px">shadow-xs</div><div style="height: 96px; border-radius: 10px; background: #fffefc; box-shadow: 0 1px 2px 0 oklch(0.24 0.018 60 / 0.08); display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px">shadow-sm</div><div style="height: 96px; border-radius: 10px; background: #fffefc; box-shadow: 0 1px 2px 0 oklch(0.24 0.018 60 / 0.08), 0 4px 12px -2px oklch(0.24 0.018 60 / 0.08); display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px">shadow-md</div><div style="height: 96px; border-radius: 10px; background: #fffefc; box-shadow: 0 2px 4px 0 oklch(0.24 0.018 60 / 0.08), 0 12px 32px -8px oklch(0.24 0.018 60 / 0.08); display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px">shadow-lg</div><div style="height: 96px; border-radius: 10px; background: #fffefc; box-shadow: 0 4px 8px 0 oklch(0.24 0.018 60 / 0.08), 0 24px 56px -12px oklch(0.24 0.018 60 / 0.08); display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px">shadow-xl</div></div></div><div style="background: #181715; color: #efebe2; border: 1px solid #3b3935; border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 20px; min-width: 0"><div style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: #b2ada6">Dark · graphite</div><div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px"><div style="height: 96px; border-radius: 10px; background: #292724; box-shadow: 0 1px 0 0 oklch(0 0 0 / 0.5); display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px">shadow-xs</div><div style="height: 96px; border-radius: 10px; background: #292724; box-shadow: 0 1px 2px 0 oklch(0 0 0 / 0.5); display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px">shadow-sm</div><div style="height: 96px; border-radius: 10px; background: #292724; box-shadow: 0 1px 2px 0 oklch(0 0 0 / 0.5), 0 4px 12px -2px oklch(0 0 0 / 0.5); display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px">shadow-md</div><div style="height: 96px; border-radius: 10px; background: #292724; box-shadow: 0 2px 4px 0 oklch(0 0 0 / 0.5), 0 12px 32px -8px oklch(0 0 0 / 0.5); display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px">shadow-lg</div><div style="height: 96px; border-radius: 10px; background: #292724; box-shadow: 0 4px 8px 0 oklch(0 0 0 / 0.5), 0 24px 56px -12px oklch(0 0 0 / 0.5); display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px">shadow-xl</div></div></div></div></section>
+<section style="display: grid; grid-template-columns: 320px minmax(0, 1fr) minmax(0, 1fr); gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 16px"><div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif; font-weight: 700; font-size: 40px; line-height: 1.05; letter-spacing: -0.03em">Z-index</h2></div><table style="border-collapse: collapse; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; background: #fefcf9; border: 1.5px solid #261d17"><tbody><tr><td style="padding: 6px 12px; border-top: 1px solid #d7d0c6">--z-base</td><td style="padding: 6px 12px; border-top: 1px solid #d7d0c6; text-align: right">0</td></tr><tr><td style="padding: 6px 12px; border-top: 1px solid #d7d0c6">--z-raised</td><td style="padding: 6px 12px; border-top: 1px solid #d7d0c6; text-align: right">10</td></tr><tr><td style="padding: 6px 12px; border-top: 1px solid #d7d0c6">--z-sticky</td><td style="padding: 6px 12px; border-top: 1px solid #d7d0c6; text-align: right">100</td></tr><tr><td style="padding: 6px 12px; border-top: 1px solid #d7d0c6">--z-dropdown</td><td style="padding: 6px 12px; border-top: 1px solid #d7d0c6; text-align: right">200</td></tr><tr><td style="padding: 6px 12px; border-top: 1px solid #d7d0c6">--z-dock</td><td style="padding: 6px 12px; border-top: 1px solid #d7d0c6; text-align: right">250</td></tr><tr><td style="padding: 6px 12px; border-top: 1px solid #d7d0c6">--z-overlay</td><td style="padding: 6px 12px; border-top: 1px solid #d7d0c6; text-align: right">300</td></tr><tr><td style="padding: 6px 12px; border-top: 1px solid #d7d0c6">--z-modal</td><td style="padding: 6px 12px; border-top: 1px solid #d7d0c6; text-align: right">400</td></tr><tr><td style="padding: 6px 12px; border-top: 1px solid #d7d0c6">--z-popover</td><td style="padding: 6px 12px; border-top: 1px solid #d7d0c6; text-align: right">500</td></tr><tr><td style="padding: 6px 12px; border-top: 1px solid #d7d0c6">--z-toast</td><td style="padding: 6px 12px; border-top: 1px solid #d7d0c6; text-align: right">600</td></tr><tr><td style="padding: 6px 12px; border-top: 1px solid #d7d0c6">--z-tooltip</td><td style="padding: 6px 12px; border-top: 1px solid #d7d0c6; text-align: right">700</td></tr></tbody></table></div>
+<div style="display: flex; flex-direction: column; gap: 16px"><div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif; font-weight: 700; font-size: 40px; line-height: 1.05; letter-spacing: -0.03em">Durations</h2></div><div style="display: flex; flex-direction: column; gap: 10px"><div style="display: grid; grid-template-columns: 150px 70px minmax(0,1fr); align-items: center; gap: 12px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px"><span>duration-instant</span><span style="color: #65584d">90ms</span><span style="display: block; height: 8px; width: 31px; background: #305eb7"></span></div><div style="display: grid; grid-template-columns: 150px 70px minmax(0,1fr); align-items: center; gap: 12px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px"><span>duration-fast</span><span style="color: #65584d">160ms</span><span style="display: block; height: 8px; width: 56px; background: #305eb7"></span></div><div style="display: grid; grid-template-columns: 150px 70px minmax(0,1fr); align-items: center; gap: 12px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px"><span>duration-base</span><span style="color: #65584d">240ms</span><span style="display: block; height: 8px; width: 84px; background: #305eb7"></span></div><div style="display: grid; grid-template-columns: 150px 70px minmax(0,1fr); align-items: center; gap: 12px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px"><span>duration-slow</span><span style="color: #65584d">420ms</span><span style="display: block; height: 8px; width: 147px; background: #305eb7"></span></div><div style="display: grid; grid-template-columns: 150px 70px minmax(0,1fr); align-items: center; gap: 12px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px"><span>duration-morph</span><span style="color: #65584d">320ms</span><span style="display: block; height: 8px; width: 112px; background: #305eb7"></span></div><div style="display: grid; grid-template-columns: 150px 70px minmax(0,1fr); align-items: center; gap: 12px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px"><span>duration-spin</span><span style="color: #65584d">900ms</span><span style="display: block; height: 8px; width: 315px; background: #305eb7"></span></div><div style="display: grid; grid-template-columns: 150px 70px minmax(0,1fr); align-items: center; gap: 12px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px"><span>duration-blink</span><span style="color: #65584d">1000ms</span><span style="display: block; height: 8px; width: 350px; background: #305eb7"></span></div></div><div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif; font-weight: 700; font-size: 40px; line-height: 1.05; letter-spacing: -0.03em">Breakpoints</h2></div><div style="display: flex; flex-direction: column; gap: 10px"><div style="display: flex; flex-direction: column; gap: 6px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px"><span style="display: block; height: 10px; width: 249px; border: 1px solid #261d17; border-left-width: 2px"></span><span>breakpoint-sm · 640px</span></div><div style="display: flex; flex-direction: column; gap: 6px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px"><span style="display: block; height: 10px; width: 299px; border: 1px solid #261d17; border-left-width: 2px"></span><span>breakpoint-md · 768px</span></div><div style="display: flex; flex-direction: column; gap: 6px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px"><span style="display: block; height: 10px; width: 398px; border: 1px solid #261d17; border-left-width: 2px"></span><span>breakpoint-lg · 1024px</span></div><div style="display: flex; flex-direction: column; gap: 6px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px"><span style="display: block; height: 10px; width: 498px; border: 1px solid #261d17; border-left-width: 2px"></span><span>breakpoint-xl · 1280px</span></div><div style="display: flex; flex-direction: column; gap: 6px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px"><span style="display: block; height: 10px; width: 560px; border: 1px solid #261d17; border-left-width: 2px"></span><span>breakpoint-2xl · 1440px</span></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 16px"><div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif; font-weight: 700; font-size: 40px; line-height: 1.05; letter-spacing: -0.03em">Easings</h2></div><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px"><div style="display: flex; flex-direction: column; gap: 6px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px"><svg width="120" height="84" viewBox="0 -4 120 88" aria-hidden="true"><path d="M0 80H120M0 0H120" stroke="#d7d0c6" stroke-width="1"></path><path d="M0 80 C24.0 80.0 0.0 0.0 120 0" fill="none" stroke="#305eb7" stroke-width="1.5"></path></svg><span>ease-standard</span><span style="color: #65584d; max-width: 200px; overflow-wrap: anywhere; font-size: 10.5px">cubic-bezier(0.2, 0, 0, 1)</span></div><div style="display: flex; flex-direction: column; gap: 6px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px"><svg width="120" height="84" viewBox="0 -4 120 88" aria-hidden="true"><path d="M0 80H120M0 0H120" stroke="#d7d0c6" stroke-width="1"></path><path d="M0 80 C24.0 24.0 24.0 0.0 120 0" fill="none" stroke="#305eb7" stroke-width="1.5"></path></svg><span>ease-emphasized</span><span style="color: #65584d; max-width: 200px; overflow-wrap: anywhere; font-size: 10.5px">cubic-bezier(0.2, 0.7, 0.2, 1)</span></div><div style="display: flex; flex-direction: column; gap: 6px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px"><svg width="120" height="84" viewBox="0 -4 120 88" aria-hidden="true"><path d="M0 80H120M0 0H120" stroke="#d7d0c6" stroke-width="1"></path><path d="M0 80 C48.0 80.0 120.0 0.0 120 0" fill="none" stroke="#305eb7" stroke-width="1.5"></path></svg><span>ease-exit</span><span style="color: #65584d; max-width: 200px; overflow-wrap: anywhere; font-size: 10.5px">cubic-bezier(0.4, 0, 1, 1)</span></div><div style="display: flex; flex-direction: column; gap: 6px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px"><svg width="120" height="84" viewBox="0 -4 120 88" aria-hidden="true"><path d="M0 80H120M0 0H120" stroke="#d7d0c6" stroke-width="1"></path><path d="M0 80 L120 0" fill="none" stroke="#305eb7" stroke-width="1.5"></path></svg><span>ease-linear</span><span style="color: #65584d; max-width: 200px; overflow-wrap: anywhere; font-size: 10.5px">linear</span></div><div style="display: flex; flex-direction: column; gap: 6px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px"><svg width="120" height="84" viewBox="0 -4 120 88" aria-hidden="true"><path d="M0 80H120M0 0H120" stroke="#d7d0c6" stroke-width="1"></path><path d="M0.0 80.0 L5.0 70.9 L10.0 52.2 L15.0 32.8 L20.0 17.0 L25.0 6.1 L30.0 -0.3 L35.0 -3.3 L40.0 -4.0 L45.0 -3.5 L50.0 -2.6 L55.0 -1.6 L60.0 -0.9 L65.0 -0.3 L70.0 0.0 L75.0 0.2 L80.0 0.2 L85.0 0.2 L90.0 0.2 L95.0 0.1 L100.0 0.1 L105.0 0.0 L110.0 0.0 L115.0 0.0 L120.0 0.0" fill="none" stroke="#305eb7" stroke-width="1.5"></path></svg><span>ease-spring</span><span style="color: #65584d; max-width: 200px; overflow-wrap: anywhere; font-size: 10.5px">linear(…24 pts, 5% overshoot)</span></div></div></div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3600}}'>
+class Component extends DCLogic {
+
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

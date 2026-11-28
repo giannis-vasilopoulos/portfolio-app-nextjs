@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C · Readout — hero mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:0.85}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: {{c.bg}}; color: {{c.text}}; font-family: Inter, system-ui, sans-serif">
+<header style="height: 60px; flex-shrink: 0; box-sizing: border-box; padding: 0 8px 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid {{c.border}}">
+<a href="#" style="display: flex; align-items: center; text-decoration: none; min-height: 44px; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 850; font-size: 20px">GV-01</a>
+<div style="display: flex; align-items: center; gap: 4px">
+<span style="display: flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: {{c.ok}}"></span>MCP online</span>
+<button type="button" aria-label="Open menu" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; color: {{c.text}}; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="6" height="6"></rect><rect x="14" y="4" width="6" height="6"></rect><rect x="4" y="14" width="6" height="6"></rect><rect x="14" y="14" width="6" height="6"></rect></svg></button>
+</div>
+</header>
+<main style="flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 16px">
+<section style="border: 1px solid {{c.border}}; border-radius: 4px; background: {{c.surface}}">
+<div style="display: flex; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid {{c.border}}; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: {{c.muted}}"><span>CH1 · Identity</span><span>[ROLE @ CO.]</span></div>
+<div style="padding: 22px 16px; display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-family: Archivo, 'Arial Black', sans-serif; font-stretch: 112%; font-weight: 850; font-size: 42px; line-height: 0.92; text-transform: uppercase">Giannis<br>Vasilopoulos</h1>
+<p style="margin: 0; font-size: 18px; font-weight: 500; line-height: 1.35">Senior Frontend Engineer <span style="color: {{c.accentText}}">/</span> Frontend Architect</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: {{c.muted}}">React and Next.js systems that stay fast, accessible and easy to change — driven by an agentic Claude Code workflow.</p>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<a href="#" style="height: 50px; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; background: {{c.accent}}; color: {{c.onAccent}}; text-decoration: none; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase">Open work log <span aria-hidden="true">→</span></a>
+<a href="#" style="height: 48px; display: flex; align-items: center; justify-content: center; border: 1px solid {{c.muted}}; text-decoration: none; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase">Connect an agent</a>
+</div>
+</div>
+</section>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<section style="border: 1px solid {{c.border}}; border-radius: 4px; background: {{c.surface}}; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: {{c.muted}}">CH2 · Since</div>
+<div style="font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: 34px; line-height: 1.05; color: {{c.accentText}}">2016</div>
+</section>
+<section style="border: 1px solid {{c.border}}; border-radius: 4px; background: {{c.surface}}; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px">
+<div style="font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: {{c.muted}}">CH3 · Agents</div>
+<span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: {{c.ok}}"></span>/llms.txt</span>
+<span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: {{c.ok}}"></span>/mcp</span>
+</section>
+</div>
+<svg viewBox="0 0 360 28" preserveAspectRatio="none" style="width: 100%; height: 28px" aria-hidden="true"><path d="M0 14 H80 L90 5 L100 23 L110 14 H220 Q235 3 250 14 T280 14 H360" fill="none" stroke="{{c.accent}}" stroke-width="1.5"></path></svg>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const P = {"dark": {"bg": "#040d10", "surface": "#09161a", "border": "#223036", "text": "#e1e9ed", "muted": "#93a5ab", "accent": "#fcb442", "accentText": "#fcb442", "onAccent": "#061116", "ok": "#61da92"}, "light": {"bg": "#f4f7f9", "surface": "#fcfefe", "border": "#c9d3d7", "text": "#0e1a1f", "muted": "#4b5b61", "accent": "#fcb442", "accentText": "#995600", "onAccent": "#061116", "ok": "#0fa05c"}};
+return { c: P[this.props.theme ?? 'dark'] || P.dark };
+}
+}
+</script>
+</body>
+</html>

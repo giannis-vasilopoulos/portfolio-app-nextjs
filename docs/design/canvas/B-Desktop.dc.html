@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B · Drafting Table — hero desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:0.85}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; display: flex; flex-direction: column; background-color: {{c.bg}}; background-image: linear-gradient({{c.grid}} 1px, transparent 1px), linear-gradient(90deg, {{c.grid}} 1px, transparent 1px); background-size: 24px 24px; color: {{c.text}}; font-family: 'IBM Plex Sans', system-ui, sans-serif">
+<header style="height: 80px; flex-shrink: 0; box-sizing: border-box; padding: 0 64px; display: flex; align-items: center; justify-content: space-between">
+<a href="#" style="display: flex; align-items: baseline; gap: 12px; text-decoration: none; min-height: 44px; align-items: center">
+<span style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.04em">G.V.</span>
+<span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; font-style: italic; color: {{c.muted}}">notebook, rev. 3</span>
+</a>
+<nav aria-label="Primary" style="display: flex; gap: 32px; font-size: 16px; font-weight: 500">
+<a href="#" style="text-decoration: none; padding: 12px 0">Work</a>
+<a href="#" style="text-decoration: none; padding: 12px 0">Notes</a>
+<a href="#" style="text-decoration: none; padding: 12px 0">Workflow</a>
+<a href="#" style="text-decoration: none; padding: 12px 0">About</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 10px">
+<a href="#" style="height: 44px; display: flex; align-items: center; padding: 0 16px; border: 1.5px solid {{c.text}}; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500">CV <span aria-hidden="true">&#160;↓</span></a>
+<button type="button" aria-label="Toggle colour theme" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; color: {{c.text}}; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg></button>
+</div>
+</header>
+<main style="flex: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding: 40px 64px 48px; box-sizing: border-box; min-height: 0">
+<div style="grid-column: span 7; display: flex; flex-direction: column; gap: 26px; justify-content: center">
+<div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 14px; color: {{c.muted}}">fig. 0 — Giannis Vasilopoulos, Senior Frontend Engineer / Frontend Architect</div>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 750; font-size: 108px; line-height: 0.92; letter-spacing: -0.045em; text-wrap: balance">Frontend architecture, drawn to scale.</h1>
+<div aria-hidden="true" style="display: flex; align-items: center; gap: 10px; width: 560px; color: {{c.accentText}}">
+<span style="width: 1.5px; height: 16px; background: {{c.accentText}}"></span>
+<span style="flex: 1; height: 1.5px; background: {{c.accentText}}"></span>
+<span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px">≈ 10 yrs · since 2016</span>
+<span style="flex: 1; height: 1.5px; background: {{c.accentText}}"></span>
+<span style="width: 1.5px; height: 16px; background: {{c.accentText}}"></span>
+</div>
+<p style="margin: 0; max-width: 660px; font-size: 20px; line-height: 1.6; color: {{c.muted}}; text-wrap: pretty">[ROLE] at [COMPANY]. I design and ship the frontend a product grows into<sup style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: {{c.accentText}}">1</sup> — with an agentic workflow that keeps every change small and reviewed<sup style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: {{c.accentText}}">2</sup>.</p>
+<div style="display: flex; gap: 12px; align-items: center">
+<a href="#" style="height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 24px; background: {{c.accent}}; color: {{c.onAccent}}; text-decoration: none; font-size: 17px; font-weight: 600; border-radius: 8px">See the work <span aria-hidden="true">→</span></a>
+<a href="#" style="height: 52px; display: flex; align-items: center; padding: 0 20px; text-decoration: underline; text-underline-offset: 5px; font-size: 17px; font-weight: 500">Read how I work</a>
+</div>
+</div>
+<aside style="grid-column: 9 / span 4; display: flex; flex-direction: column; gap: 22px; justify-content: center">
+<figure style="margin: 0; align-self: flex-end; width: 300px; padding: 12px 12px 14px; background: {{c.surface}}; border: 1px solid {{c.border}}; transform: rotate(-2deg); position: relative; display: flex; flex-direction: column; gap: 10px">
+<span aria-hidden="true" style="position: absolute; top: -10px; left: 110px; width: 84px; height: 22px; background: {{c.border}}; opacity: 0.75; transform: rotate(3deg)"></span>
+<div style="height: 220px; background: {{c.bg}}; border: 1px dashed {{c.muted}}; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: {{c.muted}}">[PHOTO]</div>
+<figcaption style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-style: italic; color: {{c.muted}}">fig. 1 — the engineer, [CITY]</figcaption>
+</figure>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.5; color: {{c.muted}}">
+<li><span style="color: {{c.accentText}}">1</span> React, Next.js (App Router, RSC), TypeScript; design systems, performance, a11y.</li>
+<li><span style="color: {{c.accentText}}">2</span> Claude Code with custom skills, hooks, automated review, ADRs and PR-size gates.</li>
+</ol>
+<table style="border-collapse: collapse; font-family: 'IBM Plex Mono', monospace; font-size: 12px; background: {{c.surface}}; border: 1.5px solid {{c.text}}">
+<tbody>
+<tr><th scope="row" style="text-align: left; font-weight: 400; color: {{c.muted}}; padding: 7px 10px; border: 1px solid {{c.border}}; width: 92px">PROJECT</th><td style="padding: 7px 10px; border: 1px solid {{c.border}}">giannis-vasilopoulos.com</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 400; color: {{c.muted}}; padding: 7px 10px; border: 1px solid {{c.border}}">ROLE</th><td style="padding: 7px 10px; border: 1px solid {{c.border}}">[ROLE @ COMPANY]</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 400; color: {{c.muted}}; padding: 7px 10px; border: 1px solid {{c.border}}">READ BY</th><td style="padding: 7px 10px; border: 1px solid {{c.border}}">humans · agents (llms.txt, MCP, WebMCP)</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 400; color: {{c.muted}}; padding: 7px 10px; border: 1px solid {{c.border}}">CHECKED</th><td style="padding: 7px 10px; border: 1px solid {{c.border}}">vitest · playwright · oxlint</td></tr>
+</tbody>
+</table>
+</aside>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const P = {"dark": {"bg": "#1b1611", "surface": "#251f19", "border": "#403932", "text": "#f1ebde", "muted": "#b6ad9f", "accent": "#75aef5", "accentText": "#81b4f6", "onAccent": "#1b1611", "grid": "#26211a"}, "light": {"bg": "#f8f3e8", "surface": "#f1eadc", "border": "#d3c9b9", "text": "#2a1f17", "muted": "#675849", "accent": "#1f53b8", "accentText": "#1f53b8", "onAccent": "#fdfaf3", "grid": "#ebe2d1"}};
+return { c: P[this.props.theme ?? 'dark'] || P.dark };
+}
+}
+</script>
+</body>
+</html>

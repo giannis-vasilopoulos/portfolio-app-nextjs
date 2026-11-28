@@ -23,6 +23,7 @@ The site is moving to App Router + Tailwind v4 + shadcn/ui on Base UI. Read befo
 - [ADR-0002](docs/adr/0002-toolchain-and-quality-gates.md): oxlint, oxfmt, commitlint, pr-size, Vitest, Playwright
 - [ADR-0003](docs/adr/0003-graphify-knowledge-graph.md): graphify knowledge graph (local only)
 - [docs/redesign/dependencies.md](docs/redesign/dependencies.md): which deps the redesign removes
+- [docs/design/](docs/design/README.md): the Claude Design canvas (direction B locked, GV System, every page at 1440/390), snapshotted from its live artifact. Read its README before building UI; refresh it with `/refresh-design`.
 
 Don't add new code to the legacy Pages Router stack (Bootstrap, Emotion, `react-scroll`, `facepaint`, `prop-types`) beyond minimal fixes; it gets deleted.
 

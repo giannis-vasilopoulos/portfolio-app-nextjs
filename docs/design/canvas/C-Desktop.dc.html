@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C · Readout — hero desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:0.85}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; display: flex; flex-direction: column; background: {{c.bg}}; color: {{c.text}}; font-family: Inter, system-ui, sans-serif; font-feature-settings: 'tnum'">
+<header style="height: 64px; flex-shrink: 0; box-sizing: border-box; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid {{c.border}}">
+<a href="#" style="display: flex; align-items: center; gap: 14px; text-decoration: none; min-height: 44px">
+<span style="font-family: Archivo, system-ui, sans-serif; font-stretch: 125%; font-weight: 850; font-size: 22px">GV-01</span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: {{c.muted}}">Frontend instrument · rev 3</span>
+</a>
+<nav aria-label="Primary" style="display: flex; border: 1px solid {{c.border}}; border-radius: 4px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase">
+<a href="#" aria-current="page" style="display: flex; align-items: center; height: 44px; padding: 0 18px; text-decoration: none; background: {{c.surface}}; box-shadow: inset 0 -2px 0 {{c.accent}}">Work</a>
+<a href="#" style="display: flex; align-items: center; height: 44px; padding: 0 18px; text-decoration: none; color: {{c.muted}}; border-left: 1px solid {{c.border}}">Stack</a>
+<a href="#" style="display: flex; align-items: center; height: 44px; padding: 0 18px; text-decoration: none; color: {{c.muted}}; border-left: 1px solid {{c.border}}">Workflow</a>
+<a href="#" style="display: flex; align-items: center; height: 44px; padding: 0 18px; text-decoration: none; color: {{c.muted}}; border-left: 1px solid {{c.border}}">Contact</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 16px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase">
+<span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{c.ok}}; box-shadow: 0 0 8px {{c.ok}}"></span>MCP online</span>
+<a href="#" style="text-decoration: none; padding: 14px 4px; color: {{c.muted}}">llms.txt</a>
+<button type="button" aria-label="Toggle colour theme" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: transparent; border: 1px solid {{c.border}}; border-radius: 4px; color: {{c.text}}; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path></svg></button>
+</div>
+</header>
+<main style="flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 24px 32px; box-sizing: border-box">
+<section style="grid-column: span 8; grid-row: span 2; border: 1px solid {{c.border}}; border-radius: 4px; background: {{c.surface}}; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; padding: 12px 20px; border-bottom: 1px solid {{c.border}}; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: {{c.muted}}"><span>CH1 · Identity</span><span>[ROLE @ COMPANY]</span></div>
+<div style="flex: 1; padding: 40px 40px 40px; display: flex; flex-direction: column; justify-content: flex-end; gap: 24px">
+<h1 style="margin: 0; font-family: Archivo, 'Arial Black', sans-serif; font-stretch: 125%; font-weight: 850; font-size: 84px; line-height: 0.92; text-transform: uppercase; letter-spacing: -0.01em">Giannis<br>Vasilopoulos</h1>
+<p style="margin: 0; font-size: 26px; font-weight: 500; line-height: 1.3">Senior Frontend Engineer <span style="color: {{c.accentText}}">/</span> Frontend Architect</p>
+<p style="margin: 0; max-width: 640px; font-size: 18px; line-height: 1.6; color: {{c.muted}}; text-wrap: pretty">I build React and Next.js systems that stay fast, accessible and easy to change — driven by an agentic Claude Code workflow with hooks, automated review and small-PR gates.</p>
+<div style="display: flex; gap: 12px">
+<a href="#" style="height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 22px; background: {{c.accent}}; color: {{c.onAccent}}; text-decoration: none; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase">Open work log <span aria-hidden="true">→</span></a>
+<a href="#" style="height: 52px; display: flex; align-items: center; padding: 0 22px; border: 1px solid {{c.muted}}; text-decoration: none; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase">Connect an agent</a>
+</div>
+</div>
+</section>
+<section style="grid-column: span 4; border: 1px solid {{c.border}}; border-radius: 4px; background: {{c.surface}}; display: flex; flex-direction: column; min-height: 0">
+<div style="display: flex; justify-content: space-between; padding: 12px 20px; border-bottom: 1px solid {{c.border}}; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: {{c.muted}}"><span>CH2 · Operator</span><span>[CITY]</span></div>
+<div style="flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 0">
+<div style="margin: 16px; border: 1px dashed {{c.border}}; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: {{c.muted}}">[PHOTO]</div>
+<div style="padding: 16px 20px 16px 4px; display: flex; flex-direction: column; justify-content: center; gap: 6px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: {{c.muted}}">Shipping since</div>
+<div style="font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: 56px; line-height: 1; color: {{c.accentText}}">2016</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{c.muted}}">≈ 10 yrs on the frontend</div>
+</div>
+</div>
+</section>
+<section style="grid-column: span 4; border: 1px solid {{c.border}}; border-radius: 4px; background: {{c.surface}}; display: flex; flex-direction: column; min-height: 0">
+<div style="display: flex; justify-content: space-between; padding: 12px 20px; border-bottom: 1px solid {{c.border}}; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: {{c.muted}}"><span>CH3 · Agent interface</span><span>3 ports</span></div>
+<ul style="margin: 0; padding: 4px 20px; list-style: none; flex: 1; display: flex; flex-direction: column; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<li style="display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid {{c.border}}"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{c.ok}}"></span><span>/llms.txt</span><span style="color: {{c.muted}}">TEXT</span></li>
+<li style="display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid {{c.border}}"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{c.ok}}"></span><span>/mcp</span><span style="color: {{c.muted}}">MCP SERVER</span></li>
+<li style="display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 11px 0"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{c.ok}}"></span><span>navigator.modelContext</span><span style="color: {{c.muted}}">WEBMCP</span></li>
+</ul>
+</section>
+</main>
+<footer style="height: 72px; flex-shrink: 0; box-sizing: border-box; padding: 0 32px; display: grid; grid-template-columns: 220px minmax(0, 1fr) 220px; align-items: center; gap: 24px; border-top: 1px solid {{c.border}}; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: {{c.muted}}">
+<span>React · Next.js · TS</span>
+<svg viewBox="0 0 900 40" preserveAspectRatio="none" style="width: 100%; height: 40px" aria-hidden="true"><path d="M0 20 H120 L135 8 L150 32 L165 20 H330 Q350 4 370 20 T410 20 H560 L572 12 L584 28 L596 20 H900" fill="none" stroke="{{c.accent}}" stroke-width="1.5"></path><path d="M0 39 H900" stroke="{{c.border}}" stroke-width="1"></path></svg>
+<span style="text-align: right">Scroll · CH4 work <span aria-hidden="true">↓</span></span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const P = {"dark": {"bg": "#040d10", "surface": "#09161a", "border": "#223036", "text": "#e1e9ed", "muted": "#93a5ab", "accent": "#fcb442", "accentText": "#fcb442", "onAccent": "#061116", "ok": "#61da92"}, "light": {"bg": "#f4f7f9", "surface": "#fcfefe", "border": "#c9d3d7", "text": "#0e1a1f", "muted": "#4b5b61", "accent": "#fcb442", "accentText": "#995600", "onAccent": "#061116", "ok": "#0fa05c"}};
+return { c: P[this.props.theme ?? 'dark'] || P.dark };
+}
+}
+</script>
+</body>
+</html>

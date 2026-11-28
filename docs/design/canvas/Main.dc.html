@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A · Signal — system</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#fb784f}a:hover{color:#eff2f6}
+</style>
+</helmet>
+<div style="width: 1440px; height: 2760px; box-sizing: border-box; padding: 80px; display: flex; flex-direction: column; gap: 72px; background: #0c1015; color: #eff2f6; font-family: Geist, system-ui, sans-serif">
+<header style="display: flex; flex-direction: column; gap: 16px; padding-bottom: 40px; border-bottom: 1px solid #2e333a">
+<div style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #fb784f">Direction A — terminal-precise editorial</div>
+<h1 style="margin: 0; font-family: 'Instrument Serif', 'Times New Roman', serif; font-weight: 400; font-size: 120px; line-height: 0.95; letter-spacing: -0.02em">Signal</h1>
+<p style="margin: 0; max-width: 880px; font-size: 22px; line-height: 1.45; color: #a4acb5; text-wrap: pretty">A technical journal typeset in a terminal: editorial serif headlines, mono metadata, hairline rules and one vermilion signal. Reads like a well-written RFC — calm, exact, senior.</p>
+</header>
+<section style="display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-weight: 500; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase">Color · OKLCH, dark-first</h2>
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: #a4acb5">{{m.label}}</div>
+<div style="display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{m.swatches}}" as="s" hint-placeholder-count="10">
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<div style="height: 64px; border-radius: 2px; border: 1px solid #2e333a; background: {{s.hex}}"></div>
+<div style="font-size: 13px; font-weight: 600">{{s.name}}</div>
+<div style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 11px; line-height: 1.4; color: #a4acb5">{{s.oklch}}</div>
+<div style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 11px; color: #a4acb5">{{s.hex}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</section>
+<section style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-weight: 500; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase">Contrast · WCAG 2.2, every text pair</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; border-top: 1px solid #2e333a">
+<div style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: #a4acb5; padding: 10px 0">{{m.label}}</div>
+<sc-for list="{{m.contrast}}" as="p" hint-placeholder-count="11">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 120px 56px; gap: 12px; padding: 7px 0; border-top: 1px solid #2e333a; font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 14px">
+<span>{{p.pair}}</span><span style="color: #a4acb5; text-align: right">{{p.ratio}}</span><span style="color: #fb784f; text-align: right">{{p.level}}</span>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-weight: 500; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase">Type</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<div style="border: 1px solid #2e333a; border-radius: 2px; padding: 28px; display: flex; flex-direction: column; gap: 14px; background: #151a20">
+<div style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a4acb5">Display</div>
+<div style="font-family: 'Instrument Serif', 'Times New Roman', serif; font-size: 72px; line-height: 1; letter-spacing: -0.02em">Ships <span style="font-style: italic">small.</span></div>
+<div style="font-size: 18px; font-weight: 600">Instrument Serif · 400, italic</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #a4acb5">Headlines and pull-quotes only, 48–128px, tracking −0.02em. Italic is the emphasis voice.</p>
+</div>
+<div style="border: 1px solid #2e333a; border-radius: 2px; padding: 28px; display: flex; flex-direction: column; gap: 14px; background: #151a20">
+<div style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a4acb5">UI sans</div>
+<p style="margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 20px; line-height: 1.5">React, Next.js and TypeScript — design systems, performance and accessibility.</p>
+<div style="font-size: 18px; font-weight: 600">Geist · 400 / 500 / 600</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #a4acb5">Body, nav, buttons. 16–20px body at 1.55 line-height; 500 for controls.</p>
+</div>
+<div style="border: 1px solid #2e333a; border-radius: 2px; padding: 28px; display: flex; flex-direction: column; gap: 14px; background: #151a20">
+<div style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #a4acb5">Mono</div>
+<div style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 18px; line-height: 1.6">$ curl /llms.txt<br>// 01 — selected work</div>
+<div style="font-size: 18px; font-weight: 600">Geist Mono · 400 / 500</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #a4acb5">Code, metadata, section indices, kickers. The “instrument” voice: uppercase at 12–14px, +0.06em.</p>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-weight: 500; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase">Components · card, buttons, code</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+<div style="background: {{m.bg}}; color: {{m.text}}; border: 1px solid #2e333a; border-radius: 2px; padding: 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: {{m.muted}}">{{m.label}}</div>
+<article style="border: 1px solid {{m.border}}; border-radius: 2px; background: {{m.surface}}; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 20px; border-bottom: 1px solid {{m.border}}; font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.04em; color: {{m.muted}}"><span>PRJ-01 · [YEAR]</span><span>NEXT.JS · RSC · MCP</span></div>
+<div style="padding: 24px 20px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Instrument Serif', 'Times New Roman', serif; font-weight: 400; font-size: 40px; line-height: 1.05; letter-spacing: -0.01em">An agent-readable <span style="font-style: italic">portfolio</span></h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: {{m.muted}}">This site, rebuilt on the App Router with an MCP server, WebMCP tools and llms.txt — so recruiter agents read it as well as people do.</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: {{m.muted}}"><span style="padding: 3px 8px; border: 1px solid {{m.border}}">React</span><span style="padding: 3px 8px; border: 1px solid {{m.border}}">TypeScript</span><span style="padding: 3px 8px; border: 1px solid {{m.border}}">Playwright</span><span style="padding: 3px 8px; border: 1px solid {{m.border}}">WebMCP</span></div>
+</div>
+<a href="#" style="display: flex; justify-content: space-between; align-items: center; min-height: 48px; box-sizing: border-box; padding: 0 20px; border-top: 1px solid {{m.border}}; color: {{m.accentText}}; text-decoration: none; font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 14px"><span>Read case study</span><span aria-hidden="true">→</span></a>
+</article>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<button type="button" style="height: 48px; padding: 0 22px; border: 0; border-radius: 2px; background: {{m.accent}}; color: {{m.onAccent}}; font-family: Geist, system-ui, sans-serif; font-size: 16px; font-weight: 500; cursor: pointer">View selected work</button>
+<button type="button" style="height: 48px; padding: 0 22px; border: 1px solid {{m.text}}; border-radius: 2px; background: transparent; color: {{m.text}}; font-family: Geist, system-ui, sans-serif; font-size: 16px; font-weight: 500; cursor: pointer">Download CV · PDF</button>
+</div>
+<div style="border: 1px solid {{m.codeBorder}}; border-radius: 2px; background: {{m.code}}; font-family: 'Geist Mono', ui-monospace, Menlo, monospace">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 4px 4px 16px; border-bottom: 1px solid {{m.codeBorder}}; font-size: 12px; color: {{m.codeMuted}}"><span>app/llms.txt/route.ts</span><button type="button" aria-label="Copy code" style="height: 36px; padding: 0 12px; border: 0; background: transparent; color: {{m.codeMuted}}; font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; cursor: pointer">copy</button></div>
+<pre style="margin: 0; padding: 16px; font-size: 14px; line-height: 1.7; color: {{m.codeText}}; white-space: pre; overflow-x: auto"><code><span style="color: {{m.codeMuted}}">// served to agents, cached at the edge</span>
+<span style="color: {{m.codeAccent}}">export const</span> dynamic = <span style="color: {{m.codeStr}}">"force-static"</span>;
+
+<span style="color: {{m.codeAccent}}">export async function</span> GET() {
+  <span style="color: {{m.codeAccent}}">const</span> body = <span style="color: {{m.codeAccent}}">await</span> renderLlmsTxt();
+  <span style="color: {{m.codeAccent}}">return new</span> Response(body, { headers: { <span style="color: {{m.codeStr}}">"content-type"</span>: <span style="color: {{m.codeStr}}">"text/plain"</span> } });
+}</code></pre>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+<section style="display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; padding-top: 32px; border-top: 1px solid #2e333a">
+<h2 style="margin: 0; font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-weight: 500; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase">Motion</h2>
+<p style="margin: 0; font-size: 22px; line-height: 1.5; text-wrap: pretty">Typeset, not animated: 160ms linear-out fades, hairline rules draw left-to-right once, headline lines reveal one by one, and the only loop is a blinking cursor in the curl line — nothing bounces, everything respects prefers-reduced-motion.</p>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2760}}'>
+class Component extends DCLogic {
+renderVals() {
+return { modes: [{"bg": "#0c1015", "surface": "#151a20", "border": "#2e333a", "text": "#eff2f6", "muted": "#a4acb5", "accent": "#fb6b44", "accentText": "#fb784f", "onAccent": "#0c1015", "str": "#78d7d6", "code": "#05070b", "label": "Dark (default)", "codeText": "#eff2f6", "codeMuted": "#a4acb5", "codeStr": "#78d7d6", "codeAccent": "#fb784f", "codeBorder": "#2e333a", "swatches": [{"name": "bg", "hex": "#0c1015", "oklch": "oklch(0.17 0.012 255)"}, {"name": "surface", "hex": "#151a20", "oklch": "oklch(0.215 0.014 255)"}, {"name": "border", "hex": "#2e333a", "oklch": "oklch(0.32 0.014 255)"}, {"name": "text", "hex": "#eff2f6", "oklch": "oklch(0.96 0.006 255)"}, {"name": "text-muted", "hex": "#a4acb5", "oklch": "oklch(0.74 0.016 255)"}, {"name": "accent", "hex": "#fb6b44", "oklch": "oklch(0.7 0.185 36)"}, {"name": "accent-ink", "hex": "#fb784f", "oklch": "oklch(0.72 0.17 38)"}, {"name": "on-accent", "hex": "#0c1015", "oklch": "oklch(0.17 0.012 255)"}, {"name": "code-string", "hex": "#78d7d6", "oklch": "oklch(0.82 0.09 195)"}, {"name": "code-bg", "hex": "#05070b", "oklch": "oklch(0.13 0.01 255)"}], "contrast": [{"pair": "text on bg", "ratio": "17.02:1", "level": "AAA"}, {"pair": "text-muted on bg", "ratio": "8.30:1", "level": "AAA"}, {"pair": "text on surface", "ratio": "15.59:1", "level": "AAA"}, {"pair": "text-muted on surface", "ratio": "7.60:1", "level": "AAA"}, {"pair": "accent-ink on bg", "ratio": "7.21:1", "level": "AAA"}, {"pair": "accent-ink on surface", "ratio": "6.61:1", "level": "AA"}, {"pair": "on-accent on accent", "ratio": "6.63:1", "level": "AA"}, {"pair": "text on code-bg", "ratio": "17.91:1", "level": "AAA"}, {"pair": "text-muted on code-bg", "ratio": "8.73:1", "level": "AAA"}, {"pair": "code-string on code-bg", "ratio": "11.93:1", "level": "AAA"}, {"pair": "accent-ink on code-bg", "ratio": "7.59:1", "level": "AAA"}, {"pair": "focus ring = accent, 2px", "ratio": "≥3:1 vs bg", "level": "UI"}]}, {"bg": "#f9fafc", "surface": "#edf0f4", "border": "#d0d5db", "text": "#161b22", "muted": "#535c66", "accent": "#cf3d0b", "accentText": "#c63807", "onAccent": "#fafcfe", "str": "#056774", "code": "#edf0f4", "label": "Light", "codeText": "#161b22", "codeMuted": "#535c66", "codeStr": "#056774", "codeAccent": "#c63807", "codeBorder": "#d0d5db", "swatches": [{"name": "bg", "hex": "#f9fafc", "oklch": "oklch(0.985 0.003 255)"}, {"name": "surface", "hex": "#edf0f4", "oklch": "oklch(0.955 0.006 255)"}, {"name": "border", "hex": "#d0d5db", "oklch": "oklch(0.87 0.01 255)"}, {"name": "text", "hex": "#161b22", "oklch": "oklch(0.22 0.016 255)"}, {"name": "text-muted", "hex": "#535c66", "oklch": "oklch(0.47 0.02 255)"}, {"name": "accent", "hex": "#cf3d0b", "oklch": "oklch(0.57 0.19 36)"}, {"name": "accent-ink", "hex": "#c63807", "oklch": "oklch(0.55 0.185 36)"}, {"name": "on-accent", "hex": "#fafcfe", "oklch": "oklch(0.99 0.003 255)"}, {"name": "code-string", "hex": "#056774", "oklch": "oklch(0.47 0.08 210)"}, {"name": "code-bg", "hex": "#edf0f4", "oklch": "oklch(0.955 0.006 255)"}], "contrast": [{"pair": "text on bg", "ratio": "16.58:1", "level": "AAA"}, {"pair": "text-muted on bg", "ratio": "6.53:1", "level": "AA"}, {"pair": "text on surface", "ratio": "15.18:1", "level": "AAA"}, {"pair": "text-muted on surface", "ratio": "5.98:1", "level": "AA"}, {"pair": "accent-ink on bg", "ratio": "5.07:1", "level": "AA"}, {"pair": "accent-ink on surface", "ratio": "4.65:1", "level": "AA"}, {"pair": "on-accent on accent", "ratio": "4.74:1", "level": "AA"}, {"pair": "text on code-bg", "ratio": "15.18:1", "level": "AAA"}, {"pair": "text-muted on code-bg", "ratio": "5.98:1", "level": "AA"}, {"pair": "code-string on code-bg", "ratio": "5.79:1", "level": "AA"}, {"pair": "accent-ink on code-bg", "ratio": "4.65:1", "level": "AA"}, {"pair": "focus ring = accent, 2px", "ratio": "≥3:1 vs bg", "level": "UI"}]}] };
+}
+}
+</script>
+</body>
+</html>
