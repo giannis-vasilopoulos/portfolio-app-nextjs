@@ -1,0 +1,403 @@
+# Portfolio redesign: audit, features, Claude Design prompts
+
+Date: 2026-11-26 · Prod: https://giannis-vasilopoulos.com/ · Screenshots: [screenshots/](screenshots/)
+
+---
+
+## 1. Audit of the current site
+
+| #   | Issue                                                                                                                                                                                                                    | Evidence                                                              |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
+| 1   | **Horizontal overflow (~650px on desktop)**: the About columns slide in from off-screen, so the page is wider than the viewport.                                                                                         | `screenshots/desktop.png` (rendered 2088px wide at a 1440px viewport) |
+| 2   | **About and Tools content stays invisible until JS observers fire**: blank in full-page captures and for crawlers/no-JS users. On mobile, the bio is cut off on the left.                                                | `screenshots/mobile.png`                                              |
+| 3   | **Empty blue block** where the contact/footer section should be.                                                                                                                                                         | both screenshots                                                      |
+| 4   | **Cookie banner covers the hero** on first paint (Cookiebot plus GTM, shown in Greek).                                                                                                                                   | `screenshots/hero.png`                                                |
+| 5   | **Dead analytics**: `reportWebVitals` posts to Universal Analytics (`UA-148440679-1`), which Google has shut down.                                                                                                       | [pages/\_app.tsx:6](../../pages/_app.tsx#L6)                          |
+| 6   | **Hero has no CTA, no proof and no personality**: flat brown background, 4 logos and a scroll arrow.                                                                                                                     | `hero.png`                                                            |
+| 7   | **Skill "progress bars"**: a dated pattern that reads as junior and says nothing measurable.                                                                                                                             | [Skills](../../src/components/Skills/index.jsx)                       |
+| 8   | **No work, case studies, writing or AI**. The "Tools I use" list (Docker, git, Postman, PhpStorm, VS Code) has no AI tooling at all.                                                                                     |                                                                       |
+| 9   | **Agent-facing content is stale and duplicated**: the markdown response in [proxy.ts](../../proxy.ts) says "Software Engineer" and lists different skills than the site; the WebMCP summary is hard-coded in `_app.tsx`. |                                                                       |
+| 10  | **`/api/mcp` is a stub**: it returns `"MCP server running"` and exposes no tools, while `server-card.json` advertises it.                                                                                                | [pages/api/mcp.ts](../../pages/api/mcp.ts)                            |
+| 11  | **Stack debt**: Pages Router, Bootstrap, Emotion (the Next 16 docs list it as not supporting Server Components), `react-scroll`, `react-intersection-observer`, `prop-types`, `facepaint`, and mixed JS/TS.              | `package.json`                                                        |
+
+**Already good, so build on it:** WebMCP (`navigator.modelContext`), `.well-known` agent-skills, the MCP server card, the api-catalog and markdown content negotiation. Few portfolios have this. It just needs to be real, consistent and _visible_.
+
+---
+
+## 2. What the research says (2026)
+
+- Hiring managers favour **fast, clean, minimal, dark-first** sites. They penalise scroll-jacking and loaders longer than ~1s. The site itself is the proof: target Lighthouse 95+ and good Core Web Vitals.
+- For senior and architect roles: **3 deep case studies** with trade-offs, ownership and before/after metrics beat a gallery. A **design system or component library** and **accessibility** are strong differentiators.
+- Being open about AI is now expected. Name the tools and show _how_ they fit your workflow.
+- AI-native portfolios: **llms.txt** (low effort, high value), a **read-only MCP server** (`get_profile`, `get_experience`, `get_cv`), **WebMCP** tools, and a grounded **"chat with my CV"** that refuses to answer what isn't in the source.
+- Modern CSS is the craft signal. Baseline or near-Baseline now: **view transitions** (same- and cross-document), **scroll-driven and scroll-triggered animations** (Chrome 145+), **anchor positioning** (still being hardened in Interop 2026), container queries, `@starting-style`, Popover API, OKLCH and `light-dark()`. Spring and gesture motion still needs JS (Motion or GSAP).
+
+Sources: [GreatFrontEnd](https://www.greatfrontend.com/blog/frontend-developer-portfolio) · [Envato portfolio trends](https://elements.envato.com/learn/portfolio-trends) · [frontscope](https://www.frontscope.dev/blog/how-to-build-frontend-portfolio-2026/) · [thetailorcv](https://thetailorcv.com/blog/frontend-developer-portfolio) · [RemoteWorks](https://remoteworks.pro/blog/portfolio-design-trends-2026) · [MCP + llms.txt portfolio](https://dev.to/franprzdev/i-made-my-portfolio-answer-ai-assistants-directly-mcp-llmstxt-heres-the-setup-445c) · [WebMCP personal site](https://dev.to/aws/making-my-personal-website-callable-for-ai-agents-with-webmcp-38aj) · [WebMCP guide](https://sreenathmenon.com/blog/2026-08-04-webmcp-teaching-websites-to-talk-to-ai-agents/) · [Chrome scroll-triggered animations](https://developer.chrome.com/blog/scroll-triggered-animations) · [modern-css 2026](https://modern-css.com/whats-new-in-css-2026/) · [Claude Design launch](https://www.anthropic.com/news/claude-design-anthropic-labs) · [Claude Design get started](https://support.claude.com/en/articles/14604416-get-started-with-claude-design) · [Claude Design design systems](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)
+
+---
+
+## 3. Features to add (ranked by signal per effort)
+
+### Tier 1: signature AI features (the "wow, they really do AI" layer)
+
+1. **"Ask Giannis" agent (⌘K or a floating dock)**
+   - Streams answers grounded only in your CV, case studies and posts, with **citations** that link to the exact section.
+   - **Generative UI**: answers render real components (project cards, a timeline, a tech-stack chip list), not just text.
+   - Tool calls: `book_call` (Cal.com), `download_cv`, `open_case_study`.
+   - Suggested prompts: _"What's his React architecture experience?"_, _"Has he led a design system?"_
+   - Engineering signals to show: rate limiting, a cost cap, refusal outside scope, eval tests, and a "how this works" drawer showing the system prompt and retrieval hits.
+   - Stack: Claude (`claude-haiku-5-5` for chat, `claude-sonnet-5-5` for JD analysis) through a Next route handler.
+2. **"Paste a job description → fit report"**
+   - Maps each requirement to evidence (project, metric, link), flags honest gaps and generates a tailored one-page CV PDF.
+   - The most recruiter-useful AI feature you can build.
+3. **Make the agent layer real and visible**
+   - Implement `/api/mcp` with `@modelcontextprotocol/sdk` (already a dependency) over Streamable HTTP. Tools: `get_profile`, `get_experience`, `search_projects`, `get_case_study`, `get_cv`.
+   - An **"Add me to your AI"** section with copy buttons: `claude mcp add giannis https://giannis-vasilopoulos.com/api/mcp`, plus Cursor and ChatGPT config.
+   - Generate `llms.txt` and `llms-full.txt`, the markdown negotiation, WebMCP tools and the MCP from **one content source**, so they never drift again.
+4. **Human ⇄ Agent view toggle**
+   - A switch in the header morphs the page (with a view transition) into what an agent sees: the markdown, the JSON-LD, the WebMCP tool list and the MCP manifest.
+   - Very eye-catching, and it explains AI-native web design in one click.
+5. **"How I build with AI" page (`/workflow`)**
+   - An interactive diagram of your real agentic pipeline: ticket → plan (grilled, ADR when warranted) → slice into ≤200-line stacked PRs → implement (ponytail + graphify + Context7) → Stop-hook review (`/ponytail-review` → `/code-review`) → `/perf-check` → PR prep → ship → feedback. See the Prompt 4 `/WORKFLOW` spec.
+   - Show real `CLAUDE.md` and skill snippets, and the hooks.
+   - A **quality gates** stage: oxlint and oxfmt in pre-commit, commitlint, the pr-size CI check, Vitest and Playwright. This shows that AI output passes the same gates as human code.
+   - Add metrics if you track them (PR size, review findings caught, cycle time).
+   - Open-source your skills and link them. This is what separates "uses ChatGPT" from "AI-enabled senior engineer".
+6. **On-device AI demo**
+   - Chrome built-in AI (Summarizer and Prompt API) gives a "TL;DR this case study" button that runs locally.
+   - Feature-detect it and fall back to the server. This shows you know the platform's AI too, not just APIs.
+
+### Tier 2: frontend-architect proof
+
+7. **3 deep case studies**
+   - Template: problem → constraints → architecture diagram → decisions (link the ADRs) → trade-offs → results with numbers → what I'd change.
+   - Shared-element view transition from card to hero.
+8. **Public design system at `/system`**
+   - Shows the live tokens, components and a11y notes, all generated from the same token source the site uses.
+   - **AI theme generator**: type a vibe and Claude returns a token set. Validate it for WCAG contrast in code and apply it live through CSS variables. One feature that shows design systems, AI and correctness together.
+9. **"Under the hood" HUD (toggle with a keyboard shortcut)**
+   - Shows real-user Core Web Vitals for this page, the rendering strategy per section (static, streamed or cached), JS shipped, commit SHA and deploy time, and a "view source" link per section to GitHub.
+   - Adds a CI band for the last deploy: lint, format, test counts (Vitest and Playwright), a11y violations (0) and PR size.
+10. **Command palette (⌘K)**: navigation, theme, copy email, agent view. If nothing matches, the query falls through to "Ask Giannis".
+11. **Labs (`/playground`, the route you already started)**: small polished experiments such as a WebGPU or shader hero, an anchor-positioning tooltip, a scroll-driven timeline and the view-transition gallery. Each one has "why this matters" and a source link.
+12. **Writing (MDX)**, with "Ask about this post" and auto-generated OG images (`next/og`).
+13. **Now / live signals**: what you're building right now, a GitHub activity graph and the latest PR merged.
+
+### Craft details that read as "senior"
+
+- Motion follows meaning: view transitions between routes and scroll-driven reveals in **CSS** instead of JS observers. Respect `prefers-reduced-motion`.
+- OKLCH tokens, `light-dark()`, a system/light/dark switcher, container-query components, Popover API menus and fluid type with `clamp()`.
+- Zero layout shift, no splash loader, no cookie wall. Switch to cookieless analytics so the banner can go.
+- A11y: skip link, visible focus rings, landmarks, an axe check in CI. Put an accessibility statement in the footer.
+
+### Refactor and architecture (each of these deserves an ADR)
+
+| Decision                    | Recommendation                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Router                      | Migrate Pages → **App Router (RSC)** route by route, starting from `/playground`. Use `experimental.viewTransition` and React `<ViewTransition>`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Styling and components      | Drop Bootstrap and Emotion → **Tailwind v4 `@theme` tokens + shadcn/ui on Base UI** (`shadcn init -b base`). Use shadcn for commodity UI (dialog, menu, popover, tooltip, toast, tabs, command, sheet), fully re-themed through GV tokens. Build signature components (ChatDock, Agent View, HUD, case-study hero, MetricStat, timeline) directly on `@base-ui/react` or from scratch. No runtime CSS-in-JS. See [ADR-0001](../adr/0001-ui-component-strategy.md).                                                                                                                                                                                |
+| Content                     | Either keep Contentful with generated types, or move to **MDX in the repo**. Git-as-CMS is a single source for the site, llms.txt, MCP and RAG, and it is AI-editable.                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| AI                          | Route handlers calling Claude, with a rate limiter, a spend cap and an eval suite for the chat.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Toolchain and quality gates | **oxlint** (type-aware via `oxlint-tsgolint`; react, nextjs, jsx-a11y, import, vitest plugins) and **oxfmt** (built-in Tailwind class sorting incl. `cn`) replace ESLint and Prettier. **commitlint** (Conventional Commits) runs in husky and CI. A **pr-size** CI check enforces ≤200 changed lines (additions + deletions) (`size/override` label to bypass). **Vitest** covers units, hooks and AI route handlers (with a mocked model); **Playwright** covers e2e, visual snapshots and axe a11y. Also Lighthouse CI budgets, TS strict, and `next-devtools-mcp` in `.mcp.json`. See [ADR-0002](../adr/0002-toolchain-and-quality-gates.md). |
+| Analytics                   | Remove the dead UA beacon. Use cookieless analytics plus real-user Web Vitals so you can drop Cookiebot.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+
+Rollout (≤200 changed lines per PR, stacked via `gh stack`): toolchain swap (oxlint/oxfmt, commitlint, CI with pr-size, Vitest, Playwright) → fix overflow and dead analytics → tokens plus Tailwind theme → App Router shell → home → case-study template → content source → llms.txt and real MCP → Ask Giannis → workflow page → `/system` → HUD and ⌘K → labs.
+
+---
+
+## 4. Claude Design prompts
+
+### How to run them
+
+- Run them in order, each as its own chat in Claude Design (claude.ai, Design).
+- Note: the standalone `claude.ai/design` closes on **Dec 14, 2026**. Work inside Claude, or move any existing systems first.
+- **Don't build the design system from the current codebase.** Its source is Bootstrap and Emotion with no tokens, and Claude Design is "only as good as its source". Build it from a brand brief (Prompt 1), then sync it back into code with `/design-sync` once the tokens land in Tailwind.
+- **Upload with Prompt 1:**
+  - `docs/redesign/screenshots/*.png`, labelled as "current site, what to move away from"
+  - your headshot and any logo or monogram
+  - 2–3 screenshots of sites whose feel you like
+- Use the **web capture** tool on https://giannis-vasilopoulos.com/ for content reference.
+- Fill in the `[brackets]` before pasting. Don't let it invent employers or metrics.
+- Iterate with specific feedback (for example "tighten card padding to 20px", not "looks off"). Use inline comments for component fixes, ask for 2–3 variations when unsure, and say _"Save what we have and try a completely different approach"_ to branch, since there is no version history.
+
+---
+
+### Prompt 1: Brand directions (explore before locking)
+
+```
+I'm redesigning my personal portfolio. Before building a design system, give me 3 distinct visual directions so I can choose one.
+
+WHO I AM
+- Giannis Vasilopoulos, Senior Frontend Engineer / Frontend Architect, ~10 years (since 2016). Currently [ROLE @ COMPANY].
+- Core: React, Next.js (App Router/RSC), TypeScript, design systems, performance, accessibility. Full-stack capable (Node, GraphQL, REST).
+- Daily toolbelt: Claude Code, oxlint + oxfmt, Vitest, Playwright, commitlint, PR-size CI gates, GitHub Actions.
+- Differentiator: AI-native engineer. I run an agentic workflow with Claude Code (custom skills, hooks, automated review, ADRs, small-PR discipline) and my site itself is agent-readable (MCP server, WebMCP, llms.txt).
+
+AUDIENCE
+Hiring managers, CTOs and senior engineers at product companies, plus AI agents/recruiter tools that read my site. They skim in 10 seconds and must leave thinking: "precise, senior, ships, ahead of the curve".
+
+PERSONALITY
+Precise, calm, technical, confident, a bit playful in the details. Think "engineering instrument", not "agency showreel". No generic purple-gradient AI look, no glassmorphism overload, no stock 3D blobs.
+
+ATTACHED
+- Screenshots of my CURRENT site: this is what I'm moving away from (flat, dated, Bootstrap-y, skill progress bars).
+- My photo [+ logo/monogram if any].
+- Reference sites I like: [list + what I like about each].
+
+FOR EACH DIRECTION show:
+1. Name + one-line concept.
+2. Color: dark-first palette + light mode, defined in OKLCH, one signature accent, neutrals with a slight hue tint.
+3. Typography pairing: a display face, a UI sans, a mono (code is part of the brand). Use only free/Google-hostable fonts.
+4. A homepage hero mock at desktop (1440) and mobile (390).
+5. One component sample: a project card + a primary/secondary button + a code block.
+6. Motion personality in one sentence.
+
+Make the three meaningfully different (e.g. "terminal-precise editorial", "warm technical paper", "dark instrument panel"). Check WCAG AA contrast for every text/background pair you propose.
+```
+
+### Prompt 2: Design system and tokens (after choosing a direction)
+
+```
+Go with direction [N] and turn it into a complete, reusable design system named "GV System". It will be implemented in Next.js 16 + Tailwind CSS v4 (tokens via @theme as CSS custom properties), so structure it that way.
+
+TOKEN ARCHITECTURE (3 tiers)
+1. Primitive: raw scales. Color ramps in OKLCH (neutral 0–1000 tinted toward the accent hue, accent, plus success/warning/danger/info), spacing on a 4px base, radius, border widths, shadows/elevation (subtle, dark-mode aware), blur, z-index, durations, easings, breakpoints.
+2. Semantic: what UI code uses. bg/surface/surface-raised/overlay, fg/fg-muted/fg-subtle, border/border-strong, accent/accent-fg, focus-ring, success/warning/danger, code-bg, selection. Every semantic token has a light AND dark value (use light-dark()).
+3. Component: button, input, card, badge, tooltip, dialog, chat bubble, code block, kbd.
+
+TYPOGRAPHY
+Fluid type scale with clamp() (min 390px, max 1440px viewport): display-2xl … caption, plus mono sizes. Define line-height, letter-spacing, weight per step. Max line length 68ch for prose.
+
+NAMING
+kebab-case, Tailwind-v4 friendly: --color-*, --font-*, --text-*, --spacing-*, --radius-*, --shadow-*, --ease-*, --duration-*.
+
+MOTION
+Durations (instant/fast/base/slow), easings (standard, emphasized, spring-like via linear()), rules for enter/exit, view-transition defaults, and the prefers-reduced-motion fallback for each.
+
+ACCESSIBILITY RULES
+AA minimum (AAA for body text if possible), focus ring spec (2px, offset, visible on every surface), minimum hit target 44px, color is never the only signal.
+
+DELIVERABLES on the canvas
+- A "Tokens" page documenting every tier with swatches, contrast ratios, and type specimens in light + dark.
+- Code blocks I can copy: (a) a Tailwind v4 `@theme` + `:root` / `.dark` CSS file, (b) the same tokens as W3C DTCG JSON (tokens.json).
+- Do/Don't examples for color and type usage.
+```
+
+### Prompt 3: Component library
+
+```
+Using GV System, design the component library as a documented page (light + dark side by side, all states: default, hover, focus-visible, active, disabled, loading, error).
+
+Foundations: Container, Section, Grid, Stack, Divider, Prose (MDX typography).
+Actions: Button (primary, secondary, ghost, link; sm/md/lg; icon-only), CopyButton (with "copied" state), Kbd.
+Navigation: Header (sticky, condensed on scroll), mobile menu (Popover-based), Breadcrumb, footer, Skip link, Command palette (⌘K) with groups: Navigate, Actions, Ask AI.
+Content: ProjectCard, CaseStudyHero, MetricStat (big number + label + delta), Timeline (experience), TechChip/Badge, Quote/Testimonial, CodeBlock (filename tab, copy, line highlight), Callout, ArchitectureDiagram frame, ADR card.
+AI components:
+- ChatDock: collapsed pill → expanded panel; message bubbles (user/assistant), streaming state with cursor, citation chips linking to sources, inline generative-UI cards (project card, timeline snippet inside a reply), suggested-prompt chips, error/rate-limited state, "how this works" disclosure.
+- JD Fit Report: requirement rows → evidence (link + metric) → match strength (not color-only), gap rows, "Download tailored CV" action.
+- Agent View toggle (Human ⇄ Agent) and the Agent View panel showing markdown, JSON-LD, MCP tool list with copy buttons.
+- "Add me to your AI" install block: tabs for Claude Code / Claude Desktop / Cursor / ChatGPT with copy-able config.
+Utilities: Tooltip (anchor-positioned), Dialog, Toast, Skeleton, ThemeSwitcher (system/light/dark), Under-the-hood HUD panel (Web Vitals gauges, render strategy per section, commit SHA, deploy time).
+
+Annotate each component with: tokens used, keyboard behavior, ARIA pattern, and responsive behavior (container-query based where useful).
+
+IMPLEMENTATION TARGET
+Implementation: shadcn/ui (Base UI flavor) + Tailwind v4.
+- Commodity components (Button, Dialog, Popover, Menu, Tooltip, Toast, Tabs, Sheet, Command for ⌘K) will come from shadcn and be re-themed. Design them so they clearly do NOT look like default shadcn: our own radius, borders, shadows, focus ring, motion and type.
+- Map GV semantic tokens onto shadcn's CSS variable names (--background, --foreground, --card, --popover, --primary, --primary-foreground, --secondary, --muted, --muted-foreground, --accent, --destructive, --border, --input, --ring, --radius). Include this mapping table on the Tokens page.
+- Signature components (ChatDock, JD Fit Report, Agent View, install block, HUD, CaseStudyHero, MetricStat, Timeline) are custom. Mark them "custom" on the canvas.
+- Specify interactive states in terms of Base UI data attributes: data-highlighted, data-pressed, data-disabled, data-open, and enter/exit animations via data-starting-style / data-ending-style. Popups scale from --transform-origin.
+```
+
+### Prompt 4: Full site redesign
+
+```
+Redesign my whole portfolio with GV System and the component library. High fidelity, desktop 1440 + mobile 390 for every page, dark mode primary with light mode for Home.
+
+SITEMAP
+1. Home
+2. Work (index) + Case study template (fill one with [PROJECT])
+3. How I build with AI (/workflow)
+4. Labs (/playground)
+5. Design System (/system), public showcase of GV System
+6. Writing (index + article)
+7. About + Now
+8. Contact (inside footer + /contact)
+Global: Header, ⌘K palette, ChatDock, Agent View toggle, Footer, 404.
+
+HOME, in this order, each section earns its place:
+- Hero: name, one-line positioning ("Senior Frontend Engineer & architect building fast, accessible, AI-native products"), 2 CTAs (View work / Ask my AI), a subtle live element (e.g. an animated agent-terminal line or a token-driven generative pattern, not a gimmick), availability status.
+- Proof strip: 3–4 MetricStats from real outcomes: [e.g. "LCP −48% on X", "Design system adopted by N teams", "10 yrs"].
+- Selected work: 3 ProjectCards → case studies.
+- AI-native section: "This site talks to agents". Agent View toggle demo, MCP install block, link to /workflow.
+- How I work: 4–5 principles (architecture, performance budgets, a11y, small PRs, AI-assisted review) as a compact grid.
+- Experience timeline (concise) + logos [companies].
+- Writing (latest 3) + Labs teaser.
+- Contact CTA (email copy button, LinkedIn, GitHub, book a call).
+No skill progress bars. No tech-logo walls. Tech appears as chips inside real work.
+
+CASE STUDY TEMPLATE
+Hero (shared-element transition from card) → TL;DR + role + team + timeline → Problem → Constraints → Architecture diagram → Key decisions (ADR cards) → Trade-offs → Results (MetricStats with before/after) → What I'd do differently → Next case study. Include an "Ask about this project" prompt that opens ChatDock pre-filled.
+
+/WORKFLOW
+Title: "How I build with AI". Drawn as a drafting sheet: "Fig. W — the loop".
+
+A) THE LOOP: an interactive ArchitectureDiagram of 9 stages. Each node expands to a SpecSheet (what / tool / why) + a short CodeBlock snippet:
+1. Ticket: a ticket is mapped onto the codebase (the ask, boundaries, PR slices) via an issue-tracker MCP.
+2. Plan: plan mode, saved as numbered plan files; stress-tested by a "grilling" skill. ADR offered when a decision is hard to reverse, surprising, and picked over a real alternative.
+3. Slice: ≤200 changed lines per PR (tests, docs, lock files excluded), enforced by a CI pr-size gate; bigger work ships as stacked PRs (gh stack).
+4. Implement: "ponytail" mode (smallest change that fully works); a graphify knowledge graph answers codebase questions before raw search; Context7 for version-matched docs.
+5. Review (automatic): a Stop hook blocks until /ponytail-review and /code-review medium run on the changed files; asks before escalating to high on critical paths. Findings reported, never auto-fixed.
+6. Perf: /perf-check on every src/ diff.
+7. PR prep: /pr-size, /pr (CI-linted title + description), /small-commits (Conventional Commits).
+8. Ship: I commit, then stacked PRs are submitted and synced.
+9. Feedback: /pr-review (and a parallel-agent variant for large PRs) for others' PRs; /pr-feedback to triage comments on mine.
+Mark human checkpoints on the diagram with a distinct annotation: "I approve the plan", "I commit", "I choose what to fix". The message: AI accelerates, I stay accountable.
+
+B) THE STACK: a layered diagram (bottom → top) with counts, each layer expandable:
+Global rules (CLAUDE.md: concise, TS-first, comment the decision, docs-first) → Skills (graphify, grilling, diagnosing-bugs, domain-modeling, security-audit, context7) → Commands (/jira, /pr-size, /pr, /small-commits, /pr-review, /pr-review-large, /pr-feedback, /dependabot-prs) → Hooks (graphify guard, review gate) → MCP servers (Context7, Chrome DevTools, issue tracker) → Memory (one fact per file, indexed) → Plugins (ponytail; my own pr-size status-line meter).
+
+C) GATES: quality gates as a checklist band: oxlint + oxfmt (pre-commit), commitlint, pr-size, Vitest, Playwright (e2e/visual/axe), Lighthouse budgets. Same gates for AI and human code.
+
+D) RESULTS: MetricStats [e.g. median PR size, review findings caught pre-PR, cycle time] + links to my open-source skills/plugins + "Copy my setup" CTA.
+
+New components if missing from the library: PipelineStage, HumanCheckpoint annotation, LayerStack, CommandReference table (command / does / args).
+Keep it public-safe: no employer, client, repo or ticket names.
+
+MOTION SPEC (annotate on the canvas)
+- Route changes: view transitions, shared elements for card → case-study hero.
+- Section reveals: CSS scroll-driven animations (animation-timeline: view()), short (≤300ms feel), nothing blocks reading, all disabled under prefers-reduced-motion.
+- No splash loader, no scroll-jacking, no cookie wall.
+
+CONSTRAINTS
+- Performance first: hero must be LCP-friendly (text-first, no video/3D above the fold on mobile).
+- Content placeholders must be clearly marked [like this]. Do not invent employers, clients or numbers.
+- Every page: semantic landmarks, visible focus, AA contrast.
+Show me Home first, then wait for my feedback before doing the rest.
+```
+
+### Prompt 5: Ask Giannis and JD Fit flows (interaction states)
+
+```
+Design the end-to-end flows for my two AI features as clickable prototypes (desktop + mobile).
+
+A) Ask Giannis (ChatDock)
+States: collapsed pill (with ⌘K hint) → open empty state with 4 suggested prompts → user message → streaming answer with citation chips → answer containing a generative-UI ProjectCard and a mini Timeline → follow-up suggestions → "I don't have that information. Here's how to contact Giannis" refusal → rate-limited state → network error with retry. Also: a "Stop generating" control while streaming; "Retry" / "Regenerate" on every answer; tool-call step indicators ("Searching case studies…", "Opening project…") with their results collapsed beneath; a slow-first-token hint after ~2s; sourced vs inferred statements visually distinct; a "Download CV" tool result card. Include the "How this works" drawer: model, retrieval sources hit, system-prompt summary, privacy note (no data stored).
+
+B) Job Description → Fit Report
+Paste/upload JD → analyzing (show the steps as they happen: parsing requirements, matching evidence) → report: overall summary, requirement rows with evidence links + strength indicator (icon + text, not color only), honest gaps, "Download tailored CV (PDF)" and "Book a call" CTAs → share-link state.
+
+Keep it calm and trustworthy: it should feel like a precise tool, not a chatbot toy.
+```
+
+### Prompt 6: Critique pass (run after Prompt 4)
+
+```
+Review every page you designed as a skeptical design lead and a WCAG auditor:
+1. Contrast failures (list token pairs + ratios), focus visibility, hit targets, heading order.
+2. Visual hierarchy: what does a hiring manager see in the first 5 seconds of each page? Is the CTA obvious?
+3. Consistency: any value not coming from GV System tokens? List and fix.
+4. Mobile: overflow risks, tap targets, thumb reach for ChatDock.
+5. Performance risks: heavy imagery, effects that would hurt LCP/INP/CLS.
+Fix the issues in place and give me a changelog.
+```
+
+### Prompt 7: Handoff to Claude Code
+
+Use **Export → "Send to local coding agent"** and add this instruction:
+
+```
+Implement this design in my existing repo (Next.js 16.2 App Router, React 19.2, Tailwind CSS v4, TypeScript). Read AGENTS.md and the bundled Next docs in node_modules/next/dist/docs first.
+- Tokens: create app/styles/tokens.css from the GV System @theme export. No hard-coded colors/spacing anywhere.
+- No Bootstrap, no Emotion, no runtime CSS-in-JS. Follow docs/adr/0001-ui-component-strategy.md: commodity UI via `npx shadcn@latest init -b base` + `shadcn add` into components/ui/*, re-themed by mapping GV tokens onto shadcn's CSS variables (never leave default shadcn styling); signature components (ChatDock, Agent View, HUD, CaseStudyHero, MetricStat, Timeline) built in components/signature/* directly on @base-ui/react. The shadcn CLI output goes in its own PR (size/override), and the re-theme goes in the next PR. Server Components by default; "use client" only for interactive islands (ChatDock, ⌘K, ThemeSwitcher, HUD).
+- Tooling per docs/adr/0002-toolchain-and-quality-gates.md: code must pass oxlint (type-aware) and oxfmt; commits follow Conventional Commits (commitlint). Add Vitest tests for logic/hooks/route handlers and Playwright tests (incl. axe) for each new page or flow.
+- View transitions via experimental.viewTransition + React <ViewTransition>; reveals via CSS scroll-driven animations with prefers-reduced-motion fallbacks.
+- Build under /playground first; do not touch the live Pages Router home until the new home is approved.
+- Follow my PR rule: propose a split into ≤200-line stacked PRs (tokens → layout shell → components → home sections → case study template …) and wait for my approval before writing code.
+```
+
+After the tokens are merged, run `/design-sync` from Claude Code so Claude Design's GV System tracks the real code tokens from then on.
+
+---
+
+## 5. Direction decision (2026-11-27)
+
+**Chosen: B "Drafting Table"**, borrowing from A and C:
+
+- **B (base):** the architect metaphor (blueprints, figure labels, footnotes, title block) fits ADRs, diagrams and small PRs. It is the most distinctive and warm of the three.
+- **From A:** the copyable `$ curl …/llms.txt` hero line.
+- **From C:** your **name as the hero headline**. C's readout UI (status dots, agent interface table, "since 2016" stat) is used **only** in the Agent View, the HUD and the "Add me to your AI" block, restyled as B spec sheets.
+- **Rejected:** A's italic serif plus orange accent (the current default look for designer portfolios), and C's site-wide caps-and-LED look (noisy, and will date fast).
+
+### Prompt 1b: Lock direction B (paste in the same Claude Design project)
+
+```
+Lock direction B — Drafting Table — as the base. Apply these changes:
+
+1. Hero headline: my name, "Giannis Vasilopoulos", as the H1 (Bricolage Grotesque, heaviest display weight, tight leading, 2 lines on desktop and mobile), like the name treatment in direction C but in Drafting Table style. Below it, as the tagline: "Frontend architecture, drawn to scale." Then the subline: "[ROLE] at [COMPANY]. Shipped in small, reviewed pieces — with an agentic workflow that keeps every change small." Keep the "Fig. 0 — Senior Frontend Engineer / Frontend Architect" label above the name.
+2. Hero right side: replace the dashed photo placeholder with an annotated SVG architecture drawing of this site, captioned "Fig. 1 — this site, drawn to scale": browser → Next.js App Router (RSC, streamed) → content (Contentful/MDX) → /api/chat (Claude) → /api/mcp + /llms.txt + WebMCP for agents. Blueprint-line style, figure labels, leader lines. Move my photo to About.
+3. Under the CTAs add a copyable terminal line: `$ curl giannis-vasilopoulos.com/llms.txt` with a copy button.
+4. Dark palette: reduce chroma of bg/surface toward warm graphite (no visible brown cast); re-verify all contrast pairs. Make light (paper/cream) a first-class equal, not an afterthought.
+5. Borrow from direction C ONLY for agent/instrument UI, restyled as Drafting Table spec sheets: status dots (online/idle/error, never color-only), an "Agent interface" table listing /llms.txt, /mcp, navigator.modelContext with live states, and a "Shipping since 2016" stat. Use these in the Agent View panel, the Under-the-hood HUD and the "Add me to your AI" block — nowhere else.
+6. Graph-paper grid: decorative, ≤4% opacity, hidden below 640px.
+7. Motion: diagram strokes draw in on scroll (CSS scroll-driven, stroke-dashoffset), ≤600ms feel; prefers-reduced-motion shows the final state. Page transitions: shared-element morph from card → case-study figure.
+8. Footnotes: real accessible footnotes (link to note + back-link), not decorative superscripts.
+9. Fonts: Bricolage Grotesque (variable, display only), IBM Plex Sans (UI/body), IBM Plex Mono (labels/code). Specify only the weights actually used.
+
+Then regenerate: the system page, hero at 1440 and 390 (dark and light), and one case-study page using the figure/footnote vocabulary.
+```
+
+Next: Prompt 2 (full token system + shadcn variable mapping), applied to the locked direction.
+
+### Token gap decisions (2026-11-27)
+
+| Gap                      | Decision                                                                                                                                                  |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--duration-spin`        | 900ms linear                                                                                                                                              |
+| `--color-fg/bg-disabled` | Alias `fg-subtle` / `surface-hover`, plus a dashed border (non-colour cue)                                                                                |
+| `--color-header-bg`      | Alias `--color-bg` (opaque, no blur), with a hairline border when condensed                                                                               |
+| `--color-code-highlight` | `light-dark(accent-50, accent-950)` plus a 2px left rule                                                                                                  |
+| `--margin-note-width`    | 12rem; collapses inline via container query                                                                                                               |
+| `--z-dock`               | 250, below toast, ⌘K and dialog; the expanded dock on mobile uses the overlay layer                                                                       |
+| `--duration-blink`       | 1000ms `steps(2)`; static under reduced motion                                                                                                            |
+| Skeleton highlight       | Not added; skeletons are static                                                                                                                           |
+| **Naming**               | GV `accent` renamed to **`brand`** (`brand-ink`, `on-brand`) to avoid clashing with shadcn's `--color-accent` (hover fill). shadcn `--primary` → `brand`. |
+
+### Prompt 4b: Expertise pillars, CV, stack (2026-11-27)
+
+Run this after Prompt 4 has drafted Home. Summary first; the paste-ready prompt follows.
+
+- **Download CV:** in the header (always visible), as the hero's secondary CTA, on About, in the footer, as a ⌘K action, as a ChatDock tool card and as MCP `get_cv`. Stable URLs `/cv.pdf` and `/cv.md`, generated at build time from the same content source. Show "Updated [Month YYYY]".
+- **"Fig. 2: Engineering in the AI era"** replaces the "How I work" grid. Four sheets, each a claim plus a link to proof:
+  1. Architecture & boundaries → case studies, `/system`, `/workflow` (harness/context engineering)
+  2. Auditing AI output → **"Caught in review"** log (anonymised before/after AI-diff findings)
+  3. Accessible & fast by default → HUD, **`/accessibility`** statement (WCAG 2.2 AA, EAA)
+  4. AI-native interfaces → Ask Giannis (streaming, stop/retry, tool steps, failure states), JD Fit Report
+- **Stack spec sheet:** compact on Home, full on About. Grouped, depth in words, no bars. Also in JSON-LD `knowsAbout`, llms.txt and MCP `get_profile`.
+- **New pages:** "Caught in review" (under `/workflow`) and `/accessibility`.
+- **To do:** collect 5–8 real, anonymised AI-diff findings from PR reviews for the log.
+
+```
+Home revisions before continuing with the other pages:
+
+1. Download CV
+- Header: "CV ↓" button (secondary style) always visible, incl. condensed header and mobile menu.
+- Hero: secondary CTA "Download CV (PDF)" next to the primary CTA.
+- Also on About, in the footer, as a ⌘K action, and as a ChatDock tool result card ("Here's my CV" + file size + updated date).
+- Show "Updated [Month YYYY]" next to it.
+
+2. New Home section after "Selected work": "Fig. 2 — Engineering in the AI era". Four sheets in Drafting Table style, each with: number, a one-line first-person claim, 2–3 concrete bullets, and a "Proof →" link to an artifact on this site:
+  01 Architecture & boundaries — "I design boundaries, not just components." State/data-flow boundaries, design systems, rendering fundamentals, and harness/context engineering (repo rules, types, agent instructions that keep AI on-architecture). Proof → case studies, /system, /workflow.
+  02 Auditing AI output — "AI drafts; I decide what merges." Catching invented APIs, duplication, hard-coded values, over-engineering and security gaps; tracing cross-layer bugs; verifying loading/empty/error/overflow states. Proof → "Caught in review" log.
+  03 Accessible & fast by default — "WCAG 2.2 AA and real-device speed are the baseline." Keyboard and screen-reader first, European Accessibility Act ready, budgets on constrained devices/networks. Proof → Under-the-hood HUD, /accessibility.
+  04 AI-native interfaces — "I build AI UX people trust." Streaming, stop/retry, tool calling, structured outputs, clear failure states, honest latency and uncertainty. Proof → Ask Giannis, JD Fit Report.
+Replace the earlier "How I work" principles grid with this section.
+
+3. Stack spec sheet (compact on Home under the experience timeline; full version on About): grouped rows — Languages (TypeScript, JavaScript), Frameworks (React, Next.js App Router/RSC, Node.js), Styling & design systems (Tailwind v4, Base UI/shadcn, design tokens), Testing & quality (Vitest, Playwright, axe, oxlint/oxfmt), AI & agents (Claude Code, Vercel AI SDK, MCP/WebMCP, Context7), APIs (GraphQL, REST). Depth expressed in words ("daily since 2018", "production, N yrs"), never bars or percentages. [Fill real values.]
+
+4. New page designs to add to the sitemap:
+- "Caught in review" (under /workflow): a log of anonymized AI-diff findings. Each entry: category tag (invented API / duplication / hard-coded value / over-engineering / security / a11y / perf), a before/after diff CodeBlock, one-line why it mattered, how it was caught (hook/review skill/manual). Filter by category.
+- /accessibility: conformance statement (WCAG 2.2 AA target), what's tested and how (axe in CI, keyboard, screen readers), known issues, contact for problems.
+
+Keep everything in GV System tokens and Drafting Table vocabulary. Show the revised Home (1440 + 390, dark + light), then wait.
+```
