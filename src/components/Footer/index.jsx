@@ -4,14 +4,17 @@ import {
   SocialList,
   VersionStyle,
   CopyrightContainer,
-  CopyrightText
-} from "./footer.styles";
-import { InView } from "react-intersection-observer";
+  CopyrightText,
+} from './footer.styles';
+import { InView } from 'react-intersection-observer';
 
 function Footer({ footer, id }) {
   return (
     <ContactContainer id={id}>
-      <InView threshold={0.5} triggerOnce={true}>
+      <InView
+        threshold={0.5}
+        triggerOnce={true}
+      >
         {({ ref, inView }) => (
           <div ref={ref}>
             <SocialContainer inView={inView}>
@@ -23,6 +26,7 @@ function Footer({ footer, id }) {
                       href={social.link}
                       target="_blank"
                       rel="noreferrer"
+                      aria-label={social.title}
                       dangerouslySetInnerHTML={{ __html: social.svgCode }}
                     />
                   </li>
@@ -34,10 +38,13 @@ function Footer({ footer, id }) {
       </InView>
       <CopyrightContainer>
         <CopyrightText>
-          © {new Date().getFullYear()} {footer.copyright}{" "}
+          © {new Date().getFullYear()} {footer.copyright}{' '}
           <VersionStyle>{process.env.NEXT_PUBLIC_VERSION}</VersionStyle>
         </CopyrightText>
-        <CopyrightText align="right" gutterMb>
+        <CopyrightText
+          align="right"
+          gutterMb
+        >
           {footer.createdLabel}
         </CopyrightText>
       </CopyrightContainer>

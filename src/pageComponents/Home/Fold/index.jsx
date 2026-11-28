@@ -54,7 +54,7 @@ function Fold({ title, technologies, menuData }) {
       </FoldContainer>
       <Menu
         data={menuData}
-        foldHeight={foldHeight && foldHeight}
+        foldHeight={foldHeight}
       />
     </>
   );
