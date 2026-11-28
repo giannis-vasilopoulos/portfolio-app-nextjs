@@ -1,9 +1,9 @@
-import Container from "react-bootstrap/Container";
-import Row from "react-bootstrap/Row";
-import Col from "react-bootstrap/Col";
-import Skills from "components/Skills/";
-import { InView } from "react-intersection-observer";
-import Image from "next/image";
+import Container from 'react-bootstrap/Container';
+import Row from 'react-bootstrap/Row';
+import Col from 'react-bootstrap/Col';
+import Skills from 'components/Skills/';
+import { InView } from 'react-intersection-observer';
+import Image from 'next/image';
 
 function getYearsOfWork() {
   const startDate = new Date(2016, 6);
@@ -25,26 +25,27 @@ import {
   BioContainer,
   LeftColStyles,
   RightColStyles,
-  ColStyles
-} from "./about.styles";
+  ColStyles,
+} from './about.styles';
 
-function About({
-  title,
-  aboutImage,
-  bio,
-  skillsTitle,
-  skillsItems,
-  toolsTitle,
-  toolsImages
-}) {
+function About({ title, aboutImage, bio, skillsTitle, skillsItems, toolsTitle, toolsImages }) {
   return (
     <AboutContainer id="about">
       <Container>
         <Title>{title}</Title>
 
-        <Row css={RowStyles} className="align-items-center">
-          <Col md="6" css={ColStyles}>
-            <InView threshold={0.5} triggerOnce={true}>
+        <Row
+          css={RowStyles}
+          className="align-items-center"
+        >
+          <Col
+            md="6"
+            css={ColStyles}
+          >
+            <InView
+              threshold={0.5}
+              triggerOnce={true}
+            >
               {({ ref, inView }) => (
                 <div ref={ref}>
                   <LeftColStyles inView={inView}>
@@ -55,17 +56,15 @@ function About({
                         fill
                         sizes="100vw"
                         style={{
-                          borderRadius: "20%",
-                          objectFit: "cover"
-                        }} />
+                          borderRadius: '20%',
+                          objectFit: 'cover',
+                        }}
+                      />
                     </ImageBioContainer>
 
                     <BioContainer
                       dangerouslySetInnerHTML={{
-                        __html: bio.content[0]?.value?.replace(
-                          "{years}",
-                          getYearsOfWork()
-                        )
+                        __html: bio.content[0]?.value?.replace('{years}', getYearsOfWork()),
                       }}
                     />
                   </LeftColStyles>
@@ -74,7 +73,10 @@ function About({
             </InView>
           </Col>
           <Col md="6">
-            <InView threshold={0.5} triggerOnce={true}>
+            <InView
+              threshold={0.5}
+              triggerOnce={true}
+            >
               {({ ref, inView }) => (
                 <div ref={ref}>
                   <RightColStyles inView={inView}>
@@ -89,13 +91,16 @@ function About({
 
         <ToolsContainer>
           <h3>{toolsTitle}</h3>
-          <Row css={ToolsRowStyles} className="align-items-center">
+          <Row
+            css={ToolsRowStyles}
+            className="align-items-center"
+          >
             {toolsImages.map(({ fields: image }) => {
               return (
                 <Col
                   key={image.title}
                   xs="6"
-                  lg={image.description > 90 ? "3" : "2"}
+                  lg={image.description > 90 ? '3' : '2'}
                   className="mb-4"
                 >
                   <Image
@@ -104,9 +109,10 @@ function About({
                     width={image.description}
                     height={60}
                     style={{
-                      maxWidth: "100%",
-                      height: "auto"
-                    }} />
+                      maxWidth: '100%',
+                      height: 'auto',
+                    }}
+                  />
                 </Col>
               );
             })}

@@ -1,13 +1,16 @@
-import MainLayout from "layouts/MainLayout";
-import Fold from "pageComponents/Home/Fold/";
-import About from "pageComponents/Home/About/";
-import { getHome, getMenu, getFooter } from "lib/contentful";
+import MainLayout from 'layouts/MainLayout';
+import Fold from 'pageComponents/Home/Fold/';
+import About from 'pageComponents/Home/About/';
+import { getHome, getMenu, getFooter } from 'lib/contentful';
 
 function Home({ homeData, menuData, footerData }) {
   const technologies = homeData.technologies.map((t) => t.fields);
 
   return (
-    <MainLayout meta={homeData.metaData} footer={footerData}>
+    <MainLayout
+      meta={homeData.metaData}
+      footer={footerData}
+    >
       <Fold
         title={homeData.title}
         typingTitles={homeData.typingTitles}
@@ -30,11 +33,11 @@ function Home({ homeData, menuData, footerData }) {
 export async function getStaticProps({ preview = false }) {
   const [homeData, menuData, footerData] = await Promise.all([
     getHome(preview),
-    getMenu("Main Menu"),
-    getFooter("Main Footer")
+    getMenu('Main Menu'),
+    getFooter('Main Footer'),
   ]);
   return {
-    props: { preview, homeData, menuData, footerData }
+    props: { preview, homeData, menuData, footerData },
   };
 }
 

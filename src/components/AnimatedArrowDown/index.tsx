@@ -1,4 +1,4 @@
-import { ArrowContainer, ArrowDown } from "./animatedArrowDown.styles";
+import { ArrowContainer, ArrowDown } from './animatedArrowDown.styles';
 
 function AnimatedArrowDown() {
   return (
