@@ -1,7 +1,6 @@
 # Claude Design outputs
 
-The redesign's source of truth is the Claude Design canvas **Portfolio — visual directions**:
-https://claude.ai/artifact/GhicSj7g7zHYw1w8RZyYa8 (private, owner's claude.ai account).
+The redesign's source of truth is the Claude Design canvas **Portfolio — visual directions**, a private artifact in the owner's claude.ai account.
 
 This folder is a read-only snapshot of it, so code work can reference the design without network access.
 
