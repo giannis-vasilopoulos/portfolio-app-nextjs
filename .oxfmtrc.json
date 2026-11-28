@@ -17,6 +17,5 @@
   "sortTailwindcss": {
     "stylesheet": "./src/styles/globals.css",
     "functions": ["cn", "clsx", "cva"]
-  },
-  "ignorePatterns": ["graphify-out/"]
+  }
 }
