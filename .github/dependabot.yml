@@ -1,24 +1,42 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://docs.github.com/github/administering-a-repository/configuration-options-for-dependency-updates
-
 version: 2
 updates:
   - package-ecosystem: 'npm'
     directory: '/'
     schedule:
       interval: 'weekly'
-    # Specify labels for npm pull requests
     labels:
       - 'npm'
       - 'dependencies'
     open-pull-requests-limit: 5
-    reviewers:
-      - 'giannis-vasilopoulos'
+    groups:
+      minor-and-patch:
+        update-types: ['minor', 'patch']
     ignore:
-      - dependency-name: '*'
-        update-types: ['version-update:semver-patch']
       # Node 24 LTS: keep @types/node on 24.x
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
+      # Removed in the redesign (docs/redesign/dependencies.md): no major bumps
+      - dependency-name: 'bootstrap'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'react-bootstrap'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@emotion/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'facepaint'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'react-scroll'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'react-intersection-observer'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'prop-types'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@next/third-parties'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    groups:
+      actions:
+        patterns: ['*']

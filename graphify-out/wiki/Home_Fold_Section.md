@@ -1,6 +1,6 @@
 # Home Fold Section
 
-> 27 nodes · cohesion 0.13
+> 30 nodes · cohesion 0.12
 
 ## Key Concepts
 
@@ -11,8 +11,10 @@
 - **menu.styles.js** (8 connections) — `src/components/Menu/menu.styles.js`
 - **fold.styles.js** (7 connections) — `src/pageComponents/Home/Fold/fold.styles.js`
 - **Fold()** (7 connections) — `src/pageComponents/Home/Fold/index.jsx`
+- **breakpoints.js** (6 connections) — `src/utils/breakpoints.js`
 - **index.tsx** (5 connections) — `src/components/AnimatedArrowDown/index.tsx`
 - **AnimatedArrowDown()** (5 connections) — `src/components/AnimatedArrowDown/index.tsx`
+- **mq** (5 connections) — `src/utils/breakpoints.js`
 - **Home()** (4 connections) — `pages/index.js`
 - **react-bootstrap** (4 connections) — `package.json`
 - **react-scroll** (4 connections) — `package.json`
@@ -27,15 +29,12 @@
 - **react-scroll@^1.9.3** (2 connections) — `package.json`
 - **BurgerStyle** (2 connections) — `src/components/Menu/menu.styles.js`
 - **FixedMenu** (2 connections) — `src/components/Menu/menu.styles.js`
-- **NavLinkStyle** (2 connections) — `src/components/Menu/menu.styles.js`
-- **AnimateDown** (1 connections) — `src/components/AnimatedArrowDown/animatedArrowDown.styles.js`
-- *... and 2 more nodes in this community*
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Project Dependencies](Project_Dependencies.md) (9 shared connections)
-- [Loader and Layout](Loader_and_Layout.md) (5 shared connections)
-- [Loader and Main Layout](Loader_and_Main_Layout.md) (4 shared connections)
+- [Project Dependencies](Project_Dependencies.md) (10 shared connections)
+- [Loader and Main Layout](Loader_and_Main_Layout.md) (8 shared connections)
 - [About and Skills](About_and_Skills.md) (4 shared connections)
 - [Contentful Data Fetching](Contentful_Data_Fetching.md) (3 shared connections)
 
@@ -49,10 +48,11 @@
 - `src/components/Menu/menu.styles.js`
 - `src/pageComponents/Home/Fold/fold.styles.js`
 - `src/pageComponents/Home/Fold/index.jsx`
+- `src/utils/breakpoints.js`
 
 ## Audit Trail
 
-- EXTRACTED: 71 (100%)
+- EXTRACTED: 77 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
