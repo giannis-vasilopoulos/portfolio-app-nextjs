@@ -7,14 +7,14 @@
 ## Connections by Relation
 
 ### contains
+- groups `EXTRACTED`
 - ignore `EXTRACTED`
-- dependabot.yml `EXTRACTED`
 - schedule `EXTRACTED`
-- labels `EXTRACTED`
-- open-pull-requests-limit `EXTRACTED`
-- reviewers `EXTRACTED`
+- dependabot.yml `EXTRACTED`
 - package-ecosystem `EXTRACTED`
 - directory `EXTRACTED`
+- open-pull-requests-limit `EXTRACTED`
+- labels `EXTRACTED`
 
 ---
 
