@@ -1,0 +1,46 @@
+# ADR-0003: Commit a graphify knowledge graph and publish it at `/graph`
+
+- **Status:** Accepted
+- **Date:** 2026-11-28
+- **Related:** [ADR-0002](0002-toolchain-and-quality-gates.md), [docs/redesign/README.md](../redesign/README.md)
+
+## Context
+
+Most code in this repo is written with AI agents. Before changing code, an agent has to find the relevant files, and doing that with grep and full-file reads is slow and spends a lot of tokens.
+
+[graphify](https://graphify.com) builds a knowledge graph of the repo (AST extraction for code, plus LLM-named communities) and answers questions with `graphify query`, `explain` and `path`. It writes everything to `graphify-out/`.
+
+This repo is also a portfolio. The redesign brief plans a `/workflow` page that shows how the site is built with AI, and graphify is part of that story. A setup that lives only on one machine shows nothing to a visitor.
+
+### Options considered
+
+| Option                                                  | Pros                                                                                         | Cons                                                                                                                  |
+| ------------------------------------------------------- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **A. Local only** (`graphify-out/` ignored)             | No churn in git history.                                                                     | Invisible to visitors and to other clones. Agent rules live outside the repo.                                         |
+| **B. Commit everything in `graphify-out/`**             | Simplest.                                                                                    | Commits caches, dated backups and `.graphify_root`, which holds an absolute local path.                               |
+| **C. Commit the shared outputs only, publish the HTML** | Clones can query the graph right away. GitHub renders the wiki. Visitors can explore `/graph`. | `graph.json` is rewritten whole on every build, so PRs carry a large generated diff.                                   |
+
+## Decision
+
+Adopt **option C**.
+
+- **Committed:** `graph.json`, `GRAPH_REPORT.md`, `wiki/`, and `.graphify_labels.json` with its `.sig` (so `graphify label --missing-only` keeps curated community names on any clone).
+- **Ignored:** `cache/`, dated backups, `.graphify_root`, `manifest.json` and other build state. `graphify-out/**` is marked `linguist-generated` so GitHub collapses its diffs.
+- **Agent wiring:** the graphify rules go in `AGENTS.md` (which `CLAUDE.md` imports), and the graphify `PreToolUse` hook goes in the committed `.claude/settings.json` with the bare `graphify` command, not a machine path.
+- **Refresh:** after code changes, run `graphify update .`, `graphify label . --missing-only`, `graphify export wiki`, and commit the result with the change.
+- **`/graph` page:** copy the generated `graph.html` to `public/graph.html` and map `/graph` to it with a `next.config` rewrite. This avoids adding an App Router root layout before the planned App Router shell PR. The `/workflow` page can embed or link it later.
+
+## Consequences
+
+**Positive**
+
+- Agents find code through the graph first, which cuts search time and tokens.
+- Visitors and recruiters can see the tooling: the README section, the rendered wiki on GitHub, and the interactive `/graph` page.
+- Any clone with graphify installed can query the graph without rebuilding it.
+
+**Negative / risks**
+
+- **Large generated diffs:** every refresh rewrites `graph.json`. It is excluded from the PR-size count as generated, and collapsed on GitHub.
+- **Staleness:** the graph is only as fresh as the last refresh. `GRAPH_REPORT.md` records the commit it was built from.
+- **Hook without graphify:** contributors without graphify installed get a failing (non-blocking) hook. Acceptable for a single-owner repo.
+- **Third-party script on `/graph`:** `graph.html` loads `vis-network` from unpkg at a pinned version. If a Content Security Policy is added later, it must allow that origin or the script must be self-hosted.

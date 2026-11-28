@@ -36,3 +36,15 @@ yarn-error.log*
 tsconfig.tsbuildinfo
 # next.js generated
 next-env.d.ts
+
+# graphify: commit the shared graph + wiki, keep machine-local state out
+graphify-out/*
+!graphify-out/graph.json
+!graphify-out/GRAPH_REPORT.md
+!graphify-out/wiki/
+!graphify-out/.graphify_labels.json
+!graphify-out/.graphify_labels.json.sig
+
+# local Claude Code overrides
+CLAUDE.local.md
+.claude/settings.local.json
