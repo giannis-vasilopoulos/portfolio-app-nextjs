@@ -6,10 +6,10 @@
 ## Summary
 - 371 nodes · 496 edges · 26 communities (18 shown, 8 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
-- Token cost: 43,227 input · 21 output
+- Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6d8b6147`
+- Built from commit: `90043fce`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
