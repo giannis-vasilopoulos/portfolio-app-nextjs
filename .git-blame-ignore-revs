@@ -1,5 +1,0 @@
-# Mechanical reformats. GitHub reads this file automatically.
-# Locally: git config blame.ignoreRevsFile .git-blame-ignore-revs
-
-# style: reformat with oxfmt (#143)
-07b888257de854708b2f69368b8a31d25a5ff231
