@@ -1,12 +1,10 @@
-# Next DevTools MCP Config
+# Claude Instructions
 
-> 3 nodes · cohesion 0.67
+> 1 nodes · cohesion 1.00
 
 ## Key Concepts
 
-- **next-devtools** (2 connections) — `.mcp.json`
-- **.mcp.json** (1 connections) — `.mcp.json`
-- **npx** (1 connections) — `.mcp.json`
+- **CLAUDE.md** (0 connections) — `CLAUDE.md`
 
 ## Relationships
 
@@ -14,11 +12,11 @@
 
 ## Source Files
 
-- `.mcp.json`
+- `CLAUDE.md`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 0 (0%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

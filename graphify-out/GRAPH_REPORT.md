@@ -4,12 +4,12 @@
 - cluster-only mode — file stats not available
 
 ## Summary
-- 418 nodes · 549 edges · 27 communities (19 shown, 8 thin omitted)
+- 406 nodes · 534 edges · 26 communities (18 shown, 8 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
-- Token cost: 44,390 input · 34 output
+- Token cost: 43,253 input · 17 output
 
 ## Graph Freshness
-- Built from commit: `3504f842`
+- Built from commit: `57b85b9d`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -35,10 +35,8 @@
 - Architecture Decision Records
 - Agent Docs and README
 - Oxlint Configuration
-- PR Splitting Skill
 - Loader and Main Layout
 - Oxfmt Formatter Config
-- Next DevTools MCP Config
 
 ## God Nodes (most connected - your core abstractions)
 1. `compilerOptions` - 18 edges
@@ -67,11 +65,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (27 total, 8 thin omitted)
+## Communities (26 total, 8 thin omitted)
 
 ### Community 0 - "Project Dependencies"
 Cohesion: 0.06
-Nodes (48): dependencies, contentful@^11.12.10, facepaint@^1.2.1, @modelcontextprotocol/sdk@^1.32.2, react-bootstrap@^2.10.10, react-dom@19.3.1, react-intersection-observer@^10.0.3, zod@^4.6.7 (+40 more)
+Nodes (50): dependencies, contentful@^11.12.10, facepaint@^1.2.1, @modelcontextprotocol/sdk@^1.32.2, @next/third-parties@^16.4.6, prop-types@^15.8.1, react-dom@19.3.1, react-intersection-observer@^10.0.3 (+42 more)
 
 ### Community 1 - "TypeScript Config"
 Cohesion: 0.07
@@ -79,7 +77,7 @@ Nodes (28): compilerOptions, allowJs, esModuleInterop, forceConsistentCasingInFi
 
 ### Community 2 - "Home Fold Section"
 Cohesion: 0.12
-Nodes (23): @emotion/react@^11.14.0, @emotion/styled@^11.14.1, react-scroll@^1.9.3, Home(), @emotion/react, @emotion/styled, react-scroll, AnimateDown (+15 more)
+Nodes (23): @emotion/styled@^11.14.1, react-bootstrap@^2.10.10, react-scroll@^1.9.3, Home(), @emotion/styled, react-bootstrap, react-scroll, AnimateDown (+15 more)
 
 ### Community 3 - "About and Skills"
 Cohesion: 0.22
@@ -122,8 +120,8 @@ Cohesion: 0.08
 Nodes (24): concurrency, cancel-in-progress, group, EXCLUDE, GH_TOKEN, LIMIT, OVERRIDE, PR (+16 more)
 
 ### Community 19 - "Architecture Decision Records"
-Cohesion: 0.08
-Nodes (24): Commands, Conventions, Redesign direction, Stack today, ADR-0001: UI component strategy, shadcn/ui on Base UI with custom signature components, Consequences, Context, Decision (+16 more)
+Cohesion: 0.09
+Nodes (20): ADR-0001: UI component strategy, shadcn/ui on Base UI with custom signature components, Consequences, Context, Decision, Options considered, ADR-0002: Toolchain and quality gates (oxlint, oxfmt, commitlint, pr-size, Vitest, Playwright), Consequences, Context (+12 more)
 
 ### Community 20 - "Agent Docs and README"
 Cohesion: 0.33
@@ -133,37 +131,31 @@ Nodes (4): graphify knowledge graph, This is NOT the Next.js you know, AI-assist
 Cohesion: 0.10
 Nodes (20): categories, correctness, perf, suspicious, env, browser, es2024, node (+12 more)
 
-### Community 22 - "PR Splitting Skill"
-Cohesion: 0.40
-Nodes (4): Mode A: planning new work (a task or redesign step), Mode B: splitting an existing branch, Output, Slicing rules
-
 ### Community 24 - "Loader and Main Layout"
-Cohesion: 0.19
-Nodes (16): @next/third-parties@^16.4.6, prop-types@^15.8.1, @next/third-parties, prop-types, ContactContainer, CopyrightContainer, CopyrightText, SocialContainer (+8 more)
+Cohesion: 0.22
+Nodes (14): @emotion/react@^11.14.0, @emotion/react, ContactContainer, CopyrightContainer, CopyrightText, SocialContainer, SocialList, VersionStyle (+6 more)
 
 ### Community 25 - "Oxfmt Formatter Config"
 Cohesion: 0.10
 Nodes (19): arrowParens, bracketSameLine, bracketSpacing, endOfLine, ignorePatterns, jsxSingleQuote, printWidth, quoteProps (+11 more)
 
 ## Knowledge Gaps
-- **1 isolated node(s):** `npx`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 207 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `next` connect `Project Dependencies` to `Project Dependencies`, `Loader and Main Layout`, `Home Fold Section`, `About and Skills`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
-- **What connects `npx` to the rest of the system?**
-  _1 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _High betweenness centrality (0.028) - this node is a cross-community bridge._
 - **Should `Project Dependencies` be split into smaller, more focused modules?**
-  _Cohesion score 0.05782312925170068 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05568627450980392 - nodes in this community are weakly interconnected._
 - **Why does `@emotion/styled` connect `Home Fold Section` to `Project Dependencies`, `Loader and Main Layout`, `About and Skills`?**
-  _High betweenness centrality (0.023) - this node is a cross-community bridge._
+  _High betweenness centrality (0.024) - this node is a cross-community bridge._
 - **Should `TypeScript Config` be split into smaller, more focused modules?**
   _Cohesion score 0.06896551724137931 - nodes in this community are weakly interconnected._
 - **Why does `scripts` connect `NPM Scripts` to `Project Dependencies`?**
-  _High betweenness centrality (0.018) - this node is a cross-community bridge._
+  _High betweenness centrality (0.019) - this node is a cross-community bridge._
 - **Should `Home Fold Section` be split into smaller, more focused modules?**
-  _Cohesion score 0.12183908045977011 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.11954022988505747 - nodes in this community are weakly interconnected._
+- **Should `Portfolio Redesign Brief` be split into smaller, more focused modules?**
+  _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._

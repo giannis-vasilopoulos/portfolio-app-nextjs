@@ -11,12 +11,12 @@
 - **menu.styles.js** (8 connections) — `src/components/Menu/menu.styles.js`
 - **fold.styles.js** (7 connections) — `src/pageComponents/Home/Fold/fold.styles.js`
 - **Fold()** (7 connections) — `src/pageComponents/Home/Fold/index.jsx`
-- **@emotion/react** (6 connections) — `package.json`
 - **breakpoints.js** (6 connections) — `src/utils/breakpoints.js`
 - **index.tsx** (5 connections) — `src/components/AnimatedArrowDown/index.tsx`
 - **AnimatedArrowDown()** (5 connections) — `src/components/AnimatedArrowDown/index.tsx`
 - **mq** (5 connections) — `src/utils/breakpoints.js`
 - **Home()** (4 connections) — `pages/index.js`
+- **react-bootstrap** (4 connections) — `package.json`
 - **react-scroll** (4 connections) — `package.json`
 - **Menu()** (4 connections) — `src/components/Menu/index.jsx`
 - **ArrowContainer** (3 connections) — `src/components/AnimatedArrowDown/animatedArrowDown.styles.js`
@@ -24,8 +24,8 @@
 - **VersionStyle** (3 connections) — `src/components/Menu/menu.styles.js`
 - **FoldContainer** (3 connections) — `src/pageComponents/Home/Fold/fold.styles.js`
 - **TechnologiesContainer** (3 connections) — `src/pageComponents/Home/Fold/fold.styles.js`
-- **@emotion/react@^11.14.0** (2 connections) — `package.json`
 - **@emotion/styled@^11.14.1** (2 connections) — `package.json`
+- **react-bootstrap@^2.10.10** (2 connections) — `package.json`
 - **react-scroll@^1.9.3** (2 connections) — `package.json`
 - **BurgerStyle** (2 connections) — `src/components/Menu/menu.styles.js`
 - **FixedMenu** (2 connections) — `src/components/Menu/menu.styles.js`
@@ -33,8 +33,8 @@
 
 ## Relationships
 
-- [Project Dependencies](Project_Dependencies.md) (11 shared connections)
-- [Loader and Main Layout](Loader_and_Main_Layout.md) (7 shared connections)
+- [Project Dependencies](Project_Dependencies.md) (10 shared connections)
+- [Loader and Main Layout](Loader_and_Main_Layout.md) (8 shared connections)
 - [About and Skills](About_and_Skills.md) (4 shared connections)
 - [Contentful Data Fetching](Contentful_Data_Fetching.md) (3 shared connections)
 
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 78 (100%)
+- EXTRACTED: 77 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

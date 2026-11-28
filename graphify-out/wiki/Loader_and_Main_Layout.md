@@ -1,6 +1,6 @@
 # Loader and Main Layout
 
-> 21 nodes · cohesion 0.19
+> 19 nodes · cohesion 0.22
 
 ## Key Concepts
 
@@ -8,13 +8,12 @@
 - **Footer/index.jsx** (10 connections) — `src/components/Footer/index.jsx`
 - **Footer()** (9 connections) — `src/components/Footer/index.jsx`
 - **MainLayout.jsx** (9 connections) — `src/layouts/MainLayout.jsx`
+- **@emotion/react** (6 connections) — `package.json`
 - **Loader/index.jsx** (6 connections) — `src/components/Loader/index.jsx`
 - **loader.styles.js** (6 connections) — `src/components/Loader/loader.styles.js`
 - **Loader()** (5 connections) — `src/components/Loader/index.jsx`
 - **MainLayout()** (5 connections) — `src/layouts/MainLayout.jsx`
 - **CopyrightText** (4 connections) — `src/components/Footer/footer.styles.js`
-- **@next/third-parties** (3 connections) — `package.json`
-- **prop-types** (3 connections) — `package.json`
 - **ContactContainer** (3 connections) — `src/components/Footer/footer.styles.js`
 - **CopyrightContainer** (3 connections) — `src/components/Footer/footer.styles.js`
 - **SocialContainer** (3 connections) — `src/components/Footer/footer.styles.js`
@@ -22,15 +21,15 @@
 - **VersionStyle** (3 connections) — `src/components/Footer/footer.styles.js`
 - **DualRing** (3 connections) — `src/components/Loader/loader.styles.js`
 - **LoaderContainer** (3 connections) — `src/components/Loader/loader.styles.js`
-- **@next/third-parties@^16.4.6** (2 connections) — `package.json`
-- **prop-types@^15.8.1** (2 connections) — `package.json`
+- **@emotion/react@^11.14.0** (2 connections) — `package.json`
 - **AnimateDualRing** (1 connections) — `src/components/Loader/loader.styles.js`
 
 ## Relationships
 
+- [Home Fold Section](Home_Fold_Section.md) (8 shared connections)
 - [Project Dependencies](Project_Dependencies.md) (7 shared connections)
-- [Home Fold Section](Home_Fold_Section.md) (7 shared connections)
 - [Contentful Data Fetching](Contentful_Data_Fetching.md) (2 shared connections)
+- [About and Skills](About_and_Skills.md) (1 shared connections)
 
 ## Source Files
 
