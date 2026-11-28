@@ -27,10 +27,9 @@
 
 ## Relationships
 
-- [Home Fold Section](Home_Fold_Section.md) (3 shared connections)
-- [Contentful Data Fetching](Contentful_Data_Fetching.md) (3 shared connections)
-- [Package Dependencies](Package_Dependencies.md) (2 shared connections)
-- [Project Dependencies](Project_Dependencies.md) (1 shared connections)
+- [Home Fold Section](Home_Fold_Section.md) (4 shared connections)
+- [Project Dependencies](Project_Dependencies.md) (3 shared connections)
+- [Contentful Data Fetching](Contentful_Data_Fetching.md) (2 shared connections)
 
 ## Source Files
 

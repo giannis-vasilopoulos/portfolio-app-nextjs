@@ -7,7 +7,7 @@
 ## Connections by Relation
 
 ### declares
-- next@16.2.6 `EXTRACTED`
+- next@16.4.6 `EXTRACTED`
 
 ### imports
 - package.json `EXTRACTED`

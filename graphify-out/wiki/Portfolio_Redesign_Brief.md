@@ -1,6 +1,6 @@
 # Portfolio Redesign Brief
 
-> 20 nodes · cohesion 0.10
+> 21 nodes · cohesion 0.10
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **Portfolio redesign: audit, features, Claude Design prompts** (6 connections) — `docs/redesign/README.md`
 - **3. Features to add (ranked by signal per effort)** (5 connections) — `docs/redesign/README.md`
 - **5. Direction decision (2026-11-27)** (4 connections) — `docs/redesign/README.md`
+- **1. Audit of the current site** (1 connections) — `docs/redesign/README.md`
 - **2. What the research says (2026)** (1 connections) — `docs/redesign/README.md`
 - **Craft details that read as "senior"** (1 connections) — `docs/redesign/README.md`
 - **How to run them** (1 connections) — `docs/redesign/README.md`
@@ -28,7 +29,6 @@
 ## Relationships
 
 - [Architecture Decision Records](Architecture_Decision_Records.md) (1 shared connections)
-- [Project Dependencies](Project_Dependencies.md) (1 shared connections)
 
 ## Source Files
 

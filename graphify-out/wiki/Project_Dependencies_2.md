@@ -1,20 +1,18 @@
 # Project Dependencies
 
-> 22 nodes · cohesion 0.09
+> 20 nodes · cohesion 0.10
 
 ## Key Concepts
 
 - **next** (9 connections) — `package.json`
 - **react** (7 connections) — `package.json`
-- **_app.tsx** (6 connections) — `pages/_app.tsx`
+- **_app.tsx** (5 connections) — `pages/_app.tsx`
 - **mcp.ts** (3 connections) — `pages/api/mcp.ts`
 - **proxy.ts** (3 connections) — `proxy.ts`
 - **bootstrap** (3 connections) — `package.json`
-- **1. Audit of the current site** (2 connections) — `docs/redesign/README.md`
-- **bootstrap@^5.3.8** (2 connections) — `package.json`
-- **next@16.2.6** (2 connections) — `package.json`
-- **react@19.2.6** (2 connections) — `package.json`
-- **reportWebVitals()** (2 connections) — `pages/_app.tsx`
+- **bootstrap@^5.3.9** (2 connections) — `package.json`
+- **next@16.4.6** (2 connections) — `package.json`
+- **react@19.3.1** (2 connections) — `package.json`
 - **_document.tsx** (2 connections) — `pages/_document.tsx`
 - **MyDocument** (2 connections) — `pages/_document.tsx`
 - **useIntersect.js** (2 connections) — `src/hooks/useIntersect.js`
@@ -29,16 +27,13 @@
 
 ## Relationships
 
-- [Package Dependencies](Package_Dependencies.md) (3 shared connections)
-- [Project Dependencies](Project_Dependencies.md) (3 shared connections)
+- [Project Dependencies](Project_Dependencies.md) (6 shared connections)
 - [Home Fold Section](Home_Fold_Section.md) (3 shared connections)
 - [Loader and Layout](Loader_and_Layout.md) (2 shared connections)
-- [Portfolio Redesign Brief](Portfolio_Redesign_Brief.md) (1 shared connections)
 - [About and Skills](About_and_Skills.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/redesign/README.md`
 - `package.json`
 - `pages/_app.tsx`
 - `pages/_document.tsx`
@@ -48,8 +43,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 33 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 31 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---
