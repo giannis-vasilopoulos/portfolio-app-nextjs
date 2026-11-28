@@ -1,14 +1,14 @@
 # Architecture Decision Records
 
-> 23 nodes · cohesion 0.10
+> 24 nodes · cohesion 0.09
 
 ## Key Concepts
 
 - **0002-toolchain-and-quality-gates.md** (5 connections) — `docs/adr/0002-toolchain-and-quality-gates.md`
+- **ADR-0003: Commit a graphify knowledge graph and publish it at `/graph`** (5 connections) — `docs/adr/0003-graphify-knowledge-graph.md`
 - **0001-ui-component-strategy.md** (4 connections) — `docs/adr/0001-ui-component-strategy.md`
 - **ADR-0001: UI component strategy, shadcn/ui on Base UI with custom signature components** (4 connections) — `docs/adr/0001-ui-component-strategy.md`
 - **ADR-0002: Toolchain and quality gates (oxlint, oxfmt, commitlint, pr-size, Vitest, Playwright)** (4 connections) — `docs/adr/0002-toolchain-and-quality-gates.md`
-- **ADR-0003: Commit a graphify knowledge graph and publish it at `/graph`** (4 connections) — `docs/adr/0003-graphify-knowledge-graph.md`
 - **redesign/README.md** (4 connections) — `docs/redesign/README.md`
 - **0003-graphify-knowledge-graph.md** (3 connections) — `docs/adr/0003-graphify-knowledge-graph.md`
 - **dependencies.md** (3 connections) — `docs/redesign/dependencies.md`
@@ -22,6 +22,7 @@
 - **Consequences** (1 connections) — `docs/adr/0002-toolchain-and-quality-gates.md`
 - **Decision** (1 connections) — `docs/adr/0002-toolchain-and-quality-gates.md`
 - **Options considered** (1 connections) — `docs/adr/0002-toolchain-and-quality-gates.md`
+- **Amendment (2026-11-28): `/graph` page removed** (1 connections) — `docs/adr/0003-graphify-knowledge-graph.md`
 - **Consequences** (1 connections) — `docs/adr/0003-graphify-knowledge-graph.md`
 - **Decision** (1 connections) — `docs/adr/0003-graphify-knowledge-graph.md`
 - **Options considered** (1 connections) — `docs/adr/0003-graphify-knowledge-graph.md`
@@ -42,7 +43,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 26 (100%)
+- EXTRACTED: 27 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

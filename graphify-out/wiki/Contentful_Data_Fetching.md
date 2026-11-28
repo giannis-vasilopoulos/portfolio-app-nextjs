@@ -1,6 +1,6 @@
 # Contentful Data Fetching
 
-> 14 nodes · cohesion 0.29
+> 16 nodes · cohesion 0.23
 
 ## Key Concepts
 
@@ -11,8 +11,10 @@
 - **getFooter()** (4 connections) — `src/lib/contentful.js`
 - **getHome()** (4 connections) — `src/lib/contentful.js`
 - **getMenu()** (4 connections) — `src/lib/contentful.js`
+- **contentful** (3 connections) — `package.json`
 - **getPreviewPostBySlug()** (3 connections) — `src/lib/contentful.js`
 - **parsePostEntries()** (3 connections) — `src/lib/contentful.js`
+- **contentful@^11.12.10** (2 connections) — `package.json`
 - **getAllPostsWithSlug()** (2 connections) — `src/lib/contentful.js`
 - **parseAuthor()** (2 connections) — `src/lib/contentful.js`
 - **parsePost()** (2 connections) — `src/lib/contentful.js`
@@ -22,18 +24,19 @@
 ## Relationships
 
 - [Home Fold Section](Home_Fold_Section.md) (3 shared connections)
-- [Loader and Layout](Loader_and_Layout.md) (2 shared connections)
+- [Project Dependencies](Project_Dependencies.md) (2 shared connections)
+- [Loader and Main Layout](Loader_and_Main_Layout.md) (2 shared connections)
 - [About and Skills](About_and_Skills.md) (2 shared connections)
-- [Project Dependencies](Project_Dependencies.md) (1 shared connections)
 
 ## Source Files
 
+- `package.json`
 - `pages/index.js`
 - `src/lib/contentful.js`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (100%)
+- EXTRACTED: 37 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

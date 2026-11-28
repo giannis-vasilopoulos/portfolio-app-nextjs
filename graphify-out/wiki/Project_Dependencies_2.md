@@ -1,6 +1,6 @@
 # Project Dependencies
 
-> 20 nodes · cohesion 0.10
+> 18 nodes · cohesion 0.11
 
 ## Key Concepts
 
@@ -9,8 +9,6 @@
 - **_app.tsx** (5 connections) — `pages/_app.tsx`
 - **mcp.ts** (3 connections) — `pages/api/mcp.ts`
 - **proxy.ts** (3 connections) — `proxy.ts`
-- **bootstrap** (3 connections) — `package.json`
-- **bootstrap@^5.3.9** (2 connections) — `package.json`
 - **next@16.4.6** (2 connections) — `package.json`
 - **react@19.3.1** (2 connections) — `package.json`
 - **_document.tsx** (2 connections) — `pages/_document.tsx`
@@ -27,9 +25,9 @@
 
 ## Relationships
 
-- [Project Dependencies](Project_Dependencies.md) (6 shared connections)
+- [Project Dependencies](Project_Dependencies.md) (5 shared connections)
 - [Home Fold Section](Home_Fold_Section.md) (3 shared connections)
-- [Loader and Layout](Loader_and_Layout.md) (2 shared connections)
+- [Loader and Main Layout](Loader_and_Main_Layout.md) (2 shared connections)
 - [About and Skills](About_and_Skills.md) (1 shared connections)
 
 ## Source Files
@@ -43,7 +41,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 31 (100%)
+- EXTRACTED: 28 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
