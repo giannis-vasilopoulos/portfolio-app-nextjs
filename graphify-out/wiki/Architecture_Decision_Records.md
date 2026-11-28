@@ -1,16 +1,18 @@
 # Architecture Decision Records
 
-> 19 nodes · cohesion 0.12
+> 23 nodes · cohesion 0.10
 
 ## Key Concepts
 
+- **0002-toolchain-and-quality-gates.md** (5 connections) — `docs/adr/0002-toolchain-and-quality-gates.md`
+- **0001-ui-component-strategy.md** (4 connections) — `docs/adr/0001-ui-component-strategy.md`
 - **ADR-0001: UI component strategy, shadcn/ui on Base UI with custom signature components** (4 connections) — `docs/adr/0001-ui-component-strategy.md`
-- **0002-toolchain-and-quality-gates.md** (4 connections) — `docs/adr/0002-toolchain-and-quality-gates.md`
 - **ADR-0002: Toolchain and quality gates (oxlint, oxfmt, commitlint, pr-size, Vitest, Playwright)** (4 connections) — `docs/adr/0002-toolchain-and-quality-gates.md`
 - **ADR-0003: Commit a graphify knowledge graph and publish it at `/graph`** (4 connections) — `docs/adr/0003-graphify-knowledge-graph.md`
 - **redesign/README.md** (4 connections) — `docs/redesign/README.md`
-- **0001-ui-component-strategy.md** (3 connections) — `docs/adr/0001-ui-component-strategy.md`
 - **0003-graphify-knowledge-graph.md** (3 connections) — `docs/adr/0003-graphify-knowledge-graph.md`
+- **dependencies.md** (3 connections) — `docs/redesign/dependencies.md`
+- **Dependency audit for the redesign** (3 connections) — `docs/redesign/dependencies.md`
 - **Context** (2 connections) — `docs/adr/0001-ui-component-strategy.md`
 - **Context** (2 connections) — `docs/adr/0002-toolchain-and-quality-gates.md`
 - **Context** (2 connections) — `docs/adr/0003-graphify-knowledge-graph.md`
@@ -23,6 +25,8 @@
 - **Consequences** (1 connections) — `docs/adr/0003-graphify-knowledge-graph.md`
 - **Decision** (1 connections) — `docs/adr/0003-graphify-knowledge-graph.md`
 - **Options considered** (1 connections) — `docs/adr/0003-graphify-knowledge-graph.md`
+- **Dev tooling** (1 connections) — `docs/redesign/dependencies.md`
+- **Removed now (chore/update-deps)** (1 connections) — `docs/redesign/dependencies.md`
 
 ## Relationships
 
@@ -34,10 +38,11 @@
 - `docs/adr/0002-toolchain-and-quality-gates.md`
 - `docs/adr/0003-graphify-knowledge-graph.md`
 - `docs/redesign/README.md`
+- `docs/redesign/dependencies.md`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
+- EXTRACTED: 26 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

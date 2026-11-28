@@ -1,16 +1,15 @@
 # TypeScript Config
 
-> 22 nodes · cohesion 0.09
+> 29 nodes · cohesion 0.07
 
 ## Key Concepts
 
-- **compilerOptions** (19 connections) — `tsconfig.json`
+- **compilerOptions** (18 connections) — `tsconfig.json`
+- **paths** (9 connections) — `tsconfig.json`
 - **tsconfig.json** (3 connections) — `tsconfig.json`
 - **allowJs** (1 connections) — `tsconfig.json`
-- **baseUrl** (1 connections) — `tsconfig.json`
 - **esModuleInterop** (1 connections) — `tsconfig.json`
 - **forceConsistentCasingInFileNames** (1 connections) — `tsconfig.json`
-- **ignoreDeprecations** (1 connections) — `tsconfig.json`
 - **incremental** (1 connections) — `tsconfig.json`
 - **isolatedModules** (1 connections) — `tsconfig.json`
 - **jsx** (1 connections) — `tsconfig.json`
@@ -26,6 +25,11 @@
 - **useUnknownInCatchVariables** (1 connections) — `tsconfig.json`
 - **exclude** (1 connections) — `tsconfig.json`
 - **include** (1 connections) — `tsconfig.json`
+- **components/*** (1 connections) — `tsconfig.json`
+- **hooks/*** (1 connections) — `tsconfig.json`
+- **layouts/*** (1 connections) — `tsconfig.json`
+- **lib/*** (1 connections) — `tsconfig.json`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
@@ -37,7 +41,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
+- EXTRACTED: 28 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

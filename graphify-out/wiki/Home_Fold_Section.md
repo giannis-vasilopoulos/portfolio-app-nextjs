@@ -1,6 +1,6 @@
 # Home Fold Section
 
-> 29 nodes · cohesion 0.13
+> 27 nodes · cohesion 0.13
 
 ## Key Concepts
 
@@ -12,10 +12,9 @@
 - **fold.styles.js** (7 connections) — `src/pageComponents/Home/Fold/fold.styles.js`
 - **Fold()** (7 connections) — `src/pageComponents/Home/Fold/index.jsx`
 - **@emotion/react** (6 connections) — `package.json`
-- **breakpoints.js** (6 connections) — `src/utils/breakpoints.js`
 - **index.tsx** (5 connections) — `src/components/AnimatedArrowDown/index.tsx`
 - **AnimatedArrowDown()** (5 connections) — `src/components/AnimatedArrowDown/index.tsx`
-- **mq** (5 connections) — `src/utils/breakpoints.js`
+- **Home()** (4 connections) — `pages/index.js`
 - **react-scroll** (4 connections) — `package.json`
 - **Menu()** (4 connections) — `src/components/Menu/index.jsx`
 - **ArrowContainer** (3 connections) — `src/components/AnimatedArrowDown/animatedArrowDown.styles.js`
@@ -29,30 +28,30 @@
 - **BurgerStyle** (2 connections) — `src/components/Menu/menu.styles.js`
 - **FixedMenu** (2 connections) — `src/components/Menu/menu.styles.js`
 - **NavLinkStyle** (2 connections) — `src/components/Menu/menu.styles.js`
-- *... and 4 more nodes in this community*
+- **AnimateDown** (1 connections) — `src/components/AnimatedArrowDown/animatedArrowDown.styles.js`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Project Dependencies](Project_Dependencies.md) (6 shared connections)
-- [Loader and Layout](Loader_and_Layout.md) (6 shared connections)
-- [Package Dependencies](Package_Dependencies.md) (5 shared connections)
-- [About and Skills](About_and_Skills.md) (3 shared connections)
+- [Project Dependencies](Project_Dependencies.md) (10 shared connections)
+- [Loader and Layout](Loader_and_Layout.md) (8 shared connections)
+- [About and Skills](About_and_Skills.md) (4 shared connections)
 - [Contentful Data Fetching](Contentful_Data_Fetching.md) (3 shared connections)
 
 ## Source Files
 
 - `package.json`
+- `pages/index.js`
 - `src/components/AnimatedArrowDown/animatedArrowDown.styles.js`
 - `src/components/AnimatedArrowDown/index.tsx`
 - `src/components/Menu/index.jsx`
 - `src/components/Menu/menu.styles.js`
 - `src/pageComponents/Home/Fold/fold.styles.js`
 - `src/pageComponents/Home/Fold/index.jsx`
-- `src/utils/breakpoints.js`
 
 ## Audit Trail
 
-- EXTRACTED: 75 (100%)
+- EXTRACTED: 72 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
