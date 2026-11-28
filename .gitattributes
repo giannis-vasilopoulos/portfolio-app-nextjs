@@ -1,2 +1,2 @@
 graphify-out/** linguist-generated=true
-public/graph.html linguist-generated=true
+graphify-out/graph.json merge=graphify -diff

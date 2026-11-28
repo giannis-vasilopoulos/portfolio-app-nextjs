@@ -13,5 +13,5 @@ This repo ships a [graphify](https://graphify.com) knowledge graph in `graphify-
 - For a codebase question, run `graphify query "<question>"` before the first grep, search or source-file read. Use `graphify explain "<concept>"` for one concept and `graphify path "<A>" "<B>"` for how two things connect. Read raw files only for lines the graph already located.
 - Use `graphify-out/wiki/index.md` for broad navigation and `graphify-out/GRAPH_REPORT.md` for architecture overviews.
 - Put these rules in every subagent prompt that explores code.
-- After changing code, run `pnpm graph` (graph update, `label --missing-only` to keep existing community names, wiki export, and publish to `/graph`). Commit the refreshed `graphify-out/` and `public/graph.html` with the change.
+- After changing code, run `pnpm graph` (graph update, `label --missing-only` to keep existing community names, wiki export). Commit the refreshed `graphify-out/` with the change.
 - `graphify-out/graph.json` is rewritten whole on every build, so a large diff to it is expected. It is generated and does not count toward the PR-size limit.

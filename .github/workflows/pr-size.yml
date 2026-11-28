@@ -1,0 +1,62 @@
+name: PR size
+
+# Keeps every PR small enough to review in full: at most 200 changed lines (additions + deletions).
+# Tests, Markdown, YAML, lock files, docs/ and generated/vendored files don't count.
+# Local check: ~/.claude/scripts/pr-size.sh (keep its EXCLUDE list in sync with the one below).
+# A maintainer can add the `size/override` label to let an unsplittable PR through.
+# Make this check required in branch protection to block merges.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  size:
+    name: PR size
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Count changed lines
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          OVERRIDE: ${{ contains(github.event.pull_request.labels.*.name, 'size/override') }}
+          LIMIT: 200
+          # Read via ENVIRON in awk: `awk -v` would mangle the backslashes.
+          EXCLUDE: '\.(test|spec)\.[jt]sx?$|(^|/)__tests__/|\.mdx?$|\.ya?ml$|(\.lock|-lock\.json)$|^docs/|^graphify-out/|^lib/shopify/schemas/|^\.[a-z]+/skills/'
+        run: |
+          set -euo pipefail
+          # The API diffs against the PR's base branch, so stacked PRs count only their own slice.
+          gh api --paginate "repos/$REPO/pulls/$PR/files?per_page=100" \
+            --jq '.[] | [.filename, .additions + .deletions] | @tsv' > rows.tsv
+
+          counted=$(awk -F'\t' 'BEGIN { re = ENVIRON["EXCLUDE"] } $1 !~ re { s += $2 } END { print s + 0 }' rows.tsv)
+          excluded=$(awk -F'\t' 'BEGIN { re = ENVIRON["EXCLUDE"] } $1 ~ re { s += $2 } END { print s + 0 }' rows.tsv)
+
+          {
+            echo "### PR size: $counted / $LIMIT lines"
+            echo
+            echo "Not counted (tests, docs, config, generated): $excluded lines."
+            echo
+            echo "| Lines | File |"
+            echo "| ---: | --- |"
+            awk -F'\t' 'BEGIN { re = ENVIRON["EXCLUDE"] } $1 !~ re && $2 > 0 { print $2 "\t" $1 }' rows.tsv | sort -rn |
+              awk -F'\t' '{ print "| " $1 " | `" $2 "` |" }'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+          if [ "$counted" -le "$LIMIT" ]; then
+            exit 0
+          elif [ "$OVERRIDE" = "true" ]; then
+            echo "::warning title=PR too large::$counted lines changed (limit $LIMIT). Allowed by the size/override label."
+          else
+            echo "::error title=PR too large::$counted lines changed (limit $LIMIT). Split it, or a maintainer can add the size/override label."
+            exit 1
+          fi

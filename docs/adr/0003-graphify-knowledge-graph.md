@@ -1,6 +1,6 @@
 # ADR-0003: Commit a graphify knowledge graph and publish it at `/graph`
 
-- **Status:** Accepted
+- **Status:** Accepted, amended 2026-11-28 (the `/graph` page was removed, see below)
 - **Date:** 2026-11-28
 - **Related:** [ADR-0002](0002-toolchain-and-quality-gates.md), [docs/redesign/README.md](../redesign/README.md)
 
@@ -14,11 +14,11 @@ This repo is also a portfolio. The redesign brief plans a `/workflow` page that 
 
 ### Options considered
 
-| Option                                                  | Pros                                                                                         | Cons                                                                                                                  |
-| ------------------------------------------------------- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| **A. Local only** (`graphify-out/` ignored)             | No churn in git history.                                                                     | Invisible to visitors and to other clones. Agent rules live outside the repo.                                         |
-| **B. Commit everything in `graphify-out/`**             | Simplest.                                                                                    | Commits caches, dated backups and `.graphify_root`, which holds an absolute local path.                               |
-| **C. Commit the shared outputs only, publish the HTML** | Clones can query the graph right away. GitHub renders the wiki. Visitors can explore `/graph`. | `graph.json` is rewritten whole on every build, so PRs carry a large generated diff.                                   |
+| Option                                                  | Pros                                                                                           | Cons                                                                                   |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| **A. Local only** (`graphify-out/` ignored)             | No churn in git history.                                                                       | Invisible to visitors and to other clones. Agent rules live outside the repo.          |
+| **B. Commit everything in `graphify-out/`**             | Simplest.                                                                                      | Commits caches, dated backups and machine-local build state (file mtimes, scan state). |
+| **C. Commit the shared outputs only, publish the HTML** | Clones can query the graph right away. GitHub renders the wiki. Visitors can explore `/graph`. | `graph.json` is rewritten whole on every build, so PRs carry a large generated diff.   |
 
 ## Decision
 
@@ -44,3 +44,17 @@ Adopt **option C**.
 - **Staleness:** the graph is only as fresh as the last refresh. `GRAPH_REPORT.md` records the commit it was built from.
 - **Hook without graphify:** contributors without graphify installed get a failing (non-blocking) hook. Acceptable for a single-owner repo.
 - **Third-party script on `/graph`:** `graph.html` loads `vis-network` from unpkg at a pinned version. If a Content Security Policy is added later, it must allow that origin or the script must be self-hosted.
+
+## Amendment (2026-11-28): `/graph` page removed
+
+The `/graph` page (`public/graph.html`, the `next.config` rewrite and `scripts/publish-graph.mjs`) was removed to keep the repo lean. The committed graph, report and wiki stay, and `pnpm graph` now only refreshes those. A visual of the graph can return later as part of the `/workflow` page.
+
+## Amendment (2026-11-28): `graph.json` merge driver
+
+Every refresh rewrites `graph.json`, so two open PRs always conflict on it. `.gitattributes` now sets `merge=graphify -diff` on it: graphify's merge driver writes the union of both graphs' nodes and edges, and `-diff` keeps the one-line file out of `git diff`. Each clone registers the driver once:
+
+```bash
+git config merge.graphify.driver "graphify merge-driver %O %A %B"
+```
+
+Without it, git falls back to a normal conflict; rerun `pnpm graph` after the rebase. Also corrected: `.graphify_root` holds the relative root (`.`), not an absolute path. It stays ignored because graphify infers the root without it.
