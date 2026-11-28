@@ -1,6 +1,6 @@
 # Home Fold Section
 
-> 29 nodes · cohesion 0.12
+> 27 nodes · cohesion 0.13
 
 ## Key Concepts
 
@@ -11,7 +11,6 @@
 - **menu.styles.js** (8 connections) — `src/components/Menu/menu.styles.js`
 - **fold.styles.js** (7 connections) — `src/pageComponents/Home/Fold/fold.styles.js`
 - **Fold()** (7 connections) — `src/pageComponents/Home/Fold/index.jsx`
-- **@emotion/react** (6 connections) — `package.json`
 - **index.tsx** (5 connections) — `src/components/AnimatedArrowDown/index.tsx`
 - **AnimatedArrowDown()** (5 connections) — `src/components/AnimatedArrowDown/index.tsx`
 - **Home()** (4 connections) — `pages/index.js`
@@ -23,20 +22,21 @@
 - **VersionStyle** (3 connections) — `src/components/Menu/menu.styles.js`
 - **FoldContainer** (3 connections) — `src/pageComponents/Home/Fold/fold.styles.js`
 - **TechnologiesContainer** (3 connections) — `src/pageComponents/Home/Fold/fold.styles.js`
-- **@emotion/react@^11.14.0** (2 connections) — `package.json`
 - **@emotion/styled@^11.14.1** (2 connections) — `package.json`
 - **react-bootstrap@^2.10.10** (2 connections) — `package.json`
 - **react-scroll@^1.9.3** (2 connections) — `package.json`
 - **BurgerStyle** (2 connections) — `src/components/Menu/menu.styles.js`
 - **FixedMenu** (2 connections) — `src/components/Menu/menu.styles.js`
-- *... and 4 more nodes in this community*
+- **NavLinkStyle** (2 connections) — `src/components/Menu/menu.styles.js`
+- **AnimateDown** (1 connections) — `src/components/AnimatedArrowDown/animatedArrowDown.styles.js`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [Project Dependencies](Project_Dependencies.md) (11 shared connections)
-- [About and Skills](About_and_Skills.md) (5 shared connections)
+- [Project Dependencies](Project_Dependencies.md) (9 shared connections)
 - [Loader and Layout](Loader_and_Layout.md) (5 shared connections)
-- [Loader and Main Layout](Loader_and_Main_Layout.md) (3 shared connections)
+- [Loader and Main Layout](Loader_and_Main_Layout.md) (4 shared connections)
+- [About and Skills](About_and_Skills.md) (4 shared connections)
 - [Contentful Data Fetching](Contentful_Data_Fetching.md) (3 shared connections)
 
 ## Source Files
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 76 (100%)
+- EXTRACTED: 71 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,6 +1,6 @@
 # scripts
 
-> God node · 9 connections · `package.json`
+> God node · 11 connections · `package.json`
 
 **Community:** [NPM Scripts](NPM_Scripts.md)
 
@@ -13,6 +13,8 @@
 - prepare `EXTRACTED`
 - typecheck `EXTRACTED`
 - lint:fix `EXTRACTED`
+- format `EXTRACTED`
+- format:check `EXTRACTED`
 - dev `EXTRACTED`
 - build `EXTRACTED`
 - start `EXTRACTED`

@@ -11,7 +11,9 @@
     "lint": "oxlint --deny-warnings",
     "prepare": "husky",
     "typecheck": "next typegen && tsc --noEmit",
-    "lint:fix": "oxlint --fix"
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -38,11 +40,10 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "husky": "^9.1.7",
-    "lint-staged": "^16.4.0",
+    "lint-staged": "^17.6.2",
+    "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",
     "oxlint-tsgolint": "^7.0.2009",
-    "prettier": "^3.8.3",
-    "prettier-plugin-tailwindcss": "^0.8.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2"
   },
