@@ -1,48 +1,44 @@
 # Project Dependencies
 
-> 35 nodes · cohesion 0.06
+> 22 nodes · cohesion 0.09
 
 ## Key Concepts
 
-- **dependencies** (19 connections) — `package.json`
 - **next** (9 connections) — `package.json`
 - **react** (7 connections) — `package.json`
 - **_app.tsx** (6 connections) — `pages/_app.tsx`
 - **mcp.ts** (3 connections) — `pages/api/mcp.ts`
 - **proxy.ts** (3 connections) — `proxy.ts`
 - **bootstrap** (3 connections) — `package.json`
-- **contentful** (3 connections) — `package.json`
+- **1. Audit of the current site** (2 connections) — `docs/redesign/README.md`
 - **bootstrap@^5.3.8** (2 connections) — `package.json`
-- **contentful@^11.12.2** (2 connections) — `package.json`
-- **cors@^2.8.6** (2 connections) — `package.json`
-- **@modelcontextprotocol/sdk@^1.29.0** (2 connections) — `package.json`
 - **next@16.2.6** (2 connections) — `package.json`
 - **react@19.2.6** (2 connections) — `package.json`
-- **react-dom@19.2.6** (2 connections) — `package.json`
-- **sharp@^0.34.5** (2 connections) — `package.json`
-- **@types/cors@^2.8.19** (2 connections) — `package.json`
-- **zod@^4.4.3** (2 connections) — `package.json`
+- **reportWebVitals()** (2 connections) — `pages/_app.tsx`
 - **_document.tsx** (2 connections) — `pages/_document.tsx`
 - **MyDocument** (2 connections) — `pages/_document.tsx`
-- **cors** (2 connections) — `package.json`
-- **@modelcontextprotocol/sdk** (2 connections) — `package.json`
-- **react-dom** (2 connections) — `package.json`
-- **sharp** (2 connections) — `package.json`
-- **@types/cors** (2 connections) — `package.json`
-- *... and 10 more nodes in this community*
+- **useIntersect.js** (2 connections) — `src/hooks/useIntersect.js`
+- **handler()** (1 connections) — `pages/api/mcp.ts`
+- **ResponseData** (1 connections) — `pages/api/mcp.ts`
+- **PortfolioApp()** (1 connections) — `pages/_app.tsx`
+- **.render()** (1 connections) — `pages/_document.tsx`
+- **config** (1 connections) — `proxy.ts`
+- **proxy()** (1 connections) — `proxy.ts`
+- **useIntersect()** (1 connections) — `src/hooks/useIntersect.js`
+- **src_styles_globals** (1 connections)
 
 ## Relationships
 
-- [Project Dependencies](Project_Dependencies.md) (11 shared connections)
-- [Home Fold Section](Home_Fold_Section.md) (7 shared connections)
-- [Loader and Layout](Loader_and_Layout.md) (4 shared connections)
-- [About and Skills](About_and_Skills.md) (2 shared connections)
-- [Footer and Breakpoints](Footer_and_Breakpoints.md) (1 shared connections)
+- [Package Dependencies](Package_Dependencies.md) (3 shared connections)
+- [Project Dependencies](Project_Dependencies.md) (3 shared connections)
+- [Home Fold Section](Home_Fold_Section.md) (3 shared connections)
+- [Loader and Layout](Loader_and_Layout.md) (2 shared connections)
 - [Portfolio Redesign Brief](Portfolio_Redesign_Brief.md) (1 shared connections)
-- [Contentful Data Fetching](Contentful_Data_Fetching.md) (1 shared connections)
+- [About and Skills](About_and_Skills.md) (1 shared connections)
 
 ## Source Files
 
+- `docs/redesign/README.md`
 - `package.json`
 - `pages/_app.tsx`
 - `pages/_document.tsx`
@@ -52,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 63 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 33 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -2,7 +2,7 @@
 
 > God node · 9 connections · `package.json`
 
-**Community:** [About and Skills](About_and_Skills.md)
+**Community:** [Home Fold Section](Home_Fold_Section.md)
 
 ## Connections by Relation
 

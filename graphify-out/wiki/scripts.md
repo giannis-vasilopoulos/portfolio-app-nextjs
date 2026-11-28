@@ -1,6 +1,6 @@
 # scripts
 
-> God node · 6 connections · `package.json`
+> God node · 7 connections · `package.json`
 
 **Community:** [NPM Scripts](NPM_Scripts.md)
 
@@ -8,6 +8,7 @@
 
 ### contains
 - package.json `EXTRACTED`
+- graph `EXTRACTED`
 - lint `EXTRACTED`
 - prepare `EXTRACTED`
 - dev `EXTRACTED`
