@@ -2,7 +2,7 @@
 
 Date: 2026-11-28 · Related: [ADR-0001](../adr/0001-ui-component-strategy.md), [ADR-0002](../adr/0002-toolchain-and-quality-gates.md)
 
-Status of each runtime dependency ahead of the App Router + Tailwind + shadcn redesign. Deps marked **remove in redesign** get no major bumps; they are deleted together with the legacy Pages Router code that imports them.
+Status of each runtime dependency ahead of the App Router + Tailwind + shadcn redesign. Dependabot ignores deps marked **remove in redesign** (no update PRs); they are deleted together with the legacy Pages Router code that imports them.
 
 | Dependency                    | Status                     | Reason                                                                                   | Removed by                        |
 | ----------------------------- | -------------------------- | ---------------------------------------------------------------------------------------- | --------------------------------- |
