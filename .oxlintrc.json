@@ -41,6 +41,34 @@
         "no-shadow": "off",
         "react/purity": "off"
       }
+    },
+    {
+      "files": ["**/__tests__/**", "stories/**"],
+      "plugins": ["vitest", "jest"],
+      "rules": {
+        "jest/no-restricted-matchers": [
+          "error",
+          {
+            "toMatchSnapshot": "No snapshot tests (ADR-0007): assert on behaviour.",
+            "toMatchInlineSnapshot": "No snapshot tests (ADR-0007): assert on behaviour.",
+            "toMatchFileSnapshot": "No snapshot tests (ADR-0007): assert on behaviour.",
+            "toThrowErrorMatchingSnapshot": "No snapshot tests (ADR-0007): assert on behaviour.",
+            "toThrowErrorMatchingInlineSnapshot": "No snapshot tests (ADR-0007): assert on behaviour."
+          }
+        ],
+        "jest/no-standalone-expect": [
+          "error",
+          {
+            "additionalTestBlockFunctions": ["test.prop", "it.prop"]
+          }
+        ],
+        "vitest/no-standalone-expect": [
+          "error",
+          {
+            "additionalTestBlockFunctions": ["test.prop", "it.prop"]
+          }
+        ]
+      }
     }
   ]
 }

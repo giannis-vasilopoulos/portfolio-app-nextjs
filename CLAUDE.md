@@ -25,6 +25,7 @@ The site is moving to App Router + Tailwind v4 + shadcn/ui on Base UI. Read befo
 - [ADR-0004](docs/adr/0004-content-source-mdx.md): content in MDX via content-collections; Contentful goes
 - [ADR-0005](docs/adr/0005-analytics-posthog-cookieless.md): PostHog cookieless, no cookie banner; GTM and Cookiebot go
 - [ADR-0006](docs/adr/0006-ai-chat-vercel-ai-sdk.md): AI features on the Vercel AI SDK + Claude, with cost and abuse guards
+- [ADR-0007](docs/adr/0007-testing-strategy-testing-trophy.md): Testing Trophy: mostly integration (Storybook stories, route handlers), few unit/property tests, thin e2e, no snapshots
 - [docs/redesign/dependencies.md](docs/redesign/dependencies.md): which deps the redesign removes
 - [docs/design/](docs/design/README.md): the Claude Design canvas (direction B locked, GV System, every page at 1440/390), snapshotted from its live artifact. Read its README before building UI; refresh it with `/refresh-design`.
 
@@ -34,5 +35,6 @@ Don't add new code to the legacy Pages Router stack (Bootstrap, Emotion, `react-
 
 - **Conventional Commits**, enforced by commitlint on commits (husky) and on PR titles (CI).
 - **PRs ≤ 200 counted lines** (tests, Markdown, YAML, lock files, `docs/` excluded). Plan splits with `/split-prs`. An unsplittable PR (generated code, pure moves) needs the `size/override` label, which the owner adds.
-- CI on every PR: format:check, lint, typecheck, knip, build, PR size, commitlint.
+- CI on every PR: format:check, lint, typecheck, knip, unit tests (Vitest), build, e2e (Playwright + axe), PR size, commitlint.
+- Tests (ADR-0007): Vitest tests in a `__tests__/` folder next to the code; stories in root `stories/`, mirroring the component tree; e2e in `e2e/`.
 - Architecture decisions go in `docs/adr/NNNN-short-title.md` (Status, Context, Decision, Consequences).
