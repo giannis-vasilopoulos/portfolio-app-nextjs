@@ -52,5 +52,19 @@
   },
   "engines": {
     "node": ">=24"
+  },
+  "knip": {
+    "project": [
+      "**/*.{js,jsx,ts,tsx,mjs,css}",
+      "!docs/**"
+    ],
+    "ignoreDependencies": [
+      "@modelcontextprotocol/sdk",
+      "zod",
+      "tailwindcss"
+    ],
+    "ignoreBinaries": [
+      "graphify"
+    ]
   }
 }
