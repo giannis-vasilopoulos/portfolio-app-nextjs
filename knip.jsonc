@@ -1,0 +1,12 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "project": ["**/*.{js,jsx,ts,tsx,mjs,css}", "!docs/**"],
+  "ignoreDependencies": [
+    // Planned for the MCP server and AI tool schemas (ADR-0004, ADR-0006). Remove once imported.
+    "@modelcontextprotocol/sdk",
+    "zod",
+    // Imported from CSS once the GV tokens land.
+    "tailwindcss",
+  ],
+  "ignoreBinaries": ["graphify"],
+}

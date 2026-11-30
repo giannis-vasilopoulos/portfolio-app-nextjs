@@ -21,13 +21,6 @@ export const ToolsRowStyles = css({
   margin: 'auto',
 });
 
-export const ImageBio = styled.img({
-  width: 250,
-  borderRadius: '20%',
-  height: 250,
-  objectFit: 'cover',
-});
-
 export const ImageBioContainer = styled.div({
   height: 250,
   width: 250,
@@ -68,7 +61,3 @@ export const ToolsContainer = styled.div({
   marginTop: '3em',
   textAlign: 'center',
 });
-
-export const ToolImage = styled.img((props) => ({
-  width: props.width ? props.width : 90,
-}));

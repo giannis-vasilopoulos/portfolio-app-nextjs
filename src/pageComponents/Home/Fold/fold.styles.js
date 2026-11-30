@@ -31,12 +31,3 @@ export const TechnologiesContainer = styled.div(
     flexWrap: ['wrap', 'nowrap'],
   }),
 );
-
-export const Logo = styled.img(
-  {
-    maxWidth: '50px',
-  },
-  mq({
-    margin: '0 20px 25px',
-  }),
-);
