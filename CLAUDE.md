@@ -34,5 +34,5 @@ Don't add new code to the legacy Pages Router stack (Bootstrap, Emotion, `react-
 
 - **Conventional Commits**, enforced by commitlint on commits (husky) and on PR titles (CI).
 - **PRs ≤ 200 counted lines** (tests, Markdown, YAML, lock files, `docs/` excluded). Plan splits with `/split-prs`. An unsplittable PR (generated code, pure moves) needs the `size/override` label, which the owner adds.
-- CI on every PR: format:check, lint, typecheck, build, PR size, commitlint.
+- CI on every PR: format:check, lint, typecheck, knip, build, PR size, commitlint.
 - Architecture decisions go in `docs/adr/NNNN-short-title.md` (Status, Context, Decision, Consequences).
