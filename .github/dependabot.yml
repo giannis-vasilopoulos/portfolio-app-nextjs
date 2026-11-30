@@ -15,23 +15,15 @@ updates:
       # Node 24 LTS: keep @types/node on 24.x
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
-      # Removed in the redesign (docs/redesign/dependencies.md): no major bumps
+      # Removed in the redesign (docs/redesign/dependencies.md): no updates at all
       - dependency-name: 'bootstrap'
-        update-types: ['version-update:semver-major']
       - dependency-name: 'react-bootstrap'
-        update-types: ['version-update:semver-major']
       - dependency-name: '@emotion/*'
-        update-types: ['version-update:semver-major']
       - dependency-name: 'facepaint'
-        update-types: ['version-update:semver-major']
       - dependency-name: 'react-scroll'
-        update-types: ['version-update:semver-major']
       - dependency-name: 'react-intersection-observer'
-        update-types: ['version-update:semver-major']
       - dependency-name: 'prop-types'
-        update-types: ['version-update:semver-major']
       - dependency-name: '@next/third-parties'
-        update-types: ['version-update:semver-major']
 
   - package-ecosystem: 'github-actions'
     directory: '/'
