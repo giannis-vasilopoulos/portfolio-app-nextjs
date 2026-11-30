@@ -1,6 +1,6 @@
 # ADR-0002: Toolchain and quality gates (oxlint, oxfmt, commitlint, pr-size, Vitest, Playwright)
 
-- **Status:** Accepted
+- **Status:** Accepted. The "Tests" section is superseded by [ADR-0007](0007-testing-strategy-testing-trophy.md).
 - **Date:** 2026-11-26
 - **Related:** [ADR-0001](0001-ui-component-strategy.md), [docs/redesign/README.md](../redesign/README.md)
 
@@ -52,9 +52,7 @@ Requirements:
   - A `pnpm pr-size` script plus a GitHub Actions check that fails over 200 changed lines, additions + deletions (reusing `scripts/pr-size.sh` from my setup).
   - Excluded from the count: tests, Markdown, YAML, lock files, `docs/`, generated and vendored files (including shadcn CLI output per ADR-0001).
   - The `size/override` label bypasses the check.
-- **Tests:**
-  - **Vitest** for utilities, hooks, token and contrast validation, and AI route handlers with a mocked model client.
-  - **Playwright** for e2e flows, visual snapshots of key pages in light and dark, and axe a11y checks with zero violations on every page.
+- **Tests:** superseded by [ADR-0007](0007-testing-strategy-testing-trophy.md) (Testing Trophy: static → a few unit and property tests → mostly integration through Storybook and route handlers → a thin Playwright e2e layer, no visual snapshots).
 - **CI (GitHub Actions, on PR):**
   1. parallel: commitlint, pr-size, `oxfmt --check`, `oxlint`, `tsc --noEmit`, Vitest;
   2. Next build;
