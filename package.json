@@ -67,14 +67,10 @@
     ],
     "ignoreDependencies": [
       "@modelcontextprotocol/sdk",
-      "zod",
-      "tailwindcss"
+      "zod"
     ],
     "ignoreBinaries": [
       "graphify"
-    ],
-    "ignore": [
-      "src/styles/design-system.css"
     ]
   }
 }
