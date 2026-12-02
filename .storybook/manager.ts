@@ -1,12 +1,9 @@
 import { addons } from 'storybook/manager-api';
 import { create } from 'storybook/theming';
 
-// Follows the OS at load; the stories' own theme is the Theme global.
-const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
 // The manager can't read CSS variables, so these are the hex values of the design tokens.
-addons.setConfig({
-  theme: create({
+const theme = (dark: boolean) =>
+  create({
     base: dark ? 'dark' : 'light',
     brandTitle: 'Giannis Vasilopoulos — Design System',
     brandUrl: 'https://giannis-vasilopoulos.com',
@@ -20,5 +17,10 @@ addons.setConfig({
     textMutedColor: dark ? '#b2ada6' : '#65584d', // neutral-300 / paper-600
     fontBase: '"IBM Plex Sans", ui-sans-serif, system-ui, sans-serif',
     fontCode: '"IBM Plex Mono", ui-monospace, Menlo, monospace',
-  }),
-});
+  });
+
+// Follows the OS, live: every setConfig call re-applies the theme. The stories' own theme
+// is the Theme global.
+const scheme = window.matchMedia('(prefers-color-scheme: dark)');
+addons.setConfig({ theme: theme(scheme.matches) });
+scheme.addEventListener('change', (event) => addons.setConfig({ theme: theme(event.matches) }));
