@@ -7,7 +7,6 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "graph": "graphify update . && graphify label . --missing-only && graphify export wiki",
     "lint": "oxlint --deny-warnings",
     "prepare": "husky",
     "typecheck": "next typegen && tsc --noEmit",

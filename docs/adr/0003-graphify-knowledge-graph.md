@@ -64,3 +64,13 @@ Without it, git falls back to a normal conflict; rerun `pnpm graph` after the re
 Committing the graph cost more than it gave. Every PR carried a `graphify-out/` refresh, so the real change was buried in generated diffs, two open PRs always touched the same files, and the merge driver needed a one-time setup per clone. With the `/graph` page gone, no visitor saw the committed files either.
 
 `graphify-out/` is now fully gitignored and `.gitattributes` (which held only the graphify rules) is deleted. The agent rules in `AGENTS.md` and the `PreToolUse` hook stay: each clone builds its own graph with `pnpm graph`, and the hook and queries work against that local copy. Curated community names (`.graphify_labels.json`) are now local too, so a fresh clone gets newly generated names.
+
+## Amendment (2026-12-02): `pnpm graph` script dropped
+
+The `graph` script in `package.json` only chained three graphify commands, so it is removed. `AGENTS.md` and the README now give the commands directly:
+
+```bash
+graphify update . && graphify label . --missing-only && graphify export wiki
+```
+
+Earlier amendments that mention `pnpm graph` mean this command.

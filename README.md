@@ -12,5 +12,5 @@ This repo is built with AI coding agents (Claude Code), with guardrails that kee
 To build or refresh the graph (needs [graphify](https://graphify.com) installed):
 
 ```bash
-pnpm graph   # update graph, name new communities, rebuild wiki
+graphify update . && graphify label . --missing-only && graphify export wiki
 ```

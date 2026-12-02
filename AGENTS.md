@@ -10,9 +10,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## graphify knowledge graph
 
-This repo uses a [graphify](https://graphify.com) knowledge graph in `graphify-out/` (code structure, communities, cross-file relationships). It is local only (gitignored); build it with `pnpm graph` if it's missing. Use it before raw search: it is faster and cheaper than grepping and reading files.
+This repo uses a [graphify](https://graphify.com) knowledge graph in `graphify-out/` (code structure, communities, cross-file relationships). It is local only (gitignored); build it with `graphify update . && graphify label . --missing-only && graphify export wiki` if it's missing. Use it before raw search: it is faster and cheaper than grepping and reading files.
 
 - For a codebase question, run `graphify query "<question>"` before the first grep, search or source-file read. Use `graphify explain "<concept>"` for one concept and `graphify path "<A>" "<B>"` for how two things connect. Read raw files only for lines the graph already located.
 - Use `graphify-out/wiki/index.md` for broad navigation and `graphify-out/GRAPH_REPORT.md` for architecture overviews.
 - Put these rules in every subagent prompt that explores code.
-- After changing code, run `pnpm graph` (graph update, `label --missing-only` to keep existing community names, wiki export) so the local graph stays current. Nothing to commit.
+- After changing code, run `graphify update . && graphify label . --missing-only && graphify export wiki` (`--missing-only` keeps existing community names) so the local graph stays current. Nothing to commit.
