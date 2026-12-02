@@ -31,7 +31,7 @@ jobs:
           OVERRIDE: ${{ contains(github.event.pull_request.labels.*.name, 'size/override') }}
           LIMIT: 200
           # Read via ENVIRON in awk: `awk -v` would mangle the backslashes.
-          EXCLUDE: '\.(test|spec)\.[jt]sx?$|(^|/)__tests__/|\.mdx?$|\.ya?ml$|(\.lock|-lock\.json)$|^docs/|^graphify-out/|^lib/shopify/schemas/|^\.[a-z]+/skills/'
+          EXCLUDE: '\.(test|spec)\.[jt]sx?$|(^|/)__tests__/|\.mdx?$|\.ya?ml$|(\.lock|-lock\.json)$|^docs/|^stories/|^graphify-out/|^lib/shopify/schemas/|^\.[a-z]+/skills/'
         run: |
           set -euo pipefail
           # The API diffs against the PR's base branch, so stacked PRs count only their own slice.
