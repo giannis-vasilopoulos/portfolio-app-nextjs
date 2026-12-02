@@ -1,5 +1,7 @@
 ## Portfolio Website using Next.js, React, Emotion & Contentful
 
+[![Storybook](https://img.shields.io/badge/Storybook-live-FF4785?logo=storybook&logoColor=white)](https://storybook.giannis-vasilopoulos.com)
+
 ## AI-assisted workflow
 
 This repo is built with AI coding agents (Claude Code), with guardrails that keep their output small, reviewable and on-architecture.
