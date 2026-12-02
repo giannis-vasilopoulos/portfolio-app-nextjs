@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Welcome" />
+
+# Giannis Vasilopoulos — Design System
+
+The tokens, components, pages and user journeys of [giannis-vasilopoulos.com](https://giannis-vasilopoulos.com), in one place.
+
+## What's in the sidebar
+
+- **Design kit:** the tokens from `src/styles/design-system.css`: colour and type.
+- **Journeys:** user flows, one story per screen state (they arrive with the pages).
+- **Components:** UI and signature components.
+- **Pages:** whole App Router pages.
+
+## Every story is a test
+
+`pnpm test` runs each story in Chromium through Vitest ([ADR-0007](https://github.com/giannis-vasilopoulos/portfolio-app-nextjs/blob/master/docs/adr/0007-testing-strategy-testing-trophy.md)). A story fails when:
+
+- it doesn't render;
+- its `play` function fails;
+- axe finds a WCAG violation (`a11y: { test: 'error' }`).
+
+## Where stories live
+
+In the root `stories/` folder, mirroring the code: `src/components/ui/button.tsx` → `stories/components/ui/button.stories.tsx`. Journeys live in `stories/journeys/<flow>/`.
+
+## Run it
+
+- `pnpm storybook`: dev server on port 6006.
+- `pnpm build-storybook`: static build in `storybook-static/`.

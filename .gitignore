@@ -10,6 +10,8 @@
 /test-results/
 /playwright-report/
 /blob-report/
+/storybook-static/
+*storybook.log
 
 # next.js
 /.next/
@@ -40,7 +42,7 @@ tsconfig.tsbuildinfo
 # next.js generated
 next-env.d.ts
 
-# graphify: local knowledge graph, rebuilt with `pnpm graph`
+# graphify: local knowledge graph, rebuilt with `graphify update .`
 graphify-out/
 
 # local Claude Code overrides

@@ -1,0 +1,66 @@
+import { ColorItem, ColorPalette, Meta, Typeset } from '@storybook/addon-docs/blocks';
+
+<Meta title="Design kit" />
+
+# Design kit
+
+The design tokens from `src/styles/design-system.css`. Semantic colours switch between light and dark with `light-dark()`.
+
+## Semantic colours
+
+<ColorPalette>
+  <ColorItem
+    title="Background"
+    subtitle="--color-bg, --color-surface, --color-surface-raised"
+    colors={{
+      bg: 'var(--color-bg)',
+      surface: 'var(--color-surface)',
+      raised: 'var(--color-surface-raised)',
+    }}
+  />
+  <ColorItem
+    title="Text"
+    subtitle="--color-fg, --color-fg-muted, --color-fg-subtle"
+    colors={{
+      fg: 'var(--color-fg)',
+      muted: 'var(--color-fg-muted)',
+      subtle: 'var(--color-fg-subtle)',
+    }}
+  />
+  <ColorItem
+    title="Border"
+    subtitle="--color-border, --color-border-strong"
+    colors={{ border: 'var(--color-border)', strong: 'var(--color-border-strong)' }}
+  />
+</ColorPalette>
+
+## Primitive ramps
+
+The neutral, paper and brand ramps are on the [System page story](?path=/story/pages-system--default).
+
+## Type
+
+### Display: Bricolage Grotesque
+
+<Typeset
+  fontFamily="var(--font-display)"
+  fontWeight={700}
+  fontSizes={['var(--text-display-xl)', 'var(--text-display-md)', 'var(--text-heading-lg)']}
+  sampleText="Drawn to scale."
+/>
+
+### Body: IBM Plex Sans
+
+<Typeset
+  fontFamily="var(--font-sans)"
+  fontSizes={['var(--text-body-lg)', 'var(--text-body)', 'var(--text-body-sm)']}
+  sampleText="Fast, accessible interfaces with React, TypeScript and Next.js."
+/>
+
+### Code and labels: IBM Plex Mono
+
+<Typeset
+  fontFamily="var(--font-mono)"
+  fontSizes={['var(--text-mono-lg)', 'var(--text-mono)', 'var(--text-mono-sm)']}
+  sampleText="pnpm storybook"
+/>

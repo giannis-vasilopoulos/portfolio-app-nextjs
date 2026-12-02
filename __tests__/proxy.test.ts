@@ -36,12 +36,14 @@ describe('proxy', () => {
     expect(proxy(request('/', accept)).headers.get('content-type')).toBe('text/markdown');
   });
 
-  test.prop([fc.webPath().filter((path) => path.startsWith('/') && path !== '/')])(
-    'never serves markdown off the home page',
-    (path) => {
-      expect(proxy(request(path, 'text/markdown')).headers.get('content-type')).not.toBe(
-        'text/markdown',
-      );
-    },
-  );
+  // Filter on the parsed pathname: `/.`, `/..` and `/%2e` all normalize to `/`.
+  const offHomePath = fc
+    .webPath()
+    .filter((path) => path.startsWith('/') && request(path).nextUrl.pathname !== '/');
+
+  test.prop([offHomePath])('never serves markdown off the home page', (path) => {
+    expect(proxy(request(path, 'text/markdown')).headers.get('content-type')).not.toBe(
+      'text/markdown',
+    );
+  });
 });

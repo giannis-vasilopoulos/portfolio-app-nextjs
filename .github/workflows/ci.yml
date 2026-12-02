@@ -37,8 +37,11 @@ jobs:
       - name: Unused files, exports and dependencies
         run: pnpm knip
 
-      - name: Unit tests
-        run: pnpm test
+      # Stories run as tests in Chromium (Vitest browser mode, ADR-0007).
+      - name: Unit tests and stories
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm test
 
   build:
     name: Build

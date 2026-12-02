@@ -7,7 +7,6 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "graph": "graphify update . && graphify label . --missing-only && graphify export wiki",
     "lint": "oxlint --deny-warnings",
     "prepare": "husky",
     "typecheck": "next typegen && tsc --noEmit",
@@ -17,7 +16,9 @@
     "knip": "knip",
     "test": "vitest run",
     "test:watch": "vitest",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -43,16 +44,22 @@
     "@commitlint/types": "^21.2.3",
     "@fast-check/vitest": "^0.6.0",
     "@playwright/test": "^1.65.1",
+    "@storybook/addon-a11y": "^10.6.10",
+    "@storybook/addon-docs": "^10.6.10",
+    "@storybook/addon-vitest": "^10.6.10",
+    "@storybook/nextjs-vite": "^10.6.10",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^24.19.4",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@vitest/browser-playwright": "^5.1.2",
     "husky": "^9.1.7",
     "knip": "^6.49.0",
     "lint-staged": "^17.6.2",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",
     "oxlint-tsgolint": "^7.0.2009",
+    "storybook": "^10.6.10",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
@@ -62,7 +69,7 @@
   },
   "knip": {
     "project": [
-      "**/*.{js,jsx,ts,tsx,mjs,css}",
+      "**/*.{js,jsx,ts,tsx,mjs,css,mdx}",
       "!docs/**"
     ],
     "ignoreDependencies": [
