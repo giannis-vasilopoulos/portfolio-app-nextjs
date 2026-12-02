@@ -6,14 +6,10 @@ import './design-kit.css';
 // width. Orientation and a custom size come with the built-in viewport tool; the colour
 // vision simulator comes with addon-a11y (the `vision` global).
 const viewports: ViewportMap = {
-  smallest: { name: 'Smallest · 320', styles: { width: '320px', height: '568px' }, type: 'mobile' },
-  phone: { name: 'Phone · 390', styles: { width: '390px', height: '844px' }, type: 'mobile' },
-  tablet: { name: 'Tablet · 820', styles: { width: '820px', height: '1180px' }, type: 'tablet' },
-  desktop: {
-    name: 'Desktop · 1440',
-    styles: { width: '1440px', height: '900px' },
-    type: 'desktop',
-  },
+  smallest: { name: 'Smallest 320', styles: { width: '320px', height: '568px' }, type: 'mobile' },
+  phone: { name: 'Phone 390', styles: { width: '390px', height: '844px' }, type: 'mobile' },
+  tablet: { name: 'Tablet 820', styles: { width: '820px', height: '1180px' }, type: 'tablet' },
+  desktop: { name: 'Desktop 1440', styles: { width: '1440px', height: '900px' }, type: 'desktop' },
 };
 
 // Generic so `icon` stays a literal: the toolbar only takes known icon names.
