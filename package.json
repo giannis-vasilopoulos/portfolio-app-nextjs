@@ -72,6 +72,9 @@
     ],
     "ignoreBinaries": [
       "graphify"
+    ],
+    "ignore": [
+      "src/styles/design-system.css"
     ]
   }
 }
