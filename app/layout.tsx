@@ -2,11 +2,12 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { fontVariables } from 'styles/fonts';
 import 'styles/design-system.css';
+import { siteUrl } from 'lib/site';
 
 const siteName = 'Giannis Vasilopoulos';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://giannis-vasilopoulos.com'),
+  metadataBase: siteUrl,
   title: { template: `%s — ${siteName}`, default: siteName },
   description:
     'Senior Frontend Engineer building fast, accessible interfaces with React, TypeScript and Next.js.',
