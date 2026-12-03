@@ -1,6 +1,12 @@
+import { DocsContainer, type DocsContainerProps } from '@storybook/addon-docs/blocks';
 import type { Decorator, Preview } from '@storybook/nextjs-vite';
+import { useSyncExternalStore, type PropsWithChildren } from 'react';
+import { GLOBALS_UPDATED } from 'storybook/internal/core-events';
+import type { Globals } from 'storybook/internal/types';
+import { addons } from 'storybook/preview-api';
 import type { ViewportMap } from 'storybook/viewport';
 import './design-kit.css';
+import { theme } from './theme';
 
 // Screen sizes from the design canvas (390 / 1440) plus tablet and the WCAG 1.4.10 reflow
 // width. The Design kit panel lists them; the built-in viewport tool adds a custom size.
@@ -65,15 +71,51 @@ const initialGlobals: Preview['initialGlobals'] = {
 
 // Theme, text and motion live on <html>, like the app: the tokens read `html.light|dark`,
 // rem sizes follow the root font size, and design-kit.css keys off the data attributes.
-const withDocumentGlobals: Decorator = (Story, { globals }) => {
+const applyGlobals = (globals: Globals) => {
   const html = document.documentElement;
   html.classList.toggle('light', globals.theme === 'light');
   html.classList.toggle('dark', globals.theme === 'dark');
   html.style.fontSize = globals.textSize === '100' ? '' : `${globals.textSize}%`;
   html.toggleAttribute('data-text-spacing', globals.textSpacing === 'on');
   html.toggleAttribute('data-reduce-motion', globals.motion === 'reduce');
+};
+
+const withDocumentGlobals: Decorator = (Story, { globals }) => {
+  applyGlobals(globals);
   return <Story />;
 };
+
+// Docs pages have no story: decorators don't run there, and a global change doesn't re-render
+// them. The preview announces the globals on every docs selection and change, so docs follow
+// that. `ready()` waits for the real channel; stories don't need it (the decorator covers them).
+let docsGlobals: Globals = initialGlobals;
+const listeners = new Set<() => void>();
+void addons.ready().then((channel) =>
+  channel.on(GLOBALS_UPDATED, ({ globals }: { globals: Globals }) => {
+    docsGlobals = globals;
+    applyGlobals(globals);
+    listeners.forEach((listener) => listener());
+  }),
+);
+
+const osDark = window.matchMedia('(prefers-color-scheme: dark)');
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  osDark.addEventListener('change', listener);
+  return () => {
+    listeners.delete(listener);
+    osDark.removeEventListener('change', listener);
+  };
+};
+const isDark = () => docsGlobals.theme === 'dark' || (docsGlobals.theme === 'os' && osDark.matches);
+
+// The docs blocks (colour palettes, code, tables) take Storybook's theme, not the tokens.
+const DocsWithGlobals = (props: PropsWithChildren<DocsContainerProps>) => (
+  <DocsContainer
+    {...props}
+    theme={theme(useSyncExternalStore(subscribe, isDark))}
+  />
+);
 
 // A phone's status bar and home indicator, or an on-screen keyboard, take space from the
 // viewport; the story scrolls in what is left, as on a device. Not in docs: a fixed frame per
@@ -108,4 +150,5 @@ export const designKit = {
   initialGlobals,
   decorators: [withFrame, withDocumentGlobals],
   viewport: { options: viewports },
+  docs: { container: DocsWithGlobals },
 };
