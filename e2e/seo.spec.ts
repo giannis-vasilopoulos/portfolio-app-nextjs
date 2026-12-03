@@ -15,3 +15,21 @@ test('robots.txt points crawlers at the sitemap', async ({ request }) => {
   const robots = await (await request.get('/robots.txt')).text();
   expect(robots).toContain('Sitemap: https://giannis-vasilopoulos.com/sitemap.xml');
 });
+
+test('robots.txt blocks AI training crawlers but not search', async ({ request }) => {
+  const robots = await (await request.get('/robots.txt')).text();
+  expect(robots).toContain(
+    'User-Agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=no\n',
+  );
+  const training = [
+    'GPTBot',
+    'ClaudeBot',
+    'Google-Extended',
+    'Applebot-Extended',
+    'CCBot',
+    'Meta-ExternalAgent',
+  ];
+  expect(robots).toContain(
+    `${training.map((bot) => `User-Agent: ${bot}`).join('\n')}\nDisallow: /\n`,
+  );
+});
