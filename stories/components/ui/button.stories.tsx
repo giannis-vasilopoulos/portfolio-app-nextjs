@@ -19,8 +19,6 @@ export const Default: Story = {
 };
 
 export const Variants: Story = {
-  // Stock shadcn `destructive` is 4.22:1 on GV danger; the GV re-theme fixes it, then drop this.
-  parameters: { a11y: { test: 'todo' } },
   render: (args) => (
     <div className="gap-2 flex flex-wrap">
       {(['default', 'outline', 'secondary', 'ghost', 'destructive', 'link'] as const).map((v) => (
@@ -34,4 +32,30 @@ export const Variants: Story = {
       ))}
     </div>
   ),
+};
+
+export const Sizes: Story = {
+  render: (args) => (
+    <div className="gap-2 flex flex-wrap items-center">
+      {(['sm', 'default', 'lg'] as const).map((size) => (
+        <Button
+          key={size}
+          {...args}
+          size={size}
+        >
+          {size}
+        </Button>
+      ))}
+    </div>
+  ),
+};
+
+export const Disabled: Story = {
+  args: { disabled: true },
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole('button', { name: 'Download CV' });
+    await expect(button).toBeDisabled();
+    // GV: disabled is never colour-only.
+    await expect(getComputedStyle(button).borderTopStyle).toBe('dashed');
+  },
 };

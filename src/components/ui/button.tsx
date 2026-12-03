@@ -3,33 +3,35 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from 'cn';
 
 const buttonVariants = cva(
-  "group/button rounded-lg text-sm font-medium focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg:not([class*='size-'])]:size-4 inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding whitespace-nowrap transition-all outline-none select-none focus-visible:ring-3 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-3 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  // GV: focus ring from the base :focus-visible rule; disabled = dashed border, not opacity.
+  // data-disabled: variants, not gv-disabled: that utility loses to the variant bg/border classes.
+  "group/button text-body-sm aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg:not([class*='size-'])]:size-4 inline-flex shrink-0 items-center justify-center rounded-(--button-radius) border border-transparent bg-clip-padding font-(--button-font-weight) whitespace-nowrap transition-all select-none active:not-aria-[haspopup]:translate-y-px aria-invalid:ring-3 data-disabled:cursor-not-allowed data-disabled:border-dashed data-disabled:border-(--button-disabled-border) data-disabled:bg-(--button-disabled-bg) data-disabled:text-(--button-disabled-fg) [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground hover:bg-primary/80',
+        default:
+          'bg-(--button-primary-bg) text-(--button-primary-fg) hover:bg-(--button-primary-bg-hover)',
+        // GV "Secondary": transparent with a 1.5px fg border.
         outline:
-          'border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50',
+          'border-(length:--button-secondary-border-width) border-(--button-secondary-border) bg-(--button-secondary-bg) text-(--button-secondary-fg) hover:bg-(--button-secondary-bg-hover) aria-expanded:bg-(--button-secondary-bg-hover)',
         secondary:
           'bg-secondary text-secondary-foreground aria-expanded:bg-secondary aria-expanded:text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]',
         ghost:
-          'hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50',
+          'text-(--button-ghost-fg) hover:bg-(--button-ghost-bg-hover) aria-expanded:bg-(--button-ghost-bg-hover)',
+        // GV "Danger": solid fill; shadcn's 10% tint fails 4.5:1.
         destructive:
-          'bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40',
+          'bg-(--button-danger-bg) text-(--button-danger-fg) hover:bg-[color-mix(in_oklch,var(--button-danger-bg),var(--color-fg)_12%)]',
         link: 'text-primary underline-offset-4 hover:underline',
       },
+      // GV: 44/48/52px, min hit target 44px, so shadcn's xs sizes are gone.
       size: {
         default:
-          'h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2',
-        xs: "h-6 gap-1 px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3 rounded-[min(var(--radius-md),10px)]",
-        sm: "h-7 gap-1 px-2.5 in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5 rounded-[min(var(--radius-md),12px)] text-[0.8rem]",
-        lg: 'h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2',
-        icon: 'size-8',
-        'icon-xs':
-          "size-6 in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3 rounded-[min(var(--radius-md),10px)]",
-        'icon-sm':
-          'size-7 in-data-[slot=button-group]:rounded-lg rounded-[min(var(--radius-md),12px)]',
-        'icon-lg': 'size-9',
+          'gap-1.5 has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4 h-(--button-height-md) px-(--button-padding-x)',
+        sm: 'gap-1 px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3 h-(--button-height-sm)',
+        lg: 'gap-2 has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4 h-(--button-height-lg) px-(--button-padding-x)',
+        icon: 'size-(--button-height-md)',
+        'icon-sm': 'size-(--button-height-sm)',
+        'icon-lg': 'size-(--button-height-lg)',
       },
     },
     defaultVariants: {
@@ -54,4 +56,4 @@ function Button({
   );
 }
 
-export { Button, buttonVariants };
+export { Button };
