@@ -1,0 +1,61 @@
+/* Design kit globals (.storybook/design-kit.tsx). Storybook only, never shipped. */
+
+/* WCAG 1.4.12 Text Spacing: the user-stylesheet values content must survive. */
+html[data-text-spacing] * {
+  line-height: 1.5 !important;
+  letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important;
+}
+html[data-text-spacing] p {
+  margin-block-end: 2em !important;
+}
+
+/* The media query can't be forced from a page, so mirror what reduced motion does in
+   design-system.css: no animations or transitions, figures in their final state.
+   CSS only: JS `matchMedia('(prefers-reduced-motion: reduce)')` still reports the OS setting. */
+html[data-reduce-motion] *,
+html[data-reduce-motion] ::before,
+html[data-reduce-motion] ::after,
+html[data-reduce-motion] ::view-transition-group(*),
+html[data-reduce-motion] ::view-transition-old(*),
+html[data-reduce-motion] ::view-transition-new(*) {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+/* The no-preference rules still apply and start .fig-draw undrawn; show the drawn state. */
+html[data-reduce-motion] .fig-draw {
+  stroke-dashoffset: 0 !important;
+}
+
+.sb-frame {
+  display: flex;
+  flex-direction: column;
+  position: fixed; /* fill the viewport whatever the story layout's padding */
+  inset: 0;
+  z-index: 1;
+}
+.sb-frame-screen {
+  flex: 1;
+  overflow: auto;
+  padding: 1rem;
+}
+.sb-frame-status,
+.sb-frame-home,
+.sb-frame-keyboard {
+  flex: none;
+  background: var(--color-surface-raised);
+  color: var(--color-fg);
+}
+.sb-frame-status {
+  height: 47px;
+  padding-inline: 2rem;
+  font: 600 15px/47px var(--font-sans);
+}
+.sb-frame-home {
+  height: 34px;
+}
+.sb-frame-keyboard {
+  height: 291px; /* iPhone portrait keyboard with the suggestion bar */
+  border-block-start: 1px solid var(--color-border);
+}
