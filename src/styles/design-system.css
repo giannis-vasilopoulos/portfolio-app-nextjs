@@ -7,6 +7,8 @@
  * Themes: light-dark() everywhere. <html class="light|dark"> forces a theme; no class = follows the OS.
  */
 @import 'tailwindcss';
+/* Prism marks markdown tables `token table`; a generated .table{display:table} breaks every ```md block in the docs. */
+@source not inline('table');
 
 @custom-variant dark (&:where(.dark, .dark *));
 
