@@ -12,6 +12,7 @@ const preview: Preview = {
   decorators: designKit.decorators,
   parameters: {
     viewport: designKit.viewport,
+    docs: designKit.docs,
     // Every story is an integration test: an axe violation fails it (ADR-0007).
     a11y: { test: 'error' },
     options: {
