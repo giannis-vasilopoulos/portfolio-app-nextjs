@@ -16,7 +16,9 @@ const preview: Preview = {
     // Every story is an integration test: an axe violation fails it (ADR-0007).
     a11y: { test: 'error' },
     options: {
-      storySort: { order: ['Welcome', 'Design kit', 'Journeys', 'Components', 'Pages'] },
+      storySort: {
+        order: ['Welcome', 'Design kit', 'Journeys', ['Overview'], 'Components', 'Pages'],
+      },
     },
   },
 };

@@ -1,0 +1,47 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Journeys/Overview" />
+
+# Journeys
+
+A journey is a user flow across pages and components: getting in touch, asking the chatbot, checking a job fit. It has one story per screen state, so every state can be reviewed and is tested on its own: it renders, its `play` function passes and axe finds no violations.
+
+Journeys ship with the pages they cover. This page sets the conventions.
+
+## Planned flows
+
+| Flow        | Screens                                                                                                 | Ships with        |
+| ----------- | ------------------------------------------------------------------------------------------------------- | ----------------- |
+| Contact     | CTA → email copied → book a call                                                                        | Home              |
+| CV          | Download CV from the header, the hero, ⌘K or the chat                                                   | Agent layer       |
+| Ask Giannis | collapsed pill → empty state with prompts → streaming answer → tool card → refusal → rate limit → error | Ask Giannis       |
+| JD Fit      | paste a JD → analysing steps → report with evidence and gaps → tailored CV                              | Not scheduled yet |
+
+## Files
+
+```text
+stories/journeys/<flow>/
+  <flow>.stories.tsx   one story per screen state, in flow order
+  Map.mdx              the flow map: screens, links between them, what each one tests
+```
+
+## Stories
+
+- **Title:** `Journeys/<Flow>`, e.g. `Journeys/Contact`. Story ids become `journeys-<flow>--<state>`.
+- **One state per story,** named after what the user sees: `Start`, `EmailCopied`, `RateLimited`. Export them in flow order; the sidebar keeps that order.
+- **Reach the state through the UI's inputs:** args, MSW handlers for the network, story `globals` for viewport or theme. Don't stub component internals.
+- **`play` asserts the state,** and steps into the next one only when the transition itself is what's being tested (submitting a form, stopping a stream).
+- **Compose existing stories:** a journey screen renders the page or component story it comes from; no copies of markup.
+
+## Map
+
+Each flow gets a `Map.mdx` attached to its stories with `<Meta of={FlowStories} name="Map" />`, so it sits in the flow's sidebar group. It holds one table, in flow order:
+
+```md
+| #   | Screen       | Story                                                       | Next          | Tests                     |
+| --- | ------------ | ----------------------------------------------------------- | ------------- | ------------------------- |
+| 1   | Start        | [Start](?path=/story/journeys-contact--start)               | 2 (copy)      | CTA is the first tab stop |
+| 2   | Email copied | [Email copied](?path=/story/journeys-contact--email-copied) | 3 (book call) | status is announced       |
+```
+
+A custom map block comes later, only if the tables stop being enough.
