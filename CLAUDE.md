@@ -37,4 +37,5 @@ Don't add new code to the legacy Pages Router stack (Bootstrap, Emotion, `react-
 - **PRs ≤ 200 counted lines** (tests, Markdown, YAML, lock files, `docs/` excluded). Plan splits with `/split-prs`. An unsplittable PR (generated code, pure moves) needs the `size/override` label, which the owner adds.
 - CI on every PR: format:check, lint, typecheck, knip, unit tests (Vitest), build, e2e (Playwright + axe), PR size, commitlint.
 - Tests (ADR-0007): Vitest tests in a `__tests__/` folder next to the code; stories in root `stories/`, mirroring the component tree; e2e in `e2e/`.
+- Components (ADR-0001): `src/components/ui/` holds shadcn CLI output (`pnpm shadcn add <name>`), restyled through GV tokens with as few edits as possible; `src/components/signature/` holds hand-built components on `@base-ui/react`. Every component gets a story in `stories/components/…`.
 - Architecture decisions go in `docs/adr/NNNN-short-title.md` (Status, Context, Decision, Consequences).

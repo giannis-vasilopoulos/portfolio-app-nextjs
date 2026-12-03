@@ -7,6 +7,9 @@
  * Themes: light-dark() everywhere. <html class="light|dark"> forces a theme; no class = follows the OS.
  */
 @import 'tailwindcss';
+/* shadcn on Base UI: data-open/closed/… variants and enter/exit animations. Theme vars come from the mapping below. */
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 /* Prism marks markdown tables `token table`; a generated .table{display:table} breaks every ```md block in the docs. */
 @source not inline('table');
 
