@@ -3,8 +3,7 @@ import type { ViewportMap } from 'storybook/viewport';
 import './design-kit.css';
 
 // Screen sizes from the design canvas (390 / 1440) plus tablet and the WCAG 1.4.10 reflow
-// width. Orientation and a custom size come with the built-in viewport tool; the colour
-// vision simulator comes with addon-a11y (the `vision` global).
+// width. The Design kit panel lists them; the built-in viewport tool adds a custom size.
 const viewports: ViewportMap = {
   smallest: { name: 'Smallest 320', styles: { width: '320px', height: '568px' }, type: 'mobile' },
   phone: { name: 'Phone 390', styles: { width: '390px', height: '844px' }, type: 'mobile' },
@@ -12,39 +11,47 @@ const viewports: ViewportMap = {
   desktop: { name: 'Desktop 1440', styles: { width: '1440px', height: '900px' }, type: 'desktop' },
 };
 
-// Generic so `icon` stays a literal: the toolbar only takes known icon names.
-const menu = <Icon extends string>(
-  title: string,
-  icon: Icon,
-  items: { value: string; title: string }[],
-) => ({
-  toolbar: { title, icon, items, dynamicTitle: true },
-});
+// Option lists for the Design kit panel (design-kit-panel.tsx). No `toolbar`: the panel sets
+// these globals, so they stay out of the toolbar.
+const menu = (name: string, items: { value: string; title: string }[]) => ({ name, items });
 
 const globalTypes: Preview['globalTypes'] = {
-  theme: menu('Theme', 'contrast', [
+  theme: menu('Theme', [
     { value: 'os', title: 'Follow OS' },
     { value: 'light', title: 'Light' },
     { value: 'dark', title: 'Dark' },
   ]),
-  textSize: menu('Text size', 'zoom', [
+  textSize: menu('Text size', [
     { value: '100', title: 'Text 100%' },
     { value: '125', title: 'Text 125%' },
     { value: '150', title: 'Text 150%' },
     { value: '200', title: 'Text 200%' },
   ]),
-  textSpacing: menu('Text spacing', 'paragraph', [
+  textSpacing: menu('Text spacing', [
     { value: 'off', title: 'Default spacing' },
     { value: 'on', title: 'WCAG 1.4.12 spacing' },
   ]),
-  motion: menu('Motion', 'play', [
+  motion: menu('Motion', [
     { value: 'os', title: 'Follow OS' },
     { value: 'reduce', title: 'Reduced motion' },
   ]),
-  frame: menu('Frame', 'mobile', [
+  frame: menu('Frame', [
     { value: 'off', title: 'No frame' },
     { value: 'on', title: 'Device frame' },
     { value: 'keyboard', title: 'Frame + keyboard' },
+  ]),
+  // addon-a11y's own global (its vision simulator filters); '' clears it.
+  vision: menu('Vision', [
+    { value: '', title: 'Normal' },
+    { value: 'blurred', title: 'Blurred vision' },
+    { value: 'grayscale', title: 'Grayscale' },
+    { value: 'achromatopsia', title: 'Achromatopsia' },
+    { value: 'deuteranopia', title: 'Deuteranopia' },
+    { value: 'deuteranomaly', title: 'Deuteranomaly' },
+    { value: 'protanopia', title: 'Protanopia' },
+    { value: 'protanomaly', title: 'Protanomaly' },
+    { value: 'tritanopia', title: 'Tritanopia' },
+    { value: 'tritanomaly', title: 'Tritanomaly' },
   ]),
 };
 

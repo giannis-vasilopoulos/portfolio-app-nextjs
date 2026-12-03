@@ -1,5 +1,6 @@
 import { addons } from 'storybook/manager-api';
 import { create } from 'storybook/theming';
+import './design-kit-panel';
 
 // The manager can't read CSS variables, so these are the hex values of the design tokens.
 const theme = (dark: boolean) =>
@@ -22,5 +23,9 @@ const theme = (dark: boolean) =>
 // Follows the OS, live: every setConfig call re-applies the theme. The stories' own theme
 // is the Theme global.
 const scheme = window.matchMedia('(prefers-color-scheme: dark)');
-addons.setConfig({ theme: theme(scheme.matches) });
+addons.setConfig({
+  theme: theme(scheme.matches),
+  // addon-a11y's vision simulator: the Design kit panel sets it instead.
+  toolbar: { 'storybook/a11y/panel': { hidden: true } },
+});
 scheme.addEventListener('change', (event) => addons.setConfig({ theme: theme(event.matches) }));
