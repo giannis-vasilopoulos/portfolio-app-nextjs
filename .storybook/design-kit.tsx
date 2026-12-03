@@ -89,7 +89,11 @@ const withFrame: Decorator = (Story, { globals, viewMode }) =>
       >
         9:41
       </div>
-      <div className="sb-frame-screen">
+      <div
+        className="sb-frame-screen"
+        // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- it scrolls: axe scrollable-region-focusable. No landmark role: the page's <main> must stay top-level.
+        tabIndex={0}
+      >
         <Story />
       </div>
       <div
