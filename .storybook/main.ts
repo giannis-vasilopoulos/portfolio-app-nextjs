@@ -1,11 +1,20 @@
 import type { StorybookConfig } from '@storybook/nextjs-vite';
+import remarkGfm from 'remark-gfm';
 
 const noindex = (head = '') => `${head}<meta name="robots" content="noindex" />`;
 
 const config: StorybookConfig = {
   framework: '@storybook/nextjs-vite',
   stories: ['../stories/**/*.mdx', '../stories/**/*.stories.tsx'],
-  addons: ['@storybook/addon-docs', '@storybook/addon-a11y', '@storybook/addon-vitest'],
+  addons: [
+    // MDX has no tables without GFM (Storybook docs: "Markdown tables aren't rendering").
+    {
+      name: '@storybook/addon-docs',
+      options: { mdxPluginOptions: { mdxCompileOptions: { remarkPlugins: [remarkGfm] } } },
+    },
+    '@storybook/addon-a11y',
+    '@storybook/addon-vitest',
+  ],
   core: { disableWhatsNewNotifications: true },
   managerHead: noindex,
   previewHead: noindex,
