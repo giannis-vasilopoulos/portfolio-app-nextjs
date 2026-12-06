@@ -31,6 +31,23 @@ The site is moving to App Router + Tailwind v4 + shadcn/ui on Base UI. Read befo
 
 Don't add new code to the legacy Pages Router stack (Bootstrap, Emotion, `react-scroll`, `facepaint`, `prop-types`) beyond minimal fixes; it gets deleted.
 
+## React component size & splitting
+
+TS/TSX code follows [.claude/rules/conventions.md](.claude/rules/conventions.md) (stable IDs A1–D9; oxlint enforces most of them). `/split-scan` lists refactor candidates.
+
+Target 150–250 lines per component file (tests excluded); past 250, split _before_ adding more. Hard ceiling 300 effective lines (blank and comment lines skipped): a PostToolUse hook warns when an edit crosses it. Then stop and propose a split instead of growing the file. Split on responsibility, not line count: under ~100 lines with single-use pieces stays one file.
+
+Split out, as siblings in the component's own folder:
+
+- **Subcomponent** (`Part.tsx`): a distinct UI region with its own props, a reused piece, or a JSX block of ~40+ lines / nested `.map` render.
+- **Hook** (`useX.ts`): 2+ state/effect pieces forming one concern, or logic worth testing without rendering.
+- **`types.ts`**: types used by 2+ files or exported to consumers. Single-file props stay inline.
+- **`constants.ts`**: used by 2+ files, or config blocks over ~10 lines. Small single-use constants stay at the top of the file.
+- **`utils.ts`**: pure non-React functions, reused or unit-tested alone (test in `__tests__/`).
+- **Styling**: Tailwind utilities with GV tokens; variants go in `cva` (as in `src/components/ui/`), class merging through `cn`. Inline `style` only for runtime values, set as a CSS variable that a class reads.
+
+Never mix a split with a behaviour change in one PR.
+
 ## Conventions
 
 - **Conventional Commits**, enforced by commitlint on commits (husky) and on PR titles (CI).
