@@ -1,0 +1,49 @@
+# ADR-0008: Experimental Go route handlers
+
+- **Status:** Accepted (experimental; see "Exit")
+- **Date:** 2026-12-06
+- **Related:** [ADR-0002](0002-toolchain-and-quality-gates.md) (CI gates), [ADR-0006](0006-ai-chat-vercel-ai-sdk.md) (AI routes stay in TypeScript), [ADR-0007](0007-testing-strategy-testing-trophy.md) (route handlers are tested end to end)
+
+## Context
+
+Next.js 16.5 added `route.go`: an App Router Route Handler written in Go with `net/http` (`func GET(w http.ResponseWriter, r *http.Request)`), next to `route.ts`. The owner wants to try it on this site with one real endpoint.
+
+What the feature is today (Next.js docs, `app/api-reference/file-conventions/route-go.md`, bundled in `node_modules/next/dist/docs/`):
+
+- **Experimental.** It needs `experimental.goRoutes: true` and Turbopack. Webpack is not supported. `next dev` and `next build` need Go 1.24+ on `PATH` (or `TURBOPACK_GO`). `next start` runs the compiled program and needs no Go.
+- **Always dynamic.** No ISR, no `generateStaticParams`, and no JS segment config. The only option is a package-level `MaxDuration` constant.
+- **One binary.** `next build` compiles every Go route into one executable, built for the build host's OS and architecture with CGO disabled. All routes share one process, so package-level state is shared too.
+- **Runtime env.** Go reads the process environment at request time. `next.config` env inlining doesn't apply.
+- **Package rules.** A route folder is `package route`, never `main`. HEAD (via GET) and OPTIONS are automatic. Other methods without a function return 405.
+- **`go.mod` is optional.** It's needed only to import the `next/go` SDK. When one exists, `next dev`/`next build` write a `next/go` replace that points into the installed `next` package, and rewrite it whenever that path moves (for example after a pnpm upgrade), in CI too.
+- **Deployment.** Adapter deployments need an adapter that supports `runtime: 'go'`. The Vercel adapter packages Go outputs (adapter-vercel #147, #173), but Next.js' own fixture README says there's no hosted deploy test coverage yet.
+
+## Decision
+
+Use Go route handlers **only for small, dynamic, non-UI endpoints**, starting with `GET /api/build-info`: commit, environment, region and Go version of the running deployment, as JSON.
+
+- TypeScript stays the default for every other handler, including the AI routes (ADR-0006), the MCP endpoint and anything that renders React or needs ISR.
+- **No `go.mod`.** No route imports the `next/go` SDK, so there's nothing to resolve, and leaving it out avoids Next.js rewriting a pnpm-store path into a committed file. Routes use the language version of the toolchain that builds them. Add `go.mod` only when a route needs the SDK or a third-party module.
+- **Go version is pinned in CI** with `actions/setup-go`, so builds don't drift with the runner image. CI also fails on unformatted Go (`gofmt -l app`).
+- Go routes **return only known-safe values**: public deployment metadata, never secrets or the raw environment.
+- **Tests:** Playwright request tests in `e2e/`, against the real `next build` output (ADR-0007). Go unit tests only if a route grows real logic. Direct `go test` doesn't include Next.js' generated wrapper.
+
+## Consequences
+
+- **Good:**
+  - We learn the feature on a low-risk, read-only endpoint.
+  - Go handlers start fast and need no Node runtime per request.
+  - The endpoint feeds the planned "Under the hood" panel.
+- **Cost:**
+  - CI and every machine that runs `next dev`/`next build` need Go.
+  - Vercel's build image must provide Go 1.24+ too. Its preview deploy is the gate: `/api/build-info` must answer on a preview before the PR merges to `master` (which deploys production).
+- **Limits:**
+  - No ISR or caching beyond HTTP headers (`Cache-Control: s-maxage`).
+  - No WebSockets.
+  - A compile error in any Go route fails the whole build.
+  - A crash of the shared process takes down every Go route.
+- **Lint:** oxlint, oxfmt and knip don't read `.go` files. `gofmt` in CI covers formatting.
+
+## Exit
+
+If the Vercel preview can't build or serve Go routes, or the experiment is removed or changed in an incompatible way, port `route.go` to `route.ts` (same path and response shape, so the e2e test stays), set `goRoutes` back to off, and drop setup-go from CI. Mark this ADR Superseded.
