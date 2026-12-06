@@ -333,5 +333,24 @@ for (const order of orders) if (order.isPaid) ids.push(order.id);
 const ids = orders.filter((o) => o.isPaid).map((o) => o.id);
 ```
 
+## E. Comments
+
+**E1 — Comment only what the code can't say, in one line.** A reason, constraint, workaround or
+ADR link; never a restatement of the code, a title, a step name or a glob. Lint-disable reasons
+stay on the disable line. Applies to TS/TSX, CSS, YAML and shell; design-canvas exports
+(`src/styles/design-system.css`) are exempt.
+*Comments that repeat the code rot and bury the ones that matter · guidance only, no lint rule*
+```ts
+// Markdown negotiation                                       ❌ the condition says it
+if (accept?.includes('text/markdown')) …
+
+// Docs pages run no decorators, so they follow GLOBALS_UPDATED   ✅ the why
+channel.on(GLOBALS_UPDATED, …);
+
+// Device chrome takes space from the viewport; the story        ❌ multi-line
+// scrolls in what is left. Not in docs: a fixed frame …
+// Device chrome shrinks the viewport; off in docs (fixed frame covers the page)   ✅
+```
+
 Styling (Tailwind utilities + `cva` variants) and component splitting: see "React component size
 & splitting" in `CLAUDE.md`.

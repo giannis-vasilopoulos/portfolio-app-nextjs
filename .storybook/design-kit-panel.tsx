@@ -5,7 +5,6 @@ import { addons, types, useGlobalTypes, useGlobals, useParameter } from 'storybo
 import { styled } from 'storybook/theming/emotion';
 import type { ViewportMap } from 'storybook/viewport';
 
-// The option lists live in globalTypes (design-kit.tsx); this only groups them.
 const groups = {
   Mode: ['theme', 'frame'],
   Simulate: ['textSize', 'textSpacing', 'motion', 'vision'],
@@ -81,7 +80,7 @@ const DesignKitPanel = (): JSX.Element => {
   // The built-in viewport global: no value means responsive (drag to any size).
   const viewport = { value: undefined, isRotated: false, ...viewportGlobal };
 
-  // One handler for every select: its name is the global it sets; '' clears it.
+  // A select's name is the global it sets; '' clears it.
   const setGlobal = useCallback(
     ({ target }: ChangeEvent<HTMLSelectElement>) =>
       updateGlobals({ [target.name]: target.value || undefined }),

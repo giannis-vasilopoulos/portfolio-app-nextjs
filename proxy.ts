@@ -6,7 +6,6 @@ export function proxy(request: NextRequest): NextResponse {
   const linkHeader =
     '</.well-known/api-catalog>; rel="api-catalog", </.well-known/agent-skills/index.json>; rel="agent-skills", </.well-known/mcp/server-card.json>; rel="mcp-server-card"';
 
-  // Markdown negotiation
   if (acceptHeader && acceptHeader.includes('text/markdown') && request.nextUrl.pathname === '/') {
     const markdownContent = `
 # Giannis Vasilopoulos - Software Engineer
@@ -38,7 +37,6 @@ You can find more information and contact me at https://giannis-vasilopoulos.com
   const response = NextResponse.next();
   response.headers.set('Link', linkHeader);
 
-  // Handle /.well-known/api-catalog content type
   if (request.nextUrl.pathname === '/.well-known/api-catalog') {
     response.headers.set('Content-Type', 'application/linkset+json');
   }

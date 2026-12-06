@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Vercel "Ignored Build Step" for the Storybook project: exit 1 builds, exit 0 skips.
-# Builds only when something Storybook renders or depends on changed since the last deployment.
+# Vercel Ignored Build Step for Storybook: exit 1 (build) if its inputs changed, else exit 0.
 set -u
 
 base="${VERCEL_GIT_PREVIOUS_SHA:-}"

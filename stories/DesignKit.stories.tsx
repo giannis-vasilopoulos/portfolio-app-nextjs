@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect } from 'storybook/test';
 
-// Checks the Design kit globals (.storybook/design-kit.tsx) reach the page.
 const meta = {
   title: 'Design kit/Globals',
   render: () => (
