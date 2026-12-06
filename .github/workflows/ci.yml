@@ -39,7 +39,7 @@ jobs:
 
       - name: Unit tests and stories
         run: |
-          pnpm exec playwright install --with-deps chromium
+          pnpm exec playwright install --with-deps --only-shell chromium
           pnpm test
 
   build:
@@ -69,12 +69,23 @@ jobs:
           unformatted=$(gofmt -l app)
           [ -z "$unformatted" ] || { echo "Run gofmt -w on: $unformatted"; exit 1; }
 
-      - run: pnpm build
+      # Turbopack's build cache (Next 16 default); restore-keys keeps it warm when only source changed.
+      # Globs name source dirs only, so hashFiles never walks node_modules.
+      - uses: actions/cache@v6
+        with:
+          path: ${{ github.workspace }}/.next/cache
+          key: nextjs-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('app/**', 'pages/**', 'src/**', '*.ts', '*.mjs') }}
+          restore-keys: nextjs-${{ hashFiles('pnpm-lock.yaml') }}-
+
+      - name: Build (Playwright installs in parallel)
+        run: |
+          pnpm exec playwright install --with-deps --only-shell chromium > playwright-install.log 2>&1 &
+          pw=$!
+          pnpm build
+          wait "$pw" || { cat playwright-install.log; exit 1; }
 
       - name: E2E (Playwright + axe)
-        run: |
-          pnpm exec playwright install --with-deps chromium
-          pnpm e2e
+        run: pnpm e2e
 
       - uses: actions/upload-artifact@v7
         if: failure()
