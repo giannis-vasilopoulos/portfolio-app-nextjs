@@ -2,8 +2,7 @@ import { addons } from 'storybook/manager-api';
 import './design-kit-panel';
 import { theme } from './theme';
 
-// Follows the OS, live: every setConfig call re-applies the theme. The stories' own theme
-// is the Theme global.
+// Manager UI follows the OS live; the stories' theme is the Theme global.
 const scheme = window.matchMedia('(prefers-color-scheme: dark)');
 addons.setConfig({
   theme: theme(scheme.matches),

@@ -4,8 +4,7 @@ import { siteUrl } from 'lib/site';
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      // Search engines and AI search/answer bots (OAI-SearchBot, ChatGPT-User, Claude-SearchBot,
-      // Claude-User, PerplexityBot, ...) may crawl everything.
+      // Search engines and AI answer bots may crawl everything.
       {
         userAgent: '*',
         allow: '/',

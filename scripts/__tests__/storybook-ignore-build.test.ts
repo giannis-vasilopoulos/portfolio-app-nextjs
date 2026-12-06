@@ -10,7 +10,6 @@ let repo: string;
 const git = (...args: string[]) =>
   execFileSync('git', args, { cwd: repo, encoding: 'utf8' }).trim();
 
-// Commits a change to `path` and returns the new commit's SHA.
 const commit = (path: string) => {
   mkdirSync(dirname(join(repo, path)), { recursive: true });
   writeFileSync(join(repo, path), String(Math.random()));

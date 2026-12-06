@@ -1,20 +1,30 @@
 // The manager bundles with the classic JSX transform, so React must be in scope.
-import React, { useCallback, useMemo, type ChangeEvent } from 'react';
+import React, { useCallback, useMemo, type ChangeEvent, type JSX } from 'react';
 import { AddonPanel, Form } from 'storybook/internal/components';
 import { addons, types, useGlobalTypes, useGlobals, useParameter } from 'storybook/manager-api';
 import { styled } from 'storybook/theming/emotion';
 import type { ViewportMap } from 'storybook/viewport';
 
-// The option lists live in globalTypes (design-kit.tsx); this only groups them.
 const groups = {
   Mode: ['theme', 'frame'],
   Simulate: ['textSize', 'textSpacing', 'motion', 'vision'],
 };
 
-type Item = { value: string; title: string };
+interface Item {
+  value: string;
+  title: string;
+}
 const noItems: Item[] = [];
 // design-kit.tsx puts `items` beside `name`, not in `toolbar`; Storybook 11 types only `toolbar`.
-type PanelGlobalType = { name?: string; items?: Item[] };
+interface PanelGlobalType {
+  name?: string;
+  items?: Item[];
+}
+// Globals are `Record<string, any>`: the shapes this panel reads, declared once (B8).
+interface ViewportGlobal {
+  value?: string;
+  isRotated?: boolean;
+}
 
 const Group = styled.fieldset(({ theme }) => ({
   display: 'flex',
@@ -30,16 +40,16 @@ const Group = styled.fieldset(({ theme }) => ({
 const Legend = styled.legend({ float: 'left', width: '100%', padding: 0, fontWeight: 700 });
 const Field = styled.label({ display: 'grid', gap: 4 });
 
-type SelectProps = {
+interface SelectProps {
   name: string;
   label: string;
   value: string;
   items: Item[];
   disabled: boolean;
   onChange: (event: ChangeEvent<HTMLSelectElement>) => void;
-};
+}
 
-const Select = ({ name, label, value, items, disabled, onChange }: SelectProps) => (
+const Select = ({ name, label, value, items, disabled, onChange }: SelectProps): JSX.Element => (
   <Field>
     {label}
     <Form.Select
@@ -60,15 +70,17 @@ const Select = ({ name, label, value, items, disabled, onChange }: SelectProps) 
   </Field>
 );
 
-const DesignKitPanel = () => {
+const DesignKitPanel = (): JSX.Element => {
   // A story can lock globals (its `globals`); those controls are disabled, as in the toolbar.
-  const [globals, updateGlobals, storyGlobals] = useGlobals();
+  const [anyGlobals, updateGlobals, storyGlobals] = useGlobals();
+  const globals = anyGlobals as Record<string, string | undefined>;
+  const { viewport: viewportGlobal } = anyGlobals as { viewport?: ViewportGlobal };
   const globalTypes: Record<string, PanelGlobalType | undefined> = useGlobalTypes();
   const { options = {} } = useParameter<{ options?: ViewportMap }>('viewport', {});
   // The built-in viewport global: no value means responsive (drag to any size).
-  const viewport = { value: undefined, isRotated: false, ...globals.viewport };
+  const viewport = { value: undefined, isRotated: false, ...viewportGlobal };
 
-  // One handler for every select: its name is the global it sets; '' clears it.
+  // A select's name is the global it sets; '' clears it.
   const setGlobal = useCallback(
     ({ target }: ChangeEvent<HTMLSelectElement>) =>
       updateGlobals({ [target.name]: target.value || undefined }),
@@ -76,13 +88,13 @@ const DesignKitPanel = () => {
   );
   const setSize = useCallback(
     ({ target }: ChangeEvent<HTMLSelectElement>) =>
-      updateGlobals({ viewport: { ...globals.viewport, value: target.value || undefined } }),
-    [updateGlobals, globals.viewport],
+      updateGlobals({ viewport: { ...viewportGlobal, value: target.value || undefined } }),
+    [updateGlobals, viewportGlobal],
   );
   const setRotated = useCallback(
     ({ target }: ChangeEvent<HTMLInputElement>) =>
-      updateGlobals({ viewport: { ...globals.viewport, isRotated: target.checked } }),
-    [updateGlobals, globals.viewport],
+      updateGlobals({ viewport: { ...viewportGlobal, isRotated: target.checked } }),
+    [updateGlobals, viewportGlobal],
   );
 
   const sizes = useMemo(

@@ -1,6 +1,6 @@
 import { DocsContainer, type DocsContainerProps } from '@storybook/addon-docs/blocks';
 import type { Decorator, Preview } from '@storybook/nextjs-vite';
-import { useSyncExternalStore, type PropsWithChildren } from 'react';
+import { useSyncExternalStore, type JSX, type PropsWithChildren } from 'react';
 import { GLOBALS_UPDATED } from 'storybook/internal/core-events';
 import type { Globals } from 'storybook/internal/types';
 import { addons } from 'storybook/preview-api';
@@ -8,8 +8,7 @@ import type { ViewportMap } from 'storybook/viewport';
 import './design-kit.css';
 import { theme } from './theme';
 
-// Screen sizes from the design canvas (390 / 1440) plus tablet and the WCAG 1.4.10 reflow
-// width. The Design kit panel lists them; the built-in viewport tool adds a custom size.
+// Canvas widths (390 / 1440), tablet, and the WCAG 1.4.10 reflow width (320).
 const viewports: ViewportMap = {
   smallest: { name: 'Smallest 320', styles: { width: '320px', height: '568px' }, type: 'mobile' },
   phone: { name: 'Phone 390', styles: { width: '390px', height: '844px' }, type: 'mobile' },
@@ -17,9 +16,15 @@ const viewports: ViewportMap = {
   desktop: { name: 'Desktop 1440', styles: { width: '1440px', height: '900px' }, type: 'desktop' },
 };
 
-// Option lists for the Design kit panel (design-kit-panel.tsx). No `toolbar`: the panel sets
-// these globals, so they stay out of the toolbar.
-const menu = (name: string, items: { value: string; title: string }[]) => ({ name, items });
+// No `toolbar`: design-kit-panel.tsx sets these, so they stay out of the toolbar.
+interface MenuItem {
+  value: string;
+  title: string;
+}
+const menu = (name: string, items: MenuItem[]): { name: string; items: MenuItem[] } => ({
+  name,
+  items,
+});
 
 const globalTypes: Preview['globalTypes'] = {
   theme: menu('Theme', [
@@ -69,9 +74,8 @@ const initialGlobals: Preview['initialGlobals'] = {
   frame: 'off',
 };
 
-// Theme, text and motion live on <html>, like the app: the tokens read `html.light|dark`,
-// rem sizes follow the root font size, and design-kit.css keys off the data attributes.
-const applyGlobals = (globals: Globals) => {
+// On <html> like the app: tokens read `html.light|dark`, rem follows the root font size.
+const applyGlobals = (globals: Globals): void => {
   const html = document.documentElement;
   html.classList.toggle('light', globals.theme === 'light');
   html.classList.toggle('dark', globals.theme === 'dark');
@@ -85,9 +89,7 @@ const withDocumentGlobals: Decorator = (Story, { globals }) => {
   return <Story />;
 };
 
-// Docs pages have no story: decorators don't run there, and a global change doesn't re-render
-// them. The preview announces the globals on every docs selection and change, so docs follow
-// that. `ready()` waits for the real channel; stories don't need it (the decorator covers them).
+// Docs pages run no decorators, so they follow GLOBALS_UPDATED instead.
 let docsGlobals: Globals = initialGlobals;
 const listeners = new Set<() => void>();
 void addons.ready().then((channel) =>
@@ -107,19 +109,18 @@ const subscribe = (listener: () => void) => {
     osDark.removeEventListener('change', listener);
   };
 };
-const isDark = () => docsGlobals.theme === 'dark' || (docsGlobals.theme === 'os' && osDark.matches);
+const isDark = (): boolean =>
+  docsGlobals.theme === 'dark' || (docsGlobals.theme === 'os' && osDark.matches);
 
 // The docs blocks (colour palettes, code, tables) take Storybook's theme, not the tokens.
-const DocsWithGlobals = (props: PropsWithChildren<DocsContainerProps>) => (
+const DocsWithGlobals = (props: PropsWithChildren<DocsContainerProps>): JSX.Element => (
   <DocsContainer
     {...props}
     theme={theme(useSyncExternalStore(subscribe, isDark))}
   />
 );
 
-// A phone's status bar and home indicator, or an on-screen keyboard, take space from the
-// viewport; the story scrolls in what is left, as on a device. Not in docs: a fixed frame per
-// embedded story would cover the page.
+// Device chrome shrinks the viewport, as on a phone; off in docs, where a fixed frame covers the page.
 const withFrame: Decorator = (Story, { globals, viewMode }) =>
   globals.frame === 'off' || viewMode === 'docs' ? (
     <Story />

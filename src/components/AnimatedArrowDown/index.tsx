@@ -1,6 +1,7 @@
+import type { JSX } from 'react';
 import { ArrowContainer, ArrowDown } from './animatedArrowDown.styles';
 
-function AnimatedArrowDown() {
+export function AnimatedArrowDown(): JSX.Element {
   return (
     <ArrowContainer>
       <ArrowDown />
@@ -9,5 +10,3 @@ function AnimatedArrowDown() {
     </ArrowContainer>
   );
 }
-
-export default AnimatedArrowDown;
