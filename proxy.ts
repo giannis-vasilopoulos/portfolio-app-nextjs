@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { profile } from 'content-collections';
+import { profileToMarkdown } from 'lib/content/profileMarkdown';
 
 export function proxy(request: NextRequest): NextResponse {
   const acceptHeader = request.headers.get('accept');
@@ -7,23 +9,7 @@ export function proxy(request: NextRequest): NextResponse {
     '</.well-known/api-catalog>; rel="api-catalog", </.well-known/agent-skills/index.json>; rel="agent-skills", </.well-known/mcp/server-card.json>; rel="mcp-server-card"';
 
   if (acceptHeader && acceptHeader.includes('text/markdown') && request.nextUrl.pathname === '/') {
-    const markdownContent = `
-# Giannis Vasilopoulos - Software Engineer
-
-Welcome to my portfolio. I am a Software Engineer specialized in building modern web applications.
-
-## About Me
-I focus on creating high-performance, accessible, and visually appealing user interfaces.
-
-## Skills
-- React / Next.js
-- TypeScript
-- Node.js
-- Contentful CMS
-
-## Contact
-You can find more information and contact me at https://giannis-vasilopoulos.com/
-    `.trim();
+    const markdownContent = profileToMarkdown(profile);
 
     return new NextResponse(markdownContent, {
       headers: {

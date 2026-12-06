@@ -3,14 +3,14 @@ import type { JSX, ReactNode } from 'react';
 import { fontVariables } from 'styles/fonts';
 import 'styles/design-system.css';
 import { siteUrl } from 'lib/site';
+import { profile } from 'content-collections';
 
-const siteName = 'Giannis Vasilopoulos';
+const siteName = profile.name;
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: { template: `%s — ${siteName}`, default: siteName },
-  description:
-    'Senior Frontend Engineer building fast, accessible interfaces with React, TypeScript and Next.js.',
+  description: profile.headline,
   alternates: { canonical: './' },
   openGraph: { type: 'website', siteName, locale: 'en_US', url: './' },
   twitter: { card: 'summary_large_image' },
