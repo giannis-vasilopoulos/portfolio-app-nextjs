@@ -59,7 +59,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # next build compiles the route.go handlers (ADR-0008). No go.mod, so no module cache.
+      # next build compiles the route.go handlers (ADR-0008). No go.sum (no deps), so no cache.
       - uses: actions/setup-go@v7
         with:
           go-version: '1.27'
