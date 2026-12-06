@@ -5,6 +5,8 @@ const nextConfig = {
   },
   experimental: {
     // inlineCss: true,
+    // route.go handlers (ADR-0008). Needs Go 1.24+ for `next dev` / `next build`.
+    goRoutes: true,
   },
   images: {
     remotePatterns: [
