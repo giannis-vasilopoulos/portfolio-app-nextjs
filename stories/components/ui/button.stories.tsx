@@ -2,10 +2,18 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, fn, userEvent } from 'storybook/test';
 import { Button } from 'components/ui/button';
 
+// VariantProps types these as `… | null`, which docgen shows as an object control.
+const variants = ['default', 'outline', 'secondary', 'ghost', 'destructive', 'link'] as const;
+const sizes = ['default', 'sm', 'lg', 'icon', 'icon-sm', 'icon-lg'] as const;
+
 const meta = {
   title: 'Components/UI/Button',
   component: Button,
   args: { children: 'Download CV', onClick: fn() },
+  argTypes: {
+    variant: { control: 'select', options: variants },
+    size: { control: 'select', options: sizes },
+  },
 } satisfies Meta<typeof Button>;
 
 export default meta;
@@ -21,7 +29,7 @@ export const Default: Story = {
 export const Variants: Story = {
   render: (args) => (
     <div className="gap-2 flex flex-wrap">
-      {(['default', 'outline', 'secondary', 'ghost', 'destructive', 'link'] as const).map((v) => (
+      {variants.map((v) => (
         <Button
           key={v}
           {...args}
