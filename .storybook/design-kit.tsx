@@ -1,6 +1,6 @@
 import { DocsContainer, type DocsContainerProps } from '@storybook/addon-docs/blocks';
 import type { Decorator, Preview } from '@storybook/nextjs-vite';
-import { useSyncExternalStore, type PropsWithChildren } from 'react';
+import { useSyncExternalStore, type JSX, type PropsWithChildren } from 'react';
 import { GLOBALS_UPDATED } from 'storybook/internal/core-events';
 import type { Globals } from 'storybook/internal/types';
 import { addons } from 'storybook/preview-api';
@@ -19,7 +19,14 @@ const viewports: ViewportMap = {
 
 // Option lists for the Design kit panel (design-kit-panel.tsx). No `toolbar`: the panel sets
 // these globals, so they stay out of the toolbar.
-const menu = (name: string, items: { value: string; title: string }[]) => ({ name, items });
+interface MenuItem {
+  value: string;
+  title: string;
+}
+const menu = (name: string, items: MenuItem[]): { name: string; items: MenuItem[] } => ({
+  name,
+  items,
+});
 
 const globalTypes: Preview['globalTypes'] = {
   theme: menu('Theme', [
@@ -71,7 +78,7 @@ const initialGlobals: Preview['initialGlobals'] = {
 
 // Theme, text and motion live on <html>, like the app: the tokens read `html.light|dark`,
 // rem sizes follow the root font size, and design-kit.css keys off the data attributes.
-const applyGlobals = (globals: Globals) => {
+const applyGlobals = (globals: Globals): void => {
   const html = document.documentElement;
   html.classList.toggle('light', globals.theme === 'light');
   html.classList.toggle('dark', globals.theme === 'dark');
@@ -107,10 +114,11 @@ const subscribe = (listener: () => void) => {
     osDark.removeEventListener('change', listener);
   };
 };
-const isDark = () => docsGlobals.theme === 'dark' || (docsGlobals.theme === 'os' && osDark.matches);
+const isDark = (): boolean =>
+  docsGlobals.theme === 'dark' || (docsGlobals.theme === 'os' && osDark.matches);
 
 // The docs blocks (colour palettes, code, tables) take Storybook's theme, not the tokens.
-const DocsWithGlobals = (props: PropsWithChildren<DocsContainerProps>) => (
+const DocsWithGlobals = (props: PropsWithChildren<DocsContainerProps>): JSX.Element => (
   <DocsContainer
     {...props}
     theme={theme(useSyncExternalStore(subscribe, isDark))}
