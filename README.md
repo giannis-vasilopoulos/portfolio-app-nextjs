@@ -1,18 +1,168 @@
-## Portfolio Website using Next.js, React, Emotion & Contentful
+# Giannis Vasilopoulos — Frontend Architect & Engineering Lead
 
+Lead Frontend Engineer with nearly 10 years in React and Next.js. I led the frontend chapter at Vodafone and a cross-functional team at Better Collective, and now lead R&D frontend at nvisionist. This repo is my portfolio site, rebuilt in public: the architecture, the decisions behind it, the quality gates around it, and the AI-assisted workflow I keep refining.
+
+[![CV](https://img.shields.io/badge/CV-PDF-D97706?logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1vu0Vcj1kb4xUyVv8nj86yzJ-epk-WO30/view)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-giannisvasilopoulos-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/giannisvasilopoulos)
+[![Live site](https://img.shields.io/badge/site-giannis--vasilopoulos.com-0b0b0b)](https://giannis-vasilopoulos.com)
 [![Storybook](https://img.shields.io/badge/Storybook-live-FF4785?logo=storybook&logoColor=white)](https://storybook.giannis-vasilopoulos.com)
+[![CI](https://github.com/giannis-vasilopoulos/portfolio-app-nextjs/actions/workflows/ci.yml/badge.svg)](https://github.com/giannis-vasilopoulos/portfolio-app-nextjs/actions/workflows/ci.yml)
+![Next.js 16](https://img.shields.io/badge/Next.js-16-000?logo=nextdotjs)
+![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript 7](https://img.shields.io/badge/TypeScript-7_native-3178C6?logo=typescript&logoColor=white)
+![Tailwind v4](https://img.shields.io/badge/Tailwind-v4-38BDF8?logo=tailwindcss&logoColor=white)
+![Built with Claude Code](https://img.shields.io/badge/built_with-Claude_Code-D97757?logo=anthropic&logoColor=white)
 
-## AI-assisted workflow
+> **At a glance**
+>
+> - **Architecture-led:** 8 [Architecture Decision Records](docs/adr/), each with the options considered, the trade-offs and the consequences. One of them was later reversed on evidence.
+> - **Incremental migration, in progress:** a strangler-fig move from Pages Router + Bootstrap + Emotion to the App Router, React Server Components, Tailwind v4 and shadcn/ui on Base UI. Tooling, tokens, Storybook and the App Router shell are live; the home page still runs on the legacy stack. The site stays shippable after every PR.
+> - **Standards as code:** conventions, review rules and size limits are enforced by tooling and CI, not by memory.
+> - **AI-enabled SDLC:** coding agents work inside the same guardrails as engineers. The workflow itself is versioned and improved like any other part of the system.
 
-This repo is built with AI coding agents (Claude Code), with guardrails that keep their output small, reviewable and on-architecture.
+---
 
-- **Codebase knowledge graph:** [graphify](https://graphify.com) maps the code into a local graph in `graphify-out/` (gitignored). Agents query it before grepping or reading files, which is faster and uses fewer tokens.
-- **Agent rules:** [`AGENTS.md`](AGENTS.md) tells every agent to read the bundled Next.js docs before writing code and to use the graph first. A Claude Code hook in [`.claude/settings.json`](.claude/settings.json) points the agent to the graph before every search.
-- **Small PRs:** every PR stays at or under 200 changed lines (tests, docs and generated files excluded), so each one can be reviewed in full.
-- **Decisions on record:** architecture choices are written up as ADRs in [`docs/adr/`](docs/adr/).
+## Engineering practices
 
-To build or refresh the graph (needs [graphify](https://graphify.com) installed):
+The practices this repo runs on, and where to find them:
+
+| Practice                       | Where                                                                                                                                                                                      |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Decisions on the record**    | [ADRs](docs/adr/) with options, trade-offs and consequences. Superseded and amended decisions stay in the log, so the reasoning survives.                                                  |
+| **Reviewable change**          | Every PR is ≤200 changed lines and has one concern. The check runs in CI; generated code needs an explicit `size/override` label.                                                          |
+| **Standards as code**          | [Conventions](.claude/rules/conventions.md) have stable IDs, and type-aware oxlint enforces most of them. Commitlint, knip and component-size hooks cover the rest.                        |
+| **Platform thinking**          | One design-token source feeds the new App Router pages, Storybook and the `/system` page. One content source will feed every surface, both human and machine.                              |
+| **Risk-managed modernisation** | Strangler-fig migration route by route. The legacy stack is frozen (minimal fixes only), and a dependency removal plan is written down ([dependencies.md](docs/redesign/dependencies.md)). |
+| **Bounded experimentation**    | Go route handlers are adopted as an _experiment_ with explicit scope and an exit plan ([ADR-0008](docs/adr/0008-experimental-go-route-handlers.md)), not as a default.                     |
+| **Developer experience**       | Rust- and Go-based tooling (oxlint, oxfmt, TypeScript 7 native) keeps feedback fast. Storybook is the component workbench, with a Design Kit panel and journey docs.                       |
+
+## Target architecture
+
+The diagram is the end state. Each bullet below is marked ✅ live, 🔄 partly live or 🔜 planned; the [Roadmap](#roadmap) has the order.
+
+```text
+                       content/ (MDX + typed data, zod-validated at build)
+                                         │
+                     content-collections (typed, generated)
+                                         │
+     ┌───────────────┬───────────────┬───┴───────────┬───────────────┬──────────────────┐
+     ▼               ▼               ▼               ▼               ▼                  ▼
+  RSC pages     sitemap /       llms.txt /       MCP server       WebMCP tools     Chat corpus
+  (App Router)  JSON-LD         cv.md / md       (Streamable      (in-browser      (cached system
+                                negotiation      HTTP)            agents)          prompt + citations)
+```
+
+- 🔜 **Single source of truth:** content will live in the repo as MDX with zod schemas, so bad content fails the build. Every surface (pages, SEO, `llms.txt`, MCP, WebMCP, the chat) will read the same generated collections, so they cannot drift ([ADR-0004](docs/adr/0004-content-source-mdx.md)). Today content still comes from Contentful.
+- 🔄 **Rendering:** Server Components by default, with `"use client"` only in interactive leaf components, which keeps the client bundle small. Live for the new routes (`/system`, sitemap, robots); the home page is still on the Pages Router.
+- 🔄 **Component strategy:** shadcn/ui on Base UI for commodity primitives, re-themed through GV System tokens; signature components (ChatDock, Agent View, HUD, timeline) hand-built on `@base-ui/react`; no runtime CSS-in-JS ([ADR-0001](docs/adr/0001-ui-component-strategy.md)). Live: GV tokens, fonts and the first shadcn component. Planned: the signature components, and removing Emotion with the legacy stack.
+- 🔜 **AI layer:** Vercel AI SDK route handlers will call Claude: Haiku 5.5 for chat, Sonnet 5.5 for job-description analysis. Each handler gets a per-IP rate limit, output-token caps, message and history caps, `maxDuration` and a spend limit. The ~20K-token corpus is grounded in a **cached system prompt instead of a vector DB**; the estimate is about $0.0005 per answer, to be measured once live. Questions outside the content get a refusal ([ADR-0006](docs/adr/0006-ai-chat-vercel-ai-sdk.md)).
+- 🔄 **Agent-readable web:** live: `proxy.ts` advertises an API catalog, agent skills and an MCP server card via `Link` headers, and `robots` allows search and answer crawlers while blocking AI-training crawlers. Planned: markdown negotiation for every page from the real content (today only `/` serves a static summary) and a real MCP server (today a stub).
+- ✅ **Polyglot runtime, bounded:** TypeScript is the default. Go route handlers are allowed only for small, dynamic, non-UI endpoints (`/api/build-info`). The Go version is pinned, `gofmt` is checked in CI, and routes return only known-safe values.
+- 🔜 **Privacy by design:** analytics will be cookieless PostHog with a first-party proxy. It needs no cookie banner and will record real-user Core Web Vitals plus LLM cost and latency ([ADR-0005](docs/adr/0005-analytics-posthog-cookieless.md)). GTM and Cookiebot are still in place until then.
+
+## Decision log
+
+| ADR                                                      | Decision                                                      | Key trade-off                                                                                                  | Status                       |
+| -------------------------------------------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| [0001](docs/adr/0001-ui-component-strategy.md)           | shadcn/ui on Base UI + custom signature components            | Speed for commodity UI vs a distinctive look; solved by owning the tokens and building signature parts by hand | Accepted                     |
+| [0002](docs/adr/0002-toolchain-and-quality-gates.md)     | oxlint, oxfmt, commitlint, PR-size gate                       | A younger ecosystem in exchange for much faster feedback loops                                                 | Accepted (tests → 0007)      |
+| [0003](docs/adr/0003-graphify-knowledge-graph.md)        | Codebase knowledge graph for AI agents                        | Committing the graph shared it, but buried real diffs; reversed to local-only                                  | Superseded, kept for history |
+| [0004](docs/adr/0004-content-source-mdx.md)              | MDX in the repo via content-collections, replacing Contentful | Loses the CMS UI; gains one typed, AI-editable source for every surface                                        | Accepted                     |
+| [0005](docs/adr/0005-analytics-posthog-cookieless.md)    | PostHog in cookieless mode, replacing GTM and Cookiebot       | No session replay or returning-visitor data, in exchange for no banner and no third-party scripts              | Accepted                     |
+| [0006](docs/adr/0006-ai-chat-vercel-ai-sdk.md)           | Vercel AI SDK + Claude, with guards and evals                 | SDK abstraction vs a hand-built stream; cached prompt vs RAG infrastructure                                    | Accepted                     |
+| [0007](docs/adr/0007-testing-strategy-testing-trophy.md) | Testing Trophy: mostly integration tests, no snapshots        | Fewer, higher-value tests; stories double as integration tests                                                 | Accepted                     |
+| [0008](docs/adr/0008-experimental-go-route-handlers.md)  | Experimental Go route handlers                                | Learning a new runtime vs operational spread; contained by scope rules and an exit plan                        | Experimental                 |
+
+## AI-enabled SDLC
+
+I treat the development workflow as a product. It has an architecture, guardrails and a feedback loop. Coding agents (Claude Code) do much of the implementation, and everything they produce passes the same gates as hand-written code.
+
+```text
+ ticket → plan + ADR → slice into ≤200-line PRs → implement → review → CI gates → ship
+            │               │                        │            │          │
+       docs/adr/       /split-prs            knowledge graph   /simplify          lint, types,
+                       pr-size gate          Context7 docs     /ponytail-review   tests, axe,
+                                             bundled Next docs /code-review       size, commits
+                                                     ▲                                 │
+                                                     └──── each repeated miss becomes a rule,  ◄┘
+                                                           a skill, a hook or a lint check
+```
+
+**The building blocks:**
+
+- **Context engineering:** [`CLAUDE.md`](CLAUDE.md) and [`AGENTS.md`](AGENTS.md) give the stack, the redesign direction and the rules. Agents read the Next.js docs bundled in `node_modules` and query Context7 before using a library API, so they don't rely on stale training data.
+- **Retrieval over the codebase:** a [graphify](https://graphify.com) knowledge graph of code structure and cross-file relations. A `PreToolUse` hook sends the agent to the graph before it greps or reads files, which cuts tokens and wrong-file edits.
+- **Reusable skills** ([`.claude/skills/`](.claude/skills/)): `/split-prs` plans work as ordered PRs; `/split-scan` triages refactor candidates; `/refresh-design` syncs the Claude Design canvas; `vercel-react-best-practices` encodes React and Next.js performance guidance.
+- **Guardrail hooks:** a `PostToolUse` hook warns when a component crosses its size ceiling, so the agent proposes a split instead of growing the file.
+- **Simplify pass at the end:** `/ponytail-review` and `/code-review` run after every step. Once every step in the plan is ✅ and the branch changes source code against `master`, a global `Stop` hook in my Claude Code setup has the agent run `/simplify` once over the whole diff before handing over.
+- **Design to code:** the visual direction was explored and locked in Claude Design, then snapshotted into [`docs/design/`](docs/design/README.md) (tokens, every page at 1440 and 390 px), so agents build from a spec, not a guess.
+- **Human in the loop:** every change stops for review before it is committed. Each PR is small enough for a person to read in full.
+
+**How it keeps evolving.** The workflow is versioned in this repo and changes when the evidence says so:
+
+- **Reversed a decision on cost.** The knowledge graph was first committed and published at `/graph`. It created noisy diffs and merge conflicts, so it became local-only ([ADR-0003](docs/adr/0003-graphify-knowledge-graph.md), with dated amendments).
+- **Faster loops for faster agents.** ESLint and Prettier were replaced by oxlint and oxfmt, and `tsc` by TypeScript 7 native. Agents run the checks constantly, so check speed adds up.
+- **Conventions promoted to lint rules.** Code conventions got stable IDs, and strict type-aware oxlint now enforces them, so reviews spend less time on style.
+- **Testing strategy refined.** The first test plan in ADR-0002 was superseded by the Testing Trophy (ADR-0007), with AI route handlers tested through their real exports and only the model mocked.
+- **Skills adopted and vendored.** Community skills (React best practices) sit next to home-grown ones, and both are refreshed on purpose, not ad hoc.
+
+## Quality gates (every PR)
+
+`format:check` · `lint` (oxlint, type-aware, warnings are errors) · `typecheck` (tsc 7) · `knip` · Vitest unit tests + every Storybook story in real Chromium · `next build` · `gofmt` · Playwright e2e + axe · PR size ≤200 · commitlint on commits and PR titles
+
+**Testing Trophy** ([ADR-0007](docs/adr/0007-testing-strategy-testing-trophy.md)), the strategy each new feature follows: static analysis first (types, lint, zod at every trust boundary); unit and fast-check property tests only for pure logic; integration as the biggest layer (stories, route handlers with a mocked model for AI evals); a thin e2e layer; no snapshots.
+
+## Stack
+
+| Layer     | Choice                                                                                        | Status                                                                  |
+| --------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Framework | Next.js 16, React 19; App Router + RSC for new routes                                         | 🔄 Home page still on the Pages Router                                  |
+| Language  | TypeScript 7 (`@typescript/native`, the Go port of `tsc`); Go for experimental route handlers | ✅ Live                                                                 |
+| UI        | Tailwind CSS v4 (`@theme`, OKLCH tokens), shadcn/ui on `@base-ui/react`, `cva`                | 🔄 Live for new routes; Bootstrap + Emotion until the legacy stack goes |
+| Content   | MDX + zod via content-collections                                                             | 🔜 Contentful until then                                                |
+| Workbench | Storybook 11 (Next.js + Vite) with the a11y, docs and Vitest addons                           | ✅ Live                                                                 |
+| Testing   | Vitest 5 (browser mode), fast-check, Playwright + axe-core                                    | ✅ Live; property tests come with the first pure logic                  |
+| Tooling   | oxlint + tsgolint, oxfmt, knip, commitlint, husky + lint-staged, pnpm, Node 24                | ✅ Live                                                                 |
+| AI        | Vercel AI SDK, Claude (Haiku 5.5 and Sonnet 5.5), Model Context Protocol, Chrome built-in AI  | 🔜 Planned                                                              |
+| Platform  | Vercel (Fluid compute)                                                                        | ✅ Live                                                                 |
+| Analytics | PostHog EU (cookieless)                                                                       | 🔜 GTM + Cookiebot until then                                           |
+
+## Roadmap
+
+Full brief: [docs/redesign/](docs/redesign/README.md).
+
+| Phase                                                                                                      | Status     |
+| ---------------------------------------------------------------------------------------------------------- | ---------- |
+| Toolchain: oxlint, oxfmt, commitlint, knip, PR-size gate, TypeScript 7                                     | ✅ Done    |
+| Foundation: ADRs, Testing Trophy, GV tokens + fonts, shadcn on Base UI, App Router shell, sitemap + robots | ✅ Done    |
+| Storybook 11 with Design Kit, deployed at storybook.giannis-vasilopoulos.com                               | ✅ Done    |
+| Experimental Go route handler (`/api/build-info`)                                                          | ✅ Done    |
+| Content: MDX via content-collections, Contentful removed                                                   | ⬜ Next    |
+| Analytics: cookieless PostHog, GTM and Cookiebot removed                                                   | ⬜ Planned |
+| Home page on the App Router; legacy stack deleted                                                          | ⬜ Planned |
+| Agent layer: `llms.txt`, CV, a real MCP server, a Human ⇄ Agent view toggle                                | ⬜ Planned |
+| **Ask Giannis**: grounded chat with citations, generative UI, rate and spend limits, evals                 | ⬜ Planned |
+| **JD fit report**: requirement-to-evidence mapping with honest gaps                                        | ⬜ Planned |
+| Case studies, `/workflow` (the AI SDLC, interactive), `/system`, writing, ⌘K, "Under the hood" HUD, labs   | ⬜ Planned |
+
+## Run locally
+
+Requires Node 24+ and pnpm.
+
+```bash
+pnpm install
+cp .env.local.example .env.local   # Contentful credentials, until the MDX move lands
+pnpm dev                           # http://localhost:3000
+pnpm storybook                     # http://localhost:6006
+pnpm test && pnpm e2e              # Vitest, then Playwright + axe
+```
+
+To build or refresh the local knowledge graph (needs [graphify](https://graphify.com)):
 
 ```bash
 graphify update . && graphify label . --missing-only && graphify export wiki
 ```
+
+## Contact
+
+[giannis-vasilopoulos.com](https://giannis-vasilopoulos.com) · [CV (PDF)](https://drive.google.com/file/d/1vu0Vcj1kb4xUyVv8nj86yzJ-epk-WO30/view) · [LinkedIn](https://www.linkedin.com/in/giannisvasilopoulos) · [GitHub](https://github.com/giannis-vasilopoulos)
