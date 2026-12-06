@@ -39,3 +39,4 @@ Don't add new code to the legacy Pages Router stack (Bootstrap, Emotion, `react-
 - Tests (ADR-0007): Vitest tests in a `__tests__/` folder next to the code; stories in root `stories/`, mirroring the component tree; e2e in `e2e/`.
 - Components (ADR-0001): `src/components/ui/` holds shadcn CLI output (`pnpm shadcn add <name>`), restyled through GV tokens with as few edits as possible; `src/components/signature/` holds hand-built components on `@base-ui/react`. Every component gets a story in `stories/components/…`.
 - Architecture decisions go in `docs/adr/NNNN-short-title.md` (Status, Context, Decision, Consequences).
+- React/Next code: follow the `vercel-react-best-practices` skill (vendored in `.claude/skills/`, refresh with `pnpm dlx skills update`). The ADRs and this file win where it conflicts, e.g. no new dependency (`better-all`, SWR, LRU) without an ADR.
