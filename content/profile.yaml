@@ -1,10 +1,10 @@
 name: Giannis Vasilopoulos
-role: Senior Frontend Engineer
-headline: Senior Frontend Engineer & architect building fast, accessible, AI-native products.
+role: Frontend Architect & Engineering Lead
+headline: Frontend Architect & Engineering Lead building fast, accessible, AI-native products.
 # Year and month of the first frontend job; surfaces compute {years} from it.
 since: '2016-07'
 bio: >-
-  Senior Frontend Engineer & architect, shipping for the web since 2016 ({years} years).
+  Frontend Architect & Engineering Lead, shipping for the web since 2016 ({years} years).
   Specialized in React, TypeScript and modern web technologies; comfortable across the full
   JS stack — Node.js, REST APIs and GraphQL. I architect high-performance, accessible,
   visually compelling interfaces while keeping code quality and user experience high.
