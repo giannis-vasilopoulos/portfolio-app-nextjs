@@ -16,3 +16,11 @@ This repo uses a [graphify](https://graphify.com) knowledge graph in `graphify-o
 - Use `graphify-out/wiki/index.md` for broad navigation and `graphify-out/GRAPH_REPORT.md` for architecture overviews.
 - Put these rules in every subagent prompt that explores code.
 - After changing code, run `graphify update . && graphify label . --missing-only && graphify export wiki` (`--missing-only` keeps existing community names) so the local graph stays current. Nothing to commit.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
