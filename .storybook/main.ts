@@ -18,6 +18,9 @@ const config: StorybookConfig = {
   core: { disableWhatsNewNotifications: true },
   managerHead: noindex,
   previewHead: noindex,
+  storySorts: [
+    { order: ['Welcome', 'Design kit', 'Journeys', ['Overview'], 'Components', 'Pages'] },
+  ],
 };
 
 export default config;
