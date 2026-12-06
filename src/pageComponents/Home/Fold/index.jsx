@@ -1,4 +1,4 @@
-import AnimatedArrowDown from 'components/AnimatedArrowDown/';
+import { AnimatedArrowDown } from 'components/AnimatedArrowDown/';
 import Menu from 'components/Menu/';
 import { FoldContainer, TechnologiesContainer } from './fold.styles';
 import { Link } from 'react-scroll';

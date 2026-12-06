@@ -1,9 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, type JSX } from 'react';
 import type { AppProps } from 'next/app';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'styles/globals.css';
 
-function PortfolioApp({ Component, pageProps }: AppProps) {
+function PortfolioApp({ Component, pageProps }: AppProps): JSX.Element {
   useEffect(() => {
     if (
       typeof globalThis !== 'undefined' &&

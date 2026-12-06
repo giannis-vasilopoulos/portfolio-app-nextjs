@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import type { JSX } from 'react';
 
 // Preview of the design system tokens until the real /system page ships (roadmap phase 7).
 export const metadata: Metadata = {
@@ -19,7 +20,7 @@ const ramps = Object.entries(steps).map(([name, ramp]) => ({
   swatches: ramp.map((step) => ({ step, style: { background: `var(--color-${name}-${step})` } })),
 }));
 
-export default function SystemPage() {
+export default function SystemPage(): JSX.Element {
   return (
     <main className="max-w-7xl space-y-16 px-4 py-16 sm:px-8 mx-auto">
       <header className="space-y-4">
