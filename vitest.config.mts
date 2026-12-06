@@ -20,7 +20,7 @@ export default defineConfig({
         plugins: [
           storybookTest({
             configDir: fileURLToPath(new URL('.storybook', import.meta.url)),
-            storybookScript: 'pnpm storybook --no-open',
+            storybookScript: 'pnpm storybook',
           }),
         ],
         // shortcut: Rolldown inlines React's production `jsxDEV = void 0` into the pre-bundled

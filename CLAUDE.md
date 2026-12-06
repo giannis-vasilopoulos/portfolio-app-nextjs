@@ -9,7 +9,7 @@ See `scripts` in `package.json` (pnpm). Beyond those:
 
 ## Stack today
 
-- Next.js 16 **Pages Router** (`pages/`), React 19, TypeScript 7 + legacy JS.
+- Next.js 16 **Pages Router** (`pages/`), React 19, TypeScript 7 + legacy JS. TS 7 is installed as `@typescript/native` (`tsc`); the `typescript` package is TS 6 (`tsc6`) because Storybook docgen needs its compiler API.
 - Bootstrap / react-bootstrap and Emotion for UI; Contentful for content (`src/lib/contentful.js`).
 - Imports resolve through `tsconfig` `paths` (`components/*`, `layouts/*`, `lib/*`, … → `src/*`), not `baseUrl`.
 - `proxy.ts` serves markdown to `Accept: text/markdown` clients; `pages/api/mcp.ts` is an MCP stub.

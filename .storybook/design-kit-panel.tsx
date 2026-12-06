@@ -2,7 +2,7 @@
 import React, { useCallback, useMemo, type ChangeEvent } from 'react';
 import { AddonPanel, Form } from 'storybook/internal/components';
 import { addons, types, useGlobalTypes, useGlobals, useParameter } from 'storybook/manager-api';
-import { styled } from 'storybook/theming';
+import { styled } from 'storybook/theming/emotion';
 import type { ViewportMap } from 'storybook/viewport';
 
 // The option lists live in globalTypes (design-kit.tsx); this only groups them.
@@ -13,6 +13,8 @@ const groups = {
 
 type Item = { value: string; title: string };
 const noItems: Item[] = [];
+// design-kit.tsx puts `items` beside `name`, not in `toolbar`; Storybook 11 types only `toolbar`.
+type PanelGlobalType = { name?: string; items?: Item[] };
 
 const Group = styled.fieldset(({ theme }) => ({
   display: 'flex',
@@ -61,7 +63,7 @@ const Select = ({ name, label, value, items, disabled, onChange }: SelectProps) 
 const DesignKitPanel = () => {
   // A story can lock globals (its `globals`); those controls are disabled, as in the toolbar.
   const [globals, updateGlobals, storyGlobals] = useGlobals();
-  const globalTypes = useGlobalTypes();
+  const globalTypes: Record<string, PanelGlobalType | undefined> = useGlobalTypes();
   const { options = {} } = useParameter<{ options?: ViewportMap }>('viewport', {});
   // The built-in viewport global: no value means responsive (drag to any size).
   const viewport = { value: undefined, isRotated: false, ...globals.viewport };
