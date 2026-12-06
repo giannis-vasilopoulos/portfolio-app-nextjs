@@ -1,12 +1,12 @@
 ---
 paths:
-  - '**/*.{ts,tsx}'
+  - "**/*.{ts,tsx}"
 ---
 
 # Code conventions
 
 One list for humans and Claude, loaded when a `.ts`/`.tsx` file is touched. Each entry: the rule,
-_why_ (and the oxlint rule that enforces it, if any, enabled in `.oxlintrc.json`), then ❌ / ✅.
+*why* (and the oxlint rule that enforces it, if any, enabled in `.oxlintrc.json`), then ❌ / ✅.
 Adopted from the owner's dotclaude `rules/conventions.md`, with this repo's exceptions inline.
 `CLAUDE.md` and the ADRs extend these; keep them consistent.
 
@@ -19,8 +19,7 @@ reused.
 
 **A1 — Functions start with a verb** (`get/set/is/has/create/build/format/parse/to/from/handle/…`);
 components, `use*` hooks and `xToY` converters exempt.
-_A noun reads like a value · guidance only, no lint rule_
-
+*A noun reads like a value · guidance only, no lint rule*
 ```ts
 const totals = (orders: readonly Order[]) => …;    // ❌
 const getTotals = (orders: readonly Order[]) => …; // ✅
@@ -29,16 +28,14 @@ const getCacheKey = (userId: string) => …;         // ✅
 ```
 
 **A2 — Booleans are `is/has/should/can`.**
-_Says it's a flag, not the thing_
-
+*Says it's a flag, not the thing*
 ```ts
-const [loaded, setLoaded] = useState(false); // ❌
+const [loaded, setLoaded] = useState(false);     // ❌
 const [isLoaded, setIsLoaded] = useState(false); // ✅
 ```
 
 **A3 — `onX` props, `handleX` implementations.**
-_Prop names the event, function names the reaction · oxlint `react/jsx-handler-names`_
-
+*Prop names the event, function names the reaction · oxlint `react/jsx-handler-names`*
 ```tsx
 <Dialog closeCallback={close} /> // ❌
 <Dialog onClose={handleClose} /> // ✅
@@ -46,16 +43,14 @@ _Prop names the event, function names the reaction · oxlint `react/jsx-handler-
 
 **A4 — `useState` pair is `[x, setX]`.** A read-once value with no setter keeps
 `const [x] = useState(init)` plus a disable comment saying so.
-_One predictable setter name · oxlint `react/hook-use-state`_
-
+*One predictable setter name · oxlint `react/hook-use-state`*
 ```ts
-const [open, toggle] = useState(false); // ❌
-const [isOpen, setIsOpen] = useState(false); // ✅
+const [open, toggle] = useState(false);       // ❌
+const [isOpen, setIsOpen] = useState(false);  // ✅
 ```
 
 **A5 — No abbreviations, no typos.**
-_Names get searched_
-
+*Names get searched*
 ```ts
 const getIntials = (usr: User) => …;    // ❌
 const getInitials = (user: User) => …;  // ✅
@@ -66,8 +61,7 @@ const getOrderTotal = () => …;          // ✅
 **A6 — Component files PascalCase, hooks/utils camelCase, directories kebab-case.**
 `src/components/ui/` keeps the shadcn CLI's kebab-case files (`button.tsx`); Next route files
 keep their conventional names (`page.tsx`, `layout.tsx`, `route.ts`).
-_File name says what it exports_
-
+*File name says what it exports*
 ```text
 ❌ components/OrderList/orderList.tsx
 ✅ components/order-list/OrderList.tsx
@@ -79,8 +73,7 @@ _File name says what it exports_
 **B1 — Explicit return types** on declared functions; callbacks and inline handlers take theirs
 from context. Off in tests and in `src/components/ui/` (shadcn output, edited as little as
 possible, ADR-0001).
-_Signature is the contract; inference lets an edit change it silently · oxlint `typescript/explicit-function-return-type`_
-
+*Signature is the contract; inference lets an edit change it silently · oxlint `typescript/explicit-function-return-type`*
 ```ts
 export const getCurrentUser = () => { … };                    // ❌
 export const getCurrentUser = (): User | undefined => { … };  // ✅
@@ -88,60 +81,47 @@ export const getCurrentUser = (): User | undefined => { … };  // ✅
 
 **B2 — `interface` for object shapes; `type` for unions and mapped types.** Not enforced in
 `src/components/ui/` (shadcn output).
-_One style across the codebase · oxlint `typescript/consistent-type-definitions`_
-
+*One style across the codebase · oxlint `typescript/consistent-type-definitions`*
 ```ts
-type User = { readonly name: string }; // ❌
-interface User {
-  readonly name: string;
-} // ✅
+type User = { readonly name: string };   // ❌
+interface User { readonly name: string } // ✅
 ```
 
 **B3 — `import type` for type-only imports.**
-_Erased at build, keeps `import/no-cycle` honest · oxlint `typescript/consistent-type-imports`_
-
+*Erased at build, keeps `import/no-cycle` honest · oxlint `typescript/consistent-type-imports`*
 ```ts
-import { Order } from '@/types/order'; // ❌
+import { Order } from '@/types/order';      // ❌
 import type { Order } from '@/types/order'; // ✅
 ```
 
 **B4 — `switch` over a union handles every member.**
-_A new member becomes a type error, not a silent fall-through · oxlint `typescript/switch-exhaustiveness-check`_
-
+*A new member becomes a type error, not a silent fall-through · oxlint `typescript/switch-exhaustiveness-check`*
 ```ts
 // ❌ forgets 'shipped', still compiles
 switch (status) {
-  case 'pending':
-    return 'Waiting';
+	case 'pending': return 'Waiting';
 }
 
 // ✅
 switch (status) {
-  case 'pending':
-    return 'Waiting';
-  case 'shipped':
-    return 'On its way';
+	case 'pending': return 'Waiting';
+	case 'shipped': return 'On its way';
 }
 ```
 
 **B5 — No floating promises.**
-_Unhandled rejections vanish; `void` marks fire-and-forget · oxlint `typescript/no-floating-promises`_
-
+*Unhandled rejections vanish; `void` marks fire-and-forget · oxlint `typescript/no-floating-promises`*
 ```ts
-refreshToken(); // ❌
-void refreshToken(); // ✅ fire-and-forget on purpose
-await refreshToken(); // ✅
+refreshToken();        // ❌
+void refreshToken();   // ✅ fire-and-forget on purpose
+await refreshToken();  // ✅
 ```
 
 **B6 — No enums: `as const` object + derived union.**
-_Enums emit runtime code_
-
+*Enums emit runtime code*
 ```ts
 // ❌
-enum OrderStatus {
-  Pending = 'pending',
-  Shipped = 'shipped',
-}
+enum OrderStatus { Pending = 'pending', Shipped = 'shipped' }
 
 // ✅
 const ORDER_STATUSES = { PENDING: 'pending', SHIPPED: 'shipped' } as const;
@@ -149,23 +129,21 @@ type OrderStatus = (typeof ORDER_STATUSES)[keyof typeof ORDER_STATUSES];
 ```
 
 **B7 — No `any`; `readonly` on immutable fields/arrays.**
-_`any` switches the checker off · oxlint `no-explicit-any`, `no-unsafe-*`_
-
+*`any` switches the checker off · oxlint `no-explicit-any`, `no-unsafe-*`*
 ```ts
-const ids: string[] = []; // ❌
-const ids: readonly string[] = []; // ✅
-const payload: any = event.detail; // ❌
-const payload = event.detail as OrderEvent; // ✅
+const ids: string[] = [];                      // ❌
+const ids: readonly string[] = [];             // ✅
+const payload: any = event.detail;             // ❌
+const payload = event.detail as OrderEvent;    // ✅
 ```
 
 **B8 — Types before coercion.** A library hands you `any` → declare the shape once and cast; no
 `unknown` + `isRecord`/`asXOrNull` chains, no coercing values that are already typed. Runtime
 narrowing only at real trust boundaries (untrusted network payloads).
-_Shorter, and the checker keeps working_
-
+*Shorter, and the checker keeps working*
 ```ts
 const total = isRecord(row) ? asNumberOrNull(row.total) : null; // ❌
-const { total } = row as OrderRow; // ✅
+const { total } = row as OrderRow;                              // ✅
 ```
 
 ## C. React and modules
@@ -173,34 +151,21 @@ const { total } = row as OrderRow; // ✅
 **C1 — Named exports only.** Exempt where a framework requires a default export: Next
 `app/**` and `pages/**` route files, the story meta (`export default meta`), and root tool
 configs (`next.config.ts`, `.storybook/main.ts`, …).
-_One name per thing, rename-safe · oxlint `import/no-default-export`_
-
+*One name per thing, rename-safe · oxlint `import/no-default-export`*
 ```ts
 export default function Sidebar() { … }            // ❌
 export const Sidebar = (): JSX.Element => { … };   // ✅
 ```
 
 **C2 — No array index as `key`.**
-_Reorders reuse the wrong state · oxlint `react/no-array-index-key`_
-
+*Reorders reuse the wrong state · oxlint `react/no-array-index-key`*
 ```tsx
-orders.map((order, i) => (
-  <OrderRow
-    key={i}
-    order={order}
-  />
-)); // ❌
-orders.map((order) => (
-  <OrderRow
-    key={order.id}
-    order={order}
-  />
-)); // ✅
+orders.map((order, i) => <OrderRow key={i} order={order} />);          // ❌
+orders.map((order) => <OrderRow key={order.id} order={order} />);      // ✅
 ```
 
 **C3 — No component defined inside a component.**
-_New type every render remounts the subtree · oxlint `react/no-unstable-nested-components`_
-
+*New type every render remounts the subtree · oxlint `react/no-unstable-nested-components`*
 ```tsx
 // ❌
 const OrderList = (): JSX.Element => {
@@ -214,8 +179,7 @@ const OrderList = (): JSX.Element => { … };
 ```
 
 **C4 — No inline object as a context value.**
-_New object every render re-renders every consumer · oxlint `react/jsx-no-constructed-context-values`_
-
+*New object every render re-renders every consumer · oxlint `react/jsx-no-constructed-context-values`*
 ```tsx
 // ❌
 <ThemeContext value={{ theme, setTheme }}>
@@ -228,22 +192,19 @@ const value = useMemo(() => ({ theme, setTheme }), [theme]);
 **C5 — Every component folder has an `index.ts` barrel; import the folder.** The barrel
 re-exports that folder only, never a package-wide `index.ts` (vercel-react-best-practices
 `bundle-barrel-imports`). `src/components/ui/` is flat shadcn files: import them directly.
-
 ```ts
 import { OrderRow } from '@/components/order-list/OrderRow'; // ❌
-import { OrderRow } from '@/components/order-list'; // ✅
+import { OrderRow } from '@/components/order-list';          // ✅
 ```
 
 **C6 — Arrow functions / `const` over `function`.**
-
 ```ts
 function formatPrice(n: number): string { … }   // ❌
 const formatPrice = (n: number): string => …;   // ✅
 ```
 
 **C7 — Constants and pure functions outside component bodies.**
-_No re-creation per render, unit-testable_
-
+*No re-creation per render, unit-testable*
 ```tsx
 // ❌
 const StatusBadge = (): JSX.Element => {
@@ -257,40 +218,27 @@ const StatusBadge = (): JSX.Element => { … };
 ```
 
 **C8 — `useMemo` / `useCallback` only for expensive work or a value another hook/memo child depends on.**
-
 ```tsx
 const label = useMemo(() => `${count} orders`, [count]); // ❌
-const label = `${count} orders`; // ✅
+const label = `${count} orders`;                          // ✅
 ```
 
 **C9 — Conditional JSX is `cond && <X />`; a ternary only when both branches render.** Use
 `!!cond` when `cond` can be a number. Existing `? … : null` is converted when a change touches
 its file.
-_Shorter; `!!` stops a `0` from rendering as "0"_
-
+*Shorter; `!!` stops a `0` from rendering as "0"*
 ```tsx
-{
-  isOpen ? <Panel /> : null;
-} // ❌
-{
-  isOpen && <Panel />;
-} // ✅
-{
-  count && <Badge count={count} />;
-} // ❌ renders "0" when count is 0
-{
-  !!count && <Badge count={count} />;
-} // ✅
-{
-  isLoading ? <Spinner /> : <List />;
-} // ✅ both branches render
+{isOpen ? <Panel /> : null}             // ❌
+{isOpen && <Panel />}                   // ✅
+{count && <Badge count={count} />}      // ❌ renders "0" when count is 0
+{!!count && <Badge count={count} />}    // ✅
+{isLoading ? <Spinner /> : <List />}    // ✅ both branches render
 ```
 
 ## D. Behaviour
 
 **D1 — Blank line around `if` blocks.**
-_Control flow stands out_
-
+*Control flow stands out*
 ```ts
 // ❌
 const order = getOrder(id);
@@ -306,8 +254,7 @@ markShipped(order);
 ```
 
 **D2 — A failed fetch shows an error, never an empty state.**
-_"No orders" ≠ "couldn't load orders"_
-
+*"No orders" ≠ "couldn't load orders"*
 ```tsx
 // ❌ an error renders <Empty />
 const orders = data ?? [];
@@ -320,25 +267,22 @@ return <List items={data} />;
 ```
 
 **D3 — Never read a library's private fields** (`_state`, `_loaded`); use the public method or event.
-_They change in minor bumps_
-
+*They change in minor bumps*
 ```ts
-if (table._state.sorting.length) resetSort(); // ❌
+if (table._state.sorting.length) resetSort();  // ❌
 if (table.getState().sorting.length) resetSort(); // ✅
 ```
 
 **D4 — `aria-disabled` doesn't block clicks;** use `disabled`, or guard the handler if it must
 stay focusable.
-_`aria-disabled` only informs assistive tech; the click still runs_
-
+*`aria-disabled` only informs assistive tech; the click still runs*
 ```tsx
 <button aria-disabled={!hasFilters} onClick={clearAll}>Clear</button> // ❌
 <button disabled={!hasFilters} onClick={clearAll}>Clear</button>      // ✅
 ```
 
 **D5 — `Promise.allSettled` when partial results are fine.**
-_`Promise.all` drops everything if one fails_
-
+*`Promise.all` drops everything if one fails*
 ```ts
 // ❌ one failed request loses all of them
 const users = await Promise.all(ids.map(fetchUserById));
@@ -349,16 +293,14 @@ const users = results.filter((r) => r.status === 'fulfilled').map((r) => r.value
 ```
 
 **D6 — Pure logic out of components into a sibling or `lib/` file, with a unit test.**
-_Testable without rendering_
-
+*Testable without rendering*
 ```text
 ❌ formatPrice() inside OrderSummary.tsx, untested
 ✅ lib/formatPrice.ts + lib/__tests__/formatPrice.test.ts   (tests in __tests__/, ADR-0007)
 ```
 
 **D7 — No `useEffect` for derived state or event logic;** compute in render, act in the handler.
-_Extra render + a stale frame_
-
+*Extra render + a stale frame*
 ```tsx
 // ❌
 const [count, setCount] = useState(0);
@@ -369,11 +311,10 @@ const count = orders.length;
 ```
 
 **D8 — Early returns over nested `if`.**
-
 ```ts
 // ❌
 if (order) {
-  if (order.id) select(order.id);
+	if (order.id) select(order.id);
 }
 
 // ✅
@@ -383,7 +324,6 @@ select(order.id);
 ```
 
 **D9 — Array methods over loops.**
-
 ```ts
 // ❌
 const ids: string[] = [];
