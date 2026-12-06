@@ -1,4 +1,6 @@
-import { defineConfig, defineSingleton } from '@content-collections/core';
+import { defineCollection, defineConfig, defineSingleton } from '@content-collections/core';
+import { compileMDX } from '@content-collections/mdx';
+import remarkGfm from 'remark-gfm';
 import { z } from 'zod';
 
 // Optional fields are canvas placeholders: they become required when the page that shows them ships.
@@ -44,6 +46,32 @@ const profile = defineSingleton({
   schema: profileSchema,
 });
 
+const caseStudies = defineCollection({
+  name: 'caseStudies',
+  directory: 'content/case-studies',
+  include: '*.mdx',
+  schema: z.object({
+    title: z.string(),
+    fig: z.int().positive(),
+    year: z.int(),
+    role: z.string().optional(),
+    outcome: z.string(),
+    deck: z.string(),
+    tldr: z.string().optional(),
+    team: z.string().optional(),
+    timeline: z.object({ start: z.string(), end: z.string().optional() }).optional(),
+    tech: z.array(z.string()).min(1),
+    category: z.enum(['Architecture', 'Performance', 'Design systems', 'AI interfaces']),
+    draft: z.boolean().default(false),
+    content: z.string(),
+  }),
+  transform: async (document, context) => ({
+    ...document,
+    slug: document._meta.path,
+    mdx: await compileMDX(context, document, { remarkPlugins: [remarkGfm] }),
+  }),
+});
+
 export default defineConfig({
-  content: [profile],
+  content: [profile, caseStudies],
 });

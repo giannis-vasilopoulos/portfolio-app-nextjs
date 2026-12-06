@@ -52,11 +52,11 @@ The diagram is the end state. Each bullet below is marked ✅ live, 🔄 partly 
                                 negotiation      HTTP)            agents)          prompt + citations)
 ```
 
-- 🔜 **Single source of truth:** content will live in the repo as MDX with zod schemas, so bad content fails the build. Every surface (pages, SEO, `llms.txt`, MCP, WebMCP, the chat) will read the same generated collections, so they cannot drift ([ADR-0004](docs/adr/0004-content-source-mdx.md)). Today content still comes from Contentful.
+- 🔄 **Single source of truth:** content will live in the repo as MDX with zod schemas, so bad content fails the build. Every surface (pages, SEO, `llms.txt`, MCP, WebMCP, the chat) will read the same generated collections, so they cannot drift ([ADR-0004](docs/adr/0004-content-source-mdx.md)). Live: the profile (YAML) and the first case study (MDX) in `content/`; the `/` markdown, the WebMCP tools and the App Router metadata read the profile. The legacy home page still reads Contentful.
 - 🔄 **Rendering:** Server Components by default, with `"use client"` only in interactive leaf components, which keeps the client bundle small. Live for the new routes (`/system`, sitemap, robots); the home page is still on the Pages Router.
 - 🔄 **Component strategy:** shadcn/ui on Base UI for commodity primitives, re-themed through GV System tokens; signature components (ChatDock, Agent View, HUD, timeline) hand-built on `@base-ui/react`; no runtime CSS-in-JS ([ADR-0001](docs/adr/0001-ui-component-strategy.md)). Live: GV tokens, fonts and the first shadcn component. Planned: the signature components, and removing Emotion with the legacy stack.
 - 🔜 **AI layer:** Vercel AI SDK route handlers will call Claude: Haiku 5.5 for chat, Sonnet 5.5 for job-description analysis. Each handler gets a per-IP rate limit, output-token caps, message and history caps, `maxDuration` and a spend limit. The ~20K-token corpus is grounded in a **cached system prompt instead of a vector DB**; the estimate is about $0.0005 per answer, to be measured once live. Questions outside the content get a refusal ([ADR-0006](docs/adr/0006-ai-chat-vercel-ai-sdk.md)).
-- 🔄 **Agent-readable web:** live: `proxy.ts` advertises an API catalog, agent skills and an MCP server card via `Link` headers, and `robots` allows search and answer crawlers while blocking AI-training crawlers. Planned: markdown negotiation for every page from the real content (today only `/` serves a static summary) and a real MCP server (today a stub).
+- 🔄 **Agent-readable web:** live: `proxy.ts` advertises an API catalog, agent skills and an MCP server card via `Link` headers, and `robots` allows search and answer crawlers while blocking AI-training crawlers. Planned: markdown negotiation for every page from the real content (today only `/`, built from the profile) and a real MCP server (today a stub).
 - ✅ **Polyglot runtime, bounded:** TypeScript is the default. Go route handlers are allowed only for small, dynamic, non-UI endpoints (`/api/build-info`). The Go version is pinned, `gofmt` is checked in CI, and routes return only known-safe values.
 - 🔜 **Privacy by design:** analytics will be cookieless PostHog with a first-party proxy. It needs no cookie banner and will record real-user Core Web Vitals plus LLM cost and latency ([ADR-0005](docs/adr/0005-analytics-posthog-cookieless.md)). GTM and Cookiebot are still in place until then.
 
@@ -119,7 +119,7 @@ I treat the development workflow as a product. It has an architecture, guardrail
 | Framework | Next.js 16, React 19; App Router + RSC for new routes                                         | 🔄 Home page still on the Pages Router                                  |
 | Language  | TypeScript 7 (`@typescript/native`, the Go port of `tsc`); Go for experimental route handlers | ✅ Live                                                                 |
 | UI        | Tailwind CSS v4 (`@theme`, OKLCH tokens), shadcn/ui on `@base-ui/react`, `cva`                | 🔄 Live for new routes; Bootstrap + Emotion until the legacy stack goes |
-| Content   | MDX + zod via content-collections                                                             | 🔜 Contentful until then                                                |
+| Content   | MDX + zod via content-collections                                                             | 🔄 Profile and case studies live; legacy home page on Contentful        |
 | Workbench | Storybook 11 (Next.js + Vite) with the a11y, docs and Vitest addons                           | ✅ Live                                                                 |
 | Testing   | Vitest 5 (browser mode), fast-check, Playwright + axe-core                                    | ✅ Live; property tests come with the first pure logic                  |
 | Tooling   | oxlint + tsgolint, oxfmt, knip, commitlint, husky + lint-staged, pnpm, Node 24                | ✅ Live                                                                 |
@@ -137,7 +137,7 @@ Full brief: [docs/redesign/](docs/redesign/README.md).
 | Foundation: ADRs, Testing Trophy, GV tokens + fonts, shadcn on Base UI, App Router shell, sitemap + robots | ✅ Done    |
 | Storybook 11 with Design Kit, deployed at storybook.giannis-vasilopoulos.com                               | ✅ Done    |
 | Experimental Go route handler (`/api/build-info`)                                                          | ✅ Done    |
-| Content: MDX via content-collections, Contentful removed                                                   | ⬜ Next    |
+| Content: MDX via content-collections, Contentful removed                                                   | 🔄 Now     |
 | Analytics: cookieless PostHog, GTM and Cookiebot removed                                                   | ⬜ Planned |
 | Home page on the App Router; legacy stack deleted                                                          | ⬜ Planned |
 | Agent layer: `llms.txt`, CV, a real MCP server, a Human ⇄ Agent view toggle                                | ⬜ Planned |

@@ -30,7 +30,8 @@
     "react/exhaustive-deps": "warn",
     "react/react-in-jsx-scope": "off",
     "import/no-unassigned-import": "off",
-    "unicorn/require-module-specifiers": "off"
+    "unicorn/require-module-specifiers": "off",
+    "no-underscore-dangle": ["warn", { "allow": ["_meta"] }] // content-collections' public document metadata
   },
   "overrides": [
     {
