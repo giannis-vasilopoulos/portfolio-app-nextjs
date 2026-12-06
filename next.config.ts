@@ -1,5 +1,7 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+import { withContentCollections } from '@content-collections/next';
+import type { NextConfig } from 'next';
+
+const nextConfig: NextConfig = {
   compiler: {
     emotion: true,
   },
@@ -20,4 +22,5 @@ const nextConfig = {
   },
 };
 
-module.exports = nextConfig;
+// Returns a Promise, so it must stay the outermost wrapper.
+export default withContentCollections(nextConfig);

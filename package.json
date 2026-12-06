@@ -18,10 +18,13 @@
     "test:watch": "vitest",
     "e2e": "playwright test",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "content": "content-collections build"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
+    "@content-collections/core": "^0.15.5",
+    "@content-collections/next": "^0.2.12",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@modelcontextprotocol/sdk": "^1.32.2",
@@ -45,6 +48,7 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@commitlint/types": "^21.3.0",
+    "@content-collections/cli": "^0.1.10",
     "@fast-check/vitest": "^0.6.1",
     "@playwright/test": "^1.65.2",
     "@storybook/addon-a11y": "^11.0.2",
@@ -75,6 +79,9 @@
     "node": ">=24"
   },
   "knip": {
+    "entry": [
+      "content-collections.ts"
+    ],
     "project": [
       "**/*.{js,jsx,ts,tsx,mjs,css,mdx}",
       "!docs/**"
@@ -86,8 +93,7 @@
       ]
     },
     "ignoreDependencies": [
-      "@modelcontextprotocol/sdk",
-      "zod"
+      "@modelcontextprotocol/sdk"
     ]
   }
 }

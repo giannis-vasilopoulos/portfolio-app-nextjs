@@ -151,6 +151,7 @@ Requires Node 24+ and pnpm.
 
 ```bash
 pnpm install
+pnpm content                       # generate the typed content collections
 cp .env.local.example .env.local   # Contentful credentials, until the MDX move lands
 pnpm dev                           # http://localhost:3000
 pnpm storybook                     # http://localhost:6006

@@ -42,6 +42,9 @@ tsconfig.tsbuildinfo
 # next.js generated
 next-env.d.ts
 
+# content-collections generated (`pnpm content`)
+.content-collections
+
 # graphify: local knowledge graph, rebuilt with `graphify update .`
 graphify-out/
 

@@ -22,6 +22,7 @@
     ],
     "paths": {
       "components/*": ["./src/components/*"],
+      "content-collections": ["./.content-collections/generated"],
       "hooks/*": ["./src/hooks/*"],
       "layouts/*": ["./src/layouts/*"],
       "lib/*": ["./src/lib/*"],

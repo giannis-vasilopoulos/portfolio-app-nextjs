@@ -24,7 +24,7 @@
   "options": {
     "typeAware": true
   },
-  "ignorePatterns": [".next/**", "out/**", "build/**", "next-env.d.ts"],
+  "ignorePatterns": [".next/**", ".content-collections/**", "out/**", "build/**", "next-env.d.ts"],
   "rules": {
     "react/rules-of-hooks": "error",
     "react/exhaustive-deps": "warn",
