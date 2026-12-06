@@ -9,6 +9,18 @@
         "matcher": "Read|Glob",
         "hooks": [{ "type": "command", "command": "graphify hook-guard read", "timeout": 10 }]
       }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/skills/split-scan/scripts/scan.sh --guard",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   }
 }
