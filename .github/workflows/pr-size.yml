@@ -1,10 +1,6 @@
 name: PR size
 
-# Keeps every PR small enough to review in full: at most 200 changed lines (additions + deletions).
-# Tests, Markdown, YAML, lock files, docs/ and generated/vendored files don't count.
-# Local check: ~/.claude/scripts/pr-size.sh (keep its EXCLUDE list in sync with the one below).
-# A maintainer can add the `size/override` label to let an unsplittable PR through.
-# Make this check required in branch protection to block merges.
+# Max 200 counted lines; `size/override` label bypasses. Keep EXCLUDE in sync with ~/.claude/scripts/pr-size.sh.
 
 on:
   pull_request:

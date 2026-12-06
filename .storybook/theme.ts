@@ -1,7 +1,6 @@
 import { create } from 'storybook/theming';
 
-// Storybook's UI theme, for the manager and the docs pages. It can't read CSS variables, so
-// these are the hex values of the design tokens.
+// Hex copies of the design tokens: Storybook's theme can't read CSS variables.
 export const theme = (dark: boolean): ReturnType<typeof create> =>
   create({
     base: dark ? 'dark' : 'light',

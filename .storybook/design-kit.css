@@ -10,9 +10,7 @@ html[data-text-spacing] p {
   margin-block-end: 2em !important;
 }
 
-/* The media query can't be forced from a page, so mirror what reduced motion does in
-   design-system.css: no animations or transitions, figures in their final state.
-   CSS only: JS `matchMedia('(prefers-reduced-motion: reduce)')` still reports the OS setting. */
+/* Mirrors design-system.css reduced motion (the media query can't be forced); JS matchMedia still sees the OS. */
 html[data-reduce-motion] *,
 html[data-reduce-motion] ::before,
 html[data-reduce-motion] ::after,

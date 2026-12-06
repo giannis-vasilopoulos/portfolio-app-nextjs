@@ -3,8 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from 'cn';
 
 const buttonVariants = cva(
-  // GV: focus ring from the base :focus-visible rule; disabled = dashed border, not opacity.
-  // data-disabled: variants, not gv-disabled: that utility loses to the variant bg/border classes.
+  // GV: disabled = dashed border via data-disabled: (gv-disabled loses to variant classes).
   "group/button text-body-sm aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg:not([class*='size-'])]:size-4 inline-flex shrink-0 items-center justify-center rounded-(--button-radius) border border-transparent bg-clip-padding font-(--button-font-weight) whitespace-nowrap transition-all select-none active:not-aria-[haspopup]:translate-y-px aria-invalid:ring-3 data-disabled:cursor-not-allowed data-disabled:border-dashed data-disabled:border-(--button-disabled-border) data-disabled:bg-(--button-disabled-bg) data-disabled:text-(--button-disabled-fg) [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
