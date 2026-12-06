@@ -1,6 +1,10 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
-  "ignorePatterns": ["docs/design/canvas/**", ".claude/skills/vercel-react-best-practices/**"],
+  "ignorePatterns": [
+    "docs/design/canvas/**",
+    ".claude/skills/vercel-react-best-practices/**",
+    ".claude/rules/**"
+  ],
   "printWidth": 100,
   "tabWidth": 2,
   "useTabs": false,
