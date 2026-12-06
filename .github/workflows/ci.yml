@@ -18,12 +18,16 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
+      # Installs pnpm + Node (from .nvmrc) and runs a frozen-lockfile install.
+      - uses: pnpm/setup@v3
         with:
-          node-version-file: .nvmrc
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+          cache: true
+          require-lockfile: true
+      # Headless shell's only lib missing on ubuntu-24.04; skips --with-deps' CJK/Thai font installs.
+      - name: Install Playwright (background)
+        run: |
+          ( sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libasound2t64 &&
+            pnpm exec playwright install --only-shell chromium; echo $? > "$RUNNER_TEMP/pw.exit" ) > "$RUNNER_TEMP/pw.log" 2>&1 &
 
       - name: Check formatting
         run: pnpm format:check
@@ -37,10 +41,14 @@ jobs:
       - name: Unused files, exports and dependencies
         run: pnpm knip
 
-      - name: Unit tests and stories
+      - name: Wait for Playwright
+        timeout-minutes: 5
         run: |
-          pnpm exec playwright install --with-deps --only-shell chromium
-          pnpm test
+          until [ -f "$RUNNER_TEMP/pw.exit" ]; do sleep 1; done
+          [ "$(cat "$RUNNER_TEMP/pw.exit")" = 0 ] || { cat "$RUNNER_TEMP/pw.log"; exit 1; }
+
+      - name: Unit tests and stories
+        run: pnpm test
 
   build:
     name: Build
@@ -53,12 +61,16 @@ jobs:
       NEXT_TELEMETRY_DISABLED: 1
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
+      # Installs pnpm + Node (from .nvmrc) and runs a frozen-lockfile install.
+      - uses: pnpm/setup@v3
         with:
-          node-version-file: .nvmrc
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+          cache: true
+          require-lockfile: true
+      # Headless shell's only lib missing on ubuntu-24.04; skips --with-deps' CJK/Thai font installs.
+      - name: Install Playwright (background)
+        run: |
+          ( sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libasound2t64 &&
+            pnpm exec playwright install --only-shell chromium; echo $? > "$RUNNER_TEMP/pw.exit" ) > "$RUNNER_TEMP/pw.log" 2>&1 &
       # next build compiles the route.go handlers (ADR-0008). No go.sum (no deps), so no cache.
       - uses: actions/setup-go@v7
         with:
@@ -77,12 +89,13 @@ jobs:
           key: nextjs-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('app/**', 'pages/**', 'src/**', '*.ts', '*.mjs') }}
           restore-keys: nextjs-${{ hashFiles('pnpm-lock.yaml') }}-
 
-      - name: Build (Playwright installs in parallel)
+      - run: pnpm build
+
+      - name: Wait for Playwright
+        timeout-minutes: 5
         run: |
-          pnpm exec playwright install --with-deps --only-shell chromium > playwright-install.log 2>&1 &
-          pw=$!
-          pnpm build
-          wait "$pw" || { cat playwright-install.log; exit 1; }
+          until [ -f "$RUNNER_TEMP/pw.exit" ]; do sleep 1; done
+          [ "$(cat "$RUNNER_TEMP/pw.exit")" = 0 ] || { cat "$RUNNER_TEMP/pw.log"; exit 1; }
 
       - name: E2E (Playwright + axe)
         run: pnpm e2e
