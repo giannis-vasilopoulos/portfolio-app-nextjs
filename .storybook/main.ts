@@ -1,7 +1,7 @@
 import type { StorybookConfig } from '@storybook/nextjs-vite';
 import remarkGfm from 'remark-gfm';
 
-const noindex = (head = '') => `${head}<meta name="robots" content="noindex" />`;
+const noindex = (head = ''): string => `${head}<meta name="robots" content="noindex" />`;
 
 const config: StorybookConfig = {
   framework: '@storybook/nextjs-vite',

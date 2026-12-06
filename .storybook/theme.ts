@@ -2,7 +2,7 @@ import { create } from 'storybook/theming';
 
 // Storybook's UI theme, for the manager and the docs pages. It can't read CSS variables, so
 // these are the hex values of the design tokens.
-export const theme = (dark: boolean) =>
+export const theme = (dark: boolean): ReturnType<typeof create> =>
   create({
     base: dark ? 'dark' : 'light',
     brandTitle: 'Giannis Vasilopoulos — Design System',

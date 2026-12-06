@@ -43,6 +43,103 @@
       }
     },
     {
+      // Strict rules from dotclaude lint/strict.oxlintrc.json, TS/TSX only: legacy .js/.jsx is
+      // deleted by the redesign, not converted. IDs refer to .claude/rules/conventions.md.
+      "files": ["**/*.{ts,tsx}"],
+      "rules": {
+        "react/only-export-components": ["error", { "allowConstantExport": true }],
+        "typescript/ban-ts-comment": "error",
+        "typescript/no-explicit-any": "error", // B7
+        "typescript/no-empty-object-type": "error",
+        "typescript/no-namespace": "error",
+        "typescript/no-require-imports": "error",
+        "typescript/no-unsafe-function-type": "error",
+        "typescript/no-unsafe-assignment": "error", // B7
+        "typescript/no-unsafe-member-access": "error", // B7
+        "typescript/no-unsafe-return": "error", // B7
+        "typescript/prefer-nullish-coalescing": "error",
+        "typescript/prefer-optional-chain": "error",
+        "prefer-const": "error",
+        "import/no-cycle": "error",
+        "import/no-relative-parent-imports": "error",
+        "eqeqeq": "error",
+        "no-nested-ternary": "error",
+        "react/jsx-handler-names": "error", // A3
+        "react/hook-use-state": "error", // A4
+        "react/no-array-index-key": "error", // C2
+        "react/no-unstable-nested-components": "error", // C3
+        "react/jsx-no-constructed-context-values": "error", // C4
+        "typescript/consistent-type-definitions": "error", // B2
+        "typescript/consistent-type-imports": ["error", { "disallowTypeAnnotations": false }], // B3
+        "typescript/switch-exhaustiveness-check": "error", // B4
+        "typescript/no-floating-promises": "error", // B5
+        "typescript/explicit-function-return-type": ["error", { "allowExpressions": true }], // B1
+        // Security
+        "no-implied-eval": "off", // replaced by the type-aware version below
+        "typescript/no-implied-eval": "error",
+        "no-new-func": "error",
+        "no-script-url": "error",
+        "react/no-danger": "error",
+        "react/jsx-no-script-url": "error",
+        "react/jsx-no-target-blank": "error",
+        "unicorn/no-document-cookie": "warn",
+        "no-console": ["warn", { "allow": ["warn", "error"] }],
+        // React Compiler rules: off until the compiler is adopted.
+        "react/incompatible-library": "off",
+        "react/refs": "off"
+      }
+    },
+    {
+      "files": ["src/**/*.{ts,tsx}"],
+      "rules": {
+        "import/no-default-export": "error" // C1
+      }
+    },
+    {
+      // Next route files export these names beside the component.
+      "files": ["app/**/*.tsx"],
+      "rules": {
+        "react/only-export-components": [
+          "error",
+          {
+            "allowConstantExport": true,
+            "allowExportNames": [
+              "metadata",
+              "viewport",
+              "generateMetadata",
+              "generateViewport",
+              "generateStaticParams",
+              "revalidate",
+              "dynamic"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      // Storybook preview/manager entries: Storybook reloads them whole, Fast Refresh doesn't apply.
+      "files": [".storybook/**"],
+      "rules": {
+        "react/only-export-components": "off"
+      }
+    },
+    {
+      // shadcn CLI output, edited as little as possible (ADR-0001).
+      "files": ["src/components/ui/**"],
+      "rules": {
+        "typescript/explicit-function-return-type": "off",
+        "typescript/consistent-type-definitions": "off"
+      }
+    },
+    {
+      "files": ["**/__tests__/**", "stories/**", "e2e/**", "scripts/**"],
+      "rules": {
+        "import/no-relative-parent-imports": "off",
+        "react/only-export-components": "off",
+        "typescript/explicit-function-return-type": "off"
+      }
+    },
+    {
       "files": ["**/__tests__/**", "stories/**"],
       "plugins": ["vitest", "jest"],
       "rules": {
@@ -67,7 +164,8 @@
           {
             "additionalTestBlockFunctions": ["test.prop", "it.prop"]
           }
-        ]
+        ],
+        "vitest/no-identical-title": "error"
       }
     }
   ]

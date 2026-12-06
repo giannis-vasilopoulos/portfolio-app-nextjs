@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
-import { NextRequest } from 'next/server';
+import type { NextRequest } from 'next/server';
 
-export function proxy(request: NextRequest) {
+export function proxy(request: NextRequest): NextResponse {
   const acceptHeader = request.headers.get('accept');
   const linkHeader =
     '</.well-known/api-catalog>; rel="api-catalog", </.well-known/agent-skills/index.json>; rel="agent-skills", </.well-known/mcp/server-card.json>; rel="mcp-server-card"';
