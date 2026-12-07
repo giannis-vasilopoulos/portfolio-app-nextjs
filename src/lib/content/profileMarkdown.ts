@@ -13,7 +13,6 @@ export const formatBio = (profile: Pick<Profile, 'bio' | 'since'>, now = new Dat
 export const profileToMarkdown = (profile: Omit<Profile, '_meta'>, now = new Date()): string =>
   [
     `# ${profile.name} — ${profile.role}`,
-    profile.headline,
     '## About',
     formatBio(profile, now),
     '## Stack',

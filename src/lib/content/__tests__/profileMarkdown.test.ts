@@ -28,8 +28,8 @@ describe('formatBio', () => {
 describe('profileToMarkdown', () => {
   const markdown = profileToMarkdown(profile, new Date(2026, 11, 6));
 
-  it('opens with the name and role, then the headline and bio', () => {
-    expect(markdown).toMatch(/^# Ada Example — Frontend Engineer\n\nBuilds fast interfaces\./);
+  it('opens with the name and role, then the bio', () => {
+    expect(markdown).toMatch(/^# Ada Example — Frontend Engineer\n\n## About\n/);
     expect(markdown).toContain('## About\n\nShipping for 10 years.');
   });
 
