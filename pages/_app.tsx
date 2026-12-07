@@ -1,5 +1,7 @@
 import { useEffect, type JSX } from 'react';
 import type { AppProps } from 'next/app';
+import { profile } from 'content-collections';
+import { formatBio } from 'lib/content/profileMarkdown';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'styles/globals.css';
 
@@ -22,8 +24,7 @@ function PortfolioApp({ Component, pageProps }: AppProps): JSX.Element {
             },
             execute: async () => {
               return {
-                summary:
-                  'Giannis Vasilopoulos is a Senior Frontend Engineer with specialized expertise in React, TypeScript, and modern web technologies. Comfortable across the full JS stack — including Node.js, REST APIs, and GraphQL — he is dedicated to architecting high-performance, accessible, and visually compelling user interfaces while maintaining best practices in code quality and user experience design.',
+                summary: formatBio(profile),
               };
             },
           },
@@ -36,11 +37,7 @@ function PortfolioApp({ Component, pageProps }: AppProps): JSX.Element {
               properties: {},
             },
             execute: async () => {
-              return {
-                website: 'https://giannis-vasilopoulos.com/',
-                linkedin: 'https://www.linkedin.com/in/giannisvasilopoulos/',
-                github: 'https://github.com/giannis-vasilopoulos',
-              };
+              return profile.links;
             },
           },
         ],
