@@ -1,6 +1,6 @@
 # ADR-0004: Content source, MDX in the repo via content-collections
 
-- **Status:** Accepted
+- **Status:** Accepted, amended by [ADR-0009](0009-contentful-for-writing.md) (Contentful stays for the Writing section)
 - **Date:** 2026-11-30
 - **Related:** [docs/redesign/README.md](../redesign/README.md), [dependencies.md](../redesign/dependencies.md)
 

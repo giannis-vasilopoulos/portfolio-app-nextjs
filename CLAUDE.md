@@ -23,7 +23,8 @@ The site is moving to App Router + Tailwind v4 + shadcn/ui on Base UI. Read befo
 - [ADR-0001](docs/adr/0001-ui-component-strategy.md): UI components (shadcn on Base UI + custom signature components)
 - [ADR-0002](docs/adr/0002-toolchain-and-quality-gates.md): oxlint, oxfmt, commitlint, pr-size, Vitest, Playwright
 - [ADR-0003](docs/adr/0003-graphify-knowledge-graph.md): graphify knowledge graph (local only)
-- [ADR-0004](docs/adr/0004-content-source-mdx.md): content in MDX via content-collections; Contentful goes
+- [ADR-0004](docs/adr/0004-content-source-mdx.md): content in MDX via content-collections
+- [ADR-0009](docs/adr/0009-contentful-for-writing.md): amends 0004: Contentful stays for Writing only (runtime fetch, signed webhook → `revalidateTag`, draft preview)
 - [ADR-0005](docs/adr/0005-analytics-posthog-cookieless.md): PostHog cookieless, no cookie banner; GTM and Cookiebot go
 - [ADR-0006](docs/adr/0006-ai-chat-vercel-ai-sdk.md): AI features on the Vercel AI SDK + Claude, with cost and abuse guards
 - [ADR-0007](docs/adr/0007-testing-strategy-testing-trophy.md): Testing Trophy: mostly integration (Storybook stories, route handlers), few unit/property tests, thin e2e, no snapshots
