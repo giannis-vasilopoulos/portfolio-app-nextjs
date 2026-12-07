@@ -1,6 +1,6 @@
-# Giannis Vasilopoulos — Frontend Architect & Engineering Lead
+# Giannis Vasilopoulos — Lead Frontend Engineer · Frontend Architecture
 
-Lead Frontend Engineer with nearly 10 years in React and Next.js. I led the frontend chapter at Vodafone and a cross-functional team at Better Collective, and now lead R&D frontend at nvisionist. This repo is my portfolio site, rebuilt in public: the architecture, the decisions behind it, the quality gates around it, and the AI-assisted workflow I keep refining.
+Lead Frontend Engineer with nearly 10 years in React and Next.js. I led the frontend chapter at Vodafone and a cross-functional team at Better Collective, and now lead R&D and geospatial frontend (CesiumJS, Mapbox GL JS) at nvisionist. This repo is my portfolio site, rebuilt in public: the architecture, the decisions behind it, the quality gates around it, and the AI-assisted workflow I keep refining.
 
 [![CV](https://img.shields.io/badge/CV-PDF-D97706?logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1vu0Vcj1kb4xUyVv8nj86yzJ-epk-WO30/view)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-giannisvasilopoulos-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/giannisvasilopoulos)
