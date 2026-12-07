@@ -1,2 +1,33 @@
 name: Giannis Vasilopoulos
-role: Senior Frontend Engineer
+role: Frontend Architect & Engineering Lead
+headline: Frontend Architect & Engineering Lead building fast, accessible, AI-native products.
+# Year and month of the first frontend job; surfaces compute {years} from it.
+since: '2016-07'
+bio: >-
+  Frontend Architect & Engineering Lead, shipping for the web since 2016 ({years} years).
+  Specialized in React, TypeScript and modern web technologies; comfortable across the full
+  JS stack — Node.js, REST APIs and GraphQL. I architect high-performance, accessible,
+  visually compelling interfaces while keeping code quality and user experience high.
+
+links:
+  website: https://giannis-vasilopoulos.com/
+  github: https://github.com/giannis-vasilopoulos
+  linkedin: https://www.linkedin.com/in/giannisvasilopoulos/
+
+stack:
+  - group: Languages
+    items: [TypeScript, JavaScript]
+  - group: Frameworks
+    items: [React, 'Next.js (App Router, RSC)', Node.js]
+  - group: Styling & DS
+    items: [Tailwind v4, Base UI / shadcn, design tokens]
+  - group: Testing & quality
+    items: [Vitest, Playwright, axe, oxlint / oxfmt]
+  - group: AI & agents
+    items: [Claude Code, Vercel AI SDK, MCP / WebMCP, Context7]
+  - group: APIs
+    items: [GraphQL, REST]
+  - group: Performance
+    items: [Core Web Vitals, Lighthouse CI, bundle analysis]
+  - group: Accessibility
+    items: [WCAG 2.2 AA, screen readers, EAA]
