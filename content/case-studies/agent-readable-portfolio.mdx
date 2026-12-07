@@ -1,0 +1,87 @@
+---
+title: An agent-readable portfolio
+fig: 1
+year: 2026
+role: Architect and sole engineer
+outcome: 'This site: App Router + RSC, an MCP server, WebMCP tools and llms.txt.'
+deck: >-
+  This site, rebuilt for two readers: the person skimming for ten seconds, and the tools they use
+  to shortlist. Same content, three agent surfaces, one Next.js codebase.
+tech: [Next.js App Router, RSC, TypeScript, Contentful, MDX, MCP]
+category: Architecture
+# Some copy describes surfaces still in progress (/api/chat, llms.txt); publish with the page.
+draft: true
+---
+
+## Two readers
+
+A portfolio is read twice: once by a person, quickly, and once by whatever tool they use to
+shortlist. The second reader can't see the layout, so the site publishes a plain-text index[^llms]
+alongside the pages people see.
+
+## Constraints
+
+- **Always shippable.** The live site moves route by route (a strangler-fig migration) from the
+  Pages Router, Bootstrap and Emotion to the App Router, Server Components and Tailwind v4.
+- **Frozen legacy.** The old stack gets minimal fixes only, and a written plan says which
+  dependencies go.
+- **Reviewable change.** Every PR has one concern and stays at or under 200 changed lines.
+- **Bad content fails the build.** zod checks every content file when the site builds.
+
+## One codebase, drawn once
+
+Everything routes through the App Router (B). Pages are server components that stream[^rsc] to the
+browser (A); copy comes from Contentful and MDX (C). The chat at `/api/chat` (D) calls Claude (E). The same content
+feeds the agent surfaces (G), and the page itself registers tools through WebMCP (F)[^webmcp].
+
+## Key decisions
+
+Each decision is an ADR in the repo, with the options considered, the trade-offs and the
+consequences.
+
+- **One typed content source** (ADR-0004): content-collections validates the content with zod and
+  generates its types, so every surface reads the same data and none can drift.
+- **Owned UI** (ADR-0001): shadcn/ui on Base UI for the commodity parts, re-themed through the GV
+  System tokens; the signature parts (chat dock, Agent View, timeline) are built by hand. No runtime
+  CSS-in-JS.
+- **Grounded chat** (ADR-0006): route handlers on the Vercel AI SDK call Claude with a per-IP rate
+  limit, output caps and a spend limit. The corpus sits in a cached system prompt instead of a
+  vector database.
+- **A bounded experiment** (ADR-0008): Go route handlers only for small dynamic endpoints such as
+  `/api/build-info`, with an exit plan. TypeScript stays the default.
+
+## Trade-offs
+
+| Chose                         | Gained                                                      | Gave up                                                           |
+| ----------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------- |
+| oxlint and oxfmt (ADR-0002)   | Much faster checks, which agents run constantly             | A younger ecosystem than ESLint and Prettier                      |
+| Vercel AI SDK (ADR-0006)      | Streaming, tool calls and retries; a one-line provider swap | One more dependency, with a direct-provider fallback              |
+| Cookieless PostHog (ADR-0005) | No cookie banner, no third-party scripts                    | Session replay and returning-visitor data                         |
+| Go route handlers (ADR-0008)  | Fast starts with no Node runtime per request                | Go in CI and on every dev machine; no caching beyond HTTP headers |
+
+## Shipped in small pieces
+
+Each change starts in Claude Code (a), passes local hooks (b) and a size gate (c)[^size], then CI
+(d) and review (e) before it merges with its decision record (f). Small diffs keep review honest,
+for people and for the automated reviewer.
+
+## What I'd do differently
+
+I first committed the codebase knowledge graph so every clone could query it. It cost more than it
+gave: every PR carried a regenerated graph that buried the real change, and two open PRs always
+conflicted on the same files. It is now local only (ADR-0003). Next time, generated agent context
+stays out of git from day one.
+
+[^llms]:
+    llms.txt is a proposed convention: a plain-text index at the site root, written for language
+    models.
+
+[^rsc]:
+    Server components render on the server and stream HTML; only interactive parts ship client
+    JavaScript.
+
+[^webmcp]:
+    WebMCP exposes tools from the open page via `navigator.modelContext`, so an in-browser agent can
+    call them instead of scraping.
+
+[^size]: 200 changed lines per PR, enforced in GitHub Actions; larger changes are split before review.

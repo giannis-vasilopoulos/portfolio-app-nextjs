@@ -11,7 +11,7 @@ See `scripts` in `package.json` (pnpm). Beyond those:
 
 - Next.js 16 **Pages Router** (`pages/`), React 19, TypeScript 7 + legacy JS. TS 7 is installed as `@typescript/native` (`tsc`); the `typescript` package is TS 6 (`tsc6`) because Storybook docgen needs its compiler API.
 - Bootstrap / react-bootstrap and Emotion for UI; Contentful for content (`src/lib/contentful.js`).
-- New content lives in `content/` via content-collections (`content-collections.ts`, generated into `.content-collections/`); run `pnpm content` after a fresh clone so lint, typecheck and tests resolve `content-collections`. The legacy home reads Contentful until phase 4.
+- New content lives in `content/` via content-collections (`content-collections.ts`, generated into `.content-collections/`); `pnpm install` generates it (`postinstall`), so lint, typecheck and tests resolve `content-collections`; `pnpm content` regenerates it by hand. The legacy home reads Contentful until phase 4.
 - Imports resolve through `tsconfig` `paths` (`components/*`, `layouts/*`, `lib/*`, … → `src/*`), not `baseUrl`.
 - `proxy.ts` serves markdown to `Accept: text/markdown` clients; `pages/api/mcp.ts` is an MCP stub.
 
@@ -23,7 +23,8 @@ The site is moving to App Router + Tailwind v4 + shadcn/ui on Base UI. Read befo
 - [ADR-0001](docs/adr/0001-ui-component-strategy.md): UI components (shadcn on Base UI + custom signature components)
 - [ADR-0002](docs/adr/0002-toolchain-and-quality-gates.md): oxlint, oxfmt, commitlint, pr-size, Vitest, Playwright
 - [ADR-0003](docs/adr/0003-graphify-knowledge-graph.md): graphify knowledge graph (local only)
-- [ADR-0004](docs/adr/0004-content-source-mdx.md): content in MDX via content-collections; Contentful goes
+- [ADR-0004](docs/adr/0004-content-source-mdx.md): content in MDX via content-collections
+- [ADR-0009](docs/adr/0009-contentful-for-writing.md): amends 0004: Contentful stays for Writing only (runtime fetch, signed webhook → `revalidateTag`, draft preview)
 - [ADR-0005](docs/adr/0005-analytics-posthog-cookieless.md): PostHog cookieless, no cookie banner; GTM and Cookiebot go
 - [ADR-0006](docs/adr/0006-ai-chat-vercel-ai-sdk.md): AI features on the Vercel AI SDK + Claude, with cost and abuse guards
 - [ADR-0007](docs/adr/0007-testing-strategy-testing-trophy.md): Testing Trophy: mostly integration (Storybook stories, route handlers), few unit/property tests, thin e2e, no snapshots
