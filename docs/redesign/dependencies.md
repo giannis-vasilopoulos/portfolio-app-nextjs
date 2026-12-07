@@ -19,7 +19,6 @@ Status of each runtime dependency ahead of the App Router + Tailwind + shadcn re
 | `react-scroll`                | remove in redesign | Native `scroll-behavior` and anchor links are enough.                                     | Home migration                    |
 | `react-intersection-observer` | remove in redesign | Reveal animations move to CSS scroll-driven animations. Major 11 skipped.                 | Home migration                    |
 | `prop-types`                  | remove in redesign | Redesign is TypeScript only.                                                              | Home migration                    |
-| `@next/third-parties`         | remove in redesign | Loads GTM / Cookiebot. Analytics move to cookieless + real-user Web Vitals.               | Analytics step                    |
 
 ## Removed now (chore/update-deps)
 
@@ -28,6 +27,12 @@ Status of each runtime dependency ahead of the App Router + Tailwind + shadcn re
 | `cors`, `@types/cors`   | Not imported anywhere.                                                        |
 | `@emotion/babel-plugin` | Unused. Next's SWC `compiler.emotion` does the transform.                     |
 | `sharp`                 | Already an optional dependency of `next`, so the explicit entry is redundant. |
+
+## Removed in phase 3 (analytics)
+
+| Dependency            | Reason                                                                         |
+| --------------------- | ------------------------------------------------------------------------------ |
+| `@next/third-parties` | Loaded GTM. Replaced by cookieless PostHog through `/ingest` (ADR-0005, #189). |
 
 ## Dev tooling
 
