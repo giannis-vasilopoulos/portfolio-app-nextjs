@@ -67,6 +67,7 @@ const caseStudies = defineCollection({
   }),
   transform: async (document, context) => ({
     ...document,
+    // oxlint-disable-next-line no-underscore-dangle -- _meta is content-collections' public file metadata
     slug: document._meta.path,
     mdx: await compileMDX(context, document, { remarkPlugins: [remarkGfm] }),
   }),

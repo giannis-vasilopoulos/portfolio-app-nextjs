@@ -4,10 +4,10 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
+  resolve: { tsconfigPaths: true },
   test: {
     projects: [
       {
-        resolve: { tsconfigPaths: true },
         test: {
           name: 'unit',
           include: ['**/__tests__/**/*.test.{ts,tsx}'],

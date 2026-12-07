@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatBio, getYearsSince, profileToMarkdown } from '../profileMarkdown';
+import { formatBio, profileToMarkdown } from '../profileMarkdown';
 
 const profile = {
   name: 'Ada Example',
@@ -18,16 +18,10 @@ const profile = {
   ],
 };
 
-describe('getYearsSince', () => {
-  it('counts a year only once its month comes round', () => {
-    expect(getYearsSince('2016-07', new Date(2026, 5, 30))).toBe(9);
-    expect(getYearsSince('2016-07', new Date(2026, 6, 1))).toBe(10);
-  });
-});
-
 describe('formatBio', () => {
-  it('fills the {years} token from since', () => {
-    expect(formatBio(profile, new Date(2026, 11, 6))).toBe('Shipping for 10 years.');
+  it('fills the {years} token from since, counting a year only once its month comes round', () => {
+    expect(formatBio(profile, new Date(2026, 5, 30))).toBe('Shipping for 9 years.');
+    expect(formatBio(profile, new Date(2026, 6, 1))).toBe('Shipping for 10 years.');
   });
 });
 
