@@ -151,8 +151,7 @@ Full brief: [docs/redesign/](docs/redesign/README.md).
 Requires Node 24+ and pnpm.
 
 ```bash
-pnpm install
-pnpm content                       # generate the typed content collections
+pnpm install                       # also generates the typed content collections
 cp .env.local.example .env.local   # Contentful credentials (legacy home page, Writing)
 pnpm dev                           # http://localhost:3000
 pnpm storybook                     # http://localhost:6006

@@ -9,6 +9,7 @@
     "start": "next start",
     "lint": "oxlint --deny-warnings",
     "prepare": "husky",
+    "postinstall": "content-collections build",
     "typecheck": "next typegen && tsc --noEmit",
     "lint:fix": "oxlint --fix",
     "format": "oxfmt",
