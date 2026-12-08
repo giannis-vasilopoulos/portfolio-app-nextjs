@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, spyOn, userEvent, waitFor } from 'storybook/test';
-import { CopyField } from 'components/signature/CopyField';
+import { CopyField } from 'components/common/CopyField';
 
 const meta = {
-  title: 'Components/Signature/CopyField',
+  title: 'Components/Common/CopyField',
   component: CopyField,
   args: { value: 'ada@example.com', label: 'email address' },
 } satisfies Meta<typeof CopyField>;

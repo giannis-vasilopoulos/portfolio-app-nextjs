@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect } from 'storybook/test';
-import { AvailabilityStatus } from 'components/signature/AvailabilityStatus';
+import { AvailabilityStatus } from 'components/common/AvailabilityStatus';
 
 const meta = {
-  title: 'Components/Signature/AvailabilityStatus',
+  title: 'Components/Common/AvailabilityStatus',
   component: AvailabilityStatus,
   args: { roleType: 'Staff Frontend', location: 'Remote', from: 'March 2027' },
 } satisfies Meta<typeof AvailabilityStatus>;
