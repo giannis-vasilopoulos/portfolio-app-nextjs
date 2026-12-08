@@ -10,17 +10,44 @@ const getYearsSince = (since: string, now: Date): number => {
 export const formatBio = (profile: Pick<Profile, 'bio' | 'since'>, now = new Date()): string =>
   profile.bio.replaceAll('{years}', String(getYearsSince(profile.since, now)));
 
+const formatAvailability = ({ availability }: Omit<Profile, '_meta'>): string[] =>
+  availability
+    ? [
+        '## Availability',
+        `${availability.roleType} roles from ${availability.from} · ${availability.location}.`,
+      ]
+    : [];
+
+const formatExperience = ({ experience = [] }: Omit<Profile, '_meta'>): string[] =>
+  experience.length > 0
+    ? [
+        '## Experience',
+        experience
+          .map(
+            ({ from, to, role, company, outcome }) =>
+              `- **${role}, ${company}** (${from} – ${to ?? 'present'}): ${outcome}`,
+          )
+          .join('\n'),
+      ]
+    : [];
+
 export const profileToMarkdown = (profile: Omit<Profile, '_meta'>, now = new Date()): string =>
   [
     `# ${profile.name} — ${profile.role}`,
     '## About',
     formatBio(profile, now),
+    ...formatAvailability(profile),
+    ...formatExperience(profile),
     '## Stack',
     profile.stack.map(({ group, items }) => `- **${group}:** ${items.join(', ')}`).join('\n'),
+    ...(profile.contactNote ? ['## Contact', profile.contactNote] : []),
     '## Links',
     [
+      profile.email && `- Email: ${profile.email}`,
       `- Website: ${profile.links.website}`,
       `- GitHub: ${profile.links.github}`,
       `- LinkedIn: ${profile.links.linkedin}`,
-    ].join('\n'),
+    ]
+      .filter(Boolean)
+      .join('\n'),
   ].join('\n\n');

@@ -39,3 +39,60 @@ describe('profileToMarkdown', () => {
     expect(markdown).toContain('- LinkedIn: https://www.linkedin.com/in/ada/');
   });
 });
+
+describe('profileToMarkdown with the optional fields', () => {
+  const markdown = profileToMarkdown(
+    {
+      ...profile,
+      email: 'ada@example.com',
+      availability: { roleType: 'Staff Frontend', location: 'Remote', from: 'March 2027' },
+      contactNote: 'I reply within a day.',
+      experience: [
+        { from: '2024-01', role: 'Lead', company: 'Acme', outcome: 'Shipped it.' },
+        {
+          from: '2020-05',
+          to: '2023-12',
+          role: 'Engineer',
+          company: 'Initech',
+          outcome: 'Fixed it.',
+        },
+      ],
+    },
+    new Date(2026, 11, 6),
+  );
+
+  it('adds availability after the bio', () => {
+    expect(markdown).toContain('## Availability\n\nStaff Frontend roles from March 2027 · Remote.');
+    expect(markdown.indexOf('## About')).toBeLessThan(markdown.indexOf('## Availability'));
+  });
+
+  it('puts the contact note right before the links', () => {
+    expect(markdown).toContain('## Contact\n\nI reply within a day.\n\n## Links');
+  });
+
+  it('lists experience newest first, with an open end as present', () => {
+    expect(markdown).toContain(
+      '- **Lead, Acme** (2024-01 – present): Shipped it.\n- **Engineer, Initech** (2020-05 – 2023-12): Fixed it.',
+    );
+  });
+
+  it('puts the email first among the links', () => {
+    expect(markdown).toContain('## Links\n\n- Email: ada@example.com\n- Website:');
+  });
+
+  it('leaves the optional sections out when the fields are missing', () => {
+    const minimal = profileToMarkdown(profile, new Date(2026, 11, 6));
+    expect(minimal).not.toContain('## Availability');
+    expect(minimal).not.toContain('## Experience');
+    expect(minimal).not.toContain('## Contact');
+    expect(minimal).not.toContain('Email:');
+  });
+});
+
+describe('profileToMarkdown without availability', () => {
+  it('keeps the contact note', () => {
+    const markdown = profileToMarkdown({ ...profile, contactNote: 'I reply within a day.' });
+    expect(markdown).not.toContain('## Availability');
+    expect(markdown).toContain('## Contact\n\nI reply within a day.');
+  });
+});

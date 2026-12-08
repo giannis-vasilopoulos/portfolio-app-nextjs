@@ -3,12 +3,14 @@ import { compileMDX } from '@content-collections/mdx';
 import remarkGfm from 'remark-gfm';
 import { z } from 'zod';
 
+const yearMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'YYYY-MM');
+
 // Optional fields are canvas placeholders: they become required when the page that shows them ships.
 const profileSchema = z.object({
   name: z.string(),
   role: z.string(),
   headline: z.string(),
-  since: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'YYYY-MM'),
+  since: yearMonth,
   bio: z.string(),
   links: z.object({ website: z.httpUrl(), github: z.httpUrl(), linkedin: z.httpUrl() }),
   stack: z.array(
@@ -27,8 +29,8 @@ const profileSchema = z.object({
   experience: z
     .array(
       z.object({
-        from: z.string(),
-        to: z.string().optional(),
+        from: yearMonth,
+        to: yearMonth.optional(),
         role: z.string(),
         company: z.string(),
         outcome: z.string(),
@@ -36,7 +38,12 @@ const profileSchema = z.object({
       }),
     )
     .optional(),
-  cv: z.object({ updated: z.string(), size: z.string() }).optional(),
+  contactNote: z.string().optional(),
+  metrics: z
+    .array(z.object({ value: z.string(), label: z.string(), context: z.string().optional() }))
+    .max(4)
+    .optional(),
+  cv: z.object({ updated: z.iso.date(), size: z.string() }).optional(),
 });
 
 const profile = defineSingleton({
