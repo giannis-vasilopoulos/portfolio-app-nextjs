@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import Link from 'next/link';
 import { expect } from 'storybook/test';
-import { Section } from 'components/signature/Section';
+import { Section } from 'components/layout/Section';
 
 const meta = {
-  title: 'Components/Signature/Section',
+  title: 'Components/Layout/Section',
   component: Section,
   parameters: { layout: 'fullscreen' },
   args: {
