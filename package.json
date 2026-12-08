@@ -64,7 +64,7 @@
     "@typescript/native": "npm:typescript@^7.0.2",
     "@vitest/browser-playwright": "^5.1.2",
     "husky": "^9.1.7",
-    "knip": "^6.51.1",
+    "knip": "^6.52.0",
     "lint-staged": "^17.6.3",
     "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",
