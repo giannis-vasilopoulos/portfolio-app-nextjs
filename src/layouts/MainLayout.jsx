@@ -2,8 +2,6 @@ import Head from 'next/head';
 import Loader from 'components/Loader/';
 import Footer from 'components/Footer';
 import PropTypes from 'prop-types';
-import Script from 'next/script';
-import { GoogleTagManager } from '@next/third-parties/google';
 
 function MainLayout({ children, meta, footer }) {
   const { fields: favicon } = meta.fields.favicon;
@@ -70,17 +68,6 @@ function MainLayout({ children, meta, footer }) {
           content={meta.fields.themeColor}
         />
       </Head>
-      {process.env.NODE_ENV === 'production' && (
-        <>
-          <Script
-            id="Cookiebot"
-            src="https://consent.cookiebot.com/uc.js"
-            data-cbid="714f55d0-41b0-4b59-bbdf-3f6f39851765"
-            data-blockingmode="auto"
-          ></Script>
-          <GoogleTagManager gtmId="G-Y5G6NL0GPW" />
-        </>
-      )}
       <main>
         <Loader />
         {children}

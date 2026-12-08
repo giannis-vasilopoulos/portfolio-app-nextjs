@@ -58,7 +58,7 @@ The diagram is the end state. Each bullet below is marked ✅ live, 🔄 partly 
 - 🔜 **AI layer:** Vercel AI SDK route handlers will call Claude: Haiku 5.5 for chat, Sonnet 5.5 for job-description analysis. Each handler gets a per-IP rate limit, output-token caps, message and history caps, `maxDuration` and a spend limit. The ~20K-token corpus is grounded in a **cached system prompt instead of a vector DB**; the estimate is about $0.0005 per answer, to be measured once live. Questions outside the content get a refusal ([ADR-0006](docs/adr/0006-ai-chat-vercel-ai-sdk.md)).
 - 🔄 **Agent-readable web:** live: `proxy.ts` advertises an API catalog, agent skills and an MCP server card via `Link` headers, and `robots` allows search and answer crawlers while blocking AI-training crawlers. Planned: markdown negotiation for every page from the real content (today only `/`, built from the profile) and a real MCP server (today a stub).
 - ✅ **Polyglot runtime, bounded:** TypeScript is the default. Go route handlers are allowed only for small, dynamic, non-UI endpoints (`/api/build-info`). The Go version is pinned, `gofmt` is checked in CI, and routes return only known-safe values.
-- 🔜 **Privacy by design:** analytics will be cookieless PostHog with a first-party proxy. It needs no cookie banner and will record real-user Core Web Vitals plus LLM cost and latency ([ADR-0005](docs/adr/0005-analytics-posthog-cookieless.md)). GTM and Cookiebot are still in place until then.
+- 🔄 **Privacy by design:** analytics run on cookieless PostHog (EU) through a first-party `/ingest` proxy: no cookies, no storage, no third-party scripts, so no cookie banner ([ADR-0005](docs/adr/0005-analytics-posthog-cookieless.md)). Live: pageviews and real-user Core Web Vitals; an e2e test fails if anything sets a cookie or storage entry. Planned: LLM cost and latency with the chat.
 
 ## Decision log
 
@@ -126,7 +126,7 @@ I treat the development workflow as a product. It has an architecture, guardrail
 | Tooling   | oxlint + tsgolint, oxfmt, knip, commitlint, husky + lint-staged, pnpm, Node 24                | ✅ Live                                                                 |
 | AI        | Vercel AI SDK, Claude (Haiku 5.5 and Sonnet 5.5), Model Context Protocol, Chrome built-in AI  | 🔜 Planned                                                              |
 | Platform  | Vercel (Fluid compute)                                                                        | ✅ Live                                                                 |
-| Analytics | PostHog EU (cookieless)                                                                       | 🔜 GTM + Cookiebot until then                                           |
+| Analytics | PostHog EU (cookieless)                                                                       | ✅ Live                                                                 |
 
 ## Roadmap
 
@@ -138,8 +138,8 @@ Full brief: [docs/redesign/](docs/redesign/README.md).
 | Foundation: ADRs, Testing Trophy, GV tokens + fonts, shadcn on Base UI, App Router shell, sitemap + robots | ✅ Done    |
 | Storybook 11 with Design Kit, deployed at storybook.giannis-vasilopoulos.com                               | ✅ Done    |
 | Experimental Go route handler (`/api/build-info`)                                                          | ✅ Done    |
-| Content: profile and case studies in MDX via content-collections; Contentful kept for Writing              | 🔄 Now     |
-| Analytics: cookieless PostHog, GTM and Cookiebot removed                                                   | ⬜ Planned |
+| Content: profile and case studies in MDX via content-collections; Contentful kept for Writing              | ✅ Done    |
+| Analytics: cookieless PostHog, GTM and Cookiebot removed                                                   | ✅ Done    |
 | Home page on the App Router; legacy stack deleted                                                          | ⬜ Planned |
 | Agent layer: `llms.txt`, CV, a real MCP server, a Human ⇄ Agent view toggle                                | ⬜ Planned |
 | **Ask Giannis**: grounded chat with citations, generative UI, rate and spend limits, evals                 | ⬜ Planned |

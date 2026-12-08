@@ -23,7 +23,6 @@ updates:
       - dependency-name: 'react-scroll'
       - dependency-name: 'react-intersection-observer'
       - dependency-name: 'prop-types'
-      - dependency-name: '@next/third-parties'
 
   - package-ecosystem: 'github-actions'
     directory: '/'
