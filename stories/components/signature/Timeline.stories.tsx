@@ -1,0 +1,65 @@
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { expect, within } from 'storybook/test';
+import { Timeline } from 'components/signature/Timeline';
+
+const meta = {
+  title: 'Components/Signature/Timeline',
+  component: Timeline,
+  args: {
+    entries: [
+      {
+        from: '2026-08',
+        role: 'Lead Frontend Engineer',
+        company: 'Acme',
+        outcome: 'Frontend architecture, design system, agentic workflow.',
+      },
+      {
+        from: '2023-11',
+        to: '2026-07',
+        role: 'Lead Frontend Engineer',
+        company: 'Initech',
+        outcome: 'Led the Next.js App Router migration.',
+      },
+      {
+        from: '2022-01',
+        to: '2022-09',
+        role: 'Senior Frontend Engineer',
+        company: 'Initech',
+        outcome: 'Cut page load times.',
+      },
+      {
+        from: '2016-07',
+        to: '2018-10',
+        role: 'Web Developer',
+        company: 'Globex',
+        outcome: 'First production sites.',
+      },
+    ],
+  },
+} satisfies Meta<typeof Timeline>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  play: async ({ canvas }) => {
+    const items = within(canvas.getByRole('list', { name: 'Experience' })).getAllByRole('listitem');
+    await expect(items).toHaveLength(4);
+    await expect(items[0]).toHaveTextContent('2026–now');
+    await expect(items[0]).toHaveTextContent('Lead Frontend Engineer · Acme · now');
+    await expect(items[1]).toHaveTextContent('2023–2026');
+    await expect(items[1]).not.toHaveTextContent('· now');
+    await expect(items[1].querySelector('time')).toHaveAttribute('datetime', '2023-11');
+    await expect(items[2]).toHaveTextContent(/^2022Senior/);
+  },
+};
+
+export const Narrow: Story = {
+  decorators: [
+    (Story) => (
+      <div className="max-w-[20rem]">
+        <Story />
+      </div>
+    ),
+  ],
+};
