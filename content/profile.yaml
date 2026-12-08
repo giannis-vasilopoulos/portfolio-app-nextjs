@@ -9,6 +9,16 @@ bio: >-
   JS stack — Node.js, REST APIs and GraphQL. I architect high-performance, accessible,
   visually compelling interfaces while keeping code quality and user experience high.
 
+location: Athens, Greece
+email: giannisvas123@gmail.com
+availability:
+  roleType: Lead / Staff Frontend
+  location: Flexible hybrid or remote
+  from: mid-January 2027
+contactNote: >-
+  Looking for Lead / Staff Frontend roles and fixed-term or long-term B2B projects. I reply within
+  1–2 days.
+
 links:
   website: https://giannis-vasilopoulos.com/
   github: https://github.com/giannis-vasilopoulos
@@ -17,17 +27,90 @@ links:
 stack:
   - group: Languages
     items: [TypeScript, JavaScript]
+    depth: daily since 2016
   - group: Frameworks
     items: [React, 'Next.js (App Router, RSC)', Node.js]
+    depth: React since 2019 · Next.js since 2020
   - group: Styling & DS
     items: [Tailwind v4, Base UI / shadcn, design tokens]
+    depth: production since 2023
   - group: Testing & quality
     items: [Vitest, Playwright, axe, oxlint / oxfmt]
+    depth: production since 2020
   - group: AI & agents
     items: [Claude Code, Vercel AI SDK, MCP / WebMCP, Context7]
   - group: APIs
     items: [GraphQL, REST]
+    depth: production since 2020
   - group: Performance
     items: [Core Web Vitals, Lighthouse CI, bundle analysis]
+    depth: led 2 Next.js migrations
   - group: Accessibility
     items: [WCAG 2.2 AA, screen readers, EAA]
+
+# From the CV (updated 2026-12-07), newest first.
+experience:
+  - from: '2026-08'
+    role: Lead Frontend Engineer (R&D & Geospatial)
+    company: nvisionist
+    outcome: >-
+      Frontend systems for 3D mapping and real-time geospatial monitoring (CesiumJS, Mapbox GL JS),
+      plus AI-assisted engineering workflows with automated verification.
+  - from: '2023-11'
+    to: '2026-07'
+    role: Lead Frontend Engineer
+    company: Better Collective
+    outcome: >-
+      Led the Next.js App Router migration with ISR/SSG: 150% more scalability, green Core Web Vitals
+      and the #1 performance ranking in the BC portfolio.
+  - from: '2022-09'
+    to: '2023-11'
+    role: Chapter Lead Frontend Development
+    company: Vodafone
+    outcome: >-
+      Wrote the frontend chapter roadmap and coding standards, mentored engineers and set up CI/CD
+      with GitHub Actions.
+  - from: '2022-01'
+    to: '2022-09'
+    role: Senior Frontend Engineer
+    company: Vodafone
+    outcome: Cut page load times by ~57% by migrating to Next.js.
+  - from: '2020-05'
+    to: '2022-01'
+    role: Frontend Engineer
+    company: Vodafone
+    outcome: Lifted prepaid online mobile contract conversions by 15%, working with UX.
+  - from: '2019-11'
+    to: '2020-05'
+    role: Full Stack Web Developer
+    company: Nelios
+    outcome: Laravel, WordPress and React sites.
+  - from: '2018-10'
+    to: '2019-10'
+    role: Full Stack Web Developer
+    company: EXIS I.T.
+    outcome: Laravel and WordPress builds.
+  - from: '2016-07'
+    to: '2018-10'
+    role: Full Stack Web Developer
+    company: Socialab
+    outcome: WordPress and PHP sites.
+
+# Sourced from the CV; the Proof strip shows at most 4.
+metrics:
+  - value: 150%
+    label: more platform scalability
+    context: Next.js App Router migration, Better Collective
+  - value: −57%
+    label: page load time
+    context: Next.js migration, Vodafone
+  - value: 90+
+    label: Core Web Vitals scores
+    context: green tier, Better Collective
+  - value: +15%
+    label: online contract conversions
+    context: prepaid, Vodafone
+
+cv:
+  updated: '2026-12-07'
+  size: 169 KB
