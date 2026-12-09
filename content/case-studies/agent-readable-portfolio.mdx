@@ -48,16 +48,18 @@ consequences.
   limit, output caps and a spend limit. The corpus sits in a cached system prompt instead of a
   vector database.
 - **A bounded experiment** (ADR-0008): Go route handlers only for small dynamic endpoints such as
-  `/api/build-info`, with an exit plan. TypeScript stays the default.
+  `/api/build-info`, with an exit plan. The plan got used: Vercel stores each Go build as a
+  container image, the registry hit its cap and blocked every deploy, and the route went back to
+  TypeScript in one small PR.
 
 ## Trade-offs
 
-| Chose                         | Gained                                                      | Gave up                                                           |
-| ----------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------- |
-| oxlint and oxfmt (ADR-0002)   | Much faster checks, which agents run constantly             | A younger ecosystem than ESLint and Prettier                      |
-| Vercel AI SDK (ADR-0006)      | Streaming, tool calls and retries; a one-line provider swap | One more dependency, with a direct-provider fallback              |
-| Cookieless PostHog (ADR-0005) | No cookie banner, no third-party scripts                    | Session replay and returning-visitor data                         |
-| Go route handlers (ADR-0008)  | Fast starts with no Node runtime per request                | Go in CI and on every dev machine; no caching beyond HTTP headers |
+| Chose                         | Gained                                                      | Gave up                                                                |
+| ----------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------- |
+| oxlint and oxfmt (ADR-0002)   | Much faster checks, which agents run constantly             | A younger ecosystem than ESLint and Prettier                           |
+| Vercel AI SDK (ADR-0006)      | Streaming, tool calls and retries; a one-line provider swap | One more dependency, with a direct-provider fallback                   |
+| Cookieless PostHog (ADR-0005) | No cookie banner, no third-party scripts                    | Session replay and returning-visitor data                              |
+| Go route handlers (ADR-0008)  | A real test of a new runtime, on a low-risk endpoint        | Retired: per-build images filled Vercel's registry and blocked deploys |
 
 ## Shipped in small pieces
 
