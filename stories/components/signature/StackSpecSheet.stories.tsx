@@ -19,11 +19,11 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   play: async ({ canvas }) => {
-    const table = canvas.getByRole('table', { name: 'SHEET · STACK — depth in words, never bars' });
+    const table = canvas.getByRole('table', { name: 'SHEET · STACK' });
     await expect(table).toBeVisible();
     await expect(canvas.getByRole('rowheader', { name: 'Languages' })).toBeVisible();
     await expect(canvas.getByRole('cell', { name: 'TypeScript · JavaScript' })).toBeVisible();
-    await expect(canvas.getByText('SHEET · STACK')).not.toBeVisible();
+    await expect(canvas.getByText('SHEET · STACK', { selector: 'p' })).not.toBeVisible();
   },
 };
 
@@ -37,7 +37,7 @@ export const Narrow: Story = {
   ],
   play: async ({ canvas }) => {
     await expect(canvas.queryByRole('table')).toBeNull();
-    await expect(canvas.getByText('SHEET · STACK')).toBeVisible();
+    await expect(canvas.getByText('SHEET · STACK', { selector: 'p' })).toBeVisible();
     await expect(canvas.getAllByRole('term')).toHaveLength(3);
     const depths = canvas.getAllByRole('definition').map((dd) => dd.textContent);
     await expect(depths).toContain('daily since 2016');

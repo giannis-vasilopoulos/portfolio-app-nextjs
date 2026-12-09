@@ -18,7 +18,7 @@ export const StackSpecSheet = ({ rows }: StackSpecSheetProps): JSX.Element => (
   <div className="@container">
     <table className={cn('@xl:table hidden w-full border-collapse', frameClasses)}>
       <caption className="pb-2 font-mono text-mono-sm text-fg-muted caption-top text-left">
-        SHEET · STACK — depth in words, never bars
+        SHEET · STACK
       </caption>
       <tbody>
         {rows.map(({ group, items, depth }) => (
@@ -41,10 +41,7 @@ export const StackSpecSheet = ({ rows }: StackSpecSheetProps): JSX.Element => (
       </tbody>
     </table>
     <div className={cn('@xl:hidden', frameClasses)}>
-      <p className="px-3 py-2 font-mono text-mono-xs text-fg-muted flex justify-between">
-        <span>SHEET · STACK</span>
-        <span>depth in words</span>
-      </p>
+      <p className="px-3 py-2 font-mono text-mono-xs text-fg-muted">SHEET · STACK</p>
       <dl className="m-0">
         {rows.map(({ group, items, depth }) => (
           <div
