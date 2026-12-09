@@ -13,7 +13,7 @@ interface StackSpecSheetProps {
 
 const frameClasses = 'border-[1.5px] border-title-block-border bg-title-block-bg';
 
-// A table from 36rem of container width, a stacked list below it (gvc/10 StackSpecSheet).
+// A list below 36rem of container width, depth under the items to 48rem (About), its own column above (gvc/10).
 export const StackSpecSheet = ({ rows }: StackSpecSheetProps): JSX.Element => (
   <div className="@container">
     <table className={cn('@xl:table hidden w-full border-collapse', frameClasses)}>
@@ -32,8 +32,15 @@ export const StackSpecSheet = ({ rows }: StackSpecSheetProps): JSX.Element => (
             >
               {group}
             </th>
-            <td className="px-3 py-2 text-body-sm">{items.join(' · ')}</td>
-            <td className="px-3 py-2 font-mono text-mono-sm text-brand-ink text-right whitespace-nowrap">
+            <td className="px-3 py-2 text-body-sm">
+              {items.join(' · ')}
+              {depth && (
+                <span className="font-mono text-mono-sm text-brand-ink @3xl:hidden block">
+                  {depth}
+                </span>
+              )}
+            </td>
+            <td className="px-3 py-2 font-mono text-mono-sm text-brand-ink @3xl:table-cell hidden text-right whitespace-nowrap">
               {depth}
             </td>
           </tr>

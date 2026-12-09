@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import type { JSX, ReactNode } from 'react';
 import { fontVariables } from 'styles/fonts';
 import 'styles/design-system.css';
@@ -14,6 +14,13 @@ export const metadata: Metadata = {
   alternates: { canonical: './' },
   openGraph: { type: 'website', siteName, locale: 'en_US', url: './' },
   twitter: { card: 'summary_large_image' },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f9f5ee' },
+    { media: '(prefers-color-scheme: dark)', color: '#181715' },
+  ],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }): JSX.Element {
