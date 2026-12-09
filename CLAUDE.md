@@ -29,7 +29,7 @@ The site is moving to App Router + Tailwind v4 + shadcn/ui on Base UI. Read befo
 - [ADR-0005](docs/adr/0005-analytics-posthog-cookieless.md): PostHog cookieless, no cookie banner; GTM and Cookiebot go
 - [ADR-0006](docs/adr/0006-ai-chat-vercel-ai-sdk.md): AI features on the Vercel AI SDK + Claude, with cost and abuse guards
 - [ADR-0007](docs/adr/0007-testing-strategy-testing-trophy.md): Testing Trophy: mostly integration (Storybook stories, route handlers), few unit/property tests, thin e2e, no snapshots
-- [ADR-0008](docs/adr/0008-experimental-go-route-handlers.md): experimental Go route handlers (`route.go`) only for small dynamic non-UI endpoints; TypeScript stays the default
+- [ADR-0008](docs/adr/0008-experimental-go-route-handlers.md): Go route handlers (`route.go`), superseded: exited 2026-12-09 because Vercel's per-build images hit the registry cap. Route handlers are TypeScript only
 - [docs/redesign/dependencies.md](docs/redesign/dependencies.md): which deps the redesign removes
 - [docs/design/](docs/design/README.md): the Claude Design canvas (direction B locked, GV System, every page at 1440/390), snapshotted from its live artifact. Read its README before building UI; refresh it with `/refresh-design`.
 

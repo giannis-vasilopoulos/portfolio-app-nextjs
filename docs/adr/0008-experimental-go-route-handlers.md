@@ -1,6 +1,6 @@
 # ADR-0008: Experimental Go route handlers
 
-- **Status:** Accepted (experimental; see "Exit")
+- **Status:** Superseded: exit taken on 2026-12-09 (see "Outcome"). Kept for history.
 - **Date:** 2026-12-06 (revised the same day after the first Vercel preview: `go.mod` and Fluid compute)
 - **Related:** [ADR-0002](0002-toolchain-and-quality-gates.md) (CI gates), [ADR-0006](0006-ai-chat-vercel-ai-sdk.md) (AI routes stay in TypeScript), [ADR-0007](0007-testing-strategy-testing-trophy.md) (route handlers are tested end to end)
 
@@ -49,3 +49,15 @@ Use Go route handlers **only for small, dynamic, non-UI endpoints**, starting wi
 ## Exit
 
 If the Vercel preview can't build or serve Go routes, or the experiment is removed or changed in an incompatible way, port `route.go` to `route.ts` (same path and response shape, so the e2e test stays), set `goRoutes` back to off, drop setup-go from CI, and delete `go.mod`. Mark this ADR Superseded.
+
+## Outcome (2026-12-09)
+
+The exit was taken. On Vercel, the adapter packages the Go routes as a container image and pushes it to the project's container registry (`next-go` repository) on every build, preview builds included. Old images are never removed. After about three days the repository reached Vercel's image cap (`DENIED: repository has reached the maximum allowed number of images`), and every deployment failed, production included.
+
+Keeping Go would have meant a scheduled cleanup job with a Vercel token, deleting images that live deployments might still use. That costs more than the endpoint is worth. So, as planned:
+
+- `app/api/build-info/route.go` became `route.ts`: same path, headers and fields, except `goVersion` became `nodeVersion`. Route handlers aren't prerendered by default, so `VERCEL_REGION` is read per request.
+- `experimental.goRoutes`, the root `go.mod`, `actions/setup-go` and the `gofmt` check are gone. Fluid compute no longer needs to stay on for this route.
+- The e2e test kept its checks, with `nodeVersion` in place of `goVersion`.
+
+Lesson: an experimental runtime can carry platform costs that the framework docs don't mention. A per-build artifact with no retention is one of them, and the exit plan turned it into a one-PR change.

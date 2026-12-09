@@ -1,7 +1,5 @@
 import { expect, test } from '@playwright/test';
 
-// The Go route handler (app/api/build-info/route.go, ADR-0008), through Next's routing.
-
 test('GET /api/build-info returns the deployment metadata', async ({ request }) => {
   const response = await request.get('/api/build-info');
 
@@ -12,7 +10,7 @@ test('GET /api/build-info returns the deployment metadata', async ({ request }) 
     commit: expect.stringMatching(/^(local|[0-9a-f]{7})$/),
     env: expect.stringMatching(/^(development|preview|production)$/),
     region: expect.any(String),
-    goVersion: expect.stringMatching(/^go1\.\d+/),
+    nodeVersion: expect.stringMatching(/^v\d+\./),
   });
 });
 
