@@ -14,18 +14,20 @@ Required for every step that adds or changes UI, after `/ponytail-review` and `/
 2. **Storybook.** The script needs a dev server. Storybook may not pick up a file created after it started (Tailwind skips its classes), so after adding files start a fresh one on a free port: `pnpm exec storybook dev -p 6017 --ci` in the background. Don't stop a server you didn't start.
 3. **Run.** `node .claude/skills/visual-qa/visual-qa.mjs <spec> <scratchpad>/visual-qa/<component> http://localhost:6017`. It writes `<width>-<theme>-design.png`, `<width>-<theme>-impl.png` and `report.md`: every computed-style difference (size, type, colour, spacing, borders, underline) beyond 0.5px or 3 colour levels.
 4. **Look.** Open each design/impl screenshot pair yourself. The table catches numbers; the screenshots catch wrapping, alignment and overlap.
-5. **Diagnose** with the Chrome DevTools MCP server (`chrome-devtools` in `.mcp.json`) only when the source can't explain a "Fix" row:
+5. **Diagnose** with the Chrome DevTools CLI (`cdt` below means `npx -y -p chrome-devtools-mcp@1.16.0 chrome-devtools`; type it out in full, the allow rule matches only the full command) only when the source can't explain a "Fix" row:
    - **Run it when:**
      - the impl value is the browser default (`0px` padding, `normal` gap, 16px text) although the element has a class for it
      - the value differs from what its class or token should give (`text-[1.625rem]` but 22px)
      - a row appears at only one width or one theme, and the source doesn't explain why
      - a mismatch survives a fix and a re-run.
    - **Skip it when:** the row is "Expected", or reading the component shows the cause (wrong class or token chosen): fix it and re-run step 3.
-   - **How:**
-     - `new_page` with the story's `iframe.html` URL
-     - `emulate` with the width and `colorScheme`
-     - `take_snapshot` for the element's uid
-     - `get_css_styles`: the winning rule, its source, and each `var()` resolved to its token value. No rule matching a class means Storybook missed the file (step 2).
+   - **How** (one shared browser; `new_page` prints the page id):
+     - `cdt start --idleTimeout=10m`
+     - `cdt new_page "<story iframe.html URL>"`
+     - `cdt emulate <pageId> --viewport <width>x900x1 --colorScheme <light|dark>`
+     - `cdt take_snapshot <pageId>` for the element's uid
+     - `cdt get_css_styles <pageId> <uid>`: the winning rule, its source, and each `var()` resolved to its token value. No rule matching a class means Storybook missed the file (step 2).
+     - `cdt stop` when done.
 6. **Triage** each row:
    - **Fix:** a real miss (wrong size, weight, colour, gap, padding, wrap).
    - **Expected:** content the design has and this phase doesn't (more links, CV, rows from a later phase), placeholder text, or the same box drawn another way (`min-h-11` for `padding: 12px 0`). Say why in one line.
