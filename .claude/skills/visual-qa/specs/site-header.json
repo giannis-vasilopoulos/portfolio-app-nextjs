@@ -1,0 +1,36 @@
+{
+  "name": "SiteHeader",
+  "views": [
+    {
+      "width": 1440,
+      "artboard": "site/Home-1440.dc.html",
+      "story": "components-layout-siteheader--default",
+      "pairs": [
+        { "name": "header", "design": "header", "impl": "header" },
+        { "name": "home link", "design": "header > a", "impl": "header > a" },
+        {
+          "name": "G.V.",
+          "design": "header > a > span:first-child",
+          "impl": "header > a > span:first-child"
+        },
+        {
+          "name": "rev. 4",
+          "design": "header > a > span:nth-child(2)",
+          "impl": "header > a > span[aria-hidden]"
+        },
+        { "name": "nav", "design": "header nav", "impl": "header nav" },
+        { "name": "nav link", "design": "header nav a", "impl": "header nav a" }
+      ]
+    },
+    {
+      "width": 390,
+      "artboard": "site/Home-390.dc.html",
+      "story": "components-layout-siteheader--default",
+      "pairs": [
+        { "name": "header", "design": "header", "impl": "header" },
+        { "name": "home link", "design": "header > a", "impl": "header > a" },
+        { "name": "G.V.", "design": "header > a", "impl": "header > a > span:first-child" }
+      ]
+    }
+  ]
+}

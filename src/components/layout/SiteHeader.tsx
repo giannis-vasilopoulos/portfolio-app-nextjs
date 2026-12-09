@@ -22,7 +22,7 @@ export const SiteHeader = (): JSX.Element => (
         <span className="sr-only">home</span>
         <span
           aria-hidden="true"
-          className="font-mono text-mono-xs text-fg-muted md:inline hidden italic"
+          className="font-mono text-mono-sm font-normal text-fg-muted md:inline hidden italic"
         >
           rev. 4
         </span>
