@@ -1,0 +1,33 @@
+---
+name: visual-qa
+description: Compare a component's Storybook story with its design-canvas artboard at 1440/390 in light and dark, by screenshot and computed styles. Use for /visual-qa, "check it against the design", "is it pixel perfect", and after every step that adds or changes UI, before handing it over for review.
+---
+
+# Visual QA
+
+Required for every step that adds or changes UI, after `/ponytail-review` and `/code-review`, before stopping for review. Passing tests don't count as a visual check.
+
+1. **Spec.** Find or write `.claude/skills/visual-qa/specs/<component>.json`:
+   - `views`: one per width, each with `width`, `artboard` (path under `docs/design/canvas/`, from `canvas.json`), `story` (Storybook id) and `pairs`.
+   - `pairs`: `{ name, design, impl }` CSS selectors for matching elements. The first pair is the component root, which is also screenshotted.
+   - `themes` is optional (default `["light", "dark"]`).
+2. **Storybook.** The script needs a dev server. Storybook may not pick up a file created after it started (Tailwind skips its classes), so after adding files start a fresh one on a free port: `pnpm exec storybook dev -p 6017 --ci` in the background. Don't stop a server you didn't start.
+3. **Run.** `node .claude/skills/visual-qa/visual-qa.mjs <spec> <scratchpad>/visual-qa/<component> http://localhost:6017`. It writes `<width>-<theme>-design.png`, `<width>-<theme>-impl.png` and `report.md`: every computed-style difference (size, type, colour, spacing, borders, underline) beyond 0.5px or 3 colour levels.
+4. **Look.** Open each design/impl screenshot pair yourself. The table catches numbers; the screenshots catch wrapping, alignment and overlap.
+5. **Diagnose** with the Chrome DevTools MCP server (`chrome-devtools` in `.mcp.json`) only when the source can't explain a "Fix" row:
+   - **Run it when:**
+     - the impl value is the browser default (`0px` padding, `normal` gap, 16px text) although the element has a class for it
+     - the value differs from what its class or token should give (`text-[1.625rem]` but 22px)
+     - a row appears at only one width or one theme, and the source doesn't explain why
+     - a mismatch survives a fix and a re-run.
+   - **Skip it when:** the row is "Expected", or reading the component shows the cause (wrong class or token chosen): fix it and re-run step 3.
+   - **How:**
+     - `new_page` with the story's `iframe.html` URL
+     - `emulate` with the width and `colorScheme`
+     - `take_snapshot` for the element's uid
+     - `get_css_styles`: the winning rule, its source, and each `var()` resolved to its token value. No rule matching a class means Storybook missed the file (step 2).
+6. **Triage** each row:
+   - **Fix:** a real miss (wrong size, weight, colour, gap, padding, wrap).
+   - **Expected:** content the design has and this phase doesn't (more links, CV, rows from a later phase), placeholder text, or the same box drawn another way (`min-h-11` for `padding: 12px 0`). Say why in one line.
+   - **Ask:** a deliberate deviation from the design. Ask the owner before keeping it.
+7. **Report** in the handoff: fixes made, expected differences with their reason, open questions, and the screenshot folder's full path.
