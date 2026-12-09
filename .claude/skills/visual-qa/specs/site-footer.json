@@ -1,0 +1,50 @@
+{
+  "name": "SiteFooter",
+  "views": [
+    {
+      "width": 1440,
+      "artboard": "site/Home-1440.dc.html",
+      "story": "components-layout-sitefooter--default",
+      "pairs": [
+        { "name": "footer", "design": "footer", "impl": "footer" },
+        {
+          "name": "name",
+          "design": "footer > div > span:first-child",
+          "impl": "footer > div > span"
+        },
+        { "name": "nav", "design": "footer nav", "impl": "footer nav" },
+        { "name": "nav link", "design": "footer nav a", "impl": "footer nav a" },
+        {
+          "name": "note row",
+          "design": "footer > div > span:last-child",
+          "impl": "footer > div > p:last-child"
+        },
+        { "name": "title block", "design": "footer table", "impl": "footer table" },
+        { "name": "th", "design": "footer th", "impl": "footer th" },
+        { "name": "td", "design": "footer td", "impl": "footer td" }
+      ]
+    },
+    {
+      "width": 390,
+      "artboard": "site/Home-390-2.dc.html",
+      "story": "components-layout-sitefooter--default",
+      "pairs": [
+        { "name": "footer", "design": "footer", "impl": "footer" },
+        {
+          "name": "name",
+          "design": "footer > div > span:first-child",
+          "impl": "footer > div > span"
+        },
+        { "name": "nav link", "design": "footer nav a", "impl": "footer nav a" },
+        {
+          "name": "note row",
+          "design": "footer > div > span:last-child",
+          "impl": "footer > div > p:last-child"
+        },
+        { "name": "title block", "design": "footer table", "impl": "footer table" },
+        { "name": "th", "design": "footer th", "impl": "footer th" },
+        { "name": "td", "design": "footer td", "impl": "footer td" }
+      ]
+    }
+  ]
+}
