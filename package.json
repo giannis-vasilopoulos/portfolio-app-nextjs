@@ -82,7 +82,8 @@
   },
   "knip": {
     "entry": [
-      "content-collections.ts"
+      "content-collections.ts",
+      ".claude/skills/visual-qa/visual-qa.mjs"
     ],
     "project": [
       "**/*.{js,jsx,ts,tsx,mjs,css,mdx}",
