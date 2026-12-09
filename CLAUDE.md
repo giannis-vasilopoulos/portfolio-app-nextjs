@@ -6,6 +6,7 @@ See `scripts` in `package.json` (pnpm). Beyond those:
 
 - `dev` and `build` fetch from Contentful: copy `.env.local.example` to `.env.local` with real credentials first.
 - PR size: `bash ~/.claude/scripts/pr-size.sh origin/master` (limit 200).
+- Browser debugging and profiling: the Chrome DevTools CLI, `npx -y -p chrome-devtools-mcp@1.16.0 chrome-devtools <tool>` (no MCP server). `start --idleTimeout=10m` first and `stop` after; `performance_start_trace <pageId> --reload true --autoStop true` for lab + CrUX metrics, `lighthouse_audit <pageId> --outputDirPath <dir>` for a11y/SEO/best practices. `--help` on any tool lists its flags.
 
 ## Stack today
 

@@ -1,4 +1,8 @@
 {
+  "env": { "CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS": "1" },
+  "permissions": {
+    "allow": ["Bash(npx -y -p chrome-devtools-mcp@1.16.0 chrome-devtools *)"]
+  },
   "hooks": {
     "PreToolUse": [
       {
