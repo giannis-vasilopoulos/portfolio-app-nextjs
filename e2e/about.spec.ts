@@ -1,0 +1,48 @@
+import { AxeBuilder } from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+
+test('about shows the bio, experience and stack inside the site chrome', async ({ page }) => {
+  await page.goto('/about');
+  await expect(page).toHaveTitle('About — Giannis Vasilopoulos');
+  await expect(page.getByRole('heading', { level: 1, name: 'Giannis Vasilopoulos' })).toBeVisible();
+  await expect(page.getByText(/^Lead Frontend Engineer with \d+ years/)).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Experience & stack' })).toBeVisible();
+  await expect(page.getByRole('list', { name: 'Experience' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'About' }).first()).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  await expect(page.getByRole('contentinfo')).toBeVisible();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://giannis-vasilopoulos.com/about',
+  );
+});
+
+test('about carries ProfilePage JSON-LD for the person', async ({ page }) => {
+  await page.goto('/about');
+  const json = await page.locator('script[type="application/ld+json"]').textContent();
+  const data: unknown = JSON.parse(json ?? '');
+
+  expect(data).toMatchObject({
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    mainEntity: {
+      '@type': 'Person',
+      name: 'Giannis Vasilopoulos',
+      knowsAbout: expect.arrayContaining(['TypeScript']),
+    },
+  });
+});
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`about has no WCAG 2.2 AA violations (${colorScheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    await page.goto('/about');
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+
+    expect(violations).toEqual([]);
+  });
+}

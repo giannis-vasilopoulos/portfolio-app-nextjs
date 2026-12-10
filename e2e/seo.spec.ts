@@ -8,6 +8,7 @@ test('sitemap.xml lists the indexable pages', async ({ request }) => {
   const xml = await response.text();
   expect(xml).toContain('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"');
   expect(xml).toContain('<loc>https://giannis-vasilopoulos.com/</loc>');
+  expect(xml).toContain('<loc>https://giannis-vasilopoulos.com/about</loc>');
   expect(xml).not.toContain('/system');
 });
 
