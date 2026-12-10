@@ -707,6 +707,13 @@
     animation-delay: calc(var(--i, 0) * 18ms);
     animation-timeline: auto;
   }
+  @supports (animation-timeline: scroll()) {
+    .gv-header-condense {
+      animation: gv-condense linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 64px;
+    }
+  }
   .gv-spin {
     animation: gv-spin var(--duration-spin) var(--ease-linear) infinite;
   }
@@ -768,6 +775,14 @@
 @keyframes gv-fade {
   from {
     opacity: 0;
+  }
+}
+/* height + margin-bottom keep one sum, so condensing the sticky header never shifts the page */
+@keyframes gv-condense {
+  to {
+    height: var(--header-height-condensed);
+    margin-bottom: calc(var(--header-h) - var(--header-height-condensed));
+    border-bottom-color: var(--color-border);
   }
 }
 @keyframes gv-enter {
