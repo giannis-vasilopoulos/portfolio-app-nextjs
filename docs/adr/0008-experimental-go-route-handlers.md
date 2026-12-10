@@ -1,6 +1,6 @@
 # ADR-0008: Experimental Go route handlers
 
-- **Status:** Superseded: exit taken on 2026-12-09 (see "Outcome"). Kept for history.
+- **Status:** Superseded: exit taken on 2026-12-09 (see "Outcome"). Kept for history. Go continues outside the Vercel runtime: [ADR-0013](0013-go-tooling-outside-vercel.md).
 - **Date:** 2026-12-06 (revised the same day after the first Vercel preview: `go.mod` and Fluid compute)
 - **Related:** [ADR-0002](0002-toolchain-and-quality-gates.md) (CI gates), [ADR-0006](0006-ai-chat-vercel-ai-sdk.md) (AI routes stay in TypeScript), [ADR-0007](0007-testing-strategy-testing-trophy.md) (route handlers are tested end to end)
 

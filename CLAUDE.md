@@ -26,6 +26,10 @@ The site is moving to App Router + Tailwind v4 + shadcn/ui on Base UI. Read befo
 - [ADR-0003](docs/adr/0003-graphify-knowledge-graph.md): graphify knowledge graph (local only)
 - [ADR-0004](docs/adr/0004-content-source-mdx.md): content in MDX via content-collections
 - [ADR-0009](docs/adr/0009-contentful-for-writing.md): amends 0004: Contentful stays for Writing only (runtime fetch, signed webhook → `revalidateTag`, draft preview)
+- [ADR-0010](docs/adr/0010-evidence-engine-rag-over-mcp.md): amends 0006: an evidence engine, RAG over the repo's history (Postgres pgvector + full-text hybrid in SQL, Voyage via AI Gateway), served as MCP tools that Ask Giannis consumes through `@ai-sdk/mcp`
+- [ADR-0011](docs/adr/0011-ai-security-and-cost-guards.md): amends 0006: AI threat model (prompt injection, denial of wallet, output handling, MCP transport), guard layers L1–L12, cost envelope (€1–2/month pay per use, free tier first; rollover breaker in code: $0.05/day, $0.50 bank, $1.50/month)
+- [ADR-0012](docs/adr/0012-postgres-neon-drizzle.md): Postgres on Neon Free with Drizzle: evidence index, engineering metrics, public `/api/v1` + OpenAPI; least-privilege roles, migrations in CI only, branch per PR, PGlite tests
+- [ADR-0013](docs/adr/0013-go-tooling-outside-vercel.md): Go only outside the Vercel runtime (ADR-0008's registry cap): `gv` CLI (Go MCP client) and an hourly uptime checker in GitHub Actions, in `tools/go/`
 - [ADR-0005](docs/adr/0005-analytics-posthog-cookieless.md): PostHog cookieless, no cookie banner; GTM and Cookiebot go
 - [ADR-0006](docs/adr/0006-ai-chat-vercel-ai-sdk.md): AI features on the Vercel AI SDK + Claude, with cost and abuse guards
 - [ADR-0007](docs/adr/0007-testing-strategy-testing-trophy.md): Testing Trophy: mostly integration (Storybook stories, route handlers), few unit/property tests, thin e2e, no snapshots
