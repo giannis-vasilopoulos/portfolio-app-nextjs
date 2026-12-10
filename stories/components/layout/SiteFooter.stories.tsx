@@ -1,0 +1,35 @@
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { expect } from 'storybook/test';
+import { SiteFooter } from 'components/layout/SiteFooter';
+
+const meta = {
+  title: 'Components/Layout/SiteFooter',
+  component: SiteFooter,
+  parameters: { layout: 'fullscreen' },
+  args: { commitSha: '3d40bed9f1c2a7e4b5d6c8a9e0f1a2b3c4d5e6f7' },
+} satisfies Meta<typeof SiteFooter>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  play: async ({ canvas }) => {
+    const nav = canvas.getByRole('navigation', { name: 'Footer' });
+    await expect(canvas.getByRole('contentinfo')).toContainElement(nav);
+    await expect(canvas.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
+    await expect(canvas.getByRole('link', { name: 'Contact' })).toHaveAttribute(
+      'href',
+      '/#contact',
+    );
+    await expect(canvas.getByText(/no cookies, no storage/)).toBeVisible();
+    await expect(canvas.getByRole('cell', { name: '4 · 3d40bed' })).toBeVisible();
+  },
+};
+
+export const WithoutCommitSha: Story = {
+  args: { commitSha: undefined },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('rowheader', { name: 'REV' })).toBeVisible();
+    await expect(canvas.getByRole('cell', { name: '4' })).toBeVisible();
+  },
+};
