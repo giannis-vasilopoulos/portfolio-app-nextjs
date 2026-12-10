@@ -110,7 +110,10 @@
               "generateViewport",
               "generateStaticParams",
               "revalidate",
-              "dynamic"
+              "dynamic",
+              "alt",
+              "size",
+              "contentType"
             ]
           }
         ]
