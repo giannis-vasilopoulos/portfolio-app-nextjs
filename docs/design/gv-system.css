@@ -1,4 +1,4 @@
-/* GV System — Drafting Table · v1.1
+/* GV System — Drafting Table · v1.2
  * Next.js 16 + Tailwind CSS v4. Import once in app/globals.css.
  * Fonts via next/font/google (app/layout.tsx), each with `variable` set to the names below:
  *   Bricolage_Grotesque({ subsets: ['latin'], axes: ['opsz'], variable: '--font-bricolage' })   // display only; 700 + 800 (hero name)
@@ -342,6 +342,7 @@
   --color-fg-disabled: var(--color-fg-subtle);
   --color-bg-disabled: var(--color-surface-hover);
   --color-header-bg: var(--color-bg);
+  --color-link-visited: var(--color-fg-muted);
   --color-success: light-dark(var(--color-success-600), var(--color-success-300));
   --color-success-ink: light-dark(var(--color-success-700), var(--color-success-300));
   --color-success-surface: light-dark(var(--color-success-50), var(--color-success-950));
