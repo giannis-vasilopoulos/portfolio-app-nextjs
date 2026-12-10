@@ -401,3 +401,94 @@ Replace the earlier "How I work" principles grid with this section.
 
 Keep everything in GV System tokens and Drafting Table vocabulary. Show the revised Home (1440 + 390, dark + light), then wait.
 ```
+
+### Prompt 8: Evidence engine, RAG and MCP surfaces (2026-12-10)
+
+Paste in the same Claude Design project. Background: [ADR-0010](../adr/0010-evidence-engine-rag-over-mcp.md) and [ADR-0011](../adr/0011-ai-security-and-cost-guards.md). Tracks D-R1–D-R10 in the kickoff plan.
+
+```
+New feature to design: the "evidence engine" (ADR-0010). The site indexes its own repo history (merged PRs, review threads, ADRs, docs, commits, source code) into a hybrid search index (keyword + semantic, fused, then reranked). Answers about "how this site was built" cite the exact PR, commit or file line. The same engine is exposed as MCP tools (search_evidence, check_fit, prompt evaluate_fit), and Ask Giannis now gets its tools through the site's own /api/mcp. Questions about Giannis himself are still answered from the full profile in the prompt, with no retrieval. The site shows this choice openly: "RAG where the corpus needs it, full context where it doesn't."
+
+Rules: stay in B · Drafting Table and GV System 1.1. Existing tokens only. If a token is missing, add it in gv/ and log it in the changelog. Every new or changed artboard at 1440 and 390, graphite (dark) and paper (light). Use [BRACKETED] placeholders for numbers, SHAs and dates. Instrument UI (status dots, spec-sheet tables) only where direction C was already allowed: Agent View, HUD, "Add me to your AI", and now the Retrieval X-ray and the eval scoreboard. WCAG 2.2 AA: status never colour-only, visible focus, logical keyboard order, reduced-motion variant for anything animated. Scores are numbers plus a meter or icon plus a word, never bars alone.
+
+1. Retrieval X-ray (gvc/07 ChatDock and site/Proto-Chat-*): the "How this works" drawer becomes a spec sheet with four stacked steps and leader lines between them:
+   01 Query: the question as it was searched, plus the kind filter if any.
+   02 Candidates: top 20 chunks as rows: kind chip, ref, title, dense score, keyword score, fused rank.
+   03 Rerank: the best 6, with the rank change shown as ↑/↓ plus a number.
+   04 Used: the chunks the answer cited, linked to the citation chips in the answer.
+   Header row: "Strategy · retrieval (repo history)" or "Strategy · full context (profile)", indexed commit [SHA], latency, tokens.
+   States: collapsed, open, a full-context answer (steps replaced by one line: "Answered from the profile in the prompt, no retrieval needed — why?"), index unavailable (falls back to profile), loading.
+   On 390 the drawer is a bottom sheet, and steps 02 and 03 collapse into disclosure rows.
+
+2. Citation chips (gvc/05 Content or gvc/07): variants per source kind: pr "#123", review "#123 · review", commit "a1b2c3d", adr "ADR-0010", doc "docs/…", code "path/file.ts#L12–40". Each has an icon, label and external-link affordance, plus hover, focus and visited states. Sourced vs inferred styling stays as it is.
+
+3. /workflow (site/Workflow-*): an "Ask how this site was built" block: a one-line explainer, three suggested questions ("Why did you drop Contentful for the profile?", "What did review catch in the chat route?", "How are PRs kept under 200 lines?"), and the ChatDock opening pre-scoped to repo history. Link to the eval scoreboard.
+
+4. Eval scoreboard (site/System-*): a spec sheet "Retrieval evals": recall@5, recall@20, MRR, faithfulness, golden-set size, indexed commit, last run, pass/fail against thresholds, and a small 30-run trend per metric (sparkline plus the latest value in words). States: passing, regressed (one metric under threshold), stale (no run in 48 h).
+
+5. Agent View MCP tab (site/AgentView-* and gvc/08): the tool list grows to get_profile, get_experience, search_projects, get_case_study, get_cv, search_evidence, check_fit, plus a "Prompts" group with evaluate_fit. Each row: name, one-line description, input schema on expand, Call button. Add a live wire log below: JSON-RPC frames in order (→ initialize, ← result, → tools/list, → tools/call search_evidence, ← result) with direction, method, timing, and an expandable payload with copy. States: idle, running, error frame, rate-limited (429).
+
+6. Labs experiment "Full context vs RAG" (site/Labs-* card plus a new artboard site/Lab-RAG-1440/390): one question input, two columns run side by side (left: full repo history in the prompt; right: retrieval). Each column shows the streamed answer, citations, input tokens, cost, time to first token and total latency. A verdict row says which won on each measure, in words. A footnote explains the crossover: "full context gets slower and costlier with every merge; retrieval stays flat." On 390 the columns become tabs, with a sticky comparison table.
+
+7. HUD / "Under the hood" (b/System, site/Global-*): add rows "evidence index · [N] chunks @ [SHA] · reindexed [TIME AGO]" and "agents · [N] MCP calls this week · top tool [TOOL]", with status dots for index fresh, stale or unavailable.
+
+8. Fig. 1 architecture (b/Hero-* and its reuses) and the Fit Report (site/Proto-Fit-*): in Fig. 1, add node H "Evidence index" fed by "CI · on merge", and the path /api/chat → "MCP client" → /api/mcp → H, labelled "the chat is just another MCP client". Keep the figure readable at 390. In the Fit Report, the evidence column can cite PR, commit and code chips from item 2.
+
+9. Stretch, new page gvc/12 "MCP App": check_fit rendered inside a host chat (Claude or ChatGPT) as an interactive card in a sandboxed iframe, at 400 and 700 px wide: requirement → evidence → match rows, "Open full report" link to the site, and a compact light/dark pair that respects the host theme.
+
+10. Guard states (gvc/07 ChatDock, site/Proto-Chat-*, site/Proto-Fit-*, site/Labs-*), from ADR-0011. Calm and honest, never alarming, always with a way forward (CV, email, booking link):
+   - "Paused until [time]": the AI budget bank is empty until the next daily refill. Shows when it resumes (in words, plus the local time), with a suggested-question list that still works from the answer cache. A variant "Paused until [date]" for the monthly ceiling.
+   - "Busy, try again in a moment": a short provider rate limit, after one quiet retry. Inline under the composer, not a full state.
+   - "AI is off for maintenance": the kill switch is on.
+   - "Couldn't verify you're human": the bot check failed. Offers retry, then the contact options.
+   - Quota reached for the Fit Report ("2 reports a day from one network"), with the CV download.
+   - A dropped-citation note under an answer: "1 source couldn't be verified and was removed."
+   - The Fit Report's fixed footer: "Generated from a job description you provided. Not an endorsement." plus generation time and a short JD hash.
+   - Links the model produced outside the allowlist render as plain text with a "link removed" hint. Show one example.
+   - Labs "Full context vs RAG": a "recorded [DATE]" badge on recorded runs, "Run live" with remaining-today count, and its disabled state.
+   - Retrieval X-ray: a "quarantined chunk" row style (excluded by the injection scan), shown only in the eval scoreboard's detail.
+   - Eval scoreboard: add a "Red-team suite" sheet: categories (direct injection, indirect via repo, indirect via JD, exfiltration, forged history, off-topic, Unicode smuggling), pass/fail per category, last run.
+
+Then update the Audit page for the new artboards (contrast pairs, focus, hit targets) and show me the changed and new artboards, then wait.
+```
+
+### Prompt 9: Full-stack proof, Postgres, Drizzle, Node.js and Go (2026-12-10)
+
+Paste in the same Claude Design project, after Prompt 8. Background: [ADR-0012](../adr/0012-postgres-neon-drizzle.md) and [ADR-0013](../adr/0013-go-tooling-outside-vercel.md). Tracks D-F1–D-F9 in the kickoff plan.
+
+```
+New goal: the site must prove full-stack work, not only frontend and AI. The owner works mostly with Postgres, Drizzle and Node.js, and is learning Go. Everything below shows real data from this site and its repo; nothing is a mock-up of a fake product.
+
+What exists now (ADR-0012, ADR-0013):
+- One Postgres database (Neon) with three jobs: the evidence index from Prompt 8 (pgvector + full-text search fused in one SQL query), engineering metrics fed by a signed GitHub webhook, and a public read API (/api/v1/*) with an OpenAPI document.
+- Go runs outside the website: "gv", a terminal client that talks to the site's MCP server, and an hourly uptime checker in GitHub Actions that writes to Postgres.
+
+Same rules as Prompt 8: B · Drafting Table, GV System 1.1 tokens only (log any new token in gv/), every artboard at 1440 and 390 in graphite and paper, [BRACKETED] placeholders for numbers, SHAs and dates, WCAG 2.2 AA, status never colour-only, numbers + words, no bars-only charts. Charts are drafting-style: thin rules, labelled axes, the value written next to the mark, a data table toggle for screen readers.
+
+1. Fig. 1 architecture (b/Hero-* and every reuse): add node "Postgres · Neon" under the API layer. Prompt 8's "Evidence index" node becomes a labelled part of it. Inputs: "GitHub webhook → /api/github/webhook" and "CI · index job". A separate dashed node outside the Vercel boundary: "Go · GitHub Actions" (uptime checker) writing to Postgres, and "gv CLI" calling /api/mcp. Leader-line captions: "one database, three jobs" and "Go runs outside the website". Keep it readable at 390 (stack the nodes; captions become a numbered legend).
+
+2. /workflow "By the numbers" (site/Workflow-*): a spec-sheet section with four figures:
+   - Fig. A: distribution of counted lines per PR with the 200 limit drawn as a ruled line, the median written in words ("median [N] lines, [N]% under the limit").
+   - Fig. B: time to merge, rolling median over 12 weeks.
+   - Fig. C: CI duration p75 per week, split by job.
+   - Fig. D: "Caught in review" findings by category per month (small multiples, not stacked colours).
+   Each figure has a caption with its source ("Postgres · materialized view pr_weekly_stats · refreshed [TIME AGO]"), a "view as table" toggle, and an empty state for a fresh database.
+
+3. /system (site/System-*): two new sheets.
+   - "Database": a schema diagram drawn like a drafting plate (tables as boxes with key columns, foreign keys as leader lines), migration count + last migration id and date, table and index sizes, rows per table, the role list with their rights (app_reader SELECT only, etc.), "branch per PR" note.
+   - "Uptime": one row per checked endpoint (/llms.txt, /api/mcp handshake, /cv.pdf, /sitemap.xml, /openapi.json): status dot + word, latency, 30-day uptime %, a 30-day strip of hourly checks, last check time ("checked [N] min ago by Go · GitHub Actions").
+
+4. New page: API docs (site/Api-1440 and site/Api-390), rendered from the OpenAPI document. Left rail: endpoints grouped (Profile, Work, Metrics, Evidence). Main: method + path, one-line purpose, parameters table, example request with a copy-as-curl button, example response (collapsible JSON), status codes, rate limit and caching notes (ETag, Cache-Control), "v1 · stable" badge, link to /openapi.json. States: endpoint selected, rate-limited example (429 with Retry-After), database waking ("first request after idle can take ~0.5 s").
+
+5. HUD / "Under the hood" (b/System, site/Global-*): the status dots now come from the uptime checker: add "last check [N] min ago" and a 30-day uptime figure; add rows "db · Neon Postgres · [N] MB · migration [ID]" and "jobs · Go checker · hourly".
+
+6. Labs (site/Labs-*): an entry "Learning Go — in public" with: what was built (gv, the uptime checker), three short lessons-learned notes, and a "Node vs Go" comparison card for the same ingest job (throughput, memory, binary/bundle size, lines of code), clearly labelled "learning project".
+
+7. Terminal tab (gvc/08 "Add me to your AI", site/AgentView-*): next to the Claude / Cursor / ChatGPT tabs, add "Terminal": install line ("go install …/gv@latest" or download from Releases with checksum), and a sample session rendered as a monospace transcript: `gv tools`, `gv search "rate limiting"` (results with PR refs), `gv cv`. Copy buttons per command.
+
+8. Home and About (site/Home-*, site/About-*): add pillar "05 Data & backend — 'I own the data path, not just the UI.'" to Fig. 2 with 2–3 bullets (Postgres schemas, migrations and roles; idempotent webhooks and typed APIs; search in SQL) and proof links (→ By the numbers, → API docs, → Database sheet). Update the Stack spec sheet rows: Databases (PostgreSQL: pgvector, full-text search, window functions, materialized views), ORM (Drizzle), Runtime (Node.js), Languages (+ Go, "learning, in public"), each depth in words and with a proof link.
+
+9. Case study (site/Case-*): a new case study "One database, three jobs": problem (index, metrics and API without three services), the schema plate, the hybrid-search query explained in plain words, least-privilege roles, migrations on a branch per PR with the schema-diff comment, the cost (€0 on Neon Free) and the cold-start trade-off.
+
+Then update the Audit page for the new artboards and show me the changed and new artboards, then wait.
+```

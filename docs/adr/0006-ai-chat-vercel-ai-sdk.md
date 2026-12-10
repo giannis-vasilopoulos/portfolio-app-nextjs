@@ -1,6 +1,6 @@
 # ADR-0006: AI features, Vercel AI SDK with Claude
 
-- **Status:** Accepted
+- **Status:** Accepted, amended by [ADR-0010](0010-evidence-engine-rag-over-mcp.md) (RAG for the repo's engineering history; the profile corpus stays in a cached prompt) and [ADR-0011](0011-ai-security-and-cost-guards.md) (guards: threat model, guard layers, cost envelope)
 - **Date:** 2026-11-30
 - **Related:** [docs/redesign/README.md](../redesign/README.md) (Tier 1 features), [ADR-0001](0001-ui-component-strategy.md), [ADR-0004](0004-content-source-mdx.md), [ADR-0005](0005-analytics-posthog-cookieless.md)
 
@@ -36,7 +36,7 @@ These are public, unauthenticated endpoints that cost money per request, so cost
 - Answers cite section ids that link to the exact page section.
 - Questions the content can't answer get a refusal that points to the contact options.
 
-**Guards:**
+**Guards** (the baseline; [ADR-0011](0011-ai-security-and-cost-guards.md) replaces this list with a full threat model and guard layers):
 
 - a per-IP rate limit;
 - `maxOutputTokens` per answer;
@@ -61,7 +61,7 @@ Haiku 5.5 costs $0.10 per 1M input tokens and $0.50 per 1M output tokens.
 
 - **Anthropic SDK directly, hand-built streaming:** full control, but we'd rebuild the streaming protocol, tool-call UI state and client hook that `useChat` already gives us.
 - **AI Elements for the UI:** fast to build, but it looks like every other AI demo. The ChatDock is a craft signal.
-- **RAG with embeddings:** unnecessary for a corpus this small. Revisit if the content grows past what fits in a cached prompt.
+- **RAG with embeddings:** unnecessary for a corpus this small. Revisit if the content grows past what fits in a cached prompt. ADR-0010 adds RAG for a larger corpus, the repo's engineering history, and keeps this decision for the profile.
 
 ## Consequences
 
@@ -80,4 +80,4 @@ Haiku 5.5 costs $0.10 per 1M input tokens and $0.50 per 1M output tokens.
 **Follow-ups**
 
 - Check whether Haiku 5.5 is in the AI Gateway free tier before the chat PR.
-- Choose the rate-limit store (Vercel Firewall rule or a free Upstash Redis) when implementing the route.
+- Choose the rate-limit store (Vercel Firewall rule or a free Upstash Redis) when implementing the route. Decided by ADR-0011: Upstash Redis, which also holds the spend breaker and the answer cache.
