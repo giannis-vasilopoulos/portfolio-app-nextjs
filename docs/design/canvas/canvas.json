@@ -4,7 +4,7 @@
   "v": 1,
   "at": "2026-11-26T10:00:00Z"
  },
- "title": "Portfolio \u2014 visual directions",
+ "title": "Portfolio — visual directions",
  "launch": {
   "view": "canvas",
   "page": "audit"
@@ -16,55 +16,63 @@
   },
   {
    "id": "b",
-   "name": "B \u00b7 Drafting Table \u2014 locked"
+   "name": "B · Drafting Table — locked"
   },
   {
    "id": "gv-tokens",
-   "name": "GV System \u00b7 Tokens"
+   "name": "GV System · Tokens"
   },
   {
    "id": "gv-code",
-   "name": "GV System \u00b7 Code"
+   "name": "GV System · Code"
   },
   {
    "id": "gv-components",
-   "name": "GV System \u00b7 Components"
+   "name": "GV System · Components"
   },
   {
    "id": "site-home",
-   "name": "Site \u00b7 Home"
+   "name": "Site · Home"
   },
   {
    "id": "site-work",
-   "name": "Site \u00b7 Work"
+   "name": "Site · Work"
   },
   {
    "id": "site-workflow",
-   "name": "Site \u00b7 Workflow"
+   "name": "Site · Workflow"
   },
   {
    "id": "site-labs-system",
-   "name": "Site \u00b7 Labs \u00b7 System"
+   "name": "Site · Labs · System"
   },
   {
    "id": "site-writing",
-   "name": "Site \u00b7 Writing"
+   "name": "Site · Writing"
   },
   {
    "id": "site-about",
-   "name": "Site \u00b7 About \u00b7 Contact"
+   "name": "Site · About · Contact"
   },
   {
    "id": "site-global",
-   "name": "Site \u00b7 Global \u00b7 404 \u00b7 a11y"
+   "name": "Site · Global · 404 · a11y"
   },
   {
    "id": "site-ai",
-   "name": "Site \u00b7 AI flows (prototypes)"
+   "name": "Site · AI flows (prototypes)"
   },
   {
    "id": "audit",
-   "name": "Audit \u00b7 design + WCAG"
+   "name": "Audit · design + WCAG"
+  },
+  {
+   "id": "site-light-ee",
+   "name": "Site · Light (evidence engine + data)"
+  },
+  {
+   "id": "site-data",
+   "name": "Site · API docs · Case study (data)"
   }
  ],
  "boards": {
@@ -73,70 +81,70 @@
    "y": 0,
    "w": 1440,
    "h": 2760,
-   "title": "A \u00b7 Signal \u2014 system"
+   "title": "A · Signal — system"
   },
   "A-Desktop.dc.html": {
    "x": 1520,
    "y": 0,
    "w": 1440,
    "h": 900,
-   "title": "A \u00b7 Signal \u2014 hero 1440"
+   "title": "A · Signal — hero 1440"
   },
   "A-Mobile.dc.html": {
    "x": 3040,
    "y": 0,
    "w": 390,
    "h": 844,
-   "title": "A \u00b7 Signal \u2014 hero 390"
+   "title": "A · Signal — hero 390"
   },
   "B-System.dc.html": {
    "x": 0,
    "y": 3160,
    "w": 1440,
    "h": 2760,
-   "title": "B \u00b7 Drafting Table \u2014 system"
+   "title": "B · Drafting Table — system"
   },
   "B-Desktop.dc.html": {
    "x": 1520,
    "y": 3160,
    "w": 1440,
    "h": 900,
-   "title": "B \u00b7 Drafting Table \u2014 hero 1440"
+   "title": "B · Drafting Table — hero 1440"
   },
   "B-Mobile.dc.html": {
    "x": 3040,
    "y": 3160,
    "w": 390,
    "h": 844,
-   "title": "B \u00b7 Drafting Table \u2014 hero 390"
+   "title": "B · Drafting Table — hero 390"
   },
   "C-System.dc.html": {
    "x": 0,
    "y": 6320,
    "w": 1440,
    "h": 2760,
-   "title": "C \u00b7 Readout \u2014 system"
+   "title": "C · Readout — system"
   },
   "C-Desktop.dc.html": {
    "x": 1520,
    "y": 6320,
    "w": 1440,
    "h": 900,
-   "title": "C \u00b7 Readout \u2014 hero 1440"
+   "title": "C · Readout — hero 1440"
   },
   "C-Mobile.dc.html": {
    "x": 3040,
    "y": 6320,
    "w": 390,
    "h": 844,
-   "title": "C \u00b7 Readout \u2014 hero 390"
+   "title": "C · Readout — hero 390"
   },
   "b/System.dc.html": {
    "x": 0,
    "y": 0,
    "w": 1440,
    "h": 5600,
-   "title": "System \u00b7 B locked",
+   "title": "System · B locked",
    "page": "b"
   },
   "b/Hero-1440.dc.html": {
@@ -144,7 +152,7 @@
    "y": 0,
    "w": 1440,
    "h": 900,
-   "title": "Hero 1440 \u2014 dark",
+   "title": "Hero 1440 — dark",
    "page": "b"
   },
   "b/Hero-1440-Light.dc.html": {
@@ -152,23 +160,23 @@
    "y": 1020,
    "w": 1440,
    "h": 900,
-   "title": "Hero 1440 \u2014 light",
+   "title": "Hero 1440 — light",
    "page": "b"
   },
   "b/Hero-390.dc.html": {
    "x": 3040,
    "y": 0,
    "w": 390,
-   "h": 1560,
-   "title": "Hero 390 \u2014 dark",
+   "h": 1900,
+   "title": "Hero 390 — dark",
    "page": "b"
   },
   "b/Hero-390-Light.dc.html": {
    "x": 3510,
    "y": 0,
    "w": 390,
-   "h": 1560,
-   "title": "Hero 390 \u2014 light",
+   "h": 1900,
+   "title": "Hero 390 — light",
    "page": "b"
   },
   "b/Case-Study.dc.html": {
@@ -176,7 +184,7 @@
    "y": 2040,
    "w": 1440,
    "h": 4400,
-   "title": "Case study \u2014 agent-readable portfolio",
+   "title": "Case study — agent-readable portfolio",
    "page": "b",
    "expand": "fill"
   },
@@ -185,7 +193,7 @@
    "y": 0,
    "w": 1440,
    "h": 3600,
-   "title": "1 \u00b7 Primitives",
+   "title": "1 · Primitives",
    "page": "gv-tokens"
   },
   "gv/02-Semantic.dc.html": {
@@ -193,7 +201,7 @@
    "y": 0,
    "w": 1440,
    "h": 5600,
-   "title": "2 \u00b7 Semantic",
+   "title": "2 · Semantic",
    "page": "gv-tokens"
   },
   "gv/03-Drawing.dc.html": {
@@ -201,7 +209,7 @@
    "y": 0,
    "w": 1440,
    "h": 2000,
-   "title": "3 \u00b7 Drawing & annotation",
+   "title": "3 · Drawing & annotation",
    "page": "gv-tokens"
   },
   "gv/04-Typography.dc.html": {
@@ -209,7 +217,7 @@
    "y": 0,
    "w": 1440,
    "h": 3700,
-   "title": "4 \u00b7 Typography",
+   "title": "4 · Typography",
    "page": "gv-tokens"
   },
   "gv/05-Components.dc.html": {
@@ -217,7 +225,7 @@
    "y": 0,
    "w": 1440,
    "h": 3300,
-   "title": "5 \u00b7 Components",
+   "title": "5 · Components",
    "page": "gv-tokens"
   },
   "gv/06-shadcn-Motion-Access.dc.html": {
@@ -225,7 +233,7 @@
    "y": 0,
    "w": 1440,
    "h": 3700,
-   "title": "6 \u00b7 shadcn \u00b7 motion \u00b7 access",
+   "title": "6 · shadcn · motion · access",
    "page": "gv-tokens"
   },
   "gv/07-Do-Dont.dc.html": {
@@ -233,7 +241,7 @@
    "y": 0,
    "w": 1440,
    "h": 3000,
-   "title": "7 \u00b7 Do / Don\u2019t",
+   "title": "7 · Do / Don’t",
    "page": "gv-tokens"
   },
   "gv/Code-CSS.dc.html": {
@@ -259,7 +267,7 @@
    "y": 0,
    "w": 1440,
    "h": 4500,
-   "title": "01 \u00b7 Component library \u2014 overview",
+   "title": "01 · Component library — overview",
    "page": "gv-components"
   },
   "gvc/02-Foundations.dc.html": {
@@ -267,7 +275,7 @@
    "y": 0,
    "w": 1440,
    "h": 4000,
-   "title": "02 \u00b7 Foundations",
+   "title": "02 · Foundations",
    "page": "gv-components"
   },
   "gvc/03-Actions.dc.html": {
@@ -275,7 +283,7 @@
    "y": 0,
    "w": 1440,
    "h": 3000,
-   "title": "03 \u00b7 Actions",
+   "title": "03 · Actions",
    "page": "gv-components"
   },
   "gvc/04-Navigation.dc.html": {
@@ -283,15 +291,15 @@
    "y": 0,
    "w": 1440,
    "h": 5000,
-   "title": "04 \u00b7 Navigation",
+   "title": "04 · Navigation",
    "page": "gv-components"
   },
   "gvc/05-Content.dc.html": {
    "x": 6080,
    "y": 0,
    "w": 1440,
-   "h": 6200,
-   "title": "05 \u00b7 Content",
+   "h": 7000,
+   "title": "05 · Content",
    "page": "gv-components"
   },
   "gvc/06-Signature.dc.html": {
@@ -299,87 +307,87 @@
    "y": 0,
    "w": 1440,
    "h": 5800,
-   "title": "06 \u00b7 Signature \u2605",
+   "title": "06 · Signature ★",
    "page": "gv-components"
   },
   "gvc/07-AI-ChatDock.dc.html": {
    "x": 9120,
    "y": 0,
    "w": 1440,
-   "h": 3300,
-   "title": "07 \u00b7 AI \u00b7 ChatDock",
+   "h": 6800,
+   "title": "07 · AI · ChatDock",
    "page": "gv-components"
   },
   "gvc/08-AI-Fit-Agent-Install.dc.html": {
    "x": 10640,
    "y": 0,
    "w": 1440,
-   "h": 3500,
-   "title": "08 \u00b7 AI \u00b7 Fit, Agent View, install",
+   "h": 6800,
+   "title": "08 · AI · Fit, Agent View, install",
    "page": "gv-components"
   },
   "gvc/09-Utilities.dc.html": {
    "x": 12160,
    "y": 0,
    "w": 1440,
-   "h": 4600,
-   "title": "09 \u00b7 Utilities",
+   "h": 5200,
+   "title": "09 · Utilities",
    "page": "gv-components"
   },
   "gv/08-Changelog.dc.html": {
    "x": 10640,
    "y": 0,
    "w": 1440,
-   "h": 2600,
-   "title": "8 \u00b7 Changelog (1.0 \u2192 1.1)",
+   "h": 3100,
+   "title": "8 · Changelog (1.0 → 1.2)",
    "page": "gv-tokens"
   },
   "site/Home-1440.dc.html": {
    "x": 0,
    "y": 0,
    "w": 1440,
-   "h": 6300,
-   "title": "Home \u2014 1440 \u00b7 dark (primary)",
+   "h": 6400,
+   "title": "Home — 1440 · dark (primary)",
    "page": "site-home"
   },
   "site/Home-390.dc.html": {
    "x": 1520,
    "y": 0,
    "w": 390,
-   "h": 4700,
-   "title": "Home \u2014 390 \u00b7 dark \u00b7 1/2",
+   "h": 5300,
+   "title": "Home — 390 · dark · 1/2",
    "page": "site-home"
   },
   "site/Home-1440-Light.dc.html": {
    "x": 1990,
    "y": 0,
    "w": 1440,
-   "h": 6300,
-   "title": "Home \u2014 1440 \u00b7 light",
+   "h": 6400,
+   "title": "Home — 1440 · light",
    "page": "site-home"
   },
   "site/Home-390-Light.dc.html": {
    "x": 3510,
    "y": 0,
    "w": 390,
-   "h": 4700,
-   "title": "Home \u2014 390 \u00b7 light \u00b7 1/2",
+   "h": 5300,
+   "title": "Home — 390 · light · 1/2",
    "page": "site-home"
   },
   "site/Home-390-2.dc.html": {
    "x": 1520,
-   "y": 4820,
+   "y": 5420,
    "w": 390,
-   "h": 4900,
-   "title": "Home \u2014 390 \u00b7 dark \u00b7 2/2",
+   "h": 5400,
+   "title": "Home — 390 · dark · 2/2",
    "page": "site-home"
   },
   "site/Home-390-2-Light.dc.html": {
    "x": 3510,
-   "y": 4820,
+   "y": 5420,
    "w": 390,
-   "h": 4900,
-   "title": "Home \u2014 390 \u00b7 light \u00b7 2/2",
+   "h": 5400,
+   "title": "Home — 390 · light · 2/2",
    "page": "site-home"
   },
   "site/CV-States.dc.html": {
@@ -387,7 +395,7 @@
    "y": 6420,
    "w": 1440,
    "h": 1500,
-   "title": "Download CV \u2014 global states \u00b7 dark",
+   "title": "Download CV — global states · dark",
    "page": "site-home"
   },
   "site/CV-States-Light.dc.html": {
@@ -395,7 +403,7 @@
    "y": 6420,
    "w": 1440,
    "h": 1500,
-   "title": "Download CV \u2014 global states \u00b7 light",
+   "title": "Download CV — global states · light",
    "page": "site-home"
   },
   "site/Work-1440.dc.html": {
@@ -403,7 +411,7 @@
    "y": 0,
    "w": 1440,
    "h": 2700,
-   "title": "Work \u2014 1440",
+   "title": "Work — 1440",
    "page": "site-work"
   },
   "site/Work-390.dc.html": {
@@ -411,7 +419,7 @@
    "y": 0,
    "w": 390,
    "h": 3900,
-   "title": "Work \u2014 390",
+   "title": "Work — 390",
    "page": "site-work"
   },
   "site/Case-1440.dc.html": {
@@ -419,7 +427,7 @@
    "y": 0,
    "w": 1440,
    "h": 6200,
-   "title": "Case study [PROJECT] \u2014 1440",
+   "title": "Case study [PROJECT] — 1440",
    "page": "site-work"
   },
   "site/Case-390.dc.html": {
@@ -427,7 +435,7 @@
    "y": 0,
    "w": 390,
    "h": 3400,
-   "title": "Case study \u2014 390 \u00b7 1/2",
+   "title": "Case study — 390 · 1/2",
    "page": "site-work"
   },
   "site/Case-390-2.dc.html": {
@@ -435,31 +443,31 @@
    "y": 3520,
    "w": 390,
    "h": 3900,
-   "title": "Case study \u2014 390 \u00b7 2/2",
+   "title": "Case study — 390 · 2/2",
    "page": "site-work"
   },
   "site/Workflow-1440.dc.html": {
    "x": 0,
    "y": 0,
    "w": 1440,
-   "h": 5600,
-   "title": "/workflow \u2014 1440",
+   "h": 6500,
+   "title": "/workflow — 1440 (+ By the numbers)",
    "page": "site-workflow"
   },
   "site/Workflow-390.dc.html": {
    "x": 1520,
    "y": 0,
    "w": 390,
-   "h": 3600,
-   "title": "/workflow \u2014 390 \u00b7 1/2",
+   "h": 3900,
+   "title": "/workflow — 390 · 1/2",
    "page": "site-workflow"
   },
   "site/Workflow-390-2.dc.html": {
    "x": 1520,
-   "y": 3720,
+   "y": 4020,
    "w": 390,
-   "h": 3800,
-   "title": "/workflow \u2014 390 \u00b7 2/2",
+   "h": 6000,
+   "title": "/workflow — 390 · 2/2 (+ By the numbers)",
    "page": "site-workflow"
   },
   "site/Caught-1440.dc.html": {
@@ -467,7 +475,7 @@
    "y": 0,
    "w": 1440,
    "h": 2600,
-   "title": "Caught in review \u2014 1440",
+   "title": "Caught in review — 1440",
    "page": "site-workflow"
   },
   "site/Caught-390.dc.html": {
@@ -475,39 +483,39 @@
    "y": 0,
    "w": 390,
    "h": 3900,
-   "title": "Caught in review \u2014 390",
+   "title": "Caught in review — 390",
    "page": "site-workflow"
   },
   "site/Labs-1440.dc.html": {
    "x": 0,
    "y": 0,
    "w": 1440,
-   "h": 2300,
-   "title": "Labs \u2014 1440",
+   "h": 2800,
+   "title": "Labs — 1440 (+ Learning Go)",
    "page": "site-labs-system"
   },
   "site/Labs-390.dc.html": {
    "x": 1520,
    "y": 0,
    "w": 390,
-   "h": 3900,
-   "title": "Labs \u2014 390",
+   "h": 5100,
+   "title": "Labs — 390 (+ Learning Go)",
    "page": "site-labs-system"
   },
   "site/System-1440.dc.html": {
    "x": 1990,
    "y": 0,
    "w": 1440,
-   "h": 3300,
-   "title": "/system \u2014 1440",
+   "h": 7000,
+   "title": "/system — 1440 (+ Database, Uptime)",
    "page": "site-labs-system"
   },
   "site/System-390.dc.html": {
    "x": 3510,
    "y": 0,
    "w": 390,
-   "h": 4800,
-   "title": "/system \u2014 390",
+   "h": 6400,
+   "title": "/system — 390 · 1/2",
    "page": "site-labs-system"
   },
   "site/Writing-1440.dc.html": {
@@ -515,7 +523,7 @@
    "y": 0,
    "w": 1440,
    "h": 2500,
-   "title": "Writing \u2014 1440",
+   "title": "Writing — 1440",
    "page": "site-writing"
   },
   "site/Writing-390.dc.html": {
@@ -523,7 +531,7 @@
    "y": 0,
    "w": 390,
    "h": 2900,
-   "title": "Writing \u2014 390",
+   "title": "Writing — 390",
    "page": "site-writing"
   },
   "site/Article-1440.dc.html": {
@@ -531,7 +539,7 @@
    "y": 0,
    "w": 1440,
    "h": 3000,
-   "title": "Article \u2014 1440",
+   "title": "Article — 1440",
    "page": "site-writing"
   },
   "site/Article-390.dc.html": {
@@ -539,15 +547,15 @@
    "y": 0,
    "w": 390,
    "h": 3800,
-   "title": "Article \u2014 390",
+   "title": "Article — 390",
    "page": "site-writing"
   },
   "site/About-1440.dc.html": {
    "x": 0,
    "y": 0,
    "w": 1440,
-   "h": 3400,
-   "title": "About + Now \u2014 1440",
+   "h": 3500,
+   "title": "About + Now — 1440",
    "page": "site-about"
   },
   "site/About-390.dc.html": {
@@ -555,7 +563,7 @@
    "y": 0,
    "w": 390,
    "h": 4600,
-   "title": "About + Now \u2014 390",
+   "title": "About + Now — 390",
    "page": "site-about"
   },
   "site/Contact-1440.dc.html": {
@@ -563,7 +571,7 @@
    "y": 0,
    "w": 1440,
    "h": 1900,
-   "title": "/contact \u2014 1440",
+   "title": "/contact — 1440",
    "page": "site-about"
   },
   "site/Contact-390.dc.html": {
@@ -571,71 +579,71 @@
    "y": 0,
    "w": 390,
    "h": 2900,
-   "title": "/contact \u2014 390",
+   "title": "/contact — 390",
    "page": "site-about"
   },
   "site/Global-1440.dc.html": {
    "x": 0,
    "y": 0,
    "w": 1440,
-   "h": 1800,
-   "title": "\u2318K + ChatDock \u2014 1440",
+   "h": 2000,
+   "title": "⌘K + ChatDock + HUD rows — 1440",
    "page": "site-global"
   },
   "site/Global-390.dc.html": {
    "x": 1520,
    "y": 0,
    "w": 390,
-   "h": 2400,
-   "title": "\u2318K + ChatDock \u2014 390",
+   "h": 3400,
+   "title": "⌘K + ChatDock + HUD rows — 390",
    "page": "site-global"
   },
   "site/AgentView-1440.dc.html": {
    "x": 1990,
    "y": 0,
    "w": 1440,
-   "h": 1600,
-   "title": "Agent View on \u2014 1440",
+   "h": 2900,
+   "title": "Agent View · MCP tab + wire log — 1440",
    "page": "site-global"
   },
   "site/AgentView-390.dc.html": {
    "x": 3510,
    "y": 0,
    "w": 390,
-   "h": 2000,
-   "title": "Agent View on \u2014 390",
+   "h": 4100,
+   "title": "Agent View · MCP tab + wire log — 390",
    "page": "site-global"
   },
   "site/404-1440.dc.html": {
    "x": 0,
-   "y": 2000,
+   "y": 2120,
    "w": 1440,
    "h": 1400,
-   "title": "404 \u2014 1440",
+   "title": "404 — 1440",
    "page": "site-global"
   },
   "site/404-390.dc.html": {
    "x": 1520,
-   "y": 2520,
+   "y": 3520,
    "w": 390,
    "h": 2000,
-   "title": "404 \u2014 390",
+   "title": "404 — 390",
    "page": "site-global"
   },
   "site/A11y-1440.dc.html": {
    "x": 1990,
-   "y": 1720,
+   "y": 3020,
    "w": 1440,
    "h": 2700,
-   "title": "/accessibility \u2014 1440",
+   "title": "/accessibility — 1440",
    "page": "site-global"
   },
   "site/A11y-390.dc.html": {
    "x": 3510,
-   "y": 2120,
+   "y": 4220,
    "w": 390,
    "h": 3900,
-   "title": "/accessibility \u2014 390",
+   "title": "/accessibility — 390",
    "page": "site-global"
   },
   "gvc/10-Site-I.dc.html": {
@@ -643,7 +651,7 @@
    "y": 0,
    "w": 1440,
    "h": 5000,
-   "title": "10 \u00b7 Site components I \u2605",
+   "title": "10 · Site components I ★",
    "page": "gv-components"
   },
   "gvc/11-Site-II.dc.html": {
@@ -651,7 +659,7 @@
    "y": 0,
    "w": 1440,
    "h": 5600,
-   "title": "11 \u00b7 Site components II \u2605",
+   "title": "11 · Site components II ★",
    "page": "gv-components"
   },
   "site/Proto-Chat-1440.dc.html": {
@@ -659,7 +667,7 @@
    "y": 0,
    "w": 1440,
    "h": 960,
-   "title": "A \u00b7 Ask Giannis \u2014 prototype 1440",
+   "title": "A · Ask Giannis + Retrieval X-ray + guards — prototype 1440",
    "page": "site-ai",
    "is_interactive": true
   },
@@ -668,7 +676,7 @@
    "y": 0,
    "w": 390,
    "h": 900,
-   "title": "A \u00b7 Ask Giannis \u2014 prototype 390",
+   "title": "A · Ask Giannis + Retrieval X-ray + guards — prototype 390",
    "page": "site-ai",
    "is_interactive": true
   },
@@ -676,8 +684,8 @@
    "x": 0,
    "y": 1440,
    "w": 1440,
-   "h": 1100,
-   "title": "B \u00b7 JD \u2192 Fit Report \u2014 prototype 1440",
+   "h": 1180,
+   "title": "B · JD → Fit Report (+ quota, provenance) — prototype 1440",
    "page": "site-ai",
    "is_interactive": true
   },
@@ -685,8 +693,8 @@
    "x": 1520,
    "y": 1440,
    "w": 390,
-   "h": 1400,
-   "title": "B \u00b7 JD \u2192 Fit Report \u2014 prototype 390",
+   "h": 1700,
+   "title": "B · JD → Fit Report (+ quota, provenance) — prototype 390",
    "page": "site-ai",
    "is_interactive": true
   },
@@ -694,9 +702,317 @@
    "x": 0,
    "y": 0,
    "w": 1440,
-   "h": 4200,
-   "title": "Audit \u2014 design + WCAG 2.2 AA (rev 4.1)",
+   "h": 6600,
+   "title": "Audit — design + WCAG 2.2 AA (rev 4.3)",
    "page": "audit"
+  },
+  "b/Case-Study-Light.dc.html": {
+   "x": 3040,
+   "y": 2040,
+   "w": 1440,
+   "h": 4400,
+   "title": "Case study — light",
+   "page": "b"
+  },
+  "gvc/07b-AI-Guards.dc.html": {
+   "x": 16720,
+   "y": 0,
+   "w": 1440,
+   "h": 3200,
+   "title": "07b · AI · guards (ADR-0011)",
+   "page": "gv-components"
+  },
+  "gvc/12-MCP-App.dc.html": {
+   "x": 18240,
+   "y": 0,
+   "w": 1440,
+   "h": 3800,
+   "title": "12 · MCP App · check_fit",
+   "page": "gv-components"
+  },
+  "site/Lab-RAG-1440.dc.html": {
+   "x": 5030,
+   "y": 0,
+   "w": 1440,
+   "h": 1700,
+   "title": "Lab · Full context vs RAG — 1440",
+   "page": "site-labs-system"
+  },
+  "site/Lab-RAG-390.dc.html": {
+   "x": 6550,
+   "y": 0,
+   "w": 390,
+   "h": 2400,
+   "title": "Lab · Full context vs RAG — 390",
+   "page": "site-labs-system"
+  },
+  "gvc/13-Data-Backend.dc.html": {
+   "x": 19760,
+   "y": 0,
+   "w": 1440,
+   "h": 5000,
+   "title": "13 · Data & backend",
+   "page": "gv-components"
+  },
+  "gvc/13b-Data-Backend-II.dc.html": {
+   "x": 21280,
+   "y": 0,
+   "w": 1440,
+   "h": 7100,
+   "title": "13b · Data & backend · II",
+   "page": "gv-components"
+  },
+  "site/System-390-2.dc.html": {
+   "x": 3510,
+   "y": 6520,
+   "w": 390,
+   "h": 3600,
+   "title": "/system — 390 · 2/2 (Database, Uptime)",
+   "page": "site-labs-system"
+  },
+  "site/Api-1440.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2500,
+   "title": "API docs — 1440",
+   "page": "site-data"
+  },
+  "site/Api-390.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 3300,
+   "title": "API docs — 390",
+   "page": "site-data"
+  },
+  "site/Case-DB-1440.dc.html": {
+   "x": 0,
+   "y": 3500,
+   "w": 1440,
+   "h": 5900,
+   "title": "Case study · One database, three jobs — 1440",
+   "page": "site-data"
+  },
+  "site/Case-DB-390.dc.html": {
+   "x": 1520,
+   "y": 3500,
+   "w": 390,
+   "h": 3800,
+   "title": "Case study — 390 · 1/2",
+   "page": "site-data"
+  },
+  "site/Case-DB-390-2.dc.html": {
+   "x": 1990,
+   "y": 3500,
+   "w": 390,
+   "h": 3600,
+   "title": "Case study — 390 · 2/2",
+   "page": "site-data"
+  },
+  "site/Proto-Chat-1440-Light.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 960,
+   "title": "Proto-Chat — 1440 · light",
+   "page": "site-light-ee",
+   "is_interactive": true
+  },
+  "site/Proto-Chat-390-Light.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 900,
+   "title": "Proto-Chat — 390 · light",
+   "page": "site-light-ee",
+   "is_interactive": true
+  },
+  "site/Proto-Fit-1440-Light.dc.html": {
+   "x": 0,
+   "y": 1120,
+   "w": 1440,
+   "h": 1180,
+   "title": "Proto-Fit — 1440 · light",
+   "page": "site-light-ee",
+   "is_interactive": true
+  },
+  "site/Proto-Fit-390-Light.dc.html": {
+   "x": 1520,
+   "y": 1120,
+   "w": 390,
+   "h": 1700,
+   "title": "Proto-Fit — 390 · light",
+   "page": "site-light-ee",
+   "is_interactive": true
+  },
+  "site/Workflow-1440-Light.dc.html": {
+   "x": 0,
+   "y": 2980,
+   "w": 1440,
+   "h": 6500,
+   "title": "Workflow — 1440 · light",
+   "page": "site-light-ee"
+  },
+  "site/Workflow-390-Light.dc.html": {
+   "x": 1520,
+   "y": 2980,
+   "w": 390,
+   "h": 3900,
+   "title": "Workflow — 390 · light",
+   "page": "site-light-ee"
+  },
+  "site/Workflow-390-2-Light.dc.html": {
+   "x": 1990,
+   "y": 2980,
+   "w": 390,
+   "h": 6000,
+   "title": "Workflow — 390-2 · light",
+   "page": "site-light-ee"
+  },
+  "site/System-1440-Light.dc.html": {
+   "x": 0,
+   "y": 9640,
+   "w": 1440,
+   "h": 7000,
+   "title": "System — 1440 · light",
+   "page": "site-light-ee"
+  },
+  "site/System-390-Light.dc.html": {
+   "x": 1520,
+   "y": 9640,
+   "w": 390,
+   "h": 6400,
+   "title": "System — 390 · light",
+   "page": "site-light-ee"
+  },
+  "site/System-390-2-Light.dc.html": {
+   "x": 1990,
+   "y": 9640,
+   "w": 390,
+   "h": 3600,
+   "title": "System — 390-2 · light",
+   "page": "site-light-ee"
+  },
+  "site/AgentView-1440-Light.dc.html": {
+   "x": 0,
+   "y": 16800,
+   "w": 1440,
+   "h": 2900,
+   "title": "AgentView — 1440 · light",
+   "page": "site-light-ee"
+  },
+  "site/AgentView-390-Light.dc.html": {
+   "x": 1520,
+   "y": 16800,
+   "w": 390,
+   "h": 4100,
+   "title": "AgentView — 390 · light",
+   "page": "site-light-ee"
+  },
+  "site/Labs-1440-Light.dc.html": {
+   "x": 0,
+   "y": 21060,
+   "w": 1440,
+   "h": 2800,
+   "title": "Labs — 1440 · light",
+   "page": "site-light-ee"
+  },
+  "site/Labs-390-Light.dc.html": {
+   "x": 1520,
+   "y": 21060,
+   "w": 390,
+   "h": 5100,
+   "title": "Labs — 390 · light",
+   "page": "site-light-ee"
+  },
+  "site/Lab-RAG-1440-Light.dc.html": {
+   "x": 0,
+   "y": 26320,
+   "w": 1440,
+   "h": 1700,
+   "title": "Lab-RAG — 1440 · light",
+   "page": "site-light-ee"
+  },
+  "site/Lab-RAG-390-Light.dc.html": {
+   "x": 1520,
+   "y": 26320,
+   "w": 390,
+   "h": 2400,
+   "title": "Lab-RAG — 390 · light",
+   "page": "site-light-ee"
+  },
+  "site/Global-1440-Light.dc.html": {
+   "x": 0,
+   "y": 28880,
+   "w": 1440,
+   "h": 2000,
+   "title": "Global — 1440 · light",
+   "page": "site-light-ee"
+  },
+  "site/Global-390-Light.dc.html": {
+   "x": 1520,
+   "y": 28880,
+   "w": 390,
+   "h": 3400,
+   "title": "Global — 390 · light",
+   "page": "site-light-ee"
+  },
+  "site/About-1440-Light.dc.html": {
+   "x": 0,
+   "y": 32440,
+   "w": 1440,
+   "h": 3500,
+   "title": "About — 1440 · light",
+   "page": "site-light-ee"
+  },
+  "site/About-390-Light.dc.html": {
+   "x": 1520,
+   "y": 32440,
+   "w": 390,
+   "h": 4600,
+   "title": "About — 390 · light",
+   "page": "site-light-ee"
+  },
+  "site/Api-1440-Light.dc.html": {
+   "x": 0,
+   "y": 37200,
+   "w": 1440,
+   "h": 2500,
+   "title": "Api — 1440 · light",
+   "page": "site-light-ee"
+  },
+  "site/Api-390-Light.dc.html": {
+   "x": 1520,
+   "y": 37200,
+   "w": 390,
+   "h": 3300,
+   "title": "Api — 390 · light",
+   "page": "site-light-ee"
+  },
+  "site/Case-DB-1440-Light.dc.html": {
+   "x": 0,
+   "y": 40660,
+   "w": 1440,
+   "h": 5900,
+   "title": "Case-DB — 1440 · light",
+   "page": "site-light-ee"
+  },
+  "site/Case-DB-390-Light.dc.html": {
+   "x": 1520,
+   "y": 40660,
+   "w": 390,
+   "h": 3800,
+   "title": "Case-DB — 390 · light",
+   "page": "site-light-ee"
+  },
+  "site/Case-DB-390-2-Light.dc.html": {
+   "x": 1990,
+   "y": 40660,
+   "w": 390,
+   "h": 3600,
+   "title": "Case-DB — 390-2 · light",
+   "page": "site-light-ee"
   }
  },
  "order": [
@@ -778,34 +1094,72 @@
   "site/Proto-Chat-390.dc.html",
   "site/Proto-Fit-1440.dc.html",
   "site/Proto-Fit-390.dc.html",
-  "site/Audit.dc.html"
+  "site/Audit.dc.html",
+  "b/Case-Study-Light.dc.html",
+  "gvc/07b-AI-Guards.dc.html",
+  "gvc/12-MCP-App.dc.html",
+  "site/Lab-RAG-1440.dc.html",
+  "site/Lab-RAG-390.dc.html",
+  "site/Proto-Chat-1440-Light.dc.html",
+  "site/Proto-Chat-390-Light.dc.html",
+  "site/Proto-Fit-1440-Light.dc.html",
+  "site/Proto-Fit-390-Light.dc.html",
+  "site/Workflow-1440-Light.dc.html",
+  "site/Workflow-390-Light.dc.html",
+  "site/System-1440-Light.dc.html",
+  "site/System-390-Light.dc.html",
+  "site/AgentView-1440-Light.dc.html",
+  "site/AgentView-390-Light.dc.html",
+  "site/Labs-1440-Light.dc.html",
+  "site/Labs-390-Light.dc.html",
+  "site/Lab-RAG-1440-Light.dc.html",
+  "site/Lab-RAG-390-Light.dc.html",
+  "site/Global-1440-Light.dc.html",
+  "site/Global-390-Light.dc.html",
+  "gvc/13-Data-Backend.dc.html",
+  "gvc/13b-Data-Backend-II.dc.html",
+  "site/System-390-2.dc.html",
+  "site/Api-1440.dc.html",
+  "site/Api-390.dc.html",
+  "site/Case-DB-1440.dc.html",
+  "site/Case-DB-390.dc.html",
+  "site/Case-DB-390-2.dc.html",
+  "site/Workflow-390-2-Light.dc.html",
+  "site/System-390-2-Light.dc.html",
+  "site/About-1440-Light.dc.html",
+  "site/About-390-Light.dc.html",
+  "site/Api-1440-Light.dc.html",
+  "site/Api-390-Light.dc.html",
+  "site/Case-DB-1440-Light.dc.html",
+  "site/Case-DB-390-Light.dc.html",
+  "site/Case-DB-390-2-Light.dc.html"
  ],
  "notes": {
   "tA": {
    "x": 0,
    "y": -300,
-   "text": "A \u2014 Signal",
+   "text": "A — Signal",
    "kind": "title1",
    "maxW": 3430
   },
   "tB": {
    "x": 0,
    "y": 2860,
-   "text": "B \u2014 Drafting Table",
+   "text": "B — Drafting Table",
    "kind": "title1",
    "maxW": 3430
   },
   "tC": {
    "x": 0,
    "y": 6020,
-   "text": "C \u2014 Readout",
+   "text": "C — Readout",
    "kind": "title1",
    "maxW": 3430
   },
   "tBlocked": {
    "x": 0,
    "y": -300,
-   "text": "B \u2014 Drafting Table, locked",
+   "text": "B — Drafting Table, locked",
    "kind": "title1",
    "maxW": 3900,
    "page": "b"
@@ -813,7 +1167,7 @@
   "tGV": {
    "x": 0,
    "y": -300,
-   "text": "GV System 1.1 \u2014 Tokens",
+   "text": "GV System 1.2 — Tokens",
    "kind": "title1",
    "maxW": 12080,
    "page": "gv-tokens"
@@ -821,7 +1175,7 @@
   "tGVc": {
    "x": 0,
    "y": -300,
-   "text": "GV System \u2014 Code",
+   "text": "GV System — Code",
    "kind": "title1",
    "maxW": 2960,
    "page": "gv-code"
@@ -829,15 +1183,15 @@
   "tGVcomp": {
    "x": 0,
    "y": -300,
-   "text": "GV System \u2014 Components",
+   "text": "GV System — Components",
    "kind": "title1",
-   "maxW": 16640,
+   "maxW": 22720,
    "page": "gv-components"
   },
   "tHome": {
    "x": 0,
    "y": -300,
-   "text": "Home \u2014 GV System",
+   "text": "Home — GV System",
    "kind": "title1",
    "maxW": 4400,
    "page": "site-home"
@@ -845,7 +1199,7 @@
   "hm0": {
    "x": 4000,
    "y": 0,
-   "text": "Motion \u00b7 route changes\n\nView Transitions API (cross-document @view-transition). Card figure \u2194 case-study hero share view-transition-name: fig-<slug>; 320ms ease-emphasized. Everything else cross-fades 160ms.",
+   "text": "Motion · route changes\n\nView Transitions API (cross-document @view-transition). Card figure ↔ case-study hero share view-transition-name: fig-<slug>; 320ms ease-emphasized. Everything else cross-fades 160ms.",
    "w": 380,
    "fill": "blue",
    "page": "site-home"
@@ -853,7 +1207,7 @@
   "hm1": {
    "x": 4000,
    "y": 520,
-   "text": "Motion \u00b7 section reveals\n\nCSS scroll-driven: animation-timeline: view(), range entry 0% \u2192 entry 30%. Opacity 0\u21921 + 8px rise; \u2264300ms feel. Content is readable at every point \u2014 the default CSS is the final state. All off under prefers-reduced-motion.",
+   "text": "Motion · section reveals\n\nCSS scroll-driven: animation-timeline: view(), range entry 0% → entry 30%. Opacity 0→1 + 8px rise; ≤300ms feel. Content is readable at every point — the default CSS is the final state. All off under prefers-reduced-motion.",
    "w": 380,
    "fill": "blue",
    "page": "site-home"
@@ -885,7 +1239,7 @@
   "hm5": {
    "x": 4000,
    "y": 2600,
-   "text": "Accessibility\n\nLandmarks: header \u00b7 nav \u00b7 main \u00b7 footer. Skip link first. Visible 2px focus ring everywhere. AA contrast checked on both themes. Agent View toggle = radiogroup; ChatDock = button aria-expanded.",
+   "text": "Accessibility\n\nLandmarks: header · nav · main · footer. Skip link first. Visible 2px focus ring everywhere. AA contrast checked on both themes. Agent View toggle = radiogroup; ChatDock = button aria-expanded.",
    "w": 380,
    "fill": "blue",
    "page": "site-home"
@@ -901,7 +1255,7 @@
   "hm7": {
    "x": 4000,
    "y": 3640,
-   "text": "Global on this page\n\nHeader (CV \u2193, \u2318K trigger, Agent View toggle, theme), ChatDock pill (--z-dock), Footer (CV + Accessibility). Condensed header, mobile menu, \u2318K and ChatDock CV states: see the \u2018Download CV \u2014 global states\u2019 frames below.",
+   "text": "Global on this page\n\nHeader (CV ↓, ⌘K trigger, Agent View toggle, theme), ChatDock pill (--z-dock), Footer (CV + Accessibility). Condensed header, mobile menu, ⌘K and ChatDock CV states: see the ‘Download CV — global states’ frames below.",
    "w": 380,
    "fill": "blue",
    "page": "site-home"
@@ -909,7 +1263,7 @@
   "hm8": {
    "x": 4000,
    "y": 4160,
-   "text": "Sitemap additions (designed next round)\n\n\u2022 /workflow/caught-in-review \u2014 log of anonymised AI-diff findings, filter by category, before/after diffs.\n\u2022 /accessibility \u2014 WCAG 2.2 AA conformance statement, testing, known issues, contact.\nBoth are already linked from Fig. 2 \u2018Proof \u2192\u2019 and the footer.",
+   "text": "Sitemap additions (designed next round)\n\n• /workflow/caught-in-review — log of anonymised AI-diff findings, filter by category, before/after diffs.\n• /accessibility — WCAG 2.2 AA conformance statement, testing, known issues, contact.\nBoth are already linked from Fig. 2 ‘Proof →’ and the footer.",
    "w": 380,
    "fill": "purple",
    "page": "site-home"
@@ -917,7 +1271,7 @@
   "t-site-work": {
    "x": 0,
    "y": -300,
-   "text": "Site \u00b7 Work",
+   "text": "Site · Work",
    "kind": "title1",
    "maxW": 3900,
    "page": "site-work"
@@ -925,7 +1279,7 @@
   "t-site-workflow": {
    "x": 0,
    "y": -300,
-   "text": "Site \u00b7 Workflow",
+   "text": "Site · Workflow",
    "kind": "title1",
    "maxW": 3900,
    "page": "site-workflow"
@@ -933,7 +1287,7 @@
   "t-site-labs-system": {
    "x": 0,
    "y": -300,
-   "text": "Site \u00b7 Labs \u00b7 System",
+   "text": "Site · Labs · System",
    "kind": "title1",
    "maxW": 3900,
    "page": "site-labs-system"
@@ -941,7 +1295,7 @@
   "t-site-writing": {
    "x": 0,
    "y": -300,
-   "text": "Site \u00b7 Writing",
+   "text": "Site · Writing",
    "kind": "title1",
    "maxW": 3900,
    "page": "site-writing"
@@ -949,7 +1303,7 @@
   "t-site-about": {
    "x": 0,
    "y": -300,
-   "text": "Site \u00b7 About \u00b7 Contact",
+   "text": "Site · About · Contact",
    "kind": "title1",
    "maxW": 3900,
    "page": "site-about"
@@ -957,7 +1311,7 @@
   "t-site-global": {
    "x": 0,
    "y": -300,
-   "text": "Site \u00b7 Global \u00b7 404 \u00b7 a11y",
+   "text": "Site · Global · 404 · a11y",
    "kind": "title1",
    "maxW": 3900,
    "page": "site-global"
@@ -968,7 +1322,7 @@
    "w": 380,
    "fill": "blue",
    "page": "site-work",
-   "text": "Motion \u00b7 card \u2192 case study\n\nProjectCard figure (view-transition-name: fig-<n>) morphs into the case-study hero figure. 320ms ease-emphasized; rest cross-fades 160ms. Reduced motion: instant swap.\n\n\u201cAsk about this project\u201d opens ChatDock pre-filled with \u201cAbout [PROJECT]: \u201d."
+   "text": "Motion · card → case study\n\nProjectCard figure (view-transition-name: fig-<n>) morphs into the case-study hero figure. 320ms ease-emphasized; rest cross-fades 160ms. Reduced motion: instant swap.\n\n“Ask about this project” opens ChatDock pre-filled with “About [PROJECT]: ”."
   },
   "n-wf": {
    "x": 4000,
@@ -976,12 +1330,12 @@
    "w": 380,
    "fill": "blue",
    "page": "site-workflow",
-   "text": "Fig. W is interactive\n\nEach stage is a button (aria-expanded) controlling one detail region; \u2190/\u2192 move between stages. Strokes draw in on scroll; reduced motion = final drawing. Stage 5 shown expanded.\n\nHuman checkpoints are black stamps with icon + word \u2014 never colour-only. Public-safe: no employer, client, repo or ticket names."
+   "text": "Fig. W is interactive\n\nEach stage is a button (aria-expanded) controlling one detail region; ←/→ move between stages. Strokes draw in on scroll; reduced motion = final drawing. Stage 5 shown expanded.\n\nHuman checkpoints are black stamps with icon + word — never colour-only. Public-safe: no employer, client, repo or ticket names."
   },
   "t-ai": {
    "x": 0,
    "y": -300,
-   "text": "AI flows \u2014 clickable prototypes",
+   "text": "AI flows — clickable prototypes",
    "kind": "title1",
    "maxW": 2400,
    "page": "site-ai"
@@ -992,7 +1346,7 @@
    "w": 400,
    "fill": "blue",
    "page": "site-ai",
-   "text": "A \u00b7 Ask Giannis \u2014 how to play\n\nPress Play. Click the pill \u2192 empty state \u2192 any suggested prompt. Working (tool steps + slow-first-token hint) auto-advances to Streaming (2.6 s), then to Answer (3.2 s). Stop generating jumps to a stopped answer. On the answer: follow-ups lead to CV result, Refusal, Rate-limited. Regenerate / Retry restart. \u24d8 opens How this works. The top rail jumps to any state."
+   "text": "A · Ask Giannis — how to play\n\nPress Play. Click the pill → empty state → any suggested prompt. Working (tool steps + slow-first-token hint) auto-advances to Streaming (2.6 s), then to Answer (3.2 s). Stop generating jumps to a stopped answer. On the answer: follow-ups lead to CV result, Refusal, Rate-limited. Regenerate / Retry restart. ⓘ opens How this works. The top rail jumps to any state."
   },
   "n-ai2": {
    "x": 2000,
@@ -1000,7 +1354,7 @@
    "w": 400,
    "fill": "purple",
    "page": "site-ai",
-   "text": "Trust details\n\nSourced claims carry [n] + citation chips; inferences are dashed-underlined and labelled \u201cinferred\u201d. Tool steps stay visible, collapsed with their results. Refusal is neutral (not an error) and offers contact. Live region announces once per answer, not per token."
+   "text": "Trust details\n\nSourced claims carry [n] + citation chips; inferences are dashed-underlined and labelled “inferred”. Tool steps stay visible, collapsed with their results. Refusal is neutral (not an error) and offers contact. Live region announces once per answer, not per token."
   },
   "n-ai3": {
    "x": 2000,
@@ -1008,15 +1362,39 @@
    "w": 400,
    "fill": "blue",
    "page": "site-ai",
-   "text": "B \u00b7 JD \u2192 Fit Report \u2014 how to play\n\n\u201cUse a sample JD\u201d \u2192 Analyze fit. Steps tick through live (\u22481.1 s each) and land on the report. Download tailored CV runs busy \u2192 done. Share this report opens the link dialog (Copy link \u2192 Copied). New JD resets.\n\nAll report data is sample; privacy copy marked [VERIFY POLICY]."
+   "text": "B · JD → Fit Report — how to play\n\n“Use a sample JD” → Analyze fit. Steps tick through live (≈1.1 s each) and land on the report. Download tailored CV runs busy → done. Share this report opens the link dialog (Copy link → Copied). New JD resets.\n\nAll report data is sample; privacy copy marked [VERIFY POLICY]."
   },
   "t-audit": {
    "x": 0,
    "y": -300,
-   "text": "Audit \u00b7 rev 4.1",
+   "text": "Audit · rev 4.3",
    "kind": "title1",
    "maxW": 1440,
    "page": "audit"
+  },
+  "tLightEE": {
+   "x": 0,
+   "y": -300,
+   "text": "Light · evidence engine + data & backend",
+   "kind": "title1",
+   "maxW": 2400,
+   "page": "site-light-ee"
+  },
+  "aiEE": {
+   "x": 2480,
+   "y": 0,
+   "text": "Prototype A states 9–14 (new)\n\n9 Answer · profile (full context, X-ray explains why)\n10 Index unavailable (profile fallback)\n11 Paused until tomorrow\n12 Maintenance\n13 Bot check failed\n14 Repo-scoped (opened from /workflow)\n\nX-ray: header ⓘ, rail “X-ray”, or the row under an answer. Answer 4 shows pr/commit/code chips, a visited chip, the link-removed hint and the dropped-citation note.",
+   "w": 420,
+   "fill": "blue",
+   "page": "site-ai"
+  },
+  "t-site-data": {
+   "x": 0,
+   "y": -300,
+   "text": "Site · API docs · Case study (data)",
+   "kind": "title1",
+   "maxW": 2380,
+   "page": "site-data"
   }
  },
  "designSystems": []

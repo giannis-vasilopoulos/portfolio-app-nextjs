@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B · Case-Study — light</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&amp;display=swap">
+<style>
+body{margin:0}
+.b-draw{stroke-dasharray:1;stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){
+.b-load .b-draw{stroke-dashoffset:1;animation:b-draw 420ms cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 18ms)}
+.b-load .b-fade{animation:b-fade 420ms ease-out both;animation-delay:calc(var(--i,0) * 18ms)}
+@supports (animation-timeline:view()){.b-scroll .b-draw{stroke-dashoffset:1;animation:b-draw linear both;animation-timeline:view();animation-range:entry 10% cover 40%}.b-scroll .b-fade{animation:b-fade linear both;animation-timeline:view();animation-range:entry 10% cover 40%}}
+}
+@keyframes b-draw{to{stroke-dashoffset:0}}
+@keyframes b-fade{from{opacity:0}}
+
+</style>
+</helmet>
+<div style="width: 1440px; height: 4400px"><dc-import name="Case-Study" theme="light" hint-size="1440px,4400px"></dc-import></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4400}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
