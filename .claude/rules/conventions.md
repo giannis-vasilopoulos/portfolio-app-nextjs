@@ -63,8 +63,8 @@ const getOrderTotal = () => …;          // ✅
 keep their conventional names (`page.tsx`, `layout.tsx`, `route.ts`).
 *File name says what it exports*
 ```text
-❌ components/OrderList/orderList.tsx
-✅ components/order-list/OrderList.tsx
+❌ components/Orders/orderList.tsx
+✅ components/orders/OrderList.tsx
 ✅ hooks/useScrollSync.ts
 ```
 
@@ -189,12 +189,17 @@ const value = useMemo(() => ({ theme, setTheme }), [theme]);
 <ThemeContext value={value}>
 ```
 
-**C5 — Every component folder has an `index.ts` barrel; import the folder.** The barrel
-re-exports that folder only, never a package-wide `index.ts` (vercel-react-best-practices
-`bundle-barrel-imports`). `src/components/ui/` is flat shadcn files: import them directly.
+**C5 — No barrels, no folder per component: flat files named after their component.**
+Folders group a domain or feature (`signature/`, `orders/`), never one component. A component's
+parts sit beside it, prefixed with its name: `OrderList.tsx`, `OrderListRow.tsx`,
+`useOrderList.ts`, `OrderList.types.ts`, `OrderList.constants.ts`, `OrderList.utils.ts`. Import
+the file. Go-to-definition lands on the code, and every file name is unique in tabs, diffs and
+stack traces. A crowded domain folder splits into feature folders, not component folders.
+*No `index.ts` re-exports, no `OrderList/OrderList.tsx` stutter*
 ```ts
-import { OrderRow } from '@/components/order-list/OrderRow'; // ❌
-import { OrderRow } from '@/components/order-list';          // ✅
+import { OrderList } from '@/components/orders';                    // ❌ index.ts barrel
+import { OrderList } from '@/components/orders/order-list/OrderList'; // ❌ folder per component
+import { OrderList } from '@/components/orders/OrderList';          // ✅
 ```
 
 **C6 — Arrow functions / `const` over `function`.**
