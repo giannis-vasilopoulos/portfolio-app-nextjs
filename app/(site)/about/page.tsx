@@ -6,7 +6,7 @@ import { Section } from 'components/layout/Section';
 import { StackSpecSheet } from 'components/signature/StackSpecSheet';
 import { Timeline } from 'components/signature/Timeline';
 import { formatBio } from 'lib/content/profileMarkdown';
-import { personJsonLd } from 'lib/seo/jsonLd';
+import { buildPersonJsonLd } from 'lib/seo/jsonLd';
 
 export const metadata: Metadata = {
   title: 'About',
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const profilePageJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
-  mainEntity: personJsonLd(profile),
+  mainEntity: buildPersonJsonLd(profile),
 };
 
 export default function AboutPage(): JSX.Element {

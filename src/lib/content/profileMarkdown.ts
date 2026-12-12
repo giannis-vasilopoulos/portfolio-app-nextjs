@@ -10,7 +10,7 @@ const getYearsSince = (since: string, now: Date): number => {
 export const formatBio = (profile: Pick<Profile, 'bio' | 'since'>, now = new Date()): string =>
   profile.bio.replaceAll('{years}', String(getYearsSince(profile.since, now)));
 
-const formatAvailability = ({ availability }: Omit<Profile, '_meta'>): string[] =>
+const formatAvailability = ({ availability }: Omit<Profile, '_meta'>): readonly string[] =>
   availability
     ? [
         '## Availability',
@@ -18,7 +18,7 @@ const formatAvailability = ({ availability }: Omit<Profile, '_meta'>): string[] 
       ]
     : [];
 
-const formatExperience = ({ experience = [] }: Omit<Profile, '_meta'>): string[] =>
+const formatExperience = ({ experience = [] }: Omit<Profile, '_meta'>): readonly string[] =>
   experience.length > 0
     ? [
         '## Experience',

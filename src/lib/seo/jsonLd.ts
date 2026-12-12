@@ -10,7 +10,7 @@ interface PersonJsonLd {
   readonly sameAs: readonly string[];
 }
 
-export const personJsonLd = (
+export const buildPersonJsonLd = (
   profile: Pick<Profile, 'name' | 'role' | 'headline' | 'links' | 'stack'>,
 ): PersonJsonLd => ({
   '@type': 'Person',

@@ -1,7 +1,7 @@
 import { create } from 'storybook/theming';
 
 // Hex copies of the design tokens: Storybook's theme can't read CSS variables.
-export const theme = (dark: boolean): ReturnType<typeof create> =>
+export const buildTheme = (dark: boolean): ReturnType<typeof create> =>
   create({
     base: dark ? 'dark' : 'light',
     brandTitle: 'Giannis Vasilopoulos — Design System',

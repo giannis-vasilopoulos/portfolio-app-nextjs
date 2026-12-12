@@ -6,7 +6,7 @@ import type { Globals } from 'storybook/internal/types';
 import { addons } from 'storybook/preview-api';
 import type { ViewportMap } from 'storybook/viewport';
 import './design-kit.css';
-import { theme } from './theme';
+import { buildTheme } from './theme';
 
 // Canvas widths (390 / 1440), tablet, and the WCAG 1.4.10 reflow width (320).
 const viewports: ViewportMap = {
@@ -21,38 +21,38 @@ interface MenuItem {
   value: string;
   title: string;
 }
-const menu = (name: string, items: MenuItem[]): { name: string; items: MenuItem[] } => ({
+const buildMenu = (name: string, items: MenuItem[]): { name: string; items: MenuItem[] } => ({
   name,
   items,
 });
 
 const globalTypes: Preview['globalTypes'] = {
-  theme: menu('Theme', [
+  theme: buildMenu('Theme', [
     { value: 'os', title: 'Follow OS' },
     { value: 'light', title: 'Light' },
     { value: 'dark', title: 'Dark' },
   ]),
-  textSize: menu('Text size', [
+  textSize: buildMenu('Text size', [
     { value: '100', title: 'Text 100%' },
     { value: '125', title: 'Text 125%' },
     { value: '150', title: 'Text 150%' },
     { value: '200', title: 'Text 200%' },
   ]),
-  textSpacing: menu('Text spacing', [
+  textSpacing: buildMenu('Text spacing', [
     { value: 'off', title: 'Default spacing' },
     { value: 'on', title: 'WCAG 1.4.12 spacing' },
   ]),
-  motion: menu('Motion', [
+  motion: buildMenu('Motion', [
     { value: 'os', title: 'Follow OS' },
     { value: 'reduce', title: 'Reduced motion' },
   ]),
-  frame: menu('Frame', [
+  frame: buildMenu('Frame', [
     { value: 'off', title: 'No frame' },
     { value: 'on', title: 'Device frame' },
     { value: 'keyboard', title: 'Frame + keyboard' },
   ]),
   // addon-a11y's own global (its vision simulator filters); '' clears it.
-  vision: menu('Vision', [
+  vision: buildMenu('Vision', [
     { value: '', title: 'Normal' },
     { value: 'blurred', title: 'Blurred vision' },
     { value: 'grayscale', title: 'Grayscale' },
@@ -116,7 +116,7 @@ const isDark = (): boolean =>
 const DocsWithGlobals = (props: PropsWithChildren<DocsContainerProps>): JSX.Element => (
   <DocsContainer
     {...props}
-    theme={theme(useSyncExternalStore(subscribe, isDark))}
+    theme={buildTheme(useSyncExternalStore(subscribe, isDark))}
   />
 );
 
