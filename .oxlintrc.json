@@ -161,7 +161,12 @@
       "rules": {
         "typescript/explicit-function-return-type": "off",
         "typescript/consistent-type-definitions": "off",
-        "func-style": "off"
+        "func-style": "off",
+        // shadcn exports cva variants so links can look like buttons (Base UI: never render <a> via Button).
+        "react/only-export-components": [
+          "error",
+          { "allowConstantExport": true, "allowExportNames": ["buttonVariants"] }
+        ]
       }
     },
     {
