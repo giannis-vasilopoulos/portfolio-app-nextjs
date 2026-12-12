@@ -1,7 +1,7 @@
 import type { StorybookConfig } from '@storybook/nextjs-vite';
 import remarkGfm from 'remark-gfm';
 
-const noindex = (head = ''): string => `${head}<meta name="robots" content="noindex" />`;
+const addNoindexMeta = (head = ''): string => `${head}<meta name="robots" content="noindex" />`;
 
 const config: StorybookConfig = {
   framework: '@storybook/nextjs-vite',
@@ -16,8 +16,8 @@ const config: StorybookConfig = {
     '@storybook/addon-vitest',
   ],
   core: { disableWhatsNewNotifications: true },
-  managerHead: noindex,
-  previewHead: noindex,
+  managerHead: addNoindexMeta,
+  previewHead: addNoindexMeta,
   storySorts: [
     { order: ['Welcome', 'Design kit', 'Journeys', ['Overview'], 'Components', 'Pages'] },
   ],

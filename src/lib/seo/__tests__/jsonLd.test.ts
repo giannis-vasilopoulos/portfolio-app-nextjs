@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { personJsonLd, serializeJsonLd } from '../jsonLd';
+import { buildPersonJsonLd, serializeJsonLd } from '../jsonLd';
 
 const profile = {
   name: 'Ada Example',
@@ -16,9 +16,9 @@ const profile = {
   ],
 };
 
-describe('personJsonLd', () => {
+describe('buildPersonJsonLd', () => {
   it('maps the profile to a schema.org Person', () => {
-    expect(personJsonLd(profile)).toEqual({
+    expect(buildPersonJsonLd(profile)).toEqual({
       '@type': 'Person',
       name: 'Ada Example',
       jobTitle: 'Frontend Engineer',
