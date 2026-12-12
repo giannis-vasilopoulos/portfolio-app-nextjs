@@ -3,6 +3,8 @@ import { expect } from 'storybook/test';
 
 const meta = {
   title: 'Design kit/Globals',
+  // A decorator test, not a demo: out of the sidebar, still run by Vitest.
+  tags: ['!dev'],
   render: () => (
     <svg
       viewBox="0 0 100 10"
