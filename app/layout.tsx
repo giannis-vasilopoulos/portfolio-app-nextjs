@@ -4,8 +4,10 @@ import { fontVariables } from 'styles/fonts';
 import 'styles/design-system.css';
 import { siteUrl } from 'lib/site';
 import { profile } from 'content-collections';
+import { WebMcpTools } from 'components/common/web-mcp-tools';
 
 const siteName = profile.name;
+const webMcpProfile = { bio: profile.bio, since: profile.since, links: profile.links };
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
@@ -29,7 +31,10 @@ export default function RootLayout({ children }: { children: ReactNode }): JSX.E
       lang="en"
       className={fontVariables}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        <WebMcpTools profile={webMcpProfile} />
+      </body>
     </html>
   );
 }
