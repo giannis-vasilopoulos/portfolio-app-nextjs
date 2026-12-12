@@ -88,6 +88,7 @@
         "max-params": ["error", 2],
         "complexity": ["error", 15],
         "max-lines": ["error", { "max": 300, "skipBlankLines": true, "skipComments": true }],
+        "unicorn/filename-case": ["error", { "case": "kebabCase" }],
         // Security
         "no-implied-eval": "off", // replaced by the type-aware version below
         "typescript/no-implied-eval": "error",
@@ -107,6 +108,20 @@
       "files": ["src/**/*.{ts,tsx}"],
       "rules": {
         "import/no-default-export": "error"
+      }
+    },
+    {
+      // Component and story files are named after the component they export or show.
+      "files": ["src/components/**/*.tsx", "stories/**/*.tsx"],
+      "rules": {
+        "unicorn/filename-case": ["error", { "case": "pascalCase" }]
+      }
+    },
+    {
+      // shadcn CLI and Next route file names, and the stories that mirror them.
+      "files": ["src/components/ui/**", "stories/components/ui/**", "stories/app/**"],
+      "rules": {
+        "unicorn/filename-case": ["error", { "case": "kebabCase" }]
       }
     },
     {

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect } from 'storybook/test';
-import { JsonLd } from 'components/common/JsonLd';
+import { JsonLd } from 'components/common/json-ld/JsonLd';
 
 const data = { '@context': 'https://schema.org', '@type': 'Person', name: 'Ada </script> Example' };
 

@@ -1,6 +1,6 @@
 import type { JSX } from 'react';
 import Link from 'next/link';
-import { SiteHeaderNav } from 'components/layout/SiteHeaderNav';
+import { SiteHeaderNav } from './SiteHeaderNav';
 
 export const SiteHeader = (): JSX.Element => (
   <>

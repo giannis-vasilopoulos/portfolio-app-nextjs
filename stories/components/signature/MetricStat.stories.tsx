@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect } from 'storybook/test';
-import { MetricStat } from 'components/signature/MetricStat';
+import { MetricStat } from 'components/signature/metric-stat/MetricStat';
 
 const meta = {
   title: 'Components/Signature/MetricStat',

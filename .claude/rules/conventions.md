@@ -64,16 +64,20 @@ const calcTtl = () => …;                // ❌
 const getOrderTotal = () => …;          // ✅
 ```
 
-**A6 — Component files PascalCase, hooks/utils camelCase, directories kebab-case.**
-A component's own file is its folder's `index.tsx` (C5). `src/components/ui/` keeps the shadcn
-CLI's kebab-case files (`button.tsx`); Next route files keep their conventional names
-(`page.tsx`, `layout.tsx`, `route.ts`).
-*File name says what it exports*
+**A6 — Component files PascalCase; every other file and every directory kebab-case.** A `.tsx`
+file in `src/components/` is named after the component it exports (`OrderList.tsx`); hooks, utils,
+types and constants are kebab-case (`use-scroll-state.ts`, `order-list.types.ts`). Stories take the
+name of what they show. `src/components/ui/` keeps the shadcn CLI's kebab-case files
+(`button.tsx`); Next route files keep their conventional names (`page.tsx`, `layout.tsx`,
+`route.ts`).
+*File name says what it exports; lowercase paths behave the same on macOS and Linux · enforced by
+oxlint `unicorn/filename-case` (files only; directories by review)*
 ```text
-❌ components/OrderList/orderList.tsx
-✅ components/orders/order-list/index.tsx
-✅ components/orders/order-list/OrderListRow.tsx
-✅ hooks/useScrollSync.ts
+❌ components/orders/order-list/orderList.tsx
+❌ components/orders/order-list/useScrollState.ts
+✅ components/orders/order-list/OrderList.tsx
+✅ components/orders/order-list/use-scroll-state.ts
+✅ lib/format-price.ts
 ```
 
 ## B. Types
@@ -227,30 +231,30 @@ const value = useMemo(() => ({ theme, setTheme }), [theme]);
 <ThemeContext value={value}>
 ```
 
-**C5 — Every component has its own folder; its `index.tsx` holds the component's real code.
-Import the folder.** The folder is kebab-case and named after the component, inside a domain
-folder (`signature/`, `home/`, …). The component's parts sit beside `index.tsx`, prefixed with its
-name: `OrderListRow.tsx`, `useOrderList.ts`, `OrderList.types.ts`, `OrderList.constants.ts`,
-`OrderList.utils.ts`. Hooks, constants, types, utils and subcomponents stay in that folder while
-only that component uses them. Once a second component uses one, it moves up to the nearest folder
-both share and drops the prefix: a subcomponent becomes its own component folder there, the rest a
-file named for what it holds (`hooks/`, `lib/`, `types/` once domains share it). `index.tsx` is
-never a re-export (`export * from`, `export { X } from`), and domain folders have no `index.ts`. VS Code labels `index.tsx` tabs by their folder name
-(`workbench.editor.customLabels.patterns` in `.vscode/settings.json`). `src/components/ui/`
-stays flat (shadcn CLI output).
-*Short import path that names the component; go-to-definition lands on the code; no re-export
-barrel to defeat tree-shaking (`vercel-react-best-practices` `bundle-barrel-imports`); a part sits
-with its only user, and a shared one isn't hidden in another component's folder*
+**C5 — Every component has its own kebab-case folder holding `<Component>.tsx`; import that
+file.** The folder is named after the component, inside a domain folder (`signature/`, `home/`,
+…): `site-header/SiteHeader.tsx`. Its subcomponents, hooks, constants, types and utils sit beside
+it, named for what they are (A6): `NavLinks.tsx`, `use-scroll-state.ts`, `site-header.types.ts`,
+`site-header.constants.ts`, `site-header.utils.ts`. They stay in that folder while only that
+component uses them. Once a second component uses one, it moves up to the nearest folder both
+share: a subcomponent becomes its own component folder there, the rest a file named for what it
+holds (`hooks/`, `lib/`, `types/` once domains share it). No `index.ts`/`index.tsx` in
+`src/components/`: no re-export barrels, and a component's code is never in an index file
+(`unicorn/filename-case` skips `index` files, so this is by review). `src/components/ui/` stays
+flat (shadcn CLI output).
+*Every file name says what it holds, in tabs, diffs and stack traces; go-to-definition lands on
+the code; no re-export barrel to defeat tree-shaking (`vercel-react-best-practices`
+`bundle-barrel-imports`); a part sits with its only user, and a shared one isn't hidden in another
+component's folder*
 ```ts
-// order-list/index.tsx: export * from './OrderList';                ❌ re-export barrel
-import { OrderList } from '@/components/orders';                       // ❌ domain barrel
-import { OrderList } from '@/components/orders/order-list/OrderList';  // ❌ file beside an index
-import { OrderList } from '@/components/orders/order-list';            // ✅ index.tsx is the component
+import { SiteHeader } from '@/components/layout';                         // ❌ domain barrel
+import { SiteHeader } from '@/components/layout/site-header';             // ❌ needs an index file
+import { SiteHeader } from '@/components/layout/site-header/SiteHeader';  // ✅
 ```
 ```text
-✅ orders/order-list/useOrderListFilters.ts   only OrderList uses it
-❌ orders/order-list/useOrderListFilters.ts   OrderTable imports it too
-✅ orders/useOrderFilters.ts                  OrderList and OrderTable share it
+✅ orders/order-list/use-order-filters.ts   only OrderList uses it
+❌ orders/order-list/use-order-filters.ts   OrderTable imports it too
+✅ orders/use-order-filters.ts              OrderList and OrderTable share it
 ```
 
 **C6 — Arrow functions / `const` over `function`.**

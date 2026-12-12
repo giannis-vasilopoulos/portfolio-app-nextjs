@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect } from 'storybook/test';
-import { AvailabilityStatus } from 'components/common/AvailabilityStatus';
+import { AvailabilityStatus } from 'components/common/availability-status/AvailabilityStatus';
 
 const meta = {
   title: 'Components/Common/AvailabilityStatus',

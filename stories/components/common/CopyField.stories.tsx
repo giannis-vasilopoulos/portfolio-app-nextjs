@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, spyOn, userEvent, waitFor } from 'storybook/test';
-import { CopyField } from 'components/common/CopyField';
+import { CopyField } from 'components/common/copy-field/CopyField';
 
 const meta = {
   title: 'Components/Common/CopyField',

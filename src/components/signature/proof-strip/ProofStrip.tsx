@@ -1,5 +1,5 @@
 import type { JSX } from 'react';
-import { MetricStat, type MetricStatProps } from 'components/signature/MetricStat';
+import { MetricStat, type MetricStatProps } from 'components/signature/metric-stat/MetricStat';
 
 interface ProofStripProps {
   readonly metrics: readonly MetricStatProps[];

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect } from 'storybook/test';
-import { SiteFooter } from 'components/layout/SiteFooter';
+import { SiteFooter } from 'components/layout/site-footer/SiteFooter';
 
 const meta = {
   title: 'Components/Layout/SiteFooter',
