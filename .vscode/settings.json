@@ -4,6 +4,9 @@
   "editor.codeActionsOnSave": {
     "source.fixAll.oxc": "explicit"
   },
+  "workbench.editor.customLabels.patterns": {
+    "**/components/**/index.tsx": "${dirname}"
+  },
   "[yaml]": {
     "editor.formatOnSave": false
   }

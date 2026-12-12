@@ -3,7 +3,7 @@ import type { NextRequest } from 'next/server';
 import { profile } from 'content-collections';
 import { profileToMarkdown } from 'lib/content/profileMarkdown';
 
-export function proxy(request: NextRequest): NextResponse {
+export const proxy = (request: NextRequest): NextResponse => {
   const acceptHeader = request.headers.get('accept');
   const linkHeader =
     '</.well-known/api-catalog>; rel="api-catalog", </.well-known/agent-skills/index.json>; rel="agent-skills", </.well-known/mcp/server-card.json>; rel="mcp-server-card"';
@@ -28,7 +28,7 @@ export function proxy(request: NextRequest): NextResponse {
   }
 
   return response;
-}
+};
 
 export const config = {
   matcher: ['/', '/api/:path*', '/.well-known/:path*'],
