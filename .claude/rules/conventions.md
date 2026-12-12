@@ -6,9 +6,10 @@ paths:
 # Code conventions
 
 One list for humans and Claude, loaded when a `.ts`/`.tsx` file is touched. Each entry: the rule,
-*why* (and the oxlint rule that enforces it, if any, enabled in `.oxlintrc.json`), then ❌ / ✅.
-Adopted from the owner's dotclaude `rules/conventions.md`, with this repo's exceptions inline.
-`CLAUDE.md` and the ADRs extend these; keep them consistent.
+*why* (and the oxlint rule that can enforce it, if any), then ❌ / ✅. Synced from the owner's
+dotclaude `rules/conventions.md`, with this repo's exceptions inline. `.oxlintrc.json` enables all of
+those oxlint rules for TS/TSX; A1's verb check and B6's `erasableSyntaxOnly` aren't wired up here. `CLAUDE.md` and the ADRs
+extend these; keep them consistent.
 
 Legacy Pages Router code (`.js`/`.jsx`) is out of scope: it gets deleted, not converted.
 
@@ -17,14 +18,16 @@ reused.
 
 ## A. Naming
 
-**A1 — Functions start with a verb** (`get/set/is/has/create/build/format/parse/to/from/handle/…`);
-components, `use*` hooks and `xToY` converters exempt.
-*A noun reads like a value · guidance only, no lint rule*
+**A1 — Functions start with a verb** (`get/set/is/has/create/build/format/parse/handle/…`);
+components, `use*` hooks and `xToY` converters exempt. `to`/`from` alone aren't verbs: say what it does.
+*A noun reads like a value · checked by the Claude-only `hooks/verb-prefix-guard.mjs`*
 ```ts
 const totals = (orders: readonly Order[]) => …;    // ❌
 const getTotals = (orders: readonly Order[]) => …; // ✅
 const cacheKey = (userId: string) => …;            // ❌
 const getCacheKey = (userId: string) => …;         // ✅
+const toOrder = (row: unknown) => …;               // ❌
+const parseOrder = (row: unknown) => …;            // ✅
 ```
 
 **A2 — Booleans are `is/has/should/can`.**
@@ -59,12 +62,14 @@ const getOrderTotal = () => …;          // ✅
 ```
 
 **A6 — Component files PascalCase, hooks/utils camelCase, directories kebab-case.**
-`src/components/ui/` keeps the shadcn CLI's kebab-case files (`button.tsx`); Next route files
-keep their conventional names (`page.tsx`, `layout.tsx`, `route.ts`).
+A component's own file is its folder's `index.tsx` (C5). `src/components/ui/` keeps the shadcn
+CLI's kebab-case files (`button.tsx`); Next route files keep their conventional names
+(`page.tsx`, `layout.tsx`, `route.ts`).
 *File name says what it exports*
 ```text
-❌ components/Orders/orderList.tsx
-✅ components/orders/OrderList.tsx
+❌ components/OrderList/orderList.tsx
+✅ components/orders/order-list/index.tsx
+✅ components/orders/order-list/OrderListRow.tsx
 ✅ hooks/useScrollSync.ts
 ```
 
@@ -94,18 +99,19 @@ import { Order } from '@/types/order';      // ❌
 import type { Order } from '@/types/order'; // ✅
 ```
 
-**B4 — `switch` over a union handles every member.**
+**B4 — `switch` over a union handles every member.** Only for a discriminated union whose cases
+read their own variant's fields; anything else is a lookup object (D13).
 *A new member becomes a type error, not a silent fall-through · oxlint `typescript/switch-exhaustiveness-check`*
 ```ts
-// ❌ forgets 'shipped', still compiles
-switch (status) {
-	case 'pending': return 'Waiting';
+// ❌ forgets 'card', still compiles
+switch (payment.kind) {
+	case 'cash': return payment.amount;
 }
 
 // ✅
-switch (status) {
-	case 'pending': return 'Waiting';
-	case 'shipped': return 'On its way';
+switch (payment.kind) {
+	case 'cash': return payment.amount;
+	case 'card': return payment.amount + payment.fee;
 }
 ```
 
@@ -118,7 +124,7 @@ await refreshToken();  // ✅
 ```
 
 **B6 — No enums: `as const` object + derived union.**
-*Enums emit runtime code*
+*Enums emit runtime code · tsc `erasableSyntaxOnly` can enforce it (not on here yet)*
 ```ts
 // ❌
 enum OrderStatus { Pending = 'pending', Shipped = 'shipped' }
@@ -128,8 +134,10 @@ const ORDER_STATUSES = { PENDING: 'pending', SHIPPED: 'shipped' } as const;
 type OrderStatus = (typeof ORDER_STATUSES)[keyof typeof ORDER_STATUSES];
 ```
 
-**B7 — No `any`; `readonly` on immutable fields/arrays.**
-*`any` switches the checker off · oxlint `no-explicit-any`, `no-unsafe-*`*
+**B7 — No `any`; `readonly` on arrays and shared data.** `readonly T[]` unless mutated in place;
+`readonly` fields on store state and data shapes passed between modules. Skip props and actions:
+React and stores never reassign them. Keep `T[]` where a library wants it mutable.
+*An in-place `push`/`sort` on shared data is a silent bug (store refs don't change) · `any` switches the checker off · oxlint `no-explicit-any`, `no-unsafe-*`*
 ```ts
 const ids: string[] = [];                      // ❌
 const ids: readonly string[] = [];             // ✅
@@ -146,6 +154,32 @@ const total = isRecord(row) ? asNumberOrNull(row.total) : null; // ❌
 const { total } = row as OrderRow;                              // ✅
 ```
 
+**B9 — At most 2 positional params; past that, one `XParams` object, destructured.** A function
+that only forwards them takes `params` whole. Off in tests (`it.each` tuples, library-shaped mocks).
+*Named at the call site, order-proof, adding one breaks no caller · enforced by oxlint `max-params` (2)*
+```ts
+// ❌
+createOrder(userId, items, coupon, null);
+
+// ✅
+interface CreateOrderParams {
+	readonly userId: string;
+	readonly items: readonly OrderItem[];
+	readonly coupon: string | undefined;
+	readonly note: string | null;
+}
+const createOrder = ({ userId, items, coupon, note }: CreateOrderParams): Order => …;
+createOrder({ userId, items, coupon, note: null });
+```
+
+**B10 — Derive types that change with their source; don't copy them.** `Pick`/`Omit`, `T['field']`,
+`(typeof X)[number]`; `interface … extends`, not `&`. A type parameter appears twice or it goes.
+*A copy drifts silently · enforced by oxlint `typescript/no-unnecessary-type-parameters`*
+```ts
+readonly status: 'pending' | 'paid';  // ❌ copy of Order's field
+readonly status: Order['status'];     // ✅
+```
+
 ## C. React and modules
 
 **C1 — Named exports only.** Exempt where a framework requires a default export: Next
@@ -154,6 +188,7 @@ configs (`next.config.ts`, `.storybook/main.ts`, …).
 *One name per thing, rename-safe · oxlint `import/no-default-export`*
 ```ts
 export default function Sidebar() { … }            // ❌
+export default (): JSX.Element => { … };           // ❌ anonymous: no name to search or import
 export const Sidebar = (): JSX.Element => { … };   // ✅
 ```
 
@@ -189,20 +224,26 @@ const value = useMemo(() => ({ theme, setTheme }), [theme]);
 <ThemeContext value={value}>
 ```
 
-**C5 — No barrels, no folder per component: flat files named after their component.**
-Folders group a domain or feature (`signature/`, `orders/`), never one component. A component's
-parts sit beside it, prefixed with its name: `OrderList.tsx`, `OrderListRow.tsx`,
-`useOrderList.ts`, `OrderList.types.ts`, `OrderList.constants.ts`, `OrderList.utils.ts`. Import
-the file. Go-to-definition lands on the code, and every file name is unique in tabs, diffs and
-stack traces. A crowded domain folder splits into feature folders, not component folders.
-*No `index.ts` re-exports, no `OrderList/OrderList.tsx` stutter*
+**C5 — Every component has its own folder; its `index.tsx` holds the component's real code.
+Import the folder.** The folder is kebab-case and named after the component, inside a domain
+folder (`signature/`, `home/`, …). The component's parts sit beside `index.tsx`, prefixed with its
+name: `OrderListRow.tsx`, `useOrderList.ts`, `OrderList.types.ts`, `OrderList.constants.ts`,
+`OrderList.utils.ts`. A part gets its own folder only when another component reuses it.
+`index.tsx` is never a re-export (`export * from`, `export { X } from`), and domain folders
+have no `index.ts`. VS Code labels `index.tsx` tabs by their folder name
+(`workbench.editor.customLabels.patterns` in `.vscode/settings.json`). `src/components/ui/`
+stays flat (shadcn CLI output).
+*Short import path that names the component; go-to-definition lands on the code; no re-export
+barrel to defeat tree-shaking (`vercel-react-best-practices` `bundle-barrel-imports`)*
 ```ts
-import { OrderList } from '@/components/orders';                    // ❌ index.ts barrel
-import { OrderList } from '@/components/orders/order-list/OrderList'; // ❌ folder per component
-import { OrderList } from '@/components/orders/OrderList';          // ✅
+// order-list/index.tsx: export * from './OrderList';                ❌ re-export barrel
+import { OrderList } from '@/components/orders';                       // ❌ domain barrel
+import { OrderList } from '@/components/orders/order-list/OrderList';  // ❌ file beside an index
+import { OrderList } from '@/components/orders/order-list';            // ✅ index.tsx is the component
 ```
 
 **C6 — Arrow functions / `const` over `function`.**
+*One style; a `const` isn't hoisted or reassigned · enforced by oxlint `func-style` (expression)*
 ```ts
 function formatPrice(n: number): string { … }   // ❌
 const formatPrice = (n: number): string => …;   // ✅
@@ -238,6 +279,24 @@ its file.
 {count && <Badge count={count} />}      // ❌ renders "0" when count is 0
 {!!count && <Badge count={count} />}    // ✅
 {isLoading ? <Spinner /> : <List />}    // ✅ both branches render
+```
+
+**C10 — Files ≤ 300 lines, functions ≤ 15 complexity; split by responsibility, not to hit the
+number** (tests exempt). Re-rendering hot spots go in their own leaf component.
+*Size is a symptom of mixed jobs · enforced by oxlint `max-lines` (300, blanks/comments skipped),
+`complexity` (15)*
+```tsx
+// ❌ one component: fetch + parsing + three page regions + a live clock re-rendering all of it
+
+// ✅ parsing in utils (D6), fetch in a hook, regions as siblings, <Clock /> ticks on its own
+```
+
+**C12 — Reuse before writing; extract on the second copy that changes for the same reason.** A
+helper needing a flag per caller → inline it back. Vary markup with `children`, not `isX` flags. Types: B10.
+*A wrong abstraction costs more than duplication*
+```tsx
+<Card isCheckout isCompact title="Order" />  // ❌
+<Card className="p-4"><h3>Order</h3></Card>  // ✅
 ```
 
 ## D. Behaviour
@@ -338,23 +397,91 @@ for (const order of orders) if (order.isPaid) ids.push(order.id);
 const ids = orders.filter((o) => o.isPaid).map((o) => o.id);
 ```
 
-## E. Comments
-
-**E1 — Comment only what the code can't say, in one line.** A reason, constraint, workaround or
-ADR link; never a restatement of the code, a title, a step name or a glob. Lint-disable reasons
-stay on the disable line. Applies to TS/TSX, CSS, YAML and shell; design-canvas exports
+**D10 — Comments are one line, the *why* only.** No multi-line `//` runs or `/** */` blocks
+(a one-line `/** */` on a type field is fine); a `TODO(...)` stays its own line. Delete a comment
+the code already says. A good one is a reason, constraint, workaround or ADR link; lint-disable
+reasons stay on the disable line. Applies to TS/TSX, CSS, YAML and shell too; design-canvas exports
 (`src/styles/design-system.css`) are exempt.
-*Comments that repeat the code rot and bury the ones that matter · guidance only, no lint rule*
+*Long comments rot and bury the one fact that matters*
 ```ts
-// Markdown negotiation                                       ❌ the condition says it
-if (accept?.includes('text/markdown')) …
+// ❌
+/**
+ * Fetches the user. Retries once because the auth proxy sometimes
+ * returns a 502 on the first request after a token refresh.
+ */
+export const fetchUserById = …;
+// Sets the cache key.
+const cacheKey = getCacheKey(userId);
 
-// Docs pages run no decorators, so they follow GLOBALS_UPDATED   ✅ the why
-channel.on(GLOBALS_UPDATED, …);
+// ✅
+// Retry once: the auth proxy can 502 right after a token refresh.
+export const fetchUserById = …;
+const cacheKey = getCacheKey(userId);
+```
 
-// Device chrome takes space from the viewport; the story        ❌ multi-line
-// scrolls in what is left. Not in docs: a fixed frame …
-// Device chrome shrinks the viewport; off in docs (fixed frame covers the page)   ✅
+**D11 — One statement, one line.** Fits on one line → no braces; wrapped or multi-statement →
+braces on every branch. `??`/`??=` for maybe-undefined values, not the hinted `||`/`||=`.
+*Guards read at a glance · enforced by oxlint `curly` (multi-line; multi-or-nest dangles wrapped
+bodies), `no-else-return`, `no-lonely-if`, `logical-assignment-operators`, `unicorn/prefer-ternary`,
+`unicorn/prefer-logical-operator-over-ternary`, `arrow-body-style`, `no-useless-return`,
+`no-unused-expressions`*
+```ts
+// ❌
+if (!user) {
+	return;
+}
+
+groups[key] = groups[key] || [];
+
+const label = name ? name : id;
+
+if (a === b) return true;
+return false;
+
+isOpen && close();
+
+// ✅
+if (!user) return;
+
+groups[key] ??= [];
+
+const label = name ?? id;
+
+return a === b;
+
+if (isOpen) close();
+```
+
+**D12 — `.filter(Boolean)` to drop falsy values;** an explicit predicate when `0`/`''` must stay
+or the type must narrow (`Boolean` doesn't narrow `(T | undefined)[]`).
+*Shortest form of the common case · oxlint `unicorn/prefer-native-coercion-functions` (catches `(x) => Boolean(x)`, not `!!x`)*
+```ts
+parts.filter((p) => !!p);                 // ❌
+parts.filter(Boolean);                    // ✅
+ids.filter((id) => id !== undefined);     // ✅ narrows to string[], keeps ''
+```
+
+**D13 — Map a union member to a value or a handler with a typed lookup object, not a `switch`.**
+`Record<Union, V>` (`V` may be a function) fails to compile when a member is missing. Keep `switch`
+(B4) when a case reads fields only its variant has: `HANDLERS[p.kind](p)` needs a cast there, since TS
+can't tie the key to the argument.
+*Data, not control flow: shorter and reusable*
+```ts
+// ❌
+switch (status) {
+	case 'pending': return 'Waiting';
+	case 'shipped': return 'On its way';
+}
+
+// ✅
+const STATUS_LABELS: Record<OrderStatus, string> = { pending: 'Waiting', shipped: 'On its way' };
+const label = STATUS_LABELS[status];
+
+// ✅ logic too
+const FORMAT_PRICE: Record<Currency, (cents: number) => string> = {
+	eur: (cents) => `€${(cents / 100).toFixed(2)}`,
+	jpy: (cents) => `¥${Math.round(cents / 100)}`,
+};
 ```
 
 Styling (Tailwind utilities + `cva` variants) and component splitting: see "React component size
