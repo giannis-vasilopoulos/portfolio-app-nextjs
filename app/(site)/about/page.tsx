@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import type { JSX } from 'react';
 import { profile } from 'content-collections';
-import { JsonLd } from 'components/common/JsonLd';
-import { Section } from 'components/layout/Section';
-import { StackSpecSheet } from 'components/signature/StackSpecSheet';
-import { Timeline } from 'components/signature/Timeline';
-import { formatBio } from 'lib/content/profileMarkdown';
-import { buildPersonJsonLd } from 'lib/seo/jsonLd';
+import { JsonLd } from 'components/common/json-ld/JsonLd';
+import { Section } from 'components/layout/section/Section';
+import { StackSpecSheet } from 'components/signature/stack-spec-sheet/StackSpecSheet';
+import { Timeline } from 'components/signature/timeline/Timeline';
+import { formatBio } from 'lib/content/profile-markdown';
+import { buildPersonJsonLd } from 'lib/seo/json-ld';
 
 export const metadata: Metadata = {
   title: 'About',

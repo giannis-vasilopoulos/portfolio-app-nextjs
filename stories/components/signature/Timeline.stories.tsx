@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, within } from 'storybook/test';
-import { Timeline } from 'components/signature/Timeline';
+import { Timeline } from 'components/signature/timeline/Timeline';
 
 const meta = {
   title: 'Components/Signature/Timeline',

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildPersonJsonLd, serializeJsonLd } from '../jsonLd';
+import { buildPersonJsonLd, serializeJsonLd } from '../json-ld';
 
 const profile = {
   name: 'Ada Example',

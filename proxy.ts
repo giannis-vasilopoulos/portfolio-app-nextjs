@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { profile } from 'content-collections';
-import { profileToMarkdown } from 'lib/content/profileMarkdown';
+import { profileToMarkdown } from 'lib/content/profile-markdown';
 
 export const proxy = (request: NextRequest): NextResponse => {
   const acceptHeader = request.headers.get('accept');

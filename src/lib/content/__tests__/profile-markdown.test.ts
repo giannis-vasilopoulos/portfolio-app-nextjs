@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatBio, profileToMarkdown } from '../profileMarkdown';
+import { formatBio, profileToMarkdown } from '../profile-markdown';
 
 const profile = {
   name: 'Ada Example',

@@ -1,5 +1,5 @@
 import type { Profile } from 'content-collections';
-import { formatBio } from 'lib/content/profileMarkdown';
+import { formatBio } from 'lib/content/profile-markdown';
 
 export type WebMcpProfile = Pick<Profile, 'bio' | 'since' | 'links'>;
 

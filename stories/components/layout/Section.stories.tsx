@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import Link from 'next/link';
 import { expect } from 'storybook/test';
-import { Section } from 'components/layout/Section';
+import { Section } from 'components/layout/section/Section';
 
 const meta = {
   title: 'Components/Layout/Section',

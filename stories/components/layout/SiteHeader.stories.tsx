@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, userEvent, waitFor } from 'storybook/test';
-import { SiteHeader } from 'components/layout/SiteHeader';
+import { SiteHeader } from 'components/layout/site-header/SiteHeader';
 
 const meta = {
   title: 'Components/Layout/SiteHeader',

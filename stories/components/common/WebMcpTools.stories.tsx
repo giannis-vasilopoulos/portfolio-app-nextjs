@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, fn, waitFor } from 'storybook/test';
-import { WebMcpTools } from 'components/common/web-mcp-tools';
+import { WebMcpTools } from 'components/common/web-mcp-tools/WebMcpTools';
 
 const registerTool = fn<ModelContext['registerTool']>(async () => undefined);
 

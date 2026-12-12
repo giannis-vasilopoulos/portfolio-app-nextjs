@@ -4,7 +4,7 @@ import { fontVariables } from 'styles/fonts';
 import 'styles/design-system.css';
 import { siteUrl } from 'lib/site';
 import { profile } from 'content-collections';
-import { WebMcpTools } from 'components/common/web-mcp-tools';
+import { WebMcpTools } from 'components/common/web-mcp-tools/WebMcpTools';
 
 const siteName = profile.name;
 const webMcpProfile = { bio: profile.bio, since: profile.since, links: profile.links };

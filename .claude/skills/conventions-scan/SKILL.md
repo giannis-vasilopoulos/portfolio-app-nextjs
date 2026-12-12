@@ -38,8 +38,8 @@ or `[old]` (already there).
 
 Read the target files (diff mode: the `git diff <base>` hunks plus enough context) and check every
 convention not covered in step 2 — naming (A2 booleans, A5 abbreviations, A6 file names), types
-(B7 `readonly` fields on store state and shared data shapes, not props/actions; B8 cast-over-coercion, B9 forwarding takes `params` whole), React (C5 a folder per component whose `index.tsx` holds the real code, imported by folder, no
-re-export barrels; exempt `src/components/ui/`, C7 hoisting, C8
+(B7 `readonly` fields on store state and shared data shapes, not props/actions; B8 cast-over-coercion, B9 forwarding takes `params` whole), React (C5 a kebab-case folder per component holding `<Component>.tsx`, imported by file path, no
+`index` files or re-export barrels; exempt `src/components/ui/`, C7 hoisting, C8
 memo, C10 hot state in its own leaf component), behaviour (D2–D9, D10 comment says the _why_, not
 what the code says; D11 braces dropped on a one-line body, `return a === b` over if/true/false),
 and any other section the file has. Use the ❌/✅ pair in each entry as the test; don't invent rules that aren't

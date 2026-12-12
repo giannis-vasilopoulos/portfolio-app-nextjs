@@ -1,5 +1,5 @@
 import type { JSX } from 'react';
-import { serializeJsonLd } from 'lib/seo/jsonLd';
+import { serializeJsonLd } from 'lib/seo/json-ld';
 
 interface JsonLdProps {
   readonly data: object;

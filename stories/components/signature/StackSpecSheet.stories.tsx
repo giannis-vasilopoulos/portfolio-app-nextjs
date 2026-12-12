@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect } from 'storybook/test';
-import { StackSpecSheet } from 'components/signature/StackSpecSheet';
+import { StackSpecSheet } from 'components/signature/stack-spec-sheet/StackSpecSheet';
 
 const meta = {
   title: 'Components/Signature/StackSpecSheet',

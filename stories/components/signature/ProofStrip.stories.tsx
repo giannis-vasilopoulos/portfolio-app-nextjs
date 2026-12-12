@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, within } from 'storybook/test';
-import { ProofStrip } from 'components/signature/ProofStrip';
+import { ProofStrip } from 'components/signature/proof-strip/ProofStrip';
 
 const meta = {
   title: 'Components/Signature/ProofStrip',

@@ -45,13 +45,13 @@ TS/TSX code follows [.claude/rules/conventions.md](.claude/rules/conventions.md)
 
 Target 150–250 lines per component file (tests excluded); past 250, split _before_ adding more. Hard ceiling 300 effective lines (blank and comment lines skipped): a PostToolUse hook warns when an edit crosses it. Then stop and propose a split instead of growing the file. Split on responsibility, not line count: under ~100 lines with single-use pieces stays one file.
 
-Each component has its own kebab-case folder whose `index.tsx` holds the component's code, imported by folder (never a re-export barrel; conventions C5). Split out as siblings of that `index.tsx`, prefixed with the component's name:
+Each component has its own kebab-case folder holding `<Name>.tsx`, imported by that file's path (no `index` files, no re-export barrels; conventions C5). Split out as siblings of it, named for what they are (component files PascalCase, everything else kebab-case; `unicorn/filename-case` enforces it):
 
-- **Subcomponent** (`<Name><Part>.tsx`): a distinct UI region with its own props, a reused piece, or a JSX block of ~40+ lines / nested `.map` render.
-- **Hook** (`use<Name>.ts`): 2+ state/effect pieces forming one concern, or logic worth testing without rendering.
-- **`<Name>.types.ts`**: types used by 2+ files or exported to consumers. Single-file props stay inline.
-- **`<Name>.constants.ts`**: used by 2+ files, or config blocks over ~10 lines. Small single-use constants stay at the top of the file.
-- **`<Name>.utils.ts`**: pure non-React functions, reused or unit-tested alone (test in `__tests__/`).
+- **Subcomponent** (`<Part>.tsx`): a distinct UI region with its own props, a reused piece, or a JSX block of ~40+ lines / nested `.map` render.
+- **Hook** (`use-<thing>.ts`): 2+ state/effect pieces forming one concern, or logic worth testing without rendering.
+- **`<name>.types.ts`** (e.g. `site-header.types.ts`): types used by 2+ files or exported to consumers. Single-file props stay inline.
+- **`<name>.constants.ts`**: used by 2+ files, or config blocks over ~10 lines. Small single-use constants stay at the top of the file.
+- **`<name>.utils.ts`**: pure non-React functions, reused or unit-tested alone (test in `__tests__/`).
 - **Styling**: Tailwind utilities with GV tokens; variants go in `cva` (as in `src/components/ui/`), class merging through `cn`. Inline `style` only for runtime values, set as a CSS variable that a class reads.
 
 Never mix a split with a behaviour change in one PR.
