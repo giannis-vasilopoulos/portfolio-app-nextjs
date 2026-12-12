@@ -1,6 +1,6 @@
 ---
 name: conventions-scan
-description: Check TS/React code against the repo's code conventions (`.claude/rules/conventions.md`) — runs the repo's oxlint, the user-scope verb-prefix lint (A1), mechanical C9/D1 checks, then reviews the remaining rules by reading the code. Use for /conventions-scan, "scan for conventions", "does this follow our conventions", after a rebase pulls in new code, or before opening a PR. Read-only; reports, never edits. Args - none (branch diff), `--base <ref>`, `--all [dir]`, or file paths.
+description: Check TS/React code against the repo's code conventions (`.claude/rules/conventions.md`) — runs the repo's oxlint, the user-scope verb-prefix lint (A1), mechanical C9/D1 checks, then reviews the remaining rules by reading the code. Use for /conventions-scan, "scan for conventions", "does this follow our conventions", after a rebase pulls in new code, or before opening a PR. Read-only; reports, never edits. Args - none (branch diff), `--base <ref>`, `--all [dir]` (one directory), or file paths.
 ---
 
 # /conventions-scan
@@ -28,7 +28,8 @@ bash .claude/skills/conventions-scan/scripts/scan.sh [--base <ref> | --all [dir]
 Default target: `.ts`/`.tsx` added or modified vs the merge-base with `origin/HEAD`, plus untracked
 files; tests, `src/test/`, `e2e/`, `*.d.ts`, `*.gen.ts` skipped. Sections: repo lint, A1 (verb-prefix
 plugin in `~/.claude/lint`, from dotclaude's `install.sh`; skipped when missing, then check A1 by
-reading), C9 (`? … : null` in JSX), D1 (no blank line before / after an `if`),
+reading; drop rows for the Next.js names A1 exempts, such as `proxy`, `robots`, `sitemap`),
+C9 (`? … : null` in JSX), D1 (no blank line before / after an `if`),
 D10 (multi-line comments), B7 (mutable array types; judgment: drop the row if the array is
 mutated or a library wants `T[]`). In diff mode each row ends `[new]` (line added on this branch)
 or `[old]` (already there).

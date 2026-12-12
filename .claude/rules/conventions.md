@@ -20,6 +20,9 @@ reused.
 
 **A1 — Functions start with a verb** (`get/set/is/has/create/build/format/parse/handle/…`);
 components, `use*` hooks and `xToY` converters exempt. `to`/`from` alone aren't verbs: say what it does.
+Next.js names keep the form Next's docs use: `proxy`, route handler methods (`GET`, `POST`, …),
+`generateMetadata`/`generateStaticParams`, and a special file's default export (`robots`,
+`sitemap`, …).
 *A noun reads like a value · checked by the Claude-only `hooks/verb-prefix-guard.mjs`*
 ```ts
 const totals = (orders: readonly Order[]) => …;    // ❌
@@ -228,18 +231,26 @@ const value = useMemo(() => ({ theme, setTheme }), [theme]);
 Import the folder.** The folder is kebab-case and named after the component, inside a domain
 folder (`signature/`, `home/`, …). The component's parts sit beside `index.tsx`, prefixed with its
 name: `OrderListRow.tsx`, `useOrderList.ts`, `OrderList.types.ts`, `OrderList.constants.ts`,
-`OrderList.utils.ts`. A part gets its own folder only when another component reuses it.
-`index.tsx` is never a re-export (`export * from`, `export { X } from`), and domain folders
-have no `index.ts`. VS Code labels `index.tsx` tabs by their folder name
+`OrderList.utils.ts`. Hooks, constants, types, utils and subcomponents stay in that folder while
+only that component uses them. Once a second component uses one, it moves up to the nearest folder
+both share and drops the prefix: a subcomponent becomes its own component folder there, the rest a
+file named for what it holds (`hooks/`, `lib/`, `types/` once domains share it). `index.tsx` is
+never a re-export (`export * from`, `export { X } from`), and domain folders have no `index.ts`. VS Code labels `index.tsx` tabs by their folder name
 (`workbench.editor.customLabels.patterns` in `.vscode/settings.json`). `src/components/ui/`
 stays flat (shadcn CLI output).
 *Short import path that names the component; go-to-definition lands on the code; no re-export
-barrel to defeat tree-shaking (`vercel-react-best-practices` `bundle-barrel-imports`)*
+barrel to defeat tree-shaking (`vercel-react-best-practices` `bundle-barrel-imports`); a part sits
+with its only user, and a shared one isn't hidden in another component's folder*
 ```ts
 // order-list/index.tsx: export * from './OrderList';                ❌ re-export barrel
 import { OrderList } from '@/components/orders';                       // ❌ domain barrel
 import { OrderList } from '@/components/orders/order-list/OrderList';  // ❌ file beside an index
 import { OrderList } from '@/components/orders/order-list';            // ✅ index.tsx is the component
+```
+```text
+✅ orders/order-list/useOrderListFilters.ts   only OrderList uses it
+❌ orders/order-list/useOrderListFilters.ts   OrderTable imports it too
+✅ orders/useOrderFilters.ts                  OrderList and OrderTable share it
 ```
 
 **C6 — Arrow functions / `const` over `function`.**
