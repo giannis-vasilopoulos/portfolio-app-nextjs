@@ -35,6 +35,7 @@ The practices this repo runs on, and where to find them:
 | **Risk-managed modernisation** | Strangler-fig migration route by route. The legacy stack is frozen (minimal fixes only), and a dependency removal plan is written down ([dependencies.md](docs/redesign/dependencies.md)).                                                                                                                                                                  |
 | **Bounded experimentation**    | Go route handlers ran as an _experiment_ with explicit scope and an exit plan ([ADR-0008](docs/adr/0008-experimental-go-route-handlers.md)). When Vercel's image cap blocked every deploy, the exit plan moved the route back to TypeScript in one PR. Go now runs as tooling outside the runtime ([ADR-0013](docs/adr/0013-go-tooling-outside-vercel.md)). |
 | **Developer experience**       | Rust- and Go-based tooling (oxlint, oxfmt, TypeScript 7 native) keeps feedback fast. Storybook is the component workbench, with a Design Kit panel and journey docs.                                                                                                                                                                                        |
+| **Supply-chain hygiene**       | Every GitHub Action is pinned to a commit SHA, and Dependabot waits 7 days before it proposes a new release, since most compromised packages are pulled within days. Secrets are checked in three layers: gitleaks before each commit, GitHub push protection on push, and GitGuardian on every PR.                                                         |
 
 ## Target architecture
 
@@ -114,9 +115,17 @@ I treat the development workflow as a product. It has an architecture, guardrail
 - **Testing strategy refined.** The first test plan in ADR-0002 was superseded by the Testing Trophy (ADR-0007), with AI route handlers tested through their real exports and only the model mocked.
 - **Skills adopted and vendored.** Community skills (React best practices) sit next to home-grown ones, and both are refreshed on purpose, not ad hoc.
 
-## Quality gates (every PR)
+## Quality gates
 
-`format:check` · `lint` (oxlint, type-aware, warnings are errors) · `typecheck` (tsc 7) · `knip` · Vitest unit tests + every Storybook story in real Chromium · `next build` · Playwright e2e + axe · PR size ≤200 · commitlint on commits and PR titles
+Three layers, cheapest first. Hooks give feedback in seconds. CI is the gate that counts, because hooks can be skipped.
+
+| When                                | Checks                                                                                                                                                                                                                                                                                                                   |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Pre-commit** (~4 s, staged files) | gitleaks (secrets) · oxlint `--fix` + oxfmt · `typecheck` · unit tests related to the staged files · content schema · actionlint + zizmor on workflow files                                                                                                                                                              |
+| **Pre-push** (~9 s)                 | `knip` · all Vitest tests + every Storybook story                                                                                                                                                                                                                                                                        |
+| **Every PR** (CI)                   | `format:check` · `lint` (oxlint, type-aware, warnings are errors) · `typecheck` (tsc 7) · `knip` · Vitest unit tests + every Storybook story in real Chromium · `next build` · Playwright e2e + axe · PR size ≤200 · commitlint on commits and PR titles · Workflow lint (actionlint + zizmor) · GitGuardian secret scan |
+
+**actionlint and zizmor** both read the workflow files, for different things. actionlint checks GitHub Actions workflow syntax and correctness: expressions, action inputs, and (in CI, where shellcheck is installed) the shell scripts in `run:` steps. zizmor audits the CI/CD configuration for security vulnerabilities: unpinned actions, template injection, credentials left on the runner, and risky triggers. Details in [ADR-0002](docs/adr/0002-toolchain-and-quality-gates.md) (amendment of 2026-12-13).
 
 **Testing Trophy** ([ADR-0007](docs/adr/0007-testing-strategy-testing-trophy.md)), the strategy each new feature follows: static analysis first (types, lint, zod at every trust boundary); unit and fast-check property tests only for pure logic; integration as the biggest layer (stories, route handlers with a mocked model for AI evals); a thin e2e layer; no snapshots.
 
@@ -130,7 +139,7 @@ I treat the development workflow as a product. It has an architecture, guardrail
 | Content   | MDX + zod via content-collections; Contentful for Writing                                                       | 🔄 Profile and case studies live; legacy home page on Contentful        |
 | Workbench | Storybook 11 (Next.js + Vite) with the a11y, docs and Vitest addons                                             | ✅ Live                                                                 |
 | Testing   | Vitest 5 (browser mode), fast-check, Playwright + axe-core                                                      | ✅ Live; property tests come with the first pure logic                  |
-| Tooling   | oxlint + tsgolint, oxfmt, knip, commitlint, husky + lint-staged, pnpm, Node 24                                  | ✅ Live                                                                 |
+| Tooling   | oxlint + tsgolint, oxfmt, knip, commitlint, husky + lint-staged, gitleaks, actionlint, zizmor, pnpm, Node 24    | ✅ Live                                                                 |
 | AI        | Vercel AI SDK, Claude (Haiku 5.5 and Sonnet 5.5), Model Context Protocol, Voyage embeddings, Chrome built-in AI | 🔜 Planned                                                              |
 | Data      | Postgres on Neon (pgvector, full-text search), Drizzle, `/api/v1` + OpenAPI                                     | 🔜 Planned                                                              |
 | Go        | `gv` CLI (MCP client), uptime checker in GitHub Actions                                                         | 🔜 Planned                                                              |

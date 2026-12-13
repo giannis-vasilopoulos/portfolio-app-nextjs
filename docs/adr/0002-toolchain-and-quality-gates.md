@@ -1,6 +1,6 @@
 # ADR-0002: Toolchain and quality gates (oxlint, oxfmt, commitlint, pr-size, Vitest, Playwright)
 
-- **Status:** Accepted. The "Tests" section is superseded by [ADR-0007](0007-testing-strategy-testing-trophy.md).
+- **Status:** Accepted. The "Tests" section is superseded by [ADR-0007](0007-testing-strategy-testing-trophy.md). Git hooks amended 2026-12-13 (see the amendment).
 - **Date:** 2026-11-26
 - **Related:** [ADR-0001](0001-ui-component-strategy.md), [docs/redesign/README.md](../redesign/README.md)
 
@@ -47,7 +47,7 @@ Requirements:
   - Replace Prettier with **oxfmt**, generated with `oxfmt --migrate prettier` so the current style is preserved.
   - Enable `sortTailwindcss` with `stylesheet` pointing at the Tailwind entry CSS and `functions: ["cn", "clsx", "cva"]`.
 - **Commits:** **commitlint** with `@commitlint/config-conventional`, run in a husky `commit-msg` hook and on PR titles and commits in CI.
-- **Pre-commit:** lint-staged runs `oxlint --fix` and `oxfmt` on staged files only.
+- **Pre-commit:** lint-staged runs `oxlint --fix` and `oxfmt` on staged files only. Extended by the 2026-12-13 amendment.
 - **PR size:**
   - A `pnpm pr-size` script plus a GitHub Actions check that fails over 200 changed lines, additions + deletions (reusing `scripts/pr-size.sh` from my setup).
   - Excluded from the count: tests, Markdown, YAML, lock files, `docs/`, generated and vendored files (including shadcn CLI output per ADR-0001).
@@ -90,3 +90,32 @@ Requirements:
 4. CI workflow: lint, format check, typecheck, commitlint, pr-size.
 5. Vitest setup and first tests, added to CI.
 6. Playwright setup with axe and the first e2e test, added to CI.
+
+## Amendment (2026-12-13): more checks in the git hooks
+
+**Context.** Typecheck, knip and tests ran in CI only, so their failures showed up minutes after a push. TS 7 typechecks this repo in about 1.3 s, which makes it cheap enough for every commit. The repo is public, and more API keys are coming (Neon, Voyage, AI Gateway: ADR-0010, ADR-0012).
+
+**Decision.**
+
+- **Pre-commit** (`.husky/pre-commit`):
+  1. **gitleaks** `git --pre-commit --staged --redact` scans the staged diff for secrets. We chose it over secretlint: it ships a much larger rule set (with entropy checks for generic keys) and can also scan the whole git history (201 commits were clean on 2026-12-13).
+  2. **lint-staged** with `--concurrent false`, so its groups run one after another in config order, and checks read files only after the fixers are done (`pnpm content` and typecheck both write `.content-collections/`):
+     - JS/TS (`js, jsx, mjs, cjs, ts, tsx, mts, cts`; `.mjs` was skipped before): `oxlint --fix`, `oxfmt`, `pnpm typecheck` (once, whole project), `vitest related --run --project unit` (only the unit tests that import staged files; the Storybook project starts Chromium).
+     - Other files: `oxfmt`.
+     - `content/**`: `pnpm content`, which fails when frontmatter doesn't match the schema.
+     - `.github/workflows/*`: **actionlint**. Workflows and `.github/dependabot.yml`: **zizmor** `--offline` (security audit; it rejects other YAML, such as issue templates).
+- **Pre-push** (`.husky/pre-push`): `pnpm knip` and `pnpm test` (whole project, about 9 s). knip stays out of pre-commit because work-in-progress commits often have exports that aren't used yet.
+- **CI** (`.github/workflows/security.yml`, on every PR and push to `master`): actionlint and zizmor with online audits (impostor commits, known-vulnerable actions). zizmor runs through `pipx`, not `zizmor-action`, because the repo allows only GitHub-owned and verified actions. The hooks can be skipped, so CI is the gate that counts.
+- **Secrets have two layers.** Locally, the gitleaks hook stops a secret before it leaves the machine. That's the layer that matters on a public repo, because a secret pushed to a PR is already exposed and has to be rotated. On the server, GitHub push protection blocks known provider keys at push time, and **GitGuardian Security Checks** (a GitHub App) scans every PR commit as a required check in the `master` ruleset. A gitleaks CI job would duplicate GitGuardian, so there isn't one.
+- **Workflow hardening**, so zizmor passes: every action is pinned to a commit SHA with a version comment (Dependabot's `github-actions` updates keep bumping both), `actions/checkout` runs with `persist-credentials: false`, and Dependabot has a 7-day `cooldown`.
+- **actionlint and zizmor do different jobs.** actionlint checks workflow syntax and correctness (expressions, action inputs, and the shell in `run:` steps through shellcheck, which CI runners have). zizmor audits CI/CD configuration for security vulnerabilities (unpinned actions, template injection, persisted credentials, risky triggers).
+- gitleaks and actionlint run through `go run <module>@<version>`, and zizmor through `uvx zizmor@<version>`. The versions are pinned in the hook files, and nothing is installed globally or added to `package.json`.
+
+**Consequences.**
+
+- A clean commit takes about 4 s (it was under 1 s). Push takes about 10 s.
+- Committing locally now needs Go (already used by ADR-0013) and uv. The first run of each tool downloads it.
+- The pinned versions of gitleaks, actionlint and zizmor (in the hooks; actionlint and zizmor also in `security.yml`) need bumping by hand. Dependabot doesn't see them. Moving them to `tool` directives in ADR-0013's `tools/go/go.mod` would fix that for the Go tools.
+- Dependabot version updates arrive 7 days after a release. Security updates are not delayed.
+- lint-staged doesn't pass deleted files, so a commit that only deletes a JS/TS file skips typecheck. CI catches the broken imports.
+- `HUSKY=0` or `git commit -n` still skips the hooks. CI runs the workflow scans again, and GitGuardian covers secrets.

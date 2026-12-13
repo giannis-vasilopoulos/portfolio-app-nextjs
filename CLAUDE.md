@@ -60,7 +60,8 @@ Never mix a split with a behaviour change in one PR.
 
 - **Conventional Commits**, enforced by commitlint on commits (husky) and on PR titles (CI).
 - **PRs ≤ 200 counted lines** (tests, Markdown, YAML, lock files, license files, `docs/` excluded). Plan splits with `/split-prs`. An unsplittable PR (generated code, pure moves) needs the `size/override` label, which the owner adds.
-- CI on every PR: format:check, lint, typecheck, knip, unit tests (Vitest), build, e2e (Playwright + axe), PR size, commitlint.
+- CI on every PR: format:check, lint, typecheck, knip, unit tests (Vitest), build, e2e (Playwright + axe), PR size, commitlint, Workflow lint (actionlint + zizmor), GitGuardian.
+- Git hooks (ADR-0002, amendment of 2026-12-13): pre-commit runs gitleaks, then lint-staged (oxlint/oxfmt, typecheck, related unit tests, content, actionlint + zizmor on workflows); pre-push runs knip and all tests. They need Go and uv. When a hook fails, fix the cause; don't skip it with `-n`.
 - Tests (ADR-0007): Vitest tests in a `__tests__/` folder next to the code; stories in root `stories/`, mirroring the component tree; e2e in `e2e/`.
 - Components (ADR-0001): `src/components/ui/` holds shadcn CLI output (`pnpm shadcn add <name>`), restyled through GV tokens with as few edits as possible; `src/components/signature/` holds only the portfolio's signature pieces (ADR-0001's list: ChatDock, JD Fit, Agent toggle, HUD, case-study hero, MetricStat, timeline, and their kin such as ProofStrip and StackSpecSheet), built on `@base-ui/react`. Other hand-built components go by role: `layout/` for site chrome and page structure (header, footer, `Section`), `common/` for small general-purpose pieces (`CopyField`, `AvailabilityStatus`), and a feature folder (`home/`, …) for page sections. Every component gets a story in `stories/components/…`, in the same folder.
 - Architecture decisions go in `docs/adr/NNNN-short-title.md` (Status, Context, Decision, Consequences).

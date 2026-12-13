@@ -4,6 +4,9 @@ updates:
     directory: '/'
     schedule:
       interval: 'weekly'
+    # Most compromised releases are pulled within days; zizmor's dependabot-cooldown asks for 7.
+    cooldown:
+      default-days: 7
     labels:
       - 'npm'
       - 'dependencies'
@@ -28,6 +31,8 @@ updates:
     directory: '/'
     schedule:
       interval: 'weekly'
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns: ['*']
