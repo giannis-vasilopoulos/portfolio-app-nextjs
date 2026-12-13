@@ -1,0 +1,3 @@
+# Whole-project checks too slow or noisy for every commit; CI runs them again.
+pnpm knip
+pnpm test

@@ -98,6 +98,10 @@
     },
     "ignoreDependencies": [
       "@modelcontextprotocol/sdk"
+    ],
+    "ignoreBinaries": [
+      "go",
+      "uvx"
     ]
   }
 }
