@@ -93,8 +93,9 @@ I treat the development workflow as a product. It has an architecture, guardrail
                        pr-size gate          Context7 docs     /ponytail-review   tests, axe,
                                              bundled Next docs /code-review       size, commits
                                                      ▲                                 │
-                                                     └──── each repeated miss becomes a rule,  ◄┘
-                                                           a skill, a hook or a lint check
+                                                     └─────────────────────────────────┘
+                                                         /retro: each repeated miss climbs: memory → rule
+                                                         → skill step → hook, lint rule or CI check
 ```
 
 **The building blocks:**
