@@ -105,9 +105,10 @@ Requirements:
      - `content/**`: `pnpm content`, which fails when frontmatter doesn't match the schema.
      - `.github/workflows/*`: **actionlint**. Workflows and `.github/dependabot.yml`: **zizmor** `--offline` (security audit; it rejects other YAML, such as issue templates).
 - **Pre-push** (`.husky/pre-push`): `pnpm knip` and `pnpm test` (whole project, about 9 s). knip stays out of pre-commit because work-in-progress commits often have exports that aren't used yet.
-- **CI** (`.github/workflows/security.yml`, on every PR and push to `master`): actionlint and zizmor with online audits (impostor commits, known-vulnerable actions). The hooks can be skipped, so CI is the gate that counts.
+- **CI** (`.github/workflows/security.yml`, on every PR and push to `master`): actionlint and zizmor with online audits (impostor commits, known-vulnerable actions). zizmor runs through `pipx`, not `zizmor-action`, because the repo allows only GitHub-owned and verified actions. The hooks can be skipped, so CI is the gate that counts.
 - **Secrets have two layers.** Locally, the gitleaks hook stops a secret before it leaves the machine. That's the layer that matters on a public repo, because a secret pushed to a PR is already exposed and has to be rotated. On the server, GitHub push protection blocks known provider keys at push time, and **GitGuardian Security Checks** (a GitHub App) scans every PR commit as a required check in the `master` ruleset. A gitleaks CI job would duplicate GitGuardian, so there isn't one.
 - **Workflow hardening**, so zizmor passes: every action is pinned to a commit SHA with a version comment (Dependabot's `github-actions` updates keep bumping both), `actions/checkout` runs with `persist-credentials: false`, and Dependabot has a 7-day `cooldown`.
+- **actionlint and zizmor do different jobs.** actionlint checks workflow syntax and correctness (expressions, action inputs, and the shell in `run:` steps through shellcheck, which CI runners have). zizmor audits CI/CD configuration for security vulnerabilities (unpinned actions, template injection, persisted credentials, risky triggers).
 - gitleaks and actionlint run through `go run <module>@<version>`, and zizmor through `uvx zizmor@<version>`. The versions are pinned in the hook files, and nothing is installed globally or added to `package.json`.
 
 **Consequences.**
