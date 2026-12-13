@@ -60,6 +60,8 @@ Never mix a split with a behaviour change in one PR.
 
 - **Conventional Commits**, enforced by commitlint on commits (husky) and on PR titles (CI).
 - **PRs ≤ 200 counted lines** (tests, Markdown, YAML, lock files, license files, `docs/` excluded). Plan splits with `/split-prs`. An unsplittable PR (generated code, pure moves) needs the `size/override` label, which the owner adds.
+- **Comments**: one line, the why only, in every language (TS/TSX, CSS, YAML, shell); see conventions D10.
+- **UI steps**: after the reviews, run `/visual-qa` (1440/390, light/dark) against the canvas before handing over; tests and reviews don't count as a visual check.
 - CI on every PR: format:check, lint, typecheck, knip, unit tests (Vitest), build, e2e (Playwright + axe), PR size, commitlint, Workflow lint (actionlint + zizmor), GitGuardian.
 - Git hooks (ADR-0002, amendment of 2026-12-13): pre-commit runs gitleaks, then lint-staged (oxlint/oxfmt, typecheck, related unit tests, content, actionlint + zizmor on workflows); pre-push runs knip and all tests. They need Go and uv. When a hook fails, fix the cause; don't skip it with `-n`.
 - Tests (ADR-0007): Vitest tests in a `__tests__/` folder next to the code; stories in root `stories/`, mirroring the component tree; e2e in `e2e/`.
