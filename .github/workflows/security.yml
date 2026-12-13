@@ -32,9 +32,8 @@ jobs:
         run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
 
       # Online audits (impostor commits, known-vulnerable actions) need the token; the hook runs offline.
+      # Run directly: repo Actions settings allow only GitHub-owned and verified actions, so not zizmor-action.
       - name: zizmor
-        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
-        with:
-          version: '1.33.1'
-          advanced-security: false
-          annotations: true
+        run: pipx run zizmor==1.33.1 --format github .
+        env:
+          GH_TOKEN: ${{ github.token }}
