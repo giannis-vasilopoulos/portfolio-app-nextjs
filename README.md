@@ -103,9 +103,10 @@ I treat the development workflow as a product. It has an architecture, guardrail
 - **Retrieval over the codebase:** a [graphify](https://graphify.com) knowledge graph of code structure and cross-file relations. A `PreToolUse` hook sends the agent to the graph before it greps or reads files, which cuts tokens and wrong-file edits.
 - **Reusable skills** ([`.claude/skills/`](.claude/skills/)): `/split-prs` plans work as ordered PRs; `/split-scan` triages refactor candidates; `/conventions-scan` checks a diff against the conventions, by lint first and then by reading; `/refresh-design` syncs the Claude Design canvas; `vercel-react-best-practices` encodes React and Next.js performance guidance.
 - **Guardrail hooks:** a `PostToolUse` hook warns when a component crosses its size ceiling, so the agent proposes a split instead of growing the file.
-- **Simplify pass at the end:** `/ponytail-review` and `/code-review` run after every step. Once every step in the plan is ✅ and the branch changes source code against `master`, a global `Stop` hook in my Claude Code setup has the agent run `/simplify` once over the whole diff before handing over.
+- **Reviews per step, cleanup and audit at the end:** `/ponytail-review` and `/code-review` run after every step, and UI steps get a `/visual-qa` pass against the design canvas. When every step in the plan is ✅, a global `Stop` hook in my Claude Code setup has the agent run `/simplify` once over the whole diff (if source code changed), then `/memory-audit`.
+- **Feedback loop:** after each step, `/retro` pulls out 0–3 lessons (my corrections, repeat review findings, tool quirks, wasted loops) and places each on a promotion ladder: private memory → rule text in `CLAUDE.md` or the conventions → a step in a skill → enforcement (a permission rule, hook, lint rule or CI check). A lesson moves up a rung when it comes back, and nothing is saved without my approval.
 - **Design to code:** the visual direction was explored and locked in Claude Design, then snapshotted into [`docs/design/`](docs/design/README.md) (tokens, every page at 1440 and 390 px), so agents build from a spec, not a guess.
-- **Human in the loop:** every change stops for review before it is committed. Each PR is small enough for a person to read in full.
+- **Human in the loop:** every change stops for review before it is committed. Permission `ask` rules make that a hard stop: the agent can't commit, push, open or merge a PR without my confirmation. Each PR is small enough for a person to read in full.
 
 **How it keeps evolving.** The workflow is versioned in this repo and changes when the evidence says so:
 
@@ -113,6 +114,7 @@ I treat the development workflow as a product. It has an architecture, guardrail
 - **Faster loops for faster agents.** ESLint and Prettier were replaced by oxlint and oxfmt, and `tsc` by TypeScript 7 native. Agents run the checks constantly, so check speed adds up.
 - **Conventions promoted to lint rules.** Code conventions got stable IDs, and strict type-aware oxlint now enforces them, so reviews spend less time on style. The conventions and lint rules are shared across my repos from one personal source and synced here with repo-specific exceptions inline.
 - **Testing strategy refined.** The first test plan in ADR-0002 was superseded by the Testing Trophy (ADR-0007), with AI route handlers tested through their real exports and only the model mocked.
+- **Memory turned into rules.** The first `/memory-audit` cut the agent's private memory from 10 notes to 3. Four duplicated existing rules and were deleted. Three were promoted into rules and permission prompts. Only private and reference notes stayed.
 - **Skills adopted and vendored.** Community skills (React best practices) sit next to home-grown ones, and both are refreshed on purpose, not ad hoc.
 
 ## Quality gates
