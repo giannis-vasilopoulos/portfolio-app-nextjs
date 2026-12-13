@@ -1,0 +1,66 @@
+{
+  "name": "ExperienceSection",
+  "views": [
+    {
+      "width": 1440,
+      "artboard": "site/Home-1440.dc.html",
+      "story": "components-home-experiencesection--default",
+      "pairs": [
+        {
+          "name": "section",
+          "design": "section[aria-labelledby=exp]",
+          "impl": "section[aria-labelledby=experience]"
+        },
+        {
+          "name": "kicker",
+          "design": "section[aria-labelledby=exp] > div > div > div:first-child",
+          "impl": "section[aria-labelledby=experience] > header p"
+        },
+        { "name": "h2", "design": "#exp", "impl": "#experience" },
+        {
+          "name": "timeline",
+          "design": "section[aria-labelledby=exp] ol",
+          "impl": "section[aria-labelledby=experience] ol"
+        },
+        {
+          "name": "first entry title",
+          "design": "section[aria-labelledby=exp] ol > li:first-child > div > span:first-child",
+          "impl": "section[aria-labelledby=experience] ol > li:first-child > div > span:first-child"
+        },
+        {
+          "name": "stack table",
+          "design": "section[aria-labelledby=exp] table",
+          "impl": "section[aria-labelledby=experience] table"
+        },
+        {
+          "name": "about link",
+          "design": "section[aria-labelledby=exp] table + div > a",
+          "impl": "section[aria-labelledby=experience] a[href='/about']"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "artboard": "site/Home-390-2.dc.html",
+      "story": "components-home-experiencesection--default",
+      "pairs": [
+        {
+          "name": "section",
+          "design": "section[aria-labelledby=exp]",
+          "impl": "section[aria-labelledby=experience]"
+        },
+        { "name": "h2", "design": "#exp", "impl": "#experience" },
+        {
+          "name": "timeline",
+          "design": "section[aria-labelledby=exp] ol",
+          "impl": "section[aria-labelledby=experience] ol"
+        },
+        {
+          "name": "stack sheet",
+          "design": "section[aria-labelledby=stack]",
+          "impl": "section[aria-labelledby=experience] dl"
+        }
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@ interface SectionProps {
   readonly id: string;
   readonly number: number;
   readonly title: string;
+  readonly titleClassName?: string;
   readonly lede?: ReactNode;
   readonly action?: ReactNode;
   readonly shouldReveal?: boolean;
@@ -22,6 +23,7 @@ export const Section = ({
   id,
   number,
   title,
+  titleClassName,
   lede,
   action,
   shouldReveal = true,
@@ -41,7 +43,7 @@ export const Section = ({
         <p className="font-mono text-mono text-fg-muted">{formatNumber(number)}</p>
         <h2
           id={id}
-          className="font-display text-heading-lg text-balance"
+          className={cn('font-display text-heading-lg text-balance', titleClassName)}
         >
           {title}
         </h2>
