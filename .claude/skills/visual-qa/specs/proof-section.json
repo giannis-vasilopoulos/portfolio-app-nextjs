@@ -1,0 +1,69 @@
+{
+  "name": "ProofSection",
+  "views": [
+    {
+      "width": 1440,
+      "artboard": "site/Home-1440.dc.html",
+      "story": "components-home-proofsection--default",
+      "pairs": [
+        {
+          "name": "section",
+          "design": "section[aria-label=Proof]",
+          "impl": "section[aria-label=Proof]"
+        },
+        {
+          "name": "grid",
+          "design": "section[aria-label=Proof] > div",
+          "impl": "section[aria-label=Proof] ul"
+        },
+        {
+          "name": "cell",
+          "design": "section[aria-label=Proof] > div > div:first-child",
+          "impl": "section[aria-label=Proof] li:first-child"
+        },
+        {
+          "name": "value",
+          "design": "section[aria-label=Proof] > div > div:first-child > span:first-child",
+          "impl": "section[aria-label=Proof] li:first-child span:first-child"
+        },
+        {
+          "name": "label",
+          "design": "section[aria-label=Proof] > div > div:first-child > span:nth-child(2)",
+          "impl": "section[aria-label=Proof] li:first-child span:nth-child(2)"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "artboard": "site/Home-390.dc.html",
+      "story": "components-home-proofsection--default",
+      "pairs": [
+        {
+          "name": "section",
+          "design": "section[aria-label=Proof]",
+          "impl": "section[aria-label=Proof]"
+        },
+        {
+          "name": "grid",
+          "design": "section[aria-label=Proof] > div",
+          "impl": "section[aria-label=Proof] ul"
+        },
+        {
+          "name": "cell",
+          "design": "section[aria-label=Proof] > div > div:first-child",
+          "impl": "section[aria-label=Proof] li:first-child"
+        },
+        {
+          "name": "value",
+          "design": "section[aria-label=Proof] > div > div:first-child > span:first-child",
+          "impl": "section[aria-label=Proof] li:first-child span:first-child"
+        },
+        {
+          "name": "label",
+          "design": "section[aria-label=Proof] > div > div:first-child > span:nth-child(2)",
+          "impl": "section[aria-label=Proof] li:first-child span:nth-child(2)"
+        }
+      ]
+    }
+  ]
+}

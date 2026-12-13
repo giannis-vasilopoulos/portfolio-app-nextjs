@@ -10,6 +10,8 @@ const profileSchema = z.object({
   name: z.string(),
   role: z.string(),
   headline: z.string(),
+  // A phrase inside `headline` that the hero shows in brand ink.
+  headlineHighlight: z.string().optional(),
   since: yearMonth,
   bio: z.string(),
   links: z.object({ website: z.httpUrl(), github: z.httpUrl(), linkedin: z.httpUrl() }),

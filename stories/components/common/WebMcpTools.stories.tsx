@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, fn, waitFor } from 'storybook/test';
 import { WebMcpTools } from 'components/common/web-mcp-tools/WebMcpTools';
+import { getWebMcpTools } from 'lib/webmcp';
+import { CodePreview } from '../../CodePreview';
 
 const registerTool = fn<ModelContext['registerTool']>(async () => undefined);
 
@@ -18,6 +20,21 @@ const meta = {
       },
     },
   },
+  render: (args) => (
+    <>
+      <WebMcpTools {...args} />
+      <CodePreview
+        label="Registered with document.modelContext"
+        code={JSON.stringify(
+          getWebMcpTools(args.profile).map(({ execute, ...tool }) =>
+            Object.assign(tool, { returns: execute({}) }),
+          ),
+          null,
+          2,
+        )}
+      />
+    </>
+  ),
   // Chromium ships no WebMCP yet, so the story provides document.modelContext.
   beforeEach: () => {
     registerTool.mockClear();
@@ -34,8 +51,7 @@ const meta = {
 export default meta;
 
 export const Registered: StoryObj<typeof meta> = {
-  play: async ({ canvasElement }) => {
-    await expect(canvasElement).toBeEmptyDOMElement();
+  play: async () => {
     await waitFor(() =>
       expect(registerTool.mock.calls.map(([tool]) => tool.name)).toEqual([
         'get_portfolio_summary',

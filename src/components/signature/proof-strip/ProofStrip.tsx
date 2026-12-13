@@ -13,7 +13,7 @@ export const ProofStrip = ({ metrics }: ProofStripProps): JSX.Element => (
     {metrics.map((metric) => (
       <li
         key={metric.label}
-        className="border-border bg-surface p-5 border"
+        className="border-border bg-surface p-3 md:p-5 border"
       >
         <MetricStat {...metric} />
       </li>

@@ -11,12 +11,13 @@ export const AvailabilityStatus = ({
   location,
   from,
 }: AvailabilityStatusProps): JSX.Element => (
-  <p className="gap-x-2 gap-y-1 font-mono text-mono flex flex-wrap items-center">
+  <p className="gap-2 font-mono text-mono flex items-center">
     <svg
       width="10"
       height="10"
       viewBox="0 0 12 12"
       aria-hidden="true"
+      className="shrink-0"
     >
       <circle
         cx="6"
@@ -26,8 +27,7 @@ export const AvailabilityStatus = ({
       />
     </svg>
     <span>
-      Available · {roleType} roles from {from}
+      Available · {roleType} roles from {from} <span className="text-fg-muted">· {location}</span>
     </span>
-    <span className="text-fg-muted">· {location}</span>
   </p>
 );

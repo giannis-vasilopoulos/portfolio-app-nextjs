@@ -1,0 +1,82 @@
+{
+  "name": "HeroSection",
+  "views": [
+    {
+      "width": 1440,
+      "artboard": "site/Home-1440.dc.html",
+      "story": "components-home-herosection--default",
+      "pairs": [
+        {
+          "name": "section",
+          "design": "section[aria-labelledby=hero]",
+          "impl": "section[aria-labelledby=hero-title]"
+        },
+        {
+          "name": "column",
+          "design": "#hero",
+          "impl": "section[aria-labelledby=hero-title] > div"
+        },
+        {
+          "name": "kicker",
+          "design": "#hero > div:first-child",
+          "impl": "section[aria-labelledby=hero-title] > div > p:first-child"
+        },
+        { "name": "h1", "design": "#hero h1", "impl": "#hero-title" },
+        {
+          "name": "headline",
+          "design": "#hero > p",
+          "impl": "section[aria-labelledby=hero-title] > div > p:nth-of-type(2)"
+        },
+        {
+          "name": "primary cta",
+          "design": "#hero > div:last-child > div > div > a:first-child",
+          "impl": "a[href='#contact']"
+        },
+        { "name": "secondary cta", "design": "#hero a[download]", "impl": "a[href='/about']" },
+        {
+          "name": "availability",
+          "design": "#hero > div:last-child > p",
+          "impl": "section[aria-labelledby=hero-title] > div > p:last-child"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "artboard": "site/Home-390.dc.html",
+      "story": "components-home-herosection--default",
+      "pairs": [
+        {
+          "name": "section",
+          "design": "section[aria-labelledby=hero]",
+          "impl": "section[aria-labelledby=hero-title]"
+        },
+        {
+          "name": "kicker",
+          "design": "section[aria-labelledby=hero] > div:first-child",
+          "impl": "section[aria-labelledby=hero-title] > div > p:first-child"
+        },
+        { "name": "h1", "design": "#hero h1", "impl": "#hero-title" },
+        {
+          "name": "headline",
+          "design": "section[aria-labelledby=hero] > p:nth-of-type(1)",
+          "impl": "section[aria-labelledby=hero-title] > div > p:nth-of-type(2)"
+        },
+        {
+          "name": "availability",
+          "design": "section[aria-labelledby=hero] > p:nth-of-type(2)",
+          "impl": "section[aria-labelledby=hero-title] > div > p:last-child"
+        },
+        {
+          "name": "primary cta",
+          "design": "section[aria-labelledby=hero] > div:nth-of-type(3) > div > a:first-child",
+          "impl": "a[href='#contact']"
+        },
+        {
+          "name": "secondary cta",
+          "design": "section[aria-labelledby=hero] a[download]",
+          "impl": "a[href='/about']"
+        }
+      ]
+    }
+  ]
+}
