@@ -200,6 +200,9 @@
   --duration-morph: 320ms;
   --duration-spin: 900ms;
   --duration-blink: 1000ms;
+  --duration-draw: 240ms;
+  --duration-draw-stagger: 18ms;
+  --duration-type: 1200ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-emphasized: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
@@ -231,6 +234,14 @@
     1,
     1
   );
+  --ease-plot: cubic-bezier(0.45, 0, 0.15, 1);
+  --motion-rise: 8px;
+  --motion-settle: 4px;
+  --rotate-sheet: -0.6deg;
+  --scale-overlay-in: 0.96;
+  --scale-menu-in: 0.97;
+  --scale-tooltip-in: 0.98;
+  --opacity-guide: 0.06;
   --default-transition-duration: var(--duration-fast);
   --default-transition-timing-function: var(--ease-standard);
 
@@ -769,7 +780,139 @@
 @keyframes gv-enter {
   from {
     opacity: 0;
-    translate: 0 4px;
+    translate: 0 var(--motion-settle);
+  }
+}
+
+/* ───────────── SIGNATURE MOTION (GV 1.3) ─────────────
+   Budget: LCP text never animates · CLS 0 (transform, opacity, clip-path, stroke-dashoffset only)
+   · no main-thread work on scroll · no loops but the cursor · default CSS = final state
+   · html[data-motion="reduce"] or prefers-reduced-motion: reduce = no movement · no polyfills. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='reduce']) {
+    /* M1 hero drafting — on load, ≤600ms: (n−1)·18 + 240 */
+    & .gv-drafting .fig-draw {
+      animation: gv-draw var(--duration-draw) var(--ease-plot) both;
+      animation-delay: calc(var(--i, 0) * var(--duration-draw-stagger));
+    }
+    & .gv-drafting .fig-tick {
+      animation: gv-fade var(--duration-fast) steps(2, jump-none) both;
+      animation-delay: 600ms;
+    }
+    & .gv-drafting .agent-log {
+      animation: gv-type var(--duration-type) steps(var(--chars, 40), end) both;
+      animation-delay: 760ms;
+    }
+    @supports (animation-timeline: scroll()) {
+      /* M2 scroll ruler */
+      & .gv-ruler-fill {
+        transform-origin: 0 50%;
+        animation: gv-ruler linear both;
+        animation-timeline: scroll(root block);
+      }
+      & .gv-ruler-mark {
+        animation: gv-mark linear both;
+        animation-timeline: var(--mark);
+        animation-range: cover 20% cover 80%;
+      }
+      /* M3 sheets laid on the table */
+      & .gv-sheet {
+        animation: gv-lay linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 60%;
+      }
+      & .gv-reveal {
+        animation: gv-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 30%;
+      }
+    }
+    /* M4 measurement — once, when [data-seen] is set by one IntersectionObserver */
+    & .gv-measure[data-seen] .dim-line {
+      animation: gv-measure var(--duration-slow) var(--ease-plot) both;
+    }
+    & .gv-measure[data-seen] .digits {
+      animation: gv-roll var(--duration-slow) var(--ease-plot) both;
+      animation-delay: var(--duration-fast);
+    }
+    /* M5 re-plot: Human ↔ Agent view transition */
+    &::view-transition-old(gv-sheet) {
+      animation: gv-out var(--duration-fast) var(--ease-exit) both;
+    }
+    &::view-transition-new(gv-sheet) {
+      animation: gv-plot var(--duration-morph) var(--ease-plot) both;
+    }
+  }
+}
+/* M6 drafting cursor — fine pointer, motion allowed, ≤600 B JS writes --gx/--gy only */
+.gv-guides {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='reduce']) .gv-guides {
+    display: block;
+    opacity: var(--opacity-guide);
+  }
+}
+/* 390: shorter, no rotate, no pointer effects */
+@media (max-width: 40rem) {
+  .gv-sheet {
+    --rotate-sheet: 0deg;
+  }
+  .gv-drafting .fig-draw {
+    --duration-draw: 160ms;
+  }
+}
+@keyframes gv-ruler {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes gv-mark {
+  from,
+  to {
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+}
+@keyframes gv-lay {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--motion-rise) * 2)) rotate(var(--rotate-sheet));
+  }
+}
+@keyframes gv-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-rise));
+  }
+}
+@keyframes gv-measure {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@keyframes gv-roll {
+  from {
+    transform: translateY(var(--roll-from, -0.9em));
+  }
+}
+@keyframes gv-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@keyframes gv-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes gv-plot {
+  from {
+    clip-path: inset(0 100% 0 0);
   }
 }
 @view-transition {
