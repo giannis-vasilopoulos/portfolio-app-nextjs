@@ -4,7 +4,7 @@ import { SiteHeader } from 'components/layout/site-header/SiteHeader';
 
 export default function SiteLayout({ children }: { children: ReactNode }): JSX.Element {
   return (
-    <div className="bg-graph-paper flex min-h-dvh flex-col">
+    <div className="flex min-h-dvh flex-col bg-graph-paper">
       <SiteHeader />
       <main
         id="main"

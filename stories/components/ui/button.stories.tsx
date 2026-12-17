@@ -28,7 +28,7 @@ export const Default: Story = {
 
 export const Variants: Story = {
   render: (args) => (
-    <div className="gap-2 flex flex-wrap">
+    <div className="flex flex-wrap gap-2">
       {variants.map((v) => (
         <Button
           key={v}
@@ -44,7 +44,7 @@ export const Variants: Story = {
 
 export const Sizes: Story = {
   render: (args) => (
-    <div className="gap-2 flex flex-wrap items-center">
+    <div className="flex flex-wrap items-center gap-2">
       {(['sm', 'default', 'lg'] as const).map((size) => (
         <Button
           key={size}

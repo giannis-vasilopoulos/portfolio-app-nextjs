@@ -21,7 +21,7 @@
   "singleAttributePerLine": true,
   "sortPackageJson": false,
   "sortTailwindcss": {
-    "stylesheet": "./src/styles/globals.css",
+    "stylesheet": "./src/styles/design-system.css",
     "functions": ["cn", "clsx", "cva"]
   }
 }

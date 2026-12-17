@@ -11,7 +11,7 @@ export const AvailabilityStatus = ({
   location,
   from,
 }: AvailabilityStatusProps): JSX.Element => (
-  <p className="gap-2 font-mono text-mono flex items-center">
+  <p className="flex items-center gap-2 font-mono text-mono">
     <svg
       width="10"
       height="10"

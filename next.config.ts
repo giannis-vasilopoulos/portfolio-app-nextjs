@@ -2,12 +2,6 @@ import { withContentCollections } from '@content-collections/next';
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  compiler: {
-    emotion: true,
-  },
-  experimental: {
-    // inlineCss: true,
-  },
   images: {
     remotePatterns: [
       {
@@ -15,8 +9,6 @@ const nextConfig: NextConfig = {
         hostname: 'images.ctfassets.net',
       },
     ],
-    dangerouslyAllowSVG: true,
-    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
   rewrites() {
     return [

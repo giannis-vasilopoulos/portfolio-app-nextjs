@@ -55,11 +55,7 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-24.04
-    # Contentful creds for getStaticProps; set them in Dependabot secrets too, for its PRs.
     env:
-      CONTENTFUL_SPACE_ID: ${{ secrets.CONTENTFUL_SPACE_ID }}
-      CONTENTFUL_ACCESS_TOKEN: ${{ secrets.CONTENTFUL_ACCESS_TOKEN }}
-      CONTENTFUL_PREVIEW_ACCESS_TOKEN: ${{ secrets.CONTENTFUL_PREVIEW_ACCESS_TOKEN }}
       NEXT_TELEMETRY_DISABLED: 1
       # Dummy key so the build inits PostHog; e2e stubs /ingest, nothing reaches PostHog.
       NEXT_PUBLIC_POSTHOG_KEY: phc_ci_e2e
@@ -82,7 +78,7 @@ jobs:
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ github.workspace }}/.next/cache
-          key: nextjs-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('app/**', 'pages/**', 'src/**', 'content/**', '*.ts', '*.mjs') }}
+          key: nextjs-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('app/**', 'src/**', 'content/**', '*.ts', '*.mjs') }}
           restore-keys: nextjs-${{ hashFiles('pnpm-lock.yaml') }}-
 
       - run: pnpm build

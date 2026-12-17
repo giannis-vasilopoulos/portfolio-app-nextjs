@@ -25,11 +25,11 @@ export default function AboutPage(): JSX.Element {
       <JsonLd data={profilePageJsonLd} />
       <section
         aria-label="Introduction"
-        className="gap-4 px-5 pt-6 pb-12 md:px-16 md:pt-16 md:pb-24 flex flex-col"
+        className="flex flex-col gap-4 px-5 pt-6 pb-12 md:px-16 md:pt-16 md:pb-24"
       >
         <p className="font-mono text-mono text-fg-muted">§ About</p>
-        <h1 className="font-display text-display-xl font-extrabold w-min">{profile.name}</h1>
-        <p className="text-body-lg max-w-[68ch] text-pretty">{formatBio(profile)}</p>
+        <h1 className="w-min font-display text-display-xl font-extrabold">{profile.name}</h1>
+        <p className="max-w-[68ch] text-body-lg text-pretty">{formatBio(profile)}</p>
       </section>
       <Section
         id="experience-stack"
@@ -37,7 +37,7 @@ export default function AboutPage(): JSX.Element {
         title="Experience & stack"
         className="pt-0 md:pt-0"
       >
-        <div className="gap-10 lg:grid-cols-2 lg:gap-12 grid items-start">
+        <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-12">
           {profile.experience && <Timeline entries={profile.experience} />}
           <StackSpecSheet rows={profile.stack} />
         </div>

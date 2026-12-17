@@ -27,22 +27,13 @@
     "@content-collections/core": "^0.15.5",
     "@content-collections/mdx": "^0.2.2",
     "@content-collections/next": "^0.2.12",
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.1",
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "bootstrap": "^5.3.9",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
-    "contentful": "^11.12.10",
-    "facepaint": "^1.2.1",
     "next": "16.5.0",
     "posthog-js": "^1.457.11",
-    "prop-types": "^15.8.1",
     "react": "19.3.1",
-    "react-bootstrap": "^2.10.10",
     "react-dom": "19.3.1",
-    "react-intersection-observer": "^11.0.1",
-    "react-scroll": "^1.9.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -90,14 +81,6 @@
       "!docs/**",
       "!content/**"
     ],
-    "ignoreFiles": [
-      "src/components/{AnimatedArrowDown,Footer,Loader,Menu,Skills}/**",
-      "src/layouts/**",
-      "src/pageComponents/**",
-      "src/lib/contentful.js",
-      "src/styles/globals.css",
-      "src/utils/breakpoints.js"
-    ],
     "ignoreIssues": {
       "src/components/ui/**": [
         "exports",
@@ -105,16 +88,7 @@
       ]
     },
     "ignoreDependencies": [
-      "@modelcontextprotocol/sdk",
-      "@emotion/react",
-      "@emotion/styled",
-      "bootstrap",
-      "contentful",
-      "facepaint",
-      "prop-types",
-      "react-bootstrap",
-      "react-intersection-observer",
-      "react-scroll"
+      "@modelcontextprotocol/sdk"
     ],
     "ignoreBinaries": [
       "go",
