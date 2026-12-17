@@ -37,16 +37,16 @@ export const ContactSection = ({
     // Clears the sticky header and the § kicker when /#contact scrolls here.
     titleClassName="max-w-190 text-display-lg font-extrabold text-wrap scroll-mt-[calc(var(--header-height)+2.5rem)]"
     lede={contactNote}
-    className="gap-6 py-12 md:py-24 border-border border-t"
+    className="gap-6 border-t border-border py-12 md:py-24"
   >
-    <div className="gap-6 max-w-190 flex flex-col">
+    <div className="flex max-w-190 flex-col gap-6">
       {email && (
         <CopyField
           value={email}
           label="email address"
         />
       )}
-      <div className="gap-4 md:gap-5 flex flex-wrap items-center">
+      <div className="flex flex-wrap items-center gap-4 md:gap-5">
         {[
           { href: links.linkedin, label: 'LinkedIn' },
           { href: links.github, label: 'GitHub' },
@@ -54,7 +54,7 @@ export const ContactSection = ({
           <a
             key={label}
             href={href}
-            className="min-h-11 gap-2 px-1 text-body-sm font-medium inline-flex items-center underline underline-offset-5"
+            className="inline-flex min-h-11 items-center gap-2 px-1 text-body-sm font-medium underline underline-offset-5"
           >
             {label}
             <svg {...iconProps}>

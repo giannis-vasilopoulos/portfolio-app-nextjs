@@ -18,14 +18,6 @@ updates:
       # Node 24 LTS: keep @types/node on 24.x
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
-      # Removed in the redesign (docs/redesign/dependencies.md): no updates at all
-      - dependency-name: 'bootstrap'
-      - dependency-name: 'react-bootstrap'
-      - dependency-name: '@emotion/*'
-      - dependency-name: 'facepaint'
-      - dependency-name: 'react-scroll'
-      - dependency-name: 'react-intersection-observer'
-      - dependency-name: 'prop-types'
 
   - package-ecosystem: 'github-actions'
     directory: '/'

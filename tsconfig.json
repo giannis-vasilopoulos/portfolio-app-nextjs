@@ -23,13 +23,9 @@
     "paths": {
       "components/*": ["./src/components/*"],
       "content-collections": ["./.content-collections/generated"],
-      "hooks/*": ["./src/hooks/*"],
-      "layouts/*": ["./src/layouts/*"],
       "lib/*": ["./src/lib/*"],
-      "pageComponents/*": ["./src/pageComponents/*"],
       "styles/*": ["./src/styles/*"],
-      "types/*": ["./src/types/*"],
-      "utils/*": ["./src/utils/*"]
+      "types/*": ["./src/types/*"]
     }
   },
   "include": [

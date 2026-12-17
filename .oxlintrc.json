@@ -34,16 +34,7 @@
   },
   "overrides": [
     {
-      "files": ["pages/**", "src/**"],
-      "rules": {
-        "react-perf/jsx-no-new-object-as-prop": "off",
-        "react-perf/jsx-no-new-array-as-prop": "off",
-        "no-shadow": "off",
-        "react/purity": "off"
-      }
-    },
-    {
-      // TS/TSX only: legacy .js/.jsx is deleted by the redesign, not converted.
+      // TS/TSX only: the few .mjs tool scripts aren't held to these.
       "files": ["**/*.{ts,tsx}"],
       "rules": {
         "react/only-export-components": ["error", { "allowConstantExport": true }],

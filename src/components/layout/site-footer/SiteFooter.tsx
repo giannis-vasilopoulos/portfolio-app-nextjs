@@ -9,6 +9,8 @@ const LINKS = [
 
 const cellClasses = 'border border-border px-2 py-1.5 leading-[normal]';
 const noteClasses = 'font-mono text-mono-sm font-normal text-fg-muted';
+// Server component, so the year is fixed per build either way; module scope keeps render pure.
+const YEAR = new Date().getFullYear();
 
 interface SiteFooterProps {
   readonly commitSha?: string;
@@ -22,20 +24,20 @@ export const SiteFooter = ({ commitSha }: SiteFooterProps): JSX.Element => {
   ] as const;
 
   return (
-    <footer className="gap-6 px-5 pt-8 pb-10 md:gap-10 md:px-16 md:pt-10 md:pb-14 md:flex-row md:items-end md:justify-between border-border flex flex-col border-t">
-      <div className="gap-3 flex flex-col">
-        <span className="font-display font-extrabold text-[1.625rem] leading-[1.2] tracking-[-0.04em]">
+    <footer className="flex flex-col gap-6 border-t border-border px-5 pt-8 pb-10 md:flex-row md:items-end md:justify-between md:gap-10 md:px-16 md:pt-10 md:pb-14">
+      <div className="flex flex-col gap-3">
+        <span className="font-display text-[1.625rem] leading-[1.2] font-extrabold tracking-[-0.04em]">
           Giannis Vasilopoulos
         </span>
         <nav
           aria-label="Footer"
-          className="gap-5 flex flex-wrap"
+          className="flex flex-wrap gap-5"
         >
           {LINKS.map(({ href, label }) => (
             <Link
               key={href}
               href={href}
-              className="min-h-11 text-body-sm text-fg flex items-center underline"
+              className="flex min-h-11 items-center text-body-sm text-fg underline"
             >
               {label}
             </Link>
@@ -45,9 +47,9 @@ export const SiteFooter = ({ commitSha }: SiteFooterProps): JSX.Element => {
           Cookieless analytics via PostHog:{' '}
           <span className="whitespace-nowrap">no cookies, no storage</span>
         </p>
-        <p className={noteClasses}>© {new Date().getFullYear()}</p>
+        <p className={noteClasses}>© {YEAR}</p>
       </div>
-      <table className="font-mono text-mono-xs border-title-block-border bg-title-block-bg border-collapse border-[1.5px]">
+      <table className="border-collapse border-[1.5px] border-title-block-border bg-title-block-bg font-mono text-mono-xs">
         <tbody>
           {titleBlock.map(([label, value]) => (
             <tr key={label}>
@@ -55,7 +57,7 @@ export const SiteFooter = ({ commitSha }: SiteFooterProps): JSX.Element => {
                 scope="row"
                 className={cn(
                   cellClasses,
-                  'text-fg-muted font-normal w-px text-left whitespace-nowrap',
+                  'w-px text-left font-normal whitespace-nowrap text-fg-muted',
                 )}
               >
                 {label}

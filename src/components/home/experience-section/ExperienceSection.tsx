@@ -27,17 +27,17 @@ export const ExperienceSection = ({
     titleClassName="text-display-md"
     className={cn('gap-6 md:gap-10', className)}
   >
-    <div className="gap-y-10 lg:grid-cols-12 lg:gap-x-6 grid">
+    <div className="grid gap-y-10 lg:grid-cols-12 lg:gap-x-6">
       {!!experience?.length && (
         <div className="lg:col-span-7">
           <Timeline entries={experience} />
         </div>
       )}
-      <div className="gap-2 lg:col-span-12 flex flex-col">
+      <div className="flex flex-col gap-2 lg:col-span-12">
         <StackSpecSheet rows={stack.slice(0, HOME_STACK_ROWS)} />
         <Link
           href="/about"
-          className="min-h-6 font-mono text-mono-sm font-normal text-brand-ink inline-flex items-center self-end underline"
+          className="inline-flex min-h-6 items-center self-end font-mono text-mono-sm font-normal text-brand-ink underline"
         >
           Full stack on About<span aria-hidden="true">&nbsp;→</span>
         </Link>

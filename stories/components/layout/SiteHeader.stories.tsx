@@ -15,7 +15,7 @@ const meta = {
         <Story />
         <main
           id="main"
-          className="p-5 h-[200vh]"
+          className="h-[200vh] p-5"
         >
           Scroll to condense the header.
         </main>

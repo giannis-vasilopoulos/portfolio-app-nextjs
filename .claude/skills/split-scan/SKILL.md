@@ -30,7 +30,7 @@ The script prints three sections (only flagged rows):
   this one.)
 - **Reuse**: `dup-block` (identical 6-line run in 2+ files), `dup-name` (same exported component
   name in 2+ folders), `dup-helper` (same module-level helper in 2+ files → `utils/`),
-  `dup-literal` (same colour in 2+ files → GV token in `src/styles/globals.css`).
+  `dup-literal` (same colour in 2+ files → GV token in `src/styles/design-system.css`).
 
 ## Report
 

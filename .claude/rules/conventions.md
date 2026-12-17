@@ -11,8 +11,6 @@ dotclaude `rules/conventions.md`, with this repo's exceptions inline. `.oxlintrc
 those oxlint rules for TS/TSX; A1's verb check and B6's `erasableSyntaxOnly` aren't wired up here. `CLAUDE.md` and the ADRs
 extend these; keep them consistent.
 
-Legacy Pages Router code (`.js`/`.jsx`) is out of scope: it gets deleted, not converted.
-
 **Adding one:** new entry here; if an oxlint rule can check it, name it. IDs are stable, never
 reused.
 
