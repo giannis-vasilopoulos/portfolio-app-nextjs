@@ -32,6 +32,9 @@ stack:
   - group: Frameworks
     items: [React, 'Next.js (App Router, RSC)', Node.js]
     depth: React since 2019 · Next.js since 2020
+  - group: Geospatial & 3D
+    items: [Mapbox GL JS, CesiumJS, vector tiles (MVT)]
+    depth: production since 2026 · 3D mapping and live monitoring
   - group: Styling & DS
     items: [Tailwind v4, Base UI / shadcn, design tokens]
     depth: production since 2023
@@ -55,8 +58,8 @@ experience:
     role: Lead Frontend Engineer (R&D & Geospatial)
     company: nvisionist
     outcome: >-
-      Frontend systems for 3D mapping and real-time geospatial monitoring (CesiumJS, Mapbox GL JS),
-      plus AI-assisted engineering workflows with automated verification.
+      Frontend systems for 3D mapping and real-time geospatial monitoring (Mapbox GL JS, CesiumJS,
+      MVT vector tiles), plus AI-assisted engineering workflows with automated verification.
   - from: '2023-11'
     to: '2026-07'
     role: Lead Frontend Engineer
