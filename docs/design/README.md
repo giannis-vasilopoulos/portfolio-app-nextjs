@@ -10,7 +10,7 @@ This folder is a read-only snapshot of it, so code work can reference the design
 | [`tokens.json`](tokens.json)     | GV System design tokens (DTCG format), exported earlier from the canvas               |
 | [`gv-system.css`](gv-system.css) | GV System CSS variables, exported earlier from the canvas                             |
 
-Snapshot: canvas version `1797452701-3226`, taken 2026-12-16.
+Snapshot: canvas version `1797539607-7ed5`, taken 2026-12-18.
 
 ## Decisions already made on the canvas
 
@@ -34,9 +34,12 @@ Snapshot: canvas version `1797452701-3226`, taken 2026-12-16.
 | Audit · design + WCAG                 | `site/Audit`                                                                   | Open issues and contrast checks                                                                       |
 | Site · Light (evidence engine + data) | `site/<Page>-Light` for the pages added with the evidence engine and data work | Light-theme variants of those pages                                                                   |
 | Site · API docs · Case study (data)   | `site/Api-*`, `site/Case-DB-*`                                                 | API docs page, case study "One database, three jobs"                                                  |
+| Site · Work · Labs (geospatial)       | `site/Case-Geo-*`, `site/Lab-Geo-*`                                            | Case study "real-time 3D geospatial" (fig. 02), lab "Earthquakes in 3D" (interactive state rail)      |
 | Motion · signature (GV 1.3)           | `site/Motion-Proto-*`, `site/Motion-Components-*`, `site/Motion-Storyboard-*`  | Interactive motion prototypes (M1–M6), component micro-motion, 3-frame storyboards                    |
 
 `[BRACKETED]` text in artboards is placeholder content, not copy to ship.
+
+The Home fold is specified by `site/Motion-Proto-*`, not only `site/Home-*`: the static Home artboards show the agent log ("what an agent sees") but omit the Fig. 0 drawing ("this site, drawn to scale") that sits above it in the prototype. Build the fold from both.
 
 ## Refreshing the snapshot
 
