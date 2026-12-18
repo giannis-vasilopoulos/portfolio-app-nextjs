@@ -90,6 +90,14 @@
       "!docs/**",
       "!content/**"
     ],
+    "ignoreFiles": [
+      "src/components/{AnimatedArrowDown,Footer,Loader,Menu,Skills}/**",
+      "src/layouts/**",
+      "src/pageComponents/**",
+      "src/lib/contentful.js",
+      "src/styles/globals.css",
+      "src/utils/breakpoints.js"
+    ],
     "ignoreIssues": {
       "src/components/ui/**": [
         "exports",
@@ -97,7 +105,16 @@
       ]
     },
     "ignoreDependencies": [
-      "@modelcontextprotocol/sdk"
+      "@modelcontextprotocol/sdk",
+      "@emotion/react",
+      "@emotion/styled",
+      "bootstrap",
+      "contentful",
+      "facepaint",
+      "prop-types",
+      "react-bootstrap",
+      "react-intersection-observer",
+      "react-scroll"
     ],
     "ignoreBinaries": [
       "go",

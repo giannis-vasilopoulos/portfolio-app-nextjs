@@ -4,7 +4,7 @@
 
 See `scripts` in `package.json` (pnpm). Beyond those:
 
-- `dev` and `build` fetch from Contentful: copy `.env.local.example` to `.env.local` with real credentials first.
+- `dev` and `build` need no credentials: pages read `content/` through content-collections. `.env.local.example` lists the optional env.
 - PR size: `bash ~/.claude/scripts/pr-size.sh origin/master` (limit 200).
 - Browser debugging and profiling: the Chrome DevTools CLI, `npx -y -p chrome-devtools-mcp@1.16.0 chrome-devtools <tool>` (no MCP server). `start --idleTimeout=10m` first and `stop` after; `performance_start_trace <pageId> --reload true --autoStop true` for lab + CrUX metrics, `lighthouse_audit <pageId> --outputDirPath <dir>` for a11y/SEO/best practices. `--help` on any tool lists its flags.
 
@@ -12,7 +12,7 @@ See `scripts` in `package.json` (pnpm). Beyond those:
 
 - Next.js 16 **Pages Router** (`pages/`), React 19, TypeScript 7 + legacy JS. TS 7 is installed as `@typescript/native` (`tsc`); the `typescript` package is TS 6 (`tsc6`) because Storybook docgen needs its compiler API.
 - Bootstrap / react-bootstrap and Emotion for UI; Contentful for content (`src/lib/contentful.js`).
-- New content lives in `content/` via content-collections (`content-collections.ts`, generated into `.content-collections/`); `pnpm install` generates it (`postinstall`), so lint, typecheck and tests resolve `content-collections`; `pnpm content` regenerates it by hand. The legacy home reads Contentful until phase 4.
+- New content lives in `content/` via content-collections (`content-collections.ts`, generated into `.content-collections/`); `pnpm install` generates it (`postinstall`), so lint, typecheck and tests resolve `content-collections`; `pnpm content` regenerates it by hand.
 - Imports resolve through `tsconfig` `paths` (`components/*`, `layouts/*`, `lib/*`, … → `src/*`), not `baseUrl`.
 - `proxy.ts` serves markdown to `Accept: text/markdown` clients; `pages/api/mcp.ts` is an MCP stub.
 
