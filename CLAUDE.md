@@ -10,11 +10,11 @@ See `scripts` in `package.json` (pnpm). Beyond those:
 
 ## Stack today
 
-- Next.js 16 **Pages Router** (`pages/`), React 19, TypeScript 7 + legacy JS. TS 7 is installed as `@typescript/native` (`tsc`); the `typescript` package is TS 6 (`tsc6`) because Storybook docgen needs its compiler API.
-- Bootstrap / react-bootstrap and Emotion for UI; Contentful for content (`src/lib/contentful.js`).
+- Next.js 16 **App Router** (`app/`, no `pages/`), React 19, TypeScript 7. TS 7 is installed as `@typescript/native` (`tsc`); the `typescript` package is TS 6 (`tsc6`) because Storybook docgen needs its compiler API.
+- Tailwind v4 with GV tokens (`src/styles/design-system.css`) and shadcn/ui on Base UI. Contentful returns for Writing only (ADR-0009); no client in the repo yet.
 - New content lives in `content/` via content-collections (`content-collections.ts`, generated into `.content-collections/`); `pnpm install` generates it (`postinstall`), so lint, typecheck and tests resolve `content-collections`; `pnpm content` regenerates it by hand.
-- Imports resolve through `tsconfig` `paths` (`components/*`, `layouts/*`, `lib/*`, … → `src/*`), not `baseUrl`.
-- `proxy.ts` serves markdown to `Accept: text/markdown` clients; `pages/api/mcp.ts` is an MCP stub.
+- Imports resolve through `tsconfig` `paths` (`components/*`, `lib/*`, `styles/*`, … → `src/*`), not `baseUrl`.
+- `proxy.ts` serves markdown to `Accept: text/markdown` clients; `app/api/mcp/route.ts` is an MCP stub (phase 5 implements it).
 
 ## Redesign direction
 
@@ -36,8 +36,6 @@ The site is moving to App Router + Tailwind v4 + shadcn/ui on Base UI. Read befo
 - [ADR-0008](docs/adr/0008-experimental-go-route-handlers.md): Go route handlers (`route.go`), superseded: exited 2026-12-09 because Vercel's per-build images hit the registry cap. Route handlers are TypeScript only
 - [docs/redesign/dependencies.md](docs/redesign/dependencies.md): which deps the redesign removes
 - [docs/design/](docs/design/README.md): the Claude Design canvas (direction B locked, GV System, every page at 1440/390), snapshotted from its live artifact. Read its README before building UI; refresh it with `/refresh-design`.
-
-Don't add new code to the legacy Pages Router stack (Bootstrap, Emotion, `react-scroll`, `facepaint`, `prop-types`) beyond minimal fixes; it gets deleted.
 
 ## React component size & splitting
 

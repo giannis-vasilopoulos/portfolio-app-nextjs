@@ -7,7 +7,7 @@ export interface MetricStatProps {
 }
 
 export const MetricStat = ({ value, label, context }: MetricStatProps): JSX.Element => (
-  <div className="min-w-0 gap-1.5 flex flex-col">
+  <div className="flex min-w-0 flex-col gap-1.5">
     <span className="font-display text-display-md">{value}</span>
     <span className="text-body-sm">{label}</span>
     {context && <span className="font-mono text-mono-xs text-fg-muted">{context}</span>}

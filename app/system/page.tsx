@@ -22,7 +22,7 @@ const ramps = Object.entries(steps).map(([name, ramp]) => ({
 
 export default function SystemPage(): JSX.Element {
   return (
-    <main className="max-w-7xl space-y-16 px-4 py-16 sm:px-8 mx-auto">
+    <main className="mx-auto max-w-7xl space-y-16 px-4 py-16 sm:px-8">
       <header className="space-y-4">
         <p className="font-mono text-mono-sm text-fg-muted">§ System — /system</p>
         <h1 className="font-display text-display-xl">Design System</h1>
@@ -63,14 +63,14 @@ export default function SystemPage(): JSX.Element {
             className="space-y-2"
           >
             <h3 className="font-mono text-mono-sm text-fg-muted">--color-{name}-*</h3>
-            <ul className="gap-2 sm:grid-cols-8 lg:grid-cols-15 grid grid-cols-5">
+            <ul className="grid grid-cols-5 gap-2 sm:grid-cols-8 lg:grid-cols-15">
               {swatches.map(({ step, style }) => (
                 <li
                   key={step}
                   className="space-y-1"
                 >
                   <div
-                    className="h-12 rounded border-border border"
+                    className="h-12 rounded border border-border"
                     style={style}
                   />
                   <span className="font-mono text-mono-xs text-fg-muted">{step}</span>

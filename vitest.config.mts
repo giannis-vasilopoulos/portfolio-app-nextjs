@@ -21,8 +21,6 @@ export default defineConfig({
             storybookScript: 'pnpm storybook',
           }),
         ],
-        // shortcut: Rolldown inlines prod `jsxDEV = void 0` into Emotion's runtime, crashing stories; drop with Emotion (phase 4).
-        optimizeDeps: { rolldownOptions: { optimization: { inlineConst: false } } },
         test: {
           name: 'storybook',
           browser: {

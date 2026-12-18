@@ -15,14 +15,14 @@ export const SiteHeaderNav = (): JSX.Element => {
   return (
     <nav
       aria-label="Primary"
-      className="gap-6 flex"
+      className="flex gap-6"
     >
       {LINKS.map(({ href, label }) => (
         <Link
           key={href}
           href={href}
           aria-current={pathname === href ? 'page' : undefined}
-          className="min-h-11 text-label text-fg decoration-brand-ink flex items-center decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline"
+          className="flex min-h-11 items-center text-label text-fg decoration-brand-ink decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline"
         >
           {label}
         </Link>

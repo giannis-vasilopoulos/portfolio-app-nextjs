@@ -27,18 +27,18 @@ export const HeroSection = ({
       aria-labelledby="hero-title"
       className="px-5 pt-6 pb-10 md:px-16 md:pt-16 md:pb-20 lg:grid lg:grid-cols-12 lg:gap-x-6"
     >
-      <div className="gap-5 md:gap-6 lg:col-span-7 flex flex-col">
+      <div className="flex flex-col gap-5 md:gap-6 lg:col-span-7">
         <p className="font-mono text-mono text-fg-muted">
           Fig. 0 — {role} · since {since.slice(0, 4)}
         </p>
         {/* Audit: at the 50px minimum the name overflows a 320px viewport. */}
         <h1
           id="hero-title"
-          className="font-display text-display-2xl w-min text-[length:min(var(--text-display-2xl),13.5vw)]"
+          className="w-min font-display text-display-2xl text-[length:min(var(--text-display-2xl),13.5vw)]"
         >
           {name}
         </h1>
-        <p className="font-display text-heading-md max-w-[30ch] text-balance">
+        <p className="max-w-[30ch] font-display text-heading-md text-balance">
           {headlineParts ? (
             <>
               {headlineParts[0]}
@@ -50,7 +50,7 @@ export const HeroSection = ({
           )}
         </p>
         {/* The canvas puts availability above the CTAs at 390 and below them at 1440. */}
-        <div className="gap-2 md:flex-row max-md:order-1 flex flex-col">
+        <div className="flex flex-col gap-2 max-md:order-1 md:flex-row">
           <a
             href="#contact"
             className={cn(buttonVariants({ size: 'lg' }), ctaClasses)}
