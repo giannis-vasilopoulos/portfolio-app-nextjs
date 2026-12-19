@@ -23,6 +23,8 @@ export const Default: Story = {
     await expect(canvas.getByRole('region', { name: 'Experience' })).toBeVisible();
     await expect(canvas.getByRole('heading', { level: 2, name: 'Experience' })).toBeVisible();
     await expect(canvas.getByText('§ 04')).toBeVisible();
+    // Chromium has scroll timelines, so the GV 1.3 reveal (8px rise) applies.
+    await expect(getComputedStyle(canvas.getByRole('region')).animationName).toBe('gv-rise');
   },
 };
 
