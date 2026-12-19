@@ -21,7 +21,7 @@ export const ScrollRuler = ({ sections, children }: ScrollRulerProps): JSX.Eleme
   >
     <div
       aria-hidden="true"
-      className="gv-ruler sticky top-(--header-h) z-(--header-z) bg-header-bg px-5 md:px-16"
+      className="gv-ruler sticky top-(--header-h) z-(--header-z) border-b border-border bg-header-bg px-5 md:px-16"
     >
       <div className="relative h-2.5 md:h-5">
         <svg
@@ -44,7 +44,7 @@ export const ScrollRuler = ({ sections, children }: ScrollRulerProps): JSX.Eleme
             style={getMarkStyle({ number, index, count: sections.length })}
           >
             <span className="gv-ruler-mark absolute -top-[3px] size-[9px] rounded-full bg-brand-ink" />
-            <span className="absolute -top-[6px] left-3.5 font-mono text-[0.6875rem] leading-none whitespace-nowrap text-fg-muted">
+            <span className="absolute -top-[6px] left-3.5 font-mono text-[0.6875rem] leading-[normal] whitespace-nowrap text-fg-muted">
               {formatMarkLabel(number)}
             </span>
           </span>
