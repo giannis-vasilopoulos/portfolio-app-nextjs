@@ -13,10 +13,6 @@ interface SectionProps {
   readonly children: ReactNode;
 }
 
-// Scroll-driven reveal (canvas note hm1): the final state is the default, so no support or reduced motion means no animation.
-const revealClasses =
-  'motion-safe:supports-[animation-timeline:view()]:[animation-name:gv-enter] motion-safe:supports-[animation-timeline:view()]:[animation-fill-mode:both] motion-safe:supports-[animation-timeline:view()]:[animation-timing-function:linear] motion-safe:supports-[animation-timeline:view()]:[animation-timeline:view()] motion-safe:supports-[animation-timeline:view()]:[animation-range:entry_0%_entry_30%]';
-
 const formatNumber = (number: number): string => `§ ${String(number).padStart(2, '0')}`;
 
 export const Section = ({
@@ -34,7 +30,8 @@ export const Section = ({
     aria-labelledby={id}
     className={cn(
       'flex flex-col gap-8 px-5 py-14 md:px-16 md:py-24',
-      shouldReveal && revealClasses,
+      // Scroll-driven reveal (canvas note hm1): the final state is the default; .gv-reveal animates it when motion is allowed.
+      shouldReveal && 'gv-reveal',
       className,
     )}
   >
