@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { formatMarkLabel, getMarkStyle, getRulerScopeStyle } from '../scroll-ruler.utils';
+import {
+  formatMarkLabel,
+  getMarkOffsets,
+  getMarkStyle,
+  getRulerScopeStyle,
+} from '../scroll-ruler.utils';
 
 describe('scroll ruler', () => {
   it('labels a mark like the canvas', () => {
@@ -17,5 +22,46 @@ describe('scroll ruler', () => {
       '--mark': '--s02',
       '--mark-at': '50%',
     });
+  });
+});
+
+describe('getMarkOffsets', () => {
+  it('puts each mark where its section starts to light', () => {
+    // Home at 1725×960: hero, Experience, Contact.
+    const offsets = getMarkOffsets({
+      boxes: [
+        { top: 93, height: 621 },
+        { top: 961, height: 1194 },
+        { top: 2155, height: 572 },
+      ],
+      viewport: 960,
+      scrollable: 2003,
+    });
+    expect(offsets.map((offset) => offset.toFixed(3))).toEqual(['0.020', '0.216', '0.750']);
+  });
+
+  it('keeps marks a label apart and inside the ruler', () => {
+    // About: Experience lights after 38px, right next to the hero's mark.
+    expect(
+      getMarkOffsets({
+        boxes: [
+          { top: 93, height: 545 },
+          { top: 638, height: 840 },
+        ],
+        viewport: 960,
+        scrollable: 762,
+      }),
+    ).toEqual([0.02, 0.1]);
+    expect(
+      getMarkOffsets({ boxes: [{ top: 5000, height: 100 }], viewport: 960, scrollable: 100 }),
+    ).toEqual([0.95]);
+  });
+
+  it('falls back to the spacing when the page does not scroll', () => {
+    const boxes = [
+      { top: 0, height: 100 },
+      { top: 100, height: 100 },
+    ];
+    expect(getMarkOffsets({ boxes, viewport: 960, scrollable: 0 })).toEqual([0.02, 0.1]);
   });
 });

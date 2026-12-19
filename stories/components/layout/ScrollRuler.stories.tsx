@@ -66,6 +66,9 @@ export const Default: Story = {
     await expect(getComputedStyle(ruler.querySelector('.gv-ruler-mark')!).animationTimeline).toBe(
       '--s00',
     );
+    // The client moves §01 off the server's even spread, to where its section lights.
+    const secondMark = ruler.querySelectorAll<HTMLElement>('span:has(> .gv-ruler-mark)')[1];
+    await waitFor(() => expect(secondMark.style.getPropertyValue('--mark-at')).not.toBe('34%'));
     window.scrollTo(0, 600);
     // Glued to the condensed header: no gap for content to show through.
     await waitFor(() =>
