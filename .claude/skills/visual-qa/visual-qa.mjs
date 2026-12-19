@@ -1,11 +1,12 @@
 // Visual QA: renders a design-canvas artboard and a Storybook story, screenshots both and diffs computed styles.
-// Usage: node .claude/skills/visual-qa/visual-qa.mjs <spec.json> <outDir> [storybookUrl]
+// Usage: node .claude/skills/visual-qa/visual-qa.mjs <spec.json> <outDir> [storybookUrl] [globals, e.g. motion:reduce]
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { chromium } from '@playwright/test';
 
 const CANVAS_DIR = 'docs/design/canvas';
-const [specPath, outDir, storybookUrl = 'http://localhost:6006'] = process.argv.slice(2);
+const [specPath, outDir, storybookUrl = 'http://localhost:6006', extraGlobals] =
+  process.argv.slice(2);
 const spec = JSON.parse(await readFile(specPath, 'utf8'));
 const themes = spec.themes ?? ['light', 'dark'];
 // The canvas never sets these, so its "normal" carries no intent.
@@ -83,7 +84,7 @@ const collect = async (page, selectors, shotPath) => {
 
 await mkdir(outDir, { recursive: true });
 const browser = await chromium.launch();
-const report = [`# Visual QA: ${spec.name}`, ''];
+const report = [`# Visual QA: ${spec.name}${extraGlobals ? ` (${extraGlobals})` : ''}`, ''];
 
 const compare = async (view, theme) => {
   const label = `${view.width}-${theme}`;
@@ -99,7 +100,7 @@ const compare = async (view, theme) => {
     join(outDir, `${label}-design.png`),
   );
   await page.goto(
-    `${storybookUrl}/iframe.html?id=${view.story}&viewMode=story&globals=theme:${theme}`,
+    `${storybookUrl}/iframe.html?id=${view.story}&viewMode=story&globals=theme:${theme}${extraGlobals ? `;${extraGlobals}` : ''}`,
     { waitUntil: 'networkidle' },
   );
   const impl = await collect(

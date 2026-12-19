@@ -14,6 +14,14 @@
 @source not inline('table');
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* motion allowed: the OS setting and the site switch (html[data-motion="reduce"] turns it off) */
+@custom-variant motion-ok {
+  @media (prefers-reduced-motion: no-preference) {
+    &:where(html:not([data-motion='reduce']) *) {
+      @slot;
+    }
+  }
+}
 
 :root {
   color-scheme: light dark;
@@ -701,50 +709,52 @@
   stroke-dashoffset: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .fig-draw {
-      stroke-dashoffset: 1;
-      animation: gv-draw linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 40%;
+  html:not([data-motion='reduce']) {
+    @supports (animation-timeline: view()) {
+      & .fig-draw {
+        stroke-dashoffset: 1;
+        animation: gv-draw linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 40%;
+      }
+      & .fig-fade {
+        animation: gv-fade linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 40%;
+      }
     }
-    .fig-fade {
-      animation: gv-fade linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 40%;
+    & .fig-onload .fig-draw {
+      animation: gv-draw var(--duration-slow) var(--ease-emphasized) both;
+      animation-delay: calc(var(--i, 0) * 18ms);
+      animation-timeline: auto;
     }
-  }
-  .fig-onload .fig-draw {
-    animation: gv-draw var(--duration-slow) var(--ease-emphasized) both;
-    animation-delay: calc(var(--i, 0) * 18ms);
-    animation-timeline: auto;
-  }
-  @supports (animation-timeline: scroll()) {
-    .gv-header-condense {
-      animation: gv-condense linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0px 64px;
+    @supports (animation-timeline: scroll()) {
+      & .gv-header-condense {
+        animation: gv-condense linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0px 64px;
+      }
     }
-  }
-  .gv-spin {
-    animation: gv-spin var(--duration-spin) var(--ease-linear) infinite;
-  }
-  .gv-cursor[data-streaming] {
-    animation: gv-blink var(--duration-blink) steps(2) infinite;
-  }
-  [data-enter] {
-    animation: gv-enter var(--duration-base) var(--ease-standard) both;
-  }
-  [data-exit] {
-    animation: gv-enter var(--duration-fast) var(--ease-exit) reverse both;
-  }
-  ::view-transition-group(*) {
-    animation-duration: var(--duration-morph);
-    animation-timing-function: var(--ease-emphasized);
-  }
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: var(--duration-fast);
+    & .gv-spin {
+      animation: gv-spin var(--duration-spin) var(--ease-linear) infinite;
+    }
+    & .gv-cursor[data-streaming] {
+      animation: gv-blink var(--duration-blink) steps(2) infinite;
+    }
+    & [data-enter] {
+      animation: gv-enter var(--duration-base) var(--ease-standard) both;
+    }
+    & [data-exit] {
+      animation: gv-enter var(--duration-fast) var(--ease-exit) reverse both;
+    }
+    &::view-transition-group(*) {
+      animation-duration: var(--duration-morph);
+      animation-timing-function: var(--ease-emphasized);
+    }
+    &::view-transition-old(root),
+    &::view-transition-new(root) {
+      animation-duration: var(--duration-fast);
+    }
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -759,6 +769,23 @@
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+/* the site switch mirrors the OS setting: CSS can't OR a media query with a selector */
+html[data-motion='reduce'] {
+  &,
+  & *,
+  & ::before,
+  & ::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+  &::view-transition-group(*),
+  &::view-transition-old(*),
+  &::view-transition-new(*) {
     animation: none !important;
   }
 }
