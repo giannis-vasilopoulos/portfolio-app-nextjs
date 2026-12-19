@@ -31,7 +31,7 @@ export const Globals: StoryObj<typeof meta> = {
     await expect(html).toHaveClass('dark');
     await expect(html.style.fontSize).toBe('200%');
     await expect(html).toHaveAttribute('data-text-spacing');
-    await expect(html).toHaveAttribute('data-reduce-motion');
+    await expect(html).toHaveAttribute('data-motion', 'reduce');
     // Reduced motion shows figures drawn, not stuck at the undrawn start.
     const figure = canvasElement.querySelector('.fig-draw');
     await expect(figure && getComputedStyle(figure).strokeDashoffset).toBe('0px');

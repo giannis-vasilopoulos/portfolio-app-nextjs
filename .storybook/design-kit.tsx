@@ -81,7 +81,9 @@ const applyGlobals = (globals: Globals): void => {
   html.classList.toggle('dark', globals.theme === 'dark');
   html.style.fontSize = globals.textSize === '100' ? '' : `${globals.textSize}%`;
   html.toggleAttribute('data-text-spacing', globals.textSpacing === 'on');
-  html.toggleAttribute('data-reduce-motion', globals.motion === 'reduce');
+  // The site's own motion switch (design-system.css), so Storybook tests the real rules.
+  if (globals.motion === 'reduce') html.dataset.motion = 'reduce';
+  else delete html.dataset.motion;
 };
 
 const withDocumentGlobals: Decorator = (Story, { globals }) => {
