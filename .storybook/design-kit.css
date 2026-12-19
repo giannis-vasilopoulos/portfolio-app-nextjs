@@ -10,22 +10,6 @@ html[data-text-spacing] p {
   margin-block-end: 2em !important;
 }
 
-/* Mirrors design-system.css reduced motion (the media query can't be forced); JS matchMedia still sees the OS. */
-html[data-reduce-motion] *,
-html[data-reduce-motion] ::before,
-html[data-reduce-motion] ::after,
-html[data-reduce-motion] ::view-transition-group(*),
-html[data-reduce-motion] ::view-transition-old(*),
-html[data-reduce-motion] ::view-transition-new(*) {
-  animation: none !important;
-  transition: none !important;
-  scroll-behavior: auto !important;
-}
-/* The no-preference rules still apply and start .fig-draw undrawn; show the drawn state. */
-html[data-reduce-motion] .fig-draw {
-  stroke-dashoffset: 0 !important;
-}
-
 .sb-frame {
   display: flex;
   flex-direction: column;
