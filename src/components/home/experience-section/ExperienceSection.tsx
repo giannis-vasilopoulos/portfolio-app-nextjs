@@ -37,9 +37,26 @@ export const ExperienceSection = ({
         <StackSpecSheet rows={stack.slice(0, HOME_STACK_ROWS)} />
         <Link
           href="/about"
-          className="inline-flex min-h-6 items-center self-end font-mono text-mono-sm font-normal text-brand-ink underline"
+          className="inline-flex min-h-6 gv-arrow items-center gap-1.5 self-end font-mono text-mono-sm font-normal text-brand-ink underline"
         >
-          Full stack on About<span aria-hidden="true">&nbsp;→</span>
+          Full stack on About
+          <svg
+            viewBox="0 0 18 14"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            aria-hidden="true"
+            className="h-[0.875em] overflow-visible"
+          >
+            <path
+              className="arrow-shaft"
+              d="M2 7H15"
+            />
+            <path
+              className="arrow-head"
+              d="M10 2l5 5-5 5"
+            />
+          </svg>
         </Link>
       </div>
     </div>

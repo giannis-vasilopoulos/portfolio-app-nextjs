@@ -689,6 +689,26 @@
   background: var(--color-brand-ink);
 }
 
+/* learn-more arrow: goes on the link; its chevron grows a shaft on hover and focus */
+@utility gv-arrow {
+  & .arrow-shaft {
+    transform: scaleX(0);
+    transform-box: fill-box;
+    transform-origin: 0 50%;
+  }
+  &:is(:hover, :focus-visible) .arrow-shaft {
+    transform: none;
+  }
+  &:is(:hover, :focus-visible) .arrow-head {
+    transform: translateX(2px);
+  }
+  @variant motion-ok {
+    & :is(.arrow-shaft, .arrow-head) {
+      transition: transform var(--duration-instant) var(--ease-standard);
+    }
+  }
+}
+
 /* margin note: sits in the margin only when the article container fits prose + note + gutter.
    Container queries can't read custom properties, so 68ch + 12rem + 1.5rem is repeated literally. */
 @utility margin-note {

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { ExperienceSection } from 'components/home/experience-section/ExperienceSection';
 
 const meta = {
@@ -59,10 +59,14 @@ export const Default: Story = {
       1,
     );
     await expect(canvas.queryAllByText('Accessibility')).toHaveLength(0);
-    await expect(canvas.getByRole('link', { name: 'Full stack on About' })).toHaveAttribute(
-      'href',
-      '/about',
-    );
+    const link = canvas.getByRole('link', { name: 'Full stack on About' });
+    await expect(link).toHaveAttribute('href', '/about');
+    // Learn-more arrow: a chevron at rest, a shaft on keyboard focus.
+    const shaft = link.querySelector('.arrow-shaft')!;
+    await expect(getComputedStyle(shaft).transform).toBe('matrix(0, 0, 0, 1, 0, 0)');
+    await userEvent.tab();
+    await expect(link).toHaveFocus();
+    await waitFor(() => expect(getComputedStyle(shaft).transform).toBe('none'));
   },
 };
 
