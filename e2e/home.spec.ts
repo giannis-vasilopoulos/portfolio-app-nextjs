@@ -44,6 +44,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
   test(`home has no WCAG 2.2 AA violations (${colorScheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
     await page.goto('/');
+    // Axe would read a proof value mid-settle (M4 plays on first paint).
+    await expect(page.locator('.settle').last()).toHaveCSS('opacity', '1');
     const { violations } = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
