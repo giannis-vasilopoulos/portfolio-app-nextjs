@@ -100,6 +100,23 @@ experience:
     company: Socialab
     outcome: WordPress and PHP sites.
 
+# From the CV (Greek added by the owner), newest first. Only the markdown surfaces show these two.
+education:
+  - from: '2023-10'
+    to: '2024-10'
+    degree: MSc Computing, Computer Science
+    institution: Wrexham University
+  - from: '2009-09'
+    to: '2014-09'
+    degree: Bachelor's Degree
+    institution: National and Kapodistrian University of Athens
+
+languages:
+  - name: Greek
+    level: Native
+  - name: English
+    level: Proficient
+
 # Sourced from the CV; the Proof strip shows at most 4.
 metrics:
   - value: '#1'

@@ -40,6 +40,12 @@ const profileSchema = z.object({
       }),
     )
     .optional(),
+  education: z
+    .array(
+      z.object({ from: yearMonth, to: yearMonth, degree: z.string(), institution: z.string() }),
+    )
+    .optional(),
+  languages: z.array(z.object({ name: z.string(), level: z.string() })).optional(),
   contactNote: z.string().optional(),
   metrics: z
     .array(z.object({ value: z.string(), label: z.string(), context: z.string().optional() }))

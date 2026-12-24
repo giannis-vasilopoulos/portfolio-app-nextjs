@@ -57,6 +57,15 @@ describe('profileToMarkdown with the optional fields', () => {
           outcome: 'Fixed it.',
         },
       ],
+      education: [
+        {
+          from: '2014-09',
+          to: '2018-07',
+          degree: 'BSc Computing',
+          institution: 'Example University',
+        },
+      ],
+      languages: [{ name: 'English', level: 'Proficient' }],
     },
     new Date(2026, 11, 6),
   );
@@ -76,6 +85,12 @@ describe('profileToMarkdown with the optional fields', () => {
     );
   });
 
+  it('lists education, then languages, after the stack', () => {
+    expect(markdown).toContain(
+      '- **APIs:** GraphQL\n\n## Education\n\n- **BSc Computing, Example University** (2014-09 – 2018-07)\n\n## Languages\n\n- **English:** Proficient',
+    );
+  });
+
   it('puts the email first among the links', () => {
     expect(markdown).toContain('## Links\n\n- Email: ada@example.com\n- Website:');
   });
@@ -84,6 +99,8 @@ describe('profileToMarkdown with the optional fields', () => {
     const minimal = profileToMarkdown(profile, new Date(2026, 11, 6));
     expect(minimal).not.toContain('## Availability');
     expect(minimal).not.toContain('## Experience');
+    expect(minimal).not.toContain('## Education');
+    expect(minimal).not.toContain('## Languages');
     expect(minimal).not.toContain('## Contact');
     expect(minimal).not.toContain('Email:');
   });

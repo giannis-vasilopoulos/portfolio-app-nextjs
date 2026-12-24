@@ -31,6 +31,24 @@ const formatExperience = ({ experience = [] }: Omit<Profile, '_meta'>): readonly
       ]
     : [];
 
+const formatEducation = ({ education = [] }: Omit<Profile, '_meta'>): readonly string[] =>
+  education.length > 0
+    ? [
+        '## Education',
+        education
+          .map(
+            ({ from, to, degree, institution }) =>
+              `- **${degree}, ${institution}** (${from} – ${to})`,
+          )
+          .join('\n'),
+      ]
+    : [];
+
+const formatLanguages = ({ languages = [] }: Omit<Profile, '_meta'>): readonly string[] =>
+  languages.length > 0
+    ? ['## Languages', languages.map(({ name, level }) => `- **${name}:** ${level}`).join('\n')]
+    : [];
+
 export const profileToMarkdown = (profile: Omit<Profile, '_meta'>, now = new Date()): string =>
   [
     `# ${profile.name} — ${profile.role}`,
@@ -40,6 +58,8 @@ export const profileToMarkdown = (profile: Omit<Profile, '_meta'>, now = new Dat
     ...formatExperience(profile),
     '## Stack',
     profile.stack.map(({ group, items }) => `- **${group}:** ${items.join(', ')}`).join('\n'),
+    ...formatEducation(profile),
+    ...formatLanguages(profile),
     ...(profile.contactNote ? ['## Contact', profile.contactNote] : []),
     '## Links',
     [
