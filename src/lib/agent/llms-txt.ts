@@ -17,6 +17,7 @@ The home and About pages return markdown when requested with \`Accept: text/mark
 ## Profile
 
 - [CV](${getUrl('/cv.md')}): Experience, stack, education, languages and contact details, as markdown
+- [CV (PDF)](${getUrl('/cv.pdf')}): The CV as a PDF, for people
 - [Home](${getUrl('/')}): Introduction, experience and contact
 - [About](${getUrl('/about')}): Bio, experience and the full stack
 

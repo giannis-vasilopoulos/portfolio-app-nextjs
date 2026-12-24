@@ -1,0 +1,49 @@
+{
+  "name": "AboutCv",
+  "views": [
+    {
+      "width": 1440,
+      "artboard": "site/About-1440.dc.html",
+      "path": "/about",
+      "pairs": [
+        {
+          "name": "cv block",
+          "design": "p + div:has(> a[download])",
+          "impl": "section[aria-label=Introduction] > div"
+        },
+        {
+          "name": "cv link",
+          "design": "p + div > a[download]",
+          "impl": "section[aria-label=Introduction] a[download]"
+        },
+        {
+          "name": "cv note",
+          "design": "p + div > a[download] + span",
+          "impl": "section[aria-label=Introduction] a[download] + p"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "artboard": "site/About-390.dc.html",
+      "path": "/about",
+      "pairs": [
+        {
+          "name": "cv block",
+          "design": "p + div:has(> a[download])",
+          "impl": "section[aria-label=Introduction] > div"
+        },
+        {
+          "name": "cv link",
+          "design": "p + div > a[download]",
+          "impl": "section[aria-label=Introduction] a[download]"
+        },
+        {
+          "name": "cv note",
+          "design": "p + div > a[download] + span",
+          "impl": "section[aria-label=Introduction] a[download] + p"
+        }
+      ]
+    }
+  ]
+}

@@ -132,6 +132,7 @@ metrics:
     label: engineering, with automated checks
     context: since Feb 2026, Better Collective & nvisionist
 
+# The file is public/cv.pdf; a test checks its size.
 cv:
-  updated: '2026-12-07'
-  size: 169 KB
+  updated: '2026-12-24'
+  size: 180 KB

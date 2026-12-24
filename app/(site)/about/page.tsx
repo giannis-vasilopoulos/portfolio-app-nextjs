@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 import type { JSX } from 'react';
 import { profile } from 'content-collections';
+import { CvDownload } from 'components/common/cv-download/CvDownload';
 import { JsonLd } from 'components/common/json-ld/JsonLd';
 import { ScrollRuler } from 'components/layout/scroll-ruler/ScrollRuler';
 import { Section } from 'components/layout/section/Section';
 import { StackSpecSheet } from 'components/signature/stack-spec-sheet/StackSpecSheet';
 import { Timeline } from 'components/signature/timeline/Timeline';
 import { cn } from 'cn';
+import { formatMonth } from 'lib/content/format-month';
 import { formatBio } from 'lib/content/profile-markdown';
 import { getSectionTimelineStyle, sectionTimelineClass } from 'lib/section-timeline';
 import { buildPersonJsonLd } from 'lib/seo/json-ld';
@@ -41,6 +43,12 @@ export default function AboutPage(): JSX.Element {
           <p className="font-mono text-mono text-fg-muted">§ About</p>
           <h1 className="w-min font-display text-display-xl font-extrabold">{profile.name}</h1>
           <p className="max-w-[68ch] text-body-lg text-pretty">{formatBio(profile)}</p>
+          <div className="flex flex-col items-start gap-1.5">
+            <CvDownload className="px-4" />
+            <p className="font-mono text-mono-sm font-normal text-fg-muted">
+              Updated {formatMonth(profile.cv.updated)} · {profile.cv.size}
+            </p>
+          </div>
         </section>
         <Section
           id="experience-stack"

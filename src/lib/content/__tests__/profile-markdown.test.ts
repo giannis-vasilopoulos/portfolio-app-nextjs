@@ -6,6 +6,7 @@ const profile = {
   role: 'Frontend Engineer',
   headline: 'Builds fast interfaces.',
   since: '2016-07',
+  cv: { updated: '2026-12-07', size: '169 KB' },
   bio: 'Shipping for {years} years.',
   links: {
     website: 'https://example.com/',

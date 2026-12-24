@@ -19,7 +19,8 @@
           "impl": "header > a > span[aria-hidden]"
         },
         { "name": "nav", "design": "header nav", "impl": "header nav" },
-        { "name": "nav link", "design": "header nav a", "impl": "header nav a" }
+        { "name": "nav link", "design": "header nav a", "impl": "header nav a" },
+        { "name": "cv link", "design": "header a[download]", "impl": "header a[download]" }
       ]
     },
     {
@@ -29,7 +30,8 @@
       "pairs": [
         { "name": "header", "design": "header", "impl": "header" },
         { "name": "home link", "design": "header > a", "impl": "header > a" },
-        { "name": "G.V.", "design": "header > a", "impl": "header > a > span:first-child" }
+        { "name": "G.V.", "design": "header > a", "impl": "header > a > span:first-child" },
+        { "name": "cv link", "design": "header a[download]", "impl": "header a[download]" }
       ]
     }
   ]

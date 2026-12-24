@@ -14,6 +14,7 @@ const meta = {
       'Lead Frontend Engineer focused on frontend architecture, building fast, accessible, AI-native products.',
     headlineHighlight: 'AI-native',
     availability: { roleType: 'Staff Frontend', location: 'Remote', from: 'March 2027' },
+    cv: { updated: '2026-12-07', size: '169 KB' },
   },
 } satisfies Meta<typeof HeroSection>;
 
@@ -33,7 +34,11 @@ export const Default: Story = {
       'href',
       '#contact',
     );
-    await expect(canvas.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
+    await expect(canvas.getByRole('link', { name: 'Download CV (PDF)' })).toHaveAttribute(
+      'href',
+      '/cv.pdf',
+    );
+    await expect(canvas.getByText('CV updated December 2026')).toBeVisible();
     await expect(canvas.getByText(/^Available ·/)).toBeVisible();
     await expect(canvas.getByText('AI-native')).toHaveClass('text-brand-ink');
   },

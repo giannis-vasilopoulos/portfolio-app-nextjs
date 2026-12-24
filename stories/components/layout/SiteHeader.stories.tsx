@@ -9,6 +9,7 @@ const meta = {
     layout: 'fullscreen',
     nextjs: { appDirectory: true, navigation: { pathname: '/' } },
   },
+  args: { cv: { updated: '2026-12-07', size: '169 KB' } },
   decorators: [
     (Story) => (
       <>
@@ -36,6 +37,9 @@ export const Default: Story = {
       'href',
       '/#contact',
     );
+    await expect(
+      canvas.getByRole('link', { name: 'Download CV (PDF), updated December 2026' }),
+    ).toHaveAttribute('href', '/cv.pdf');
     await expect(canvas.getByRole('link', { name: 'About' })).not.toHaveAttribute('aria-current');
   },
 };

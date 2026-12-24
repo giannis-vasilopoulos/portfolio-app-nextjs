@@ -2,7 +2,7 @@
 
 Lead Frontend Engineer with nearly 10 years in React and Next.js. I led the frontend chapter at Vodafone and a cross-functional team at Better Collective, and now lead R&D and geospatial frontend (CesiumJS, Mapbox GL JS) at nvisionist. This repo is my portfolio site, rebuilt in public: the architecture, the decisions behind it, the quality gates around it, and the AI-assisted workflow I keep refining.
 
-[![CV](https://img.shields.io/badge/CV-PDF-D97706?logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1vu0Vcj1kb4xUyVv8nj86yzJ-epk-WO30/view)
+[![CV](https://img.shields.io/badge/CV-PDF-D97706)](https://giannis-vasilopoulos.com/cv.pdf)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-giannisvasilopoulos-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/giannisvasilopoulos)
 [![Live site](https://img.shields.io/badge/site-giannis--vasilopoulos.com-0b0b0b)](https://giannis-vasilopoulos.com)
 [![Storybook](https://img.shields.io/badge/Storybook-live-FF4785?logo=storybook&logoColor=white)](https://storybook.giannis-vasilopoulos.com)
@@ -61,7 +61,7 @@ The diagram is the end state. Each bullet below is marked ✅ live, 🔄 partly 
 - 🔜 **AI security and cost (proposed):** a threat model covering prompt injection, denial of wallet, output handling and the MCP transport. Every threat has at least two independent guards, and none relies on the model behaving. Spend has a hard ceiling in code (at most $0.50 a day, $1.50 a month) below AI Gateway's soft budget, inside a €1–2 a month envelope ([ADR-0011](docs/adr/0011-ai-security-and-cost-guards.md)).
 - 🔜 **Data and backend (proposed):** one Postgres database on Neon Free with Drizzle, with three jobs: the evidence index, engineering metrics for `/workflow` from a signed GitHub webhook, and a public read API (`/api/v1`) with an OpenAPI document. Least-privilege roles, migrations in CI only, a database branch per PR and PGlite in tests ([ADR-0012](docs/adr/0012-postgres-neon-drizzle.md)).
 - 🔜 **Go tooling (proposed):** Go runs outside the Vercel runtime: `gv`, a terminal MCP client for the site, and an hourly uptime checker in GitHub Actions that writes to Postgres and feeds the HUD ([ADR-0013](docs/adr/0013-go-tooling-outside-vercel.md)).
-- 🔄 **Agent-readable web:** live: `/llms.txt`, `/cv.md`, an MCP server with three read-only tools ([ADR-0014](docs/adr/0014-mcp-server-sdk-v2.md)) and markdown negotiation on `/` and `/about`, all built from the profile; `proxy.ts` advertises an API catalog and an MCP server card via `Link` headers; `robots` allows search and answer crawlers while blocking AI-training crawlers. Planned: the Human ⇄ Agent view.
+- 🔄 **Agent-readable web:** live: `/llms.txt`, `/cv.md`, `/cv.pdf`, an MCP server with three read-only tools ([ADR-0014](docs/adr/0014-mcp-server-sdk-v2.md)) and markdown negotiation on `/` and `/about`, all built from the profile; `proxy.ts` advertises an API catalog and an MCP server card via `Link` headers; `robots` allows search and answer crawlers while blocking AI-training crawlers. Planned: the Human ⇄ Agent view.
 - 🔄 **Privacy by design:** analytics run on cookieless PostHog (EU) through a first-party `/ingest` proxy: no cookies, no storage, no third-party scripts, so no cookie banner ([ADR-0005](docs/adr/0005-analytics-posthog-cookieless.md)). Live: pageviews and real-user Core Web Vitals; an e2e test fails if anything sets a cookie or storage entry. Planned: LLM cost and latency with the chat.
 
 ## Decision log
@@ -195,4 +195,4 @@ graphify update . && graphify label . --missing-only && graphify export wiki
 
 ## Contact
 
-[giannis-vasilopoulos.com](https://giannis-vasilopoulos.com) · [CV (PDF)](https://drive.google.com/file/d/1vu0Vcj1kb4xUyVv8nj86yzJ-epk-WO30/view) · [LinkedIn](https://www.linkedin.com/in/giannisvasilopoulos) · [GitHub](https://github.com/giannis-vasilopoulos)
+[giannis-vasilopoulos.com](https://giannis-vasilopoulos.com) · [CV (PDF)](https://giannis-vasilopoulos.com/cv.pdf) · [LinkedIn](https://www.linkedin.com/in/giannisvasilopoulos) · [GitHub](https://github.com/giannis-vasilopoulos)

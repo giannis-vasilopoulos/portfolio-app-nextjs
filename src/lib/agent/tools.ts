@@ -45,9 +45,10 @@ export const getAgentTools = (
     {
       name: 'get_cv',
       title: 'Get CV',
-      description: `${name}'s full CV as markdown, with its public URL.`,
+      description: `${name}'s full CV as markdown, with its public URL and a PDF version.`,
       result: {
         url: new URL('/cv.md', links.website).href,
+        pdfUrl: new URL('/cv.pdf', links.website).href,
         markdown: profileToMarkdown(profile, now),
       },
     },
