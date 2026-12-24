@@ -65,7 +65,8 @@ export const RulerMarks = ({ sections }: RulerMarksProps): JSX.Element => {
           style={getMarkStyle({ number, index, count: sections.length })}
         >
           <span className="gv-ruler-mark absolute -top-[3px] size-[9px] rounded-full bg-brand-ink" />
-          <span className="absolute -top-[6px] left-3.5 font-mono text-[0.6875rem] leading-[normal] whitespace-nowrap text-fg-muted">
+          {/* Below the ticks: at the canvas's -6px the fill strikes the label through. */}
+          <span className="absolute top-1.5 left-3.5 font-mono text-[0.6875rem] leading-[normal] whitespace-nowrap text-fg-muted">
             {formatMarkLabel(number)}
           </span>
         </span>
