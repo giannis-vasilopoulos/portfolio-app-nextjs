@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { AvailabilityStatus } from 'components/common/availability-status/AvailabilityStatus';
 import { buttonVariants } from 'components/ui/button';
 import { cn } from 'cn';
+import { getSectionTimelineStyle, sectionTimelineClass } from 'lib/section-timeline';
 import { splitAround } from './hero-section.utils';
 
 type HeroSectionProps = Readonly<
@@ -25,7 +26,11 @@ export const HeroSection = ({
   return (
     <section
       aria-labelledby="hero-title"
-      className="px-5 pt-6 pb-10 md:px-16 md:pt-16 md:pb-20 lg:grid lg:grid-cols-12 lg:gap-x-6"
+      style={getSectionTimelineStyle(0)}
+      className={cn(
+        'px-5 pt-6 pb-10 md:px-16 md:pt-16 md:pb-20 lg:grid lg:grid-cols-12 lg:gap-x-6',
+        sectionTimelineClass,
+      )}
     >
       <div className="flex flex-col gap-5 md:gap-6 lg:col-span-7">
         <p className="font-mono text-mono text-fg-muted">

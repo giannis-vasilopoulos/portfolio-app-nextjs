@@ -1,5 +1,12 @@
 export {};
 
+// Lets `style` set CSS custom properties that a class reads (CLAUDE.md styling rule).
+declare module 'react' {
+  interface CSSProperties {
+    [key: `--${string}`]: string | undefined;
+  }
+}
+
 declare global {
   interface ModelContextTool {
     readonly name: string;

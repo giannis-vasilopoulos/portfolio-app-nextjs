@@ -10,8 +10,7 @@ export const SiteHeader = (): JSX.Element => (
     >
       Skip to content
     </a>
-    {/* --header-h feeds the gv-condense keyframes in design-system.css */}
-    <header className="gv-header-condense sticky top-0 z-(--header-z) flex h-(--header-h) items-center justify-between gap-6 border-b border-transparent bg-header-bg px-5 [--header-h:3.75rem] md:px-16 md:[--header-h:var(--header-height)]">
+    <header className="gv-header-condense sticky top-0 z-(--header-z) flex h-(--header-h) items-center justify-between gap-6 border-b border-transparent bg-header-bg px-5 md:px-16">
       <Link
         href="/"
         className="flex min-h-11 items-center gap-2 text-fg"

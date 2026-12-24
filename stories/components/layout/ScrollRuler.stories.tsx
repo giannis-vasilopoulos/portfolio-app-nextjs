@@ -1,0 +1,90 @@
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { expect, waitFor } from 'storybook/test';
+import { ScrollRuler } from 'components/layout/scroll-ruler/ScrollRuler';
+import { Section } from 'components/layout/section/Section';
+import { SiteHeader } from 'components/layout/site-header/SiteHeader';
+import { getSectionTimelineStyle, sectionTimelineClass } from 'lib/section-timeline';
+
+const meta = {
+  title: 'Components/Layout/ScrollRuler',
+  component: ScrollRuler,
+  parameters: {
+    layout: 'fullscreen',
+    nextjs: { appDirectory: true, navigation: { pathname: '/' } },
+  },
+  args: {
+    sections: [0, 1, 2],
+    children: (
+      <>
+        <section
+          aria-label="Hero"
+          style={getSectionTimelineStyle(0)}
+          className={`h-[80vh] p-16 ${sectionTimelineClass}`}
+        >
+          Hero
+        </section>
+        {[1, 2].map((number) => (
+          <Section
+            key={number}
+            id={`section-${number}`}
+            number={number}
+            title={`Section ${number}`}
+            // Axe would read a heading mid-reveal; this story is about the ruler.
+            shouldReveal={false}
+          >
+            <div className="h-[80vh]" />
+          </Section>
+        ))}
+      </>
+    ),
+  },
+  decorators: [
+    (Story) => (
+      <>
+        <SiteHeader />
+        <main id="main">
+          <Story />
+        </main>
+      </>
+    ),
+  ],
+} satisfies Meta<typeof ScrollRuler>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+const getRuler = (canvasElement: HTMLElement): HTMLElement =>
+  canvasElement.querySelector<HTMLElement>('.gv-ruler')!;
+
+export const Default: Story = {
+  play: async ({ canvasElement }) => {
+    const ruler = getRuler(canvasElement);
+    await expect(ruler).toHaveAttribute('aria-hidden', 'true');
+    await expect(getComputedStyle(ruler.querySelector('.gv-ruler-fill')!).animationName).toBe(
+      'gv-ruler',
+    );
+    await expect(getComputedStyle(ruler.querySelector('.gv-ruler-mark')!).animationTimeline).toBe(
+      '--s00',
+    );
+    window.scrollTo(0, 600);
+    // Glued to the condensed header: no gap for content to show through.
+    await waitFor(() =>
+      expect(ruler.getBoundingClientRect().top).toBe(
+        canvasElement.querySelector('.gv-header-condense')!.getBoundingClientRect().bottom,
+      ),
+    );
+    window.scrollTo(0, 0);
+  },
+};
+
+export const ReducedMotion: Story = {
+  globals: { motion: 'reduce' },
+  play: async ({ canvasElement }) => {
+    const ruler = getRuler(canvasElement);
+    // Sheet 9: ticks only, no fill; the marks stay lit.
+    await expect(getComputedStyle(ruler.querySelector('.gv-ruler-fill')!).visibility).toBe(
+      'hidden',
+    );
+    await expect(getComputedStyle(ruler.querySelector('.gv-ruler-mark')!).opacity).toBe('1');
+  },
+};

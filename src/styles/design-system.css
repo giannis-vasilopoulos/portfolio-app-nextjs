@@ -34,6 +34,13 @@
 .dark {
   color-scheme: dark;
 }
+/* the header's height before condensing; gv-condense and the scroll ruler read it */
+:root {
+  --header-h: 3.75rem;
+  @media (width >= 48rem) {
+    --header-h: var(--header-height);
+  }
+}
 /* ───────────── 1 · PRIMITIVES ───────────── */
 @theme static {
   --color-*: initial; /* GV owns the palette */
@@ -708,6 +715,10 @@
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
 }
+/* M2 reduced motion: ticks only, so the fill shows only where it animates */
+.gv-ruler-fill {
+  visibility: hidden;
+}
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-motion='reduce']) {
     @supports (animation-timeline: view()) {
@@ -733,6 +744,15 @@
         animation: gv-condense linear both;
         animation-timeline: scroll(root);
         animation-range: 0px 64px;
+      }
+      /* the sticky ruler rides up with the condensing header (transform, not top) */
+      & .gv-ruler {
+        animation: gv-ruler-lift linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0px 64px;
+      }
+      & .gv-ruler-fill {
+        visibility: visible;
       }
     }
     & .gv-spin {
@@ -822,6 +842,11 @@ html[data-motion='reduce'] {
     height: var(--header-height-condensed);
     margin-bottom: calc(var(--header-h) - var(--header-height-condensed));
     border-bottom-color: var(--color-border);
+  }
+}
+@keyframes gv-ruler-lift {
+  to {
+    translate: 0 calc(var(--header-height-condensed) - var(--header-h));
   }
 }
 @keyframes gv-enter {
