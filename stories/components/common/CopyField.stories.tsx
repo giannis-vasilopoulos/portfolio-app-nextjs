@@ -11,17 +11,42 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+const getOpacity = (element: Element): string => getComputedStyle(element).opacity;
+
 export const Copied: Story = {
-  play: async ({ canvas }) => {
+  play: async ({ canvas, canvasElement }) => {
+    await document.fonts.ready;
+    const button = canvas.getByRole('button');
+    const { width } = button.getBoundingClientRect();
     const writeText = spyOn(navigator.clipboard, 'writeText').mockResolvedValue();
     await userEvent.click(canvas.getByRole('button', { name: 'Copy email address' }));
     await expect(writeText).toHaveBeenCalledWith('ada@example.com');
     await expect(canvas.getByRole('button', { name: 'Copied email address' })).toBeVisible();
     await expect(canvas.getByRole('status')).toHaveTextContent('Copied to clipboard');
+    // The labels swap in place, then the tick draws.
+    await waitFor(() => expect(getOpacity(canvas.getByText('Copied'))).toBe('1'));
+    await expect(getOpacity(canvas.getByText('Copy'))).toBe('0');
+    const tick = canvasElement.querySelector('path[pathLength]')!;
+    await waitFor(() => expect(getComputedStyle(tick).strokeDashoffset).toBe('0px'));
+    await expect(button.getBoundingClientRect().width).toBe(width);
     await waitFor(
       () => expect(canvas.getByRole('button', { name: 'Copy email address' })).toBeVisible(),
       { timeout: 3000 },
     );
+    // Axe would read the label mid-fade.
+    await waitFor(() => expect(getOpacity(canvas.getByText('Copy'))).toBe('1'));
+  },
+};
+
+export const ReducedMotion: Story = {
+  globals: { motion: 'reduce' },
+  play: async ({ canvas }) => {
+    spyOn(navigator.clipboard, 'writeText').mockResolvedValue();
+    await expect(getComputedStyle(canvas.getByText('Copied')).transitionProperty).not.toContain(
+      'opacity',
+    );
+    await userEvent.click(canvas.getByRole('button', { name: 'Copy email address' }));
+    await expect(canvas.getByRole('button', { name: 'Copied email address' })).toBeVisible();
   },
 };
 
