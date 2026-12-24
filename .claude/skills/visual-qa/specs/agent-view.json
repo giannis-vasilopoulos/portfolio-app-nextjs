@@ -1,0 +1,48 @@
+{
+  "name": "AgentView",
+  "views": [
+    {
+      "width": 1440,
+      "artboard": "site/AgentView-1440.dc.html",
+      "story": "components-signature-agentview--markdown",
+      "pairs": [
+        {
+          "name": "panel",
+          "design": "main div:has(> [role=tablist])",
+          "impl": "[data-slot=tabs]"
+        },
+        { "name": "tab list", "design": "main [role=tablist]", "impl": "[role=tablist]" },
+        {
+          "name": "active tab",
+          "design": "main [role=tab][aria-selected=true]",
+          "impl": "[role=tab][aria-selected=true]"
+        },
+        {
+          "name": "inactive tab",
+          "design": "main [role=tab][aria-selected=false]",
+          "impl": "[role=tab][aria-selected=false]"
+        },
+        { "name": "code block", "design": "main ul pre", "impl": "[role=tabpanel] pre" }
+      ]
+    },
+    {
+      "width": 390,
+      "artboard": "site/AgentView-390.dc.html",
+      "story": "components-signature-agentview--phone",
+      "pairs": [
+        {
+          "name": "panel",
+          "design": "main div:has(> [role=tablist])",
+          "impl": "[data-slot=tabs]"
+        },
+        { "name": "tab list", "design": "main [role=tablist]", "impl": "[role=tablist]" },
+        {
+          "name": "active tab",
+          "design": "main [role=tab][aria-selected=true]",
+          "impl": "[role=tab][aria-selected=true]"
+        },
+        { "name": "code block", "design": "main ul pre", "impl": "[role=tabpanel] pre" }
+      ]
+    }
+  ]
+}
