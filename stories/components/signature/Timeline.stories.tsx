@@ -51,6 +51,10 @@ export const Default: Story = {
     await expect(items[1]).not.toHaveTextContent('· now');
     await expect(items[1].querySelector('time')).toHaveAttribute('datetime', '2023-11');
     await expect(items[2]).toHaveTextContent(/^2022Senior/);
+    // M3's mechanism: the rail draws on its own view timeline.
+    await expect(getComputedStyle(items[0].querySelector('.gv-spine')!).animationName).toBe(
+      'gv-spine',
+    );
   },
 };
 

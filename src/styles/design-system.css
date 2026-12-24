@@ -719,6 +719,10 @@
 .gv-ruler-fill {
   visibility: hidden;
 }
+/* the ruler draws the header's bottom line (canvas: border under the ruler), so the condensed header doesn't */
+:root:has(.gv-ruler) {
+  --header-condensed-border-color: transparent;
+}
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-motion='reduce']) {
     @supports (animation-timeline: view()) {
@@ -753,6 +757,15 @@
       }
       & .gv-ruler-fill {
         visibility: visible;
+      }
+    }
+    /* M3's mechanism on the Timeline rail (sheet 9 "Timeline spine"); scaleY instead of the canvas's dashoffset */
+    @supports (animation-timeline: view()) and (animation-range: entry) {
+      & .gv-spine {
+        transform-origin: 50% 0;
+        animation: gv-spine linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 50%;
       }
     }
     & .gv-spin {
@@ -841,12 +854,17 @@ html[data-motion='reduce'] {
   to {
     height: var(--header-height-condensed);
     margin-bottom: calc(var(--header-h) - var(--header-height-condensed));
-    border-bottom-color: var(--color-border);
+    border-bottom-color: var(--header-condensed-border-color, var(--color-border));
   }
 }
 @keyframes gv-ruler-lift {
   to {
     translate: 0 calc(var(--header-height-condensed) - var(--header-h));
+  }
+}
+@keyframes gv-spine {
+  from {
+    transform: scaleY(0);
   }
 }
 @keyframes gv-enter {
