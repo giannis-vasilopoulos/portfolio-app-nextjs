@@ -37,7 +37,17 @@ if [ "${1:-}" = "--files" ]; then
 	shift
 	pats=$(mktemp)
 	trap 'rm -f "$pats"' EXIT
-	for f in "$@"; do echo "${f#"$PWD"/}"; done >"$pats"
+	# A zsh unquoted "$F" arrives as one path-with-spaces; matching nothing would read as a clean scan.
+	for f in "$@"; do
+		if [ ! -e "$f" ]; then
+			case $f in *' '*)
+				echo "scan.sh: not a file: $f (several paths in one argument?)" >&2
+				exit 2 ;;
+			esac
+			echo "scan.sh: $f not on disk (deleted?)" >&2
+		fi
+		echo "${f#"$PWD"/}"
+	done >"$pats"
 	bash "$0" . | grep -F -e '== ' -f "$pats"
 	ap=action-points/split-scan/observed-issues.md
 	[ -f "$ap" ] || exit 0

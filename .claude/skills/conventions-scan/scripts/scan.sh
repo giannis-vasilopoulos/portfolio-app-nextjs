@@ -103,3 +103,8 @@ echo; echo "## B7 readonly"
 # Arrays only: fields are judged by reading (store state, shared data shapes; never props/actions).
 grep -nHE ':[[:space:]]*[A-Za-z_<>]+\[\]' "${files[@]}" | grep -v 'readonly ' \
   | sed -E 's/^([^:]+:[0-9]+):.*/\1 [B7] mutable array type → readonly T[] (judgment: keep if mutated or a library wants T[])/' | tag
+
+echo; echo "## X1 unused exports/types (fallow, whole repo: knip skips types used only in signatures)"
+# Whole repo, not just the scanned files: a diff that drops the last importer makes another file's export dead.
+npx -y fallow@3.58.0 dead-code --unused-exports --unused-types --format compact 2>/dev/null \
+  | awk -F: '/^unused-(export|type):/ { print $2 ":" $3 " [X1] " $1 " " $4 " → drop export (or remove if unused in-file)" }' | tag
