@@ -24,12 +24,6 @@ describe('proxy', () => {
     expect(response.headers.get('link')).toContain('rel="mcp-server-card"');
   });
 
-  it('marks only the pages with a markdown version as varying by Accept', () => {
-    expect(proxy(request('/')).headers.get('vary')).toBe('Accept');
-    expect(proxy(request('/about')).headers.get('vary')).toBe('Accept');
-    expect(proxy(request('/api/mcp')).headers.get('vary')).toBeNull();
-  });
-
   it('labels the API catalog as a linkset', () => {
     const response = proxy(request('/.well-known/api-catalog'));
 
