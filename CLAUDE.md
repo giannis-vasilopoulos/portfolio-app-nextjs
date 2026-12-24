@@ -6,6 +6,7 @@ See `scripts` in `package.json` (pnpm). Beyond those:
 
 - `dev` and `build` need no credentials: pages read `content/` through content-collections. `.env.local.example` lists the optional env.
 - PR size: `bash ~/.claude/scripts/pr-size.sh origin/master` (limit 200).
+- A `next dev` started before a route was added or removed keeps stale `.next/dev/types`, so `pnpm typecheck` (and the pre-commit hook) fails: restart it. If it isn't yours to restart, run the gates in a scratch worktree, e2e with `CI=1` (serves the build).
 - Browser debugging and profiling: the Chrome DevTools CLI, `npx -y -p chrome-devtools-mcp@1.16.0 chrome-devtools <tool>` (no MCP server). `start --idleTimeout=10m` first and `stop` after; `performance_start_trace <pageId> --reload true --autoStop true` for lab + CrUX metrics, `lighthouse_audit <pageId> --outputDirPath <dir>` for a11y/SEO/best practices. `--help` on any tool lists its flags.
 
 ## Stack today
