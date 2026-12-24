@@ -50,5 +50,5 @@ Adopt **option C**. Remove Contentful.
 
 **Follow-ups**
 
-- Port the existing Contentful content into `content/` before deleting `src/lib/contentful.js` and the `contentful` dependency.
-- Remove the Contentful variables from `.env.local.example` and the CI build env.
+- ✅ Port the existing Contentful content into `content/` before deleting `src/lib/contentful.js` and the `contentful` dependency (done in phase 4).
+- ✅ Remove the Contentful variables from `.env.local.example` and the CI build env (phase 4; Writing re-adds what it needs, ADR-0009).

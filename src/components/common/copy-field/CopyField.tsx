@@ -38,8 +38,8 @@ export const CopyField = ({ value, label }: CopyFieldProps): JSX.Element => {
   }, [value]);
 
   return (
-    <div className="gap-2 rounded-lg border-fg bg-surface py-1 pr-1 pl-4 flex items-center border-[1.5px]">
-      <span className="min-w-0 font-mono text-body-lg flex-1 wrap-anywhere select-all">
+    <div className="flex items-center gap-2 rounded-lg border-[1.5px] border-fg bg-surface py-1 pr-1 pl-4">
+      <span className="min-w-0 flex-1 font-mono text-body-lg wrap-anywhere select-all">
         {value}
       </span>
       <Button

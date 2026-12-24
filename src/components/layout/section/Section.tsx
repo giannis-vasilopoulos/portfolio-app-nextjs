@@ -33,13 +33,13 @@ export const Section = ({
   <section
     aria-labelledby={id}
     className={cn(
-      'gap-8 px-5 py-14 md:px-16 md:py-24 flex flex-col',
+      'flex flex-col gap-8 px-5 py-14 md:px-16 md:py-24',
       shouldReveal && revealClasses,
       className,
     )}
   >
-    <header className="gap-x-6 gap-y-3 flex flex-wrap items-end justify-between">
-      <div className="gap-3 flex flex-col">
+    <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+      <div className="flex flex-col gap-3">
         <p className="font-mono text-mono text-fg-muted">{formatNumber(number)}</p>
         <h2
           id={id}
