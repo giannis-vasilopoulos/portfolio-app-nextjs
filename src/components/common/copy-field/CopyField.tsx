@@ -42,7 +42,7 @@ export const CopyField = ({ value, label }: CopyFieldProps): JSX.Element => {
 
   return (
     <div className="flex items-center gap-2 rounded-lg border-[1.5px] border-fg bg-surface py-1 pr-1 pl-4">
-      <span className="min-w-0 flex-1 font-mono text-body-lg wrap-anywhere select-all">
+      <span className="min-w-0 flex-1 font-mono text-mono wrap-anywhere select-all md:text-body-lg">
         {value}
       </span>
       <Button
