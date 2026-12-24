@@ -92,6 +92,7 @@ I treat the development workflow as a product. It has an architecture, guardrail
        docs/adr/       /split-prs            knowledge graph   /simplify          lint, types,
                        pr-size gate          Context7 docs     /ponytail-review   tests, axe,
                                              bundled Next docs /code-review       size, commits
+                                                               qa-tester
                                                      ▲                                 │
                                                      └─────────────────────────────────┘
                                                          /retro: each repeated miss climbs: memory → rule
@@ -101,10 +102,12 @@ I treat the development workflow as a product. It has an architecture, guardrail
 **The building blocks:**
 
 - **Context engineering:** [`CLAUDE.md`](CLAUDE.md) and [`AGENTS.md`](AGENTS.md) give the stack, the redesign direction and the rules. Agents read the Next.js docs bundled in `node_modules` and query Context7 before using a library API, so they don't rely on stale training data.
-- **Retrieval over the codebase:** a [graphify](https://graphify.com) knowledge graph of code structure and cross-file relations. A `PreToolUse` hook sends the agent to the graph before it greps or reads files, which cuts tokens and wrong-file edits.
-- **Reusable skills** ([`.claude/skills/`](.claude/skills/)): `/split-prs` plans work as ordered PRs; `/split-scan` triages refactor candidates; `/conventions-scan` checks a diff against the conventions, by lint first and then by reading; `/refresh-design` syncs the Claude Design canvas; `vercel-react-best-practices` encodes React and Next.js performance guidance.
+- **Retrieval over the codebase:** a [graphify](https://graphify.com) knowledge graph of code structure and cross-file relations. A `PreToolUse` hook sends the agent to the graph before it greps or reads files, which cuts tokens and wrong-file edits. Hooks in my global setup refresh the graph at session start and after each turn.
+- **Reusable skills** ([`.claude/skills/`](.claude/skills/)): `/split-prs` plans work as ordered PRs; `/split-scan` triages refactor candidates; `/conventions-scan` checks a diff against the conventions, by lint and an unused-export check first and then by reading, in a separate [`checker`](.claude/agents/checker.md) agent told only to report; `/refresh-design` syncs the Claude Design canvas; `vercel-react-best-practices` encodes React and Next.js performance guidance.
+- **Use cases as the QA contract:** [`docs/USE-CASES.md`](docs/USE-CASES.md) lists what a visitor or an agent can do, with stable IDs, the expected result and the test that covers it. A separate `qa-tester` agent checks the rows no test covers, in a real browser or over HTTP, logs the result in the file and never fixes code.
+- **Deploy risk in every plan:** each plan rates its risk (low, medium or high) and names the deploy order, the rollback and any breaking change with a way to reproduce it. The rating is checked again against the real diff after each step.
 - **Guardrail hooks:** a `PostToolUse` hook warns when a component crosses its size ceiling, so the agent proposes a split instead of growing the file.
-- **Reviews per step, cleanup and audit at the end:** `/ponytail-review` and `/code-review` run after every step, and UI steps get a `/visual-qa` pass against the design canvas. When every step in the plan is ✅, a global `Stop` hook in my Claude Code setup has the agent run `/simplify` once over the whole diff (if source code changed), then `/memory-audit`.
+- **Reviews matched to risk, cleanup and audit at the end:** a small step gets `/ponytail-review`, a step of 100+ added lines gets `/code-review medium`, and anything touching security, payments, migrations or data loss gets `/ponytail-review` plus `/code-review high`, once I approve it. UI steps also get a `/visual-qa` pass against the design canvas, and larger UI steps, critical changes and API writes go to `qa-tester`. When every step in the plan is ✅, a global `Stop` hook in my Claude Code setup has the agent run `/simplify` once over the whole diff (if source code changed), then `/memory-audit`.
 - **Feedback loop:** after each step, `/retro` pulls out 0–3 lessons (my corrections, repeat review findings, tool quirks, wasted loops) and places each on a promotion ladder: private memory → rule text in `CLAUDE.md` or the conventions → a step in a skill → enforcement (a permission rule, hook, lint rule or CI check). A lesson moves up a rung when it comes back, and nothing is saved without my approval.
 - **Design to code:** the visual direction was explored and locked in Claude Design, then snapshotted into [`docs/design/`](docs/design/README.md) (tokens, every page at 1440 and 390 px), so agents build from a spec, not a guess.
 - **Human in the loop:** every change stops for review before it is committed. Permission `ask` rules make that a hard stop: the agent can't commit, push, open or merge a PR without my confirmation. Each PR is small enough for a person to read in full.
@@ -116,6 +119,8 @@ I treat the development workflow as a product. It has an architecture, guardrail
 - **Conventions promoted to lint rules.** Code conventions got stable IDs, and strict type-aware oxlint now enforces them, so reviews spend less time on style. The conventions and lint rules are shared across my repos from one personal source and synced here with repo-specific exceptions inline.
 - **Testing strategy refined.** The first test plan in ADR-0002 was superseded by the Testing Trophy (ADR-0007), with AI route handlers tested through their real exports and only the model mocked.
 - **Memory turned into rules.** The first `/memory-audit` cut the agent's private memory from 10 notes to 3. Four duplicated existing rules and were deleted. Three were promoted into rules and permission prompts. Only private and reference notes stayed.
+- **Review effort follows risk.** Every step used to get two reviews, even a ten-line one. Now size and risk pick the level, and findings come back in three groups: fixed, needs my call, no change needed.
+- **Manual checks written down.** Flows no test covers had no written list. They now have IDs in `docs/USE-CASES.md`, and the first `qa-tester` run passed 10 of 10 on the dev server.
 - **Skills adopted and vendored.** Community skills (React best practices) sit next to home-grown ones, and both are refreshed on purpose, not ad hoc.
 
 ## Quality gates
