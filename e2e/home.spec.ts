@@ -1,5 +1,5 @@
-import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { getAxeViolations } from './axe';
 
 test('home renders the App Router sections inside the site chrome', async ({ page }) => {
   await page.goto('/');
@@ -46,10 +46,6 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await page.goto('/');
     // Axe would read a proof value mid-settle (M4 plays on first paint).
     await expect(page.locator('.settle').last()).toHaveCSS('opacity', '1');
-    const { violations } = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-      .analyze();
-
-    expect(violations).toEqual([]);
+    expect(await getAxeViolations(page)).toEqual([]);
   });
 }

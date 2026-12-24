@@ -1,5 +1,5 @@
-import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { getAxeViolations } from './axe';
 
 test('system preview renders on the App Router shell', async ({ page }) => {
   await page.goto('/system');
@@ -16,10 +16,6 @@ for (const colorScheme of ['light', 'dark'] as const) {
   test(`system preview has no WCAG 2.2 AA violations (${colorScheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
     await page.goto('/system');
-    const { violations } = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-      .analyze();
-
-    expect(violations).toEqual([]);
+    expect(await getAxeViolations(page)).toEqual([]);
   });
 }

@@ -188,7 +188,7 @@ readonly status: Order['status'];     // ✅
 ## C. React and modules
 
 **C1 — Named exports only.** Exempt where a framework requires a default export: Next
-`app/**` and `pages/**` route files, the story meta (`export default meta`), and root tool
+`app/**` route files, the story meta (`export default meta`), and root tool
 configs (`next.config.ts`, `.storybook/main.ts`, …).
 *One name per thing, rename-safe · oxlint `import/no-default-export`*
 ```ts
