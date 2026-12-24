@@ -1,4 +1,4 @@
-// Visual QA: renders a design-canvas artboard and a Storybook story, screenshots both and diffs computed styles.
+// Visual QA: renders a design-canvas artboard and a Storybook story or page, screenshots both and diffs computed styles.
 // Usage: node .claude/skills/visual-qa/visual-qa.mjs <spec.json> <outDir> [storybookUrl] [globals, e.g. motion:reduce]
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -91,6 +91,8 @@ const compare = async (view, theme) => {
   const context = await browser.newContext({
     viewport: { width: view.width, height: 900 },
     colorScheme: theme,
+    // A page has no Design kit globals: map motion:reduce to the browser setting.
+    ...(view.path && extraGlobals === 'motion:reduce' && { reducedMotion: 'reduce' }),
   });
   const page = await context.newPage();
   await page.setContent(await renderArtboard(view.artboard, theme), { waitUntil: 'networkidle' });
@@ -100,7 +102,9 @@ const compare = async (view, theme) => {
     join(outDir, `${label}-design.png`),
   );
   await page.goto(
-    `${storybookUrl}/iframe.html?id=${view.story}&viewMode=story&globals=theme:${theme}${extraGlobals ? `;${extraGlobals}` : ''}`,
+    view.path
+      ? `${storybookUrl}${view.path}`
+      : `${storybookUrl}/iframe.html?id=${view.story}&viewMode=story&globals=theme:${theme}${extraGlobals ? `;${extraGlobals}` : ''}`,
     { waitUntil: 'networkidle' },
   );
   const impl = await collect(
@@ -128,7 +132,7 @@ const compare = async (view, theme) => {
   const table = rows.length
     ? ['| Element | Property | Design | Impl |', '| --- | --- | --- | --- |', ...rows].join('\n')
     : 'No differences.';
-  return `## ${label} (${view.artboard} vs ${view.story})\n\n${table}\n`;
+  return `## ${label} (${view.artboard} vs ${view.path ?? view.story})\n\n${table}\n`;
 };
 
 const sections = await Promise.all(

@@ -1,5 +1,6 @@
 import type { JSX, ReactNode } from 'react';
-import { formatMarkLabel, getMarkStyle, getRulerScopeStyle } from './scroll-ruler.utils';
+import { RulerMarks } from './RulerMarks';
+import { getRulerScopeStyle } from './scroll-ruler.utils';
 
 interface ScrollRulerProps {
   // Section numbers in render order; the hero is 0.
@@ -37,18 +38,7 @@ export const ScrollRuler = ({ sections, children }: ScrollRulerProps): JSX.Eleme
           />
         </svg>
         <span className="gv-ruler-fill absolute inset-x-0 top-0 h-0.5 bg-line" />
-        {sections.map((number, index) => (
-          <span
-            key={number}
-            className="absolute top-0 left-(--mark-at) hidden md:block"
-            style={getMarkStyle({ number, index, count: sections.length })}
-          >
-            <span className="gv-ruler-mark absolute -top-[3px] size-[9px] rounded-full bg-brand-ink" />
-            <span className="absolute -top-[6px] left-3.5 font-mono text-[0.6875rem] leading-[normal] whitespace-nowrap text-fg-muted">
-              {formatMarkLabel(number)}
-            </span>
-          </span>
-        ))}
+        <RulerMarks sections={sections} />
       </div>
     </div>
     {children}

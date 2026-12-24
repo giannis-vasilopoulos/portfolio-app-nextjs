@@ -8,11 +8,12 @@ description: Compare a component's Storybook story with its design-canvas artboa
 Required for every step that adds or changes UI, after `/ponytail-review` and `/code-review`, before stopping for review. Passing tests don't count as a visual check.
 
 1. **Spec.** Find or write `.claude/skills/visual-qa/specs/<component>.json`:
-   - `views`: one per width, each with `width`, `artboard` (path under `docs/design/canvas/`, from `canvas.json`), `story` (Storybook id) and `pairs`.
+   - `views`: one per width, each with `width`, `artboard` (path under `docs/design/canvas/`, from `canvas.json`), `story` (Storybook id) or `path` (a page, served by `pnpm start -p 3100` after `pnpm build`; pass `http://localhost:3100` as the URL) and `pairs`.
    - `pairs`: `{ name, design, impl }` CSS selectors for matching elements. The first pair is the component root, which is also screenshotted.
    - `themes` is optional (default `["light", "dark"]`).
 2. **Storybook.** The script needs a dev server. Storybook may not pick up a file created after it started (Tailwind skips its classes), so after adding files start a fresh one on a free port: `pnpm exec storybook dev -p 6017 --ci` in the background. Don't stop a server you didn't start. Before reusing a running one, check it serves this checkout (`lsof -p <pid> | grep cwd`): another worktree's Storybook times out waiting for the story's elements.
 3. **Run.** `node .claude/skills/visual-qa/visual-qa.mjs <spec> <scratchpad>/visual-qa/<component> http://localhost:6017`. It writes `<width>-<theme>-design.png`, `<width>-<theme>-impl.png` and `report.md`: every computed-style difference (size, type, colour, spacing, borders, underline) beyond 0.5px or 3 colour levels. For motion work, run it again with a 4th argument of Design kit globals (`motion:reduce`) into `<component>-reduce`: the reports should match and every final state show.
+   For scroll-linked motion (`scroll()`/`view()` timelines), screenshots at rest don't show timing: also scroll through the page in steps and log each animated element's state (opacity, transform) against the scroll progress, and check it matches what the design says should happen together (e.g. a ruler mark lights as the fill reaches it).
 4. **Look.** Open each design/impl screenshot pair yourself. The table catches numbers; the screenshots catch wrapping, alignment and overlap.
 5. **Diagnose** with the Chrome DevTools CLI (`cdt` below means `npx -y -p chrome-devtools-mcp@1.16.0 chrome-devtools`; type it out in full, the allow rule matches only the full command) only when the source can't explain a "Fix" row:
    - **Run it when:**
