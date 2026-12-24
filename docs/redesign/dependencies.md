@@ -9,7 +9,7 @@ Status of each runtime dependency for the App Router + Tailwind + shadcn redesig
 | `next`, `react`, `react-dom`              | keep          | Framework.                                                                                                    |
 | `tailwindcss` (+ postcss)                 | keep          | Styling for the redesign (Tailwind v4 `@theme` tokens).                                                       |
 | `zod`                                     | keep          | Not imported yet. Planned for AI route handler and MCP tool schemas.                                          |
-| `@modelcontextprotocol/sdk`               | keep          | Not imported yet. `/api/mcp` is a stub that this SDK will implement.                                          |
+| `@modelcontextprotocol/server`            | keep          | Serves `/api/mcp` (ADR-0014). Replaced `@modelcontextprotocol/sdk` 1.x.                                       |
 | `drizzle-orm`, `@neondatabase/serverless` | add (planned) | ADR-0012: Postgres on Neon (evidence index, metrics, public API). Dev: `drizzle-kit`, `@electric-sql/pglite`. |
 | `@ai-sdk/mcp`                             | add (planned) | ADR-0010: Ask Giannis consumes `/api/mcp` as an MCP client.                                                   |
 | `@upstash/ratelimit`, `@upstash/redis`    | add (planned) | ADR-0011: rate limits, quotas, spend breaker, answer cache.                                                   |

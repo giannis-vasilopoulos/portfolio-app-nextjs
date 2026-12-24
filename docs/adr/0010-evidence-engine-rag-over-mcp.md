@@ -102,7 +102,7 @@ Each answer returns a **retrieval trace**: the query, the candidates with dense,
 - `/workflow` gets "Ask how this site was built".
 - `/system` gets the **eval scoreboard**.
 - Labs gets **Full context vs RAG**: one question through both pipelines, with tokens, cost, latency and citations side by side. It measures the crossover this ADR argues for.
-- The Agent View's MCP tab shows a live **MCP wire log** (`initialize`, `tools/list`, `tools/call` frames).
+- The Agent View's MCP tab shows a live **MCP wire log** (`server/discover`, `tools/list`, `tools/call` frames; [ADR-0014](0014-mcp-server-sdk-v2.md)).
 - The HUD shows **agent traffic**: MCP calls this week and the top tool, from cookieless PostHog events with no identity (ADR-0005).
 
 **Stretch, decided when picked up:** an MCP Apps UI (`ui://` resource) for `check_fit`, so the report renders as an interactive card inside Claude or ChatGPT. It adds `@modelcontextprotocol/ext-apps`.

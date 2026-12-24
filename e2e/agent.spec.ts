@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import type { APIRequestContext } from '@playwright/test';
+import type { APIRequestContext, APIResponse } from '@playwright/test';
 
 const SITE_URL = 'https://giannis-vasilopoulos.com';
 
@@ -17,7 +17,7 @@ test('llms.txt is a plain-text index whose site links all resolve', async ({ req
 
   const urls = [...(await response.text()).matchAll(/\]\((.+?)\)/g)].map(([, url]) => new URL(url));
   const paths = urls.filter(({ origin }) => origin === SITE_URL).map(({ pathname }) => pathname);
-  expect(paths).toEqual(['/cv.md', '/', '/about']);
+  expect(paths).toEqual(['/cv.md', '/', '/about', '/.well-known/mcp/server-card.json']);
 
   await expectAllOk(request, paths);
 });
@@ -60,4 +60,22 @@ test('the API catalog is a linkset whose targets resolve', async ({ request }) =
     ],
   });
   await expectAllOk(request, [serverCard, '/llms.txt']);
+});
+
+test('the MCP server lists its tools over HTTP, to its own origin only', async ({
+  request,
+  baseURL,
+}) => {
+  const listTools = (origin: string): Promise<APIResponse> =>
+    request.post('/api/mcp', {
+      headers: { accept: 'application/json, text/event-stream', origin },
+      data: { jsonrpc: '2.0', id: 1, method: 'tools/list' },
+    });
+
+  const response = await listTools(new URL(baseURL ?? '').origin);
+  expect(response.status()).toBe(200);
+  expect(await response.text()).toContain('"name":"get_profile"');
+
+  expect((await listTools('https://evil.example')).status()).toBe(403);
+  expect((await request.get('/api/mcp')).status()).toBe(405);
 });

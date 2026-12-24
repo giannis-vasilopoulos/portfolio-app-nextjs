@@ -15,7 +15,7 @@ See `scripts` in `package.json` (pnpm). Beyond those:
 - Tailwind v4 with GV tokens (`src/styles/design-system.css`) and shadcn/ui on Base UI. Contentful returns for Writing only (ADR-0009); no client in the repo yet.
 - New content lives in `content/` via content-collections (`content-collections.ts`, generated into `.content-collections/`); `pnpm install` generates it (`postinstall`), so lint, typecheck and tests resolve `content-collections`; `pnpm content` regenerates it by hand.
 - Imports resolve through `tsconfig` `paths` (`components/*`, `lib/*`, `styles/*`, … → `src/*`), not `baseUrl`.
-- `proxy.ts` serves markdown to `Accept: text/markdown` clients; `app/api/mcp/route.ts` is an MCP stub (phase 5 implements it).
+- `proxy.ts` serves markdown to `Accept: text/markdown` clients; `app/api/mcp/route.ts` is the MCP server, its tools in `src/lib/agent/tools.ts`.
 
 ## Redesign direction
 
@@ -31,6 +31,7 @@ The site is moving to App Router + Tailwind v4 + shadcn/ui on Base UI. Read befo
 - [ADR-0011](docs/adr/0011-ai-security-and-cost-guards.md): amends 0006: AI threat model (prompt injection, denial of wallet, output handling, MCP transport), guard layers L1–L12, cost envelope (€1–2/month pay per use, free tier first; rollover breaker in code: $0.05/day, $0.50 bank, $1.50/month)
 - [ADR-0012](docs/adr/0012-postgres-neon-drizzle.md): Postgres on Neon Free with Drizzle: evidence index, engineering metrics, public `/api/v1` + OpenAPI; least-privilege roles, migrations in CI only, branch per PR, PGlite tests
 - [ADR-0013](docs/adr/0013-go-tooling-outside-vercel.md): Go only outside the Vercel runtime (ADR-0008's registry cap): `gv` CLI (Go MCP client) and an hourly uptime checker in GitHub Actions, in `tools/go/`
+- [ADR-0014](docs/adr/0014-mcp-server-sdk-v2.md): MCP server on `@modelcontextprotocol/server` 2.x: stateless, both protocol eras, transport guards in the route
 - [ADR-0005](docs/adr/0005-analytics-posthog-cookieless.md): PostHog cookieless, no cookie banner; GTM and Cookiebot go
 - [ADR-0006](docs/adr/0006-ai-chat-vercel-ai-sdk.md): AI features on the Vercel AI SDK + Claude, with cost and abuse guards
 - [ADR-0007](docs/adr/0007-testing-strategy-testing-trophy.md): Testing Trophy: mostly integration (Storybook stories, route handlers), few unit/property tests, thin e2e, no snapshots

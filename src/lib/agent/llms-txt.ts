@@ -20,6 +20,10 @@ The home and About pages return markdown when requested with \`Accept: text/mark
 - [Home](${getUrl('/')}): Introduction, experience and contact
 - [About](${getUrl('/about')}): Bio, experience and the full stack
 
+## Agents
+
+- [MCP server](${getUrl('/.well-known/mcp/server-card.json')}): Read-only tools for the profile, work history and CV, over Streamable HTTP at ${getUrl('/api/mcp')}
+
 ## Elsewhere
 
 - [GitHub](${links.github}): Code, including this site's repository

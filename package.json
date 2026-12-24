@@ -27,7 +27,7 @@
     "@content-collections/core": "^0.15.5",
     "@content-collections/mdx": "^0.2.2",
     "@content-collections/next": "^0.2.12",
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/server": "^2.6.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "next": "16.5.0",
@@ -87,9 +87,6 @@
         "types"
       ]
     },
-    "ignoreDependencies": [
-      "@modelcontextprotocol/sdk"
-    ],
     "ignoreBinaries": [
       "go",
       "uvx"
