@@ -1,9 +1,19 @@
 {
   "linkset": [
     {
-      "anchor": "https://giannis-vasilopoulos.com/api/hello",
-      "rel": "service-desc",
-      "href": "https://giannis-vasilopoulos.com/openapi.json"
+      "anchor": "https://giannis-vasilopoulos.com/api/mcp",
+      "service-desc": [
+        {
+          "href": "https://giannis-vasilopoulos.com/.well-known/mcp/server-card.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://giannis-vasilopoulos.com/llms.txt",
+          "type": "text/plain"
+        }
+      ]
     }
   ]
 }
