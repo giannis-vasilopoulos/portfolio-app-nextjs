@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect } from 'storybook/test';
+import { expect, waitFor } from 'storybook/test';
 import { ProofSection } from 'components/home/proof-section/ProofSection';
 
 const meta = {
@@ -23,6 +23,8 @@ export const Default: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('region', { name: 'Proof' })).toBeVisible();
     await expect(canvas.getAllByRole('listitem')).toHaveLength(4);
+    // Axe would read a value mid-settle.
+    await waitFor(() => expect(getComputedStyle(canvas.getByText('+15%')).opacity).toBe('1'));
   },
 };
 

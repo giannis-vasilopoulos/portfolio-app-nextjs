@@ -24,12 +24,12 @@
         {
           "name": "value",
           "design": "section[aria-label=Proof] > div > div:first-child > span:first-child",
-          "impl": "section[aria-label=Proof] li:first-child span:first-child"
+          "impl": "section[aria-label=Proof] li:first-child .settle"
         },
         {
           "name": "label",
           "design": "section[aria-label=Proof] > div > div:first-child > span:nth-child(2)",
-          "impl": "section[aria-label=Proof] li:first-child span:nth-child(2)"
+          "impl": "section[aria-label=Proof] li:first-child .settle + span"
         }
       ]
     },
@@ -56,12 +56,12 @@
         {
           "name": "value",
           "design": "section[aria-label=Proof] > div > div:first-child > span:first-child",
-          "impl": "section[aria-label=Proof] li:first-child span:first-child"
+          "impl": "section[aria-label=Proof] li:first-child .settle"
         },
         {
           "name": "label",
           "design": "section[aria-label=Proof] > div > div:first-child > span:nth-child(2)",
-          "impl": "section[aria-label=Proof] li:first-child span:nth-child(2)"
+          "impl": "section[aria-label=Proof] li:first-child .settle + span"
         }
       ]
     }

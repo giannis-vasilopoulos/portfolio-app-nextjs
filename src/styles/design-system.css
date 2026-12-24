@@ -917,13 +917,22 @@ html[data-motion='reduce'] {
         animation-range: entry 0% entry 30%;
       }
     }
-    /* M4 measurement — once, when [data-seen] is set by one IntersectionObserver */
-    & .gv-measure[data-seen] .dim-line {
+    /* M4 measurement — once: on first paint, or for off-screen stats when one IntersectionObserver sees them */
+    & .gv-measure:not([data-seen='false']) .dim-line {
       animation: gv-measure var(--duration-slow) var(--ease-plot) both;
     }
-    & .gv-measure[data-seen] .digits {
-      animation: gv-roll var(--duration-slow) var(--ease-plot) both;
+    & .gv-measure:not([data-seen='false']) .settle {
+      animation: gv-enter var(--duration-fast) var(--ease-plot) both;
       animation-delay: var(--duration-fast);
+    }
+    /* screen only: a page printed before the stats were seen still shows the numbers */
+    @media screen {
+      & .gv-measure[data-seen='false'] .dim-line {
+        clip-path: inset(0 100% 0 0);
+      }
+      & .gv-measure[data-seen='false'] .settle {
+        opacity: 0;
+      }
     }
     /* M5 re-plot: Human ↔ Agent view transition */
     &::view-transition-old(gv-sheet) {
@@ -951,6 +960,9 @@ html[data-motion='reduce'] {
   }
   .gv-drafting .fig-draw {
     --duration-draw: 160ms;
+  }
+  .gv-measure {
+    --duration-slow: var(--duration-base);
   }
 }
 @keyframes gv-ruler {
@@ -983,11 +995,6 @@ html[data-motion='reduce'] {
 @keyframes gv-measure {
   from {
     clip-path: inset(0 100% 0 0);
-  }
-}
-@keyframes gv-roll {
-  from {
-    transform: translateY(var(--roll-from, -0.9em));
   }
 }
 @keyframes gv-type {
