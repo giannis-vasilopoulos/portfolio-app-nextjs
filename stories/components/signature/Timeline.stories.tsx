@@ -55,6 +55,14 @@ export const Default: Story = {
     await expect(getComputedStyle(items[0].querySelector('.gv-spine')!).animationName).toBe(
       'gv-spine',
     );
+    // The last rail runs under the last dot, so no gap shows between them.
+    const lastRail = items[2].querySelector<HTMLElement>('.gv-spine')!;
+    const railEnd =
+      lastRail.parentElement!.getBoundingClientRect().top +
+      lastRail.offsetTop +
+      lastRail.offsetHeight;
+    const lastDot = items[3].querySelector('.rounded-full')!;
+    await expect(railEnd).toBeGreaterThan(lastDot.getBoundingClientRect().top);
   },
 };
 

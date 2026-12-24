@@ -42,3 +42,15 @@ for (const colorScheme of ['light', 'dark'] as const) {
     expect(await getAxeViolations(page)).toEqual([]);
   });
 }
+
+test('timeline rails finish drawing on a tall screen, where the page ends early', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 1400 });
+  await page.goto('/about');
+  await page.evaluate(() =>
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }),
+  );
+  const lastRail = page.locator('.gv-spine:visible').last();
+  await expect(lastRail).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
+});
