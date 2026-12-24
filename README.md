@@ -53,7 +53,7 @@ The diagram is the end state. Each bullet below is marked ✅ live, 🔄 partly 
                                 negotiation      HTTP)            agents)          prompt + citations)
 ```
 
-- 🔄 **Single source of truth:** content will live in the repo as MDX with zod schemas, so bad content fails the build. Every surface (pages, SEO, `llms.txt`, MCP, WebMCP, the chat) will read the same generated collections, so they cannot drift ([ADR-0004](docs/adr/0004-content-source-mdx.md)). The Writing section is the exception: it stays on Contentful, fetched at runtime so posts go live without a deploy ([ADR-0009](docs/adr/0009-contentful-for-writing.md)). Live: the profile (YAML) and the first case study (MDX) in `content/`; the `/` markdown, the WebMCP tools and the App Router metadata read the profile. The legacy home page still reads Contentful.
+- 🔄 **Single source of truth:** content will live in the repo as MDX with zod schemas, so bad content fails the build. Every surface (pages, SEO, `llms.txt`, MCP, WebMCP, the chat) will read the same generated collections, so they cannot drift ([ADR-0004](docs/adr/0004-content-source-mdx.md)). The Writing section is the exception: it stays on Contentful, fetched at runtime so posts go live without a deploy ([ADR-0009](docs/adr/0009-contentful-for-writing.md)). Live: the profile (YAML) and the first case study (MDX) in `content/`; the home, `/about`, the `/` markdown, the WebMCP tools and the metadata read the profile.
 - 🔄 **Rendering:** Server Components by default, with `"use client"` only in interactive leaf components, which keeps the client bundle small. Live for the new routes (`/system`, sitemap, robots); the home page is still on the Pages Router.
 - 🔄 **Component strategy:** shadcn/ui on Base UI for commodity primitives, re-themed through GV System tokens; signature components (ChatDock, Agent View, HUD, timeline) hand-built on `@base-ui/react`; no runtime CSS-in-JS ([ADR-0001](docs/adr/0001-ui-component-strategy.md)). Live: GV tokens, fonts and the first shadcn component. Planned: the signature components, and removing Emotion with the legacy stack.
 - 🔜 **AI layer:** Vercel AI SDK route handlers will call Claude: Haiku 5.5 for chat, Sonnet 5.5 for job-description analysis. Questions about me are grounded in the ~20K-token profile corpus, held in a **cached system prompt with no retrieval**; the estimate is about $0.0005 per answer, to be measured once live. Questions outside the content get a refusal ([ADR-0006](docs/adr/0006-ai-chat-vercel-ai-sdk.md)).
@@ -139,7 +139,7 @@ Three layers, cheapest first. Hooks give feedback in seconds. CI is the gate tha
 | Framework | Next.js 16, React 19; App Router + RSC for new routes                                                           | 🔄 Home page still on the Pages Router                                  |
 | Language  | TypeScript 7 (`@typescript/native`, the Go port of `tsc`)                                                       | ✅ Live                                                                 |
 | UI        | Tailwind CSS v4 (`@theme`, OKLCH tokens), shadcn/ui on `@base-ui/react`, `cva`                                  | 🔄 Live for new routes; Bootstrap + Emotion until the legacy stack goes |
-| Content   | MDX + zod via content-collections; Contentful for Writing                                                       | 🔄 Profile and case studies live; legacy home page on Contentful        |
+| Content   | MDX + zod via content-collections; Contentful for Writing                                                       | 🔄 Profile and case studies live; Writing not built yet                 |
 | Workbench | Storybook 11 (Next.js + Vite) with the a11y, docs and Vitest addons                                             | ✅ Live                                                                 |
 | Testing   | Vitest 5 (browser mode), fast-check, Playwright + axe-core                                                      | ✅ Live; property tests come with the first pure logic                  |
 | Tooling   | oxlint + tsgolint, oxfmt, knip, commitlint, husky + lint-staged, gitleaks, actionlint, zizmor, pnpm, Node 24    | ✅ Live                                                                 |
@@ -175,7 +175,7 @@ Requires Node 24+ and pnpm.
 
 ```bash
 pnpm install                       # also generates the typed content collections
-cp .env.local.example .env.local   # Contentful credentials (legacy home page, Writing)
+cp .env.local.example .env.local   # optional: Contentful credentials (Writing, later)
 pnpm dev                           # http://localhost:3000
 pnpm storybook                     # http://localhost:6006
 pnpm test && pnpm e2e              # Vitest, then Playwright + axe
