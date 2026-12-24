@@ -37,7 +37,7 @@ export const Timeline = ({ entries, label = 'Experience' }: TimelineProps): JSX.
             aria-hidden="true"
             className="relative col-start-1 row-span-2 row-start-1 flex justify-center @md:col-start-2 @md:row-span-1"
           >
-            <span className="gv-spine absolute inset-y-0 border-l-[1.5px] border-line group-last:hidden" />
+            <span className="gv-spine absolute top-1 -bottom-1.5 border-l-[1.5px] border-line group-last:hidden" />
             <span
               className={cn(
                 'relative mt-1 size-[11px] rounded-full border-[1.5px] border-line',

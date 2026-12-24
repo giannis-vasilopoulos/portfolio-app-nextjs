@@ -29,6 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }): JSX.E
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={fontVariables}
     >
       <body>

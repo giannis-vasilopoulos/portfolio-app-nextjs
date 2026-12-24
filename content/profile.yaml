@@ -65,8 +65,8 @@ experience:
     role: Lead Frontend Engineer
     company: Better Collective
     outcome: >-
-      Led the Next.js App Router migration with ISR/SSG: 150% more scalability, green Core Web Vitals
-      and the #1 performance ranking in the BC portfolio.
+      Led the Next.js App Router migration with ISR/SSG: green Core Web Vitals and the #1 performance
+      ranking in the BC portfolio. Moved to agentic engineering with Cursor from February 2026.
   - from: '2022-09'
     to: '2023-11'
     role: Chapter Lead Frontend Development
@@ -102,18 +102,18 @@ experience:
 
 # Sourced from the CV; the Proof strip shows at most 4.
 metrics:
-  - value: 150%
-    label: more platform scalability
-    context: Next.js App Router migration, Better Collective
+  - value: '#1'
+    label: site performance ranking
+    context: across the Better Collective portfolio
   - value: −57%
     label: page load time
     context: Next.js migration, Vodafone
-  - value: 90+
-    label: Core Web Vitals scores
-    context: green tier, Better Collective
-  - value: +15%
-    label: online contract conversions
-    context: prepaid, Vodafone
+  - value: Lead
+    label: of the frontend chapter
+    context: roadmap, standards, mentoring, Vodafone
+  - value: Agentic
+    label: engineering, with automated checks
+    context: since Feb 2026, Better Collective & nvisionist
 
 cv:
   updated: '2026-12-07'

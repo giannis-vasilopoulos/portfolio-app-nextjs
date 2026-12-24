@@ -5,10 +5,15 @@ import { dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const script = join(import.meta.dirname, '..', 'storybook-ignore-build.sh');
+// A hook run from a linked worktree sets GIT_DIR, which would point these commands at the real repo.
+const cleanEnv = {
+  NODE_ENV: process.env.NODE_ENV,
+  ...Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith('GIT_'))),
+};
 let repo: string;
 
 const git = (...args: string[]) =>
-  execFileSync('git', args, { cwd: repo, encoding: 'utf8' }).trim();
+  execFileSync('git', args, { cwd: repo, env: cleanEnv, encoding: 'utf8' }).trim();
 
 const commit = (path: string) => {
   mkdirSync(dirname(join(repo, path)), { recursive: true });
@@ -22,7 +27,7 @@ const commit = (path: string) => {
 const run = (previousSha?: string) =>
   spawnSync('bash', [script], {
     cwd: repo,
-    env: { ...process.env, VERCEL_GIT_PREVIOUS_SHA: previousSha },
+    env: { ...cleanEnv, VERCEL_GIT_PREVIOUS_SHA: previousSha },
   }).status;
 
 describe('storybook-ignore-build.sh', () => {

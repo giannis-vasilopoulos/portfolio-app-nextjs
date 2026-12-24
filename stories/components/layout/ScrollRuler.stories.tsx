@@ -66,6 +66,11 @@ export const Default: Story = {
     await expect(getComputedStyle(ruler.querySelector('.gv-ruler-mark')!).animationTimeline).toBe(
       '--s00',
     );
+    // Labels sit below the fill, which would otherwise strike them through.
+    const label = ruler.querySelector('.gv-ruler-mark + span')!.getBoundingClientRect();
+    const fill = ruler.querySelector('.gv-ruler-fill')!.getBoundingClientRect();
+    await expect(label.top).toBeGreaterThanOrEqual(fill.bottom);
+    await expect(label.bottom).toBeLessThanOrEqual(ruler.getBoundingClientRect().bottom);
     // The client moves §01 off the server's even spread, to where its section lights.
     const secondMark = ruler.querySelectorAll<HTMLElement>('span:has(> .gv-ruler-mark)')[1];
     await waitFor(() => expect(secondMark.style.getPropertyValue('--mark-at')).not.toBe('34%'));

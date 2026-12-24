@@ -71,3 +71,22 @@ export const WithoutClipboard: Story = {
     await expect(canvas.getByRole('button', { name: 'Copy failed email address' })).toBeVisible();
   },
 };
+
+export const Phone: Story = {
+  args: { value: 'ada.lovelace@example.co' },
+  globals: { viewport: { value: 'phone' } },
+  decorators: [
+    // The contact section's side padding on a phone.
+    (Story) => (
+      <div className="px-5">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvas }) => {
+    await document.fonts.ready;
+    const value = canvas.getByText('ada.lovelace@example.co');
+    const lineHeight = Number.parseFloat(getComputedStyle(value).lineHeight);
+    await expect(value.getBoundingClientRect().height).toBeLessThan(lineHeight * 1.5);
+  },
+};
