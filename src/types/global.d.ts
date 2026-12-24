@@ -10,6 +10,7 @@ declare module 'react' {
 declare global {
   interface ModelContextTool {
     readonly name: string;
+    readonly title?: string;
     readonly description: string;
     readonly inputSchema?: object;
     readonly annotations?: { readonly readOnlyHint?: boolean };

@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, fn, waitFor } from 'storybook/test';
 import { WebMcpTools } from 'components/common/web-mcp-tools/WebMcpTools';
-import { getWebMcpTools } from 'lib/webmcp';
 import { CodePreview } from '../../CodePreview';
 
 const registerTool = fn<ModelContext['registerTool']>(async () => undefined);
@@ -10,28 +9,27 @@ const meta = {
   title: 'Components/Common/WebMcpTools',
   component: WebMcpTools,
   args: {
-    profile: {
-      bio: 'Building for {years} years.',
-      since: '2016-01',
-      links: {
-        website: 'https://example.com/',
-        github: 'https://github.com/ada',
-        linkedin: 'https://www.linkedin.com/in/ada/',
+    tools: [
+      {
+        name: 'get_profile',
+        title: 'Get profile',
+        description: 'Who Ada is.',
+        result: { bio: 'Building for 10 years.' },
       },
-    },
+      {
+        name: 'get_experience',
+        title: 'Get experience',
+        description: 'Where Ada worked.',
+        result: { experience: [] },
+      },
+    ],
   },
   render: (args) => (
     <>
       <WebMcpTools {...args} />
       <CodePreview
         label="Registered with document.modelContext"
-        code={JSON.stringify(
-          getWebMcpTools(args.profile).map(({ execute, ...tool }) =>
-            Object.assign(tool, { returns: execute({}) }),
-          ),
-          null,
-          2,
-        )}
+        code={JSON.stringify(args.tools, null, 2)}
       />
     </>
   ),
@@ -51,16 +49,13 @@ const meta = {
 export default meta;
 
 export const Registered: StoryObj<typeof meta> = {
-  play: async () => {
+  play: async ({ args }) => {
     await waitFor(() =>
-      expect(registerTool.mock.calls.map(([tool]) => tool.name)).toEqual([
-        'get_portfolio_summary',
-        'get_contact_links',
-      ]),
+      expect(registerTool.mock.calls.map(([tool]) => tool.name)).toEqual(
+        args.tools.map(({ name }) => name),
+      ),
     );
-    const [[summary]] = registerTool.mock.calls;
-    await expect(JSON.stringify(summary.execute({}))).toMatch(
-      /^{"summary":"Building for \d+ years\."}$/,
-    );
+    const [[profile]] = registerTool.mock.calls;
+    await expect(profile.execute({})).toEqual({ bio: 'Building for 10 years.' });
   },
 };
