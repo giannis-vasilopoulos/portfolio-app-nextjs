@@ -16,6 +16,9 @@ export const RulerMarks = ({ sections }: RulerMarksProps): JSX.Element => {
     if (!marks) return undefined;
     const root = document.documentElement;
     const placeMarks = (): void => {
+      // Hidden below md: skip measuring; crossing to md fires a resize.
+      if (!ref.current?.offsetParent) return;
+
       const byTimeline = new Map(
         [...document.querySelectorAll('section')].map((section) => [
           getComputedStyle(section).getPropertyValue('view-timeline-name'),

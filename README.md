@@ -16,7 +16,7 @@ Lead Frontend Engineer with nearly 10 years in React and Next.js. I led the fron
 > **At a glance**
 >
 > - **Architecture-led:** 13 [Architecture Decision Records](docs/adr/), each with the options considered, the trade-offs and the consequences. One of them was later reversed on evidence.
-> - **Incremental migration, in progress:** a strangler-fig move from Pages Router + Bootstrap + Emotion to the App Router, React Server Components, Tailwind v4 and shadcn/ui on Base UI. The home and `/about` run on the new stack, and the legacy Pages Router code and its dependencies are gone. The site stays shippable after every PR.
+> - **Incremental migration:** a strangler-fig move from Pages Router + Bootstrap + Emotion to the App Router, React Server Components, Tailwind v4 and shadcn/ui on Base UI. The home and `/about` run on the new stack, and the legacy Pages Router code and its dependencies are gone. The site stays shippable after every PR.
 > - **Standards as code:** conventions, review rules and size limits are enforced by tooling and CI, not by memory.
 > - **AI-enabled SDLC:** coding agents work inside the same guardrails as engineers. The workflow itself is versioned and improved like any other part of the system.
 
@@ -32,7 +32,7 @@ The practices this repo runs on, and where to find them:
 | **Reviewable change**          | Every PR is ≤200 changed lines and has one concern. The check runs in CI; generated code needs an explicit `size/override` label.                                                                                                                                                                                                                           |
 | **Standards as code**          | [Conventions](.claude/rules/conventions.md) have stable IDs, and type-aware oxlint enforces most of them. Commitlint, knip and component-size hooks cover the rest.                                                                                                                                                                                         |
 | **Platform thinking**          | One design-token source feeds the new App Router pages, Storybook and the `/system` page. One content source will feed every surface, both human and machine.                                                                                                                                                                                               |
-| **Risk-managed modernisation** | Strangler-fig migration route by route. The legacy stack is frozen (minimal fixes only), and a dependency removal plan is written down ([dependencies.md](docs/redesign/dependencies.md)).                                                                                                                                                                  |
+| **Risk-managed modernisation** | Strangler-fig migration route by route. The legacy stack is gone, removed by a written dependency plan ([dependencies.md](docs/redesign/dependencies.md)).                                                                                                                                                                                                  |
 | **Bounded experimentation**    | Go route handlers ran as an _experiment_ with explicit scope and an exit plan ([ADR-0008](docs/adr/0008-experimental-go-route-handlers.md)). When Vercel's image cap blocked every deploy, the exit plan moved the route back to TypeScript in one PR. Go now runs as tooling outside the runtime ([ADR-0013](docs/adr/0013-go-tooling-outside-vercel.md)). |
 | **Developer experience**       | Rust- and Go-based tooling (oxlint, oxfmt, TypeScript 7 native) keeps feedback fast. Storybook is the component workbench, with a Design Kit panel and journey docs.                                                                                                                                                                                        |
 | **Supply-chain hygiene**       | Every GitHub Action is pinned to a commit SHA, and Dependabot waits 7 days before it proposes a new release, since most compromised packages are pulled within days. Secrets are checked in three layers: gitleaks before each commit, GitHub push protection on push, and GitGuardian on every PR.                                                         |
@@ -153,21 +153,21 @@ Three layers, cheapest first. Hooks give feedback in seconds. CI is the gate tha
 
 Full brief: [docs/redesign/](docs/redesign/README.md).
 
-| Phase                                                                                                      | Status                      |
-| ---------------------------------------------------------------------------------------------------------- | --------------------------- |
-| Toolchain: oxlint, oxfmt, commitlint, knip, PR-size gate, TypeScript 7                                     | ✅ Done                     |
-| Foundation: ADRs, Testing Trophy, GV tokens + fonts, shadcn on Base UI, App Router shell, sitemap + robots | ✅ Done                     |
-| Storybook 11 with Design Kit, deployed at storybook.giannis-vasilopoulos.com                               | ✅ Done                     |
-| Experimental Go route handler (`/api/build-info`), exited back to TypeScript                               | ✅ Done                     |
-| Content: profile and case studies in MDX via content-collections; Contentful kept for Writing              | ✅ Done                     |
-| Analytics: cookieless PostHog, GTM and Cookiebot removed                                                   | ✅ Done                     |
-| Home page on the App Router; legacy stack deleted                                                          | 🔄 Live; GV 1.3 motion next |
-| Agent layer: `llms.txt`, CV, a real MCP server, a Human ⇄ Agent view toggle                                | ⬜ Planned                  |
-| AI guards, then the **evidence engine**: RAG over the repo history in Postgres, served as MCP tools        | ⬜ Planned                  |
-| Full-stack proof: Postgres + Drizzle (metrics, `/api/v1` + OpenAPI), Go `gv` CLI and uptime checker        | ⬜ Planned                  |
-| **Ask Giannis**: grounded chat with citations, generative UI, rate and spend limits, evals                 | ⬜ Planned                  |
-| **JD fit report**: requirement-to-evidence mapping with honest gaps                                        | ⬜ Planned                  |
-| Case studies, `/workflow` (the AI SDLC, interactive), `/system`, writing, ⌘K, "Under the hood" HUD, labs   | ⬜ Planned                  |
+| Phase                                                                                                      | Status     |
+| ---------------------------------------------------------------------------------------------------------- | ---------- |
+| Toolchain: oxlint, oxfmt, commitlint, knip, PR-size gate, TypeScript 7                                     | ✅ Done    |
+| Foundation: ADRs, Testing Trophy, GV tokens + fonts, shadcn on Base UI, App Router shell, sitemap + robots | ✅ Done    |
+| Storybook 11 with Design Kit, deployed at storybook.giannis-vasilopoulos.com                               | ✅ Done    |
+| Experimental Go route handler (`/api/build-info`), exited back to TypeScript                               | ✅ Done    |
+| Content: profile and case studies in MDX via content-collections; Contentful kept for Writing              | ✅ Done    |
+| Analytics: cookieless PostHog, GTM and Cookiebot removed                                                   | ✅ Done    |
+| Home page on the App Router; legacy stack deleted                                                          | ✅ Done    |
+| Agent layer: `llms.txt`, CV, a real MCP server, a Human ⇄ Agent view toggle                                | ⬜ Planned |
+| AI guards, then the **evidence engine**: RAG over the repo history in Postgres, served as MCP tools        | ⬜ Planned |
+| Full-stack proof: Postgres + Drizzle (metrics, `/api/v1` + OpenAPI), Go `gv` CLI and uptime checker        | ⬜ Planned |
+| **Ask Giannis**: grounded chat with citations, generative UI, rate and spend limits, evals                 | ⬜ Planned |
+| **JD fit report**: requirement-to-evidence mapping with honest gaps                                        | ⬜ Planned |
+| Case studies, `/workflow` (the AI SDLC, interactive), `/system`, writing, ⌘K, "Under the hood" HUD, labs   | ⬜ Planned |
 
 ## Run locally
 
@@ -175,7 +175,7 @@ Requires Node 24+ and pnpm.
 
 ```bash
 pnpm install                       # also generates the typed content collections
-cp .env.local.example .env.local   # optional: Contentful credentials (Writing, later)
+cp .env.local.example .env.local   # optional: PostHog key
 pnpm dev                           # http://localhost:3000
 pnpm storybook                     # http://localhost:6006
 pnpm test && pnpm e2e              # Vitest, then Playwright + axe
