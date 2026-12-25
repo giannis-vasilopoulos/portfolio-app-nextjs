@@ -1,6 +1,10 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const isCI = Boolean(process.env.CI);
+// `next start` and `next dev` read PORT too, so one variable moves both sides.
+const baseURL = `http://localhost:${process.env.PORT ?? 3000}`;
+// API specs stay on Chromium: the engine makes no difference there (ADR-0007).
+const pageSpecs = /(home|about|cv|system)\.spec\.ts/;
 
 export default defineConfig({
   testDir: 'e2e',
@@ -8,20 +12,23 @@ export default defineConfig({
   retries: isCI ? 1 : 0,
   reporter: isCI ? 'github' : 'list',
   use: {
-    baseURL: 'http://localhost:3000',
+    baseURL,
     trace: 'retain-on-failure',
   },
-  // One desktop project: responsive layouts are covered by Storybook viewport stories (ADR-0007).
   projects: [
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } },
     },
+    { name: 'firefox', testMatch: pageSpecs, use: devices['Desktop Firefox'] },
+    { name: 'webkit', testMatch: pageSpecs, use: devices['Desktop Safari'] },
+    { name: 'iphone', testMatch: pageSpecs, use: devices['iPhone 17'] },
+    { name: 'pixel', testMatch: pageSpecs, use: devices['Pixel 9'] },
   ],
   webServer: {
     // CI builds first, then serves the production build.
     command: isCI ? 'pnpm start' : 'pnpm dev',
-    url: 'http://localhost:3000',
+    url: baseURL,
     reuseExistingServer: !isCI,
   },
 });

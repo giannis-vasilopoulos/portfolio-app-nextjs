@@ -28,8 +28,9 @@ jobs:
       # Headless shell's only lib missing on ubuntu-24.04; skips --with-deps' CJK/Thai font installs.
       - name: Install Playwright (background)
         run: |
-          ( sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libasound2t64 &&
-            pnpm exec playwright install --only-shell chromium; echo $? > "$RUNNER_TEMP/pw.exit" ) > "$RUNNER_TEMP/pw.log" 2>&1 &
+          ( code=0; sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libasound2t64 &&
+            pnpm exec playwright install --only-shell chromium || code=$?
+            echo "$code" > "$RUNNER_TEMP/pw.exit" ) > "$RUNNER_TEMP/pw.log" 2>&1 &
 
       - name: Check formatting
         run: pnpm format:check
@@ -71,8 +72,9 @@ jobs:
       # Headless shell's only lib missing on ubuntu-24.04; skips --with-deps' CJK/Thai font installs.
       - name: Install Playwright (background)
         run: |
-          ( sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libasound2t64 &&
-            pnpm exec playwright install --only-shell chromium; echo $? > "$RUNNER_TEMP/pw.exit" ) > "$RUNNER_TEMP/pw.log" 2>&1 &
+          ( code=0; sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libasound2t64 &&
+            pnpm exec playwright install --only-shell chromium || code=$?
+            echo "$code" > "$RUNNER_TEMP/pw.exit" ) > "$RUNNER_TEMP/pw.log" 2>&1 &
       # Turbopack's build cache (Next 16 default); restore-keys keeps it warm when only source changed.
       # Globs name source dirs only, so hashFiles never walks node_modules.
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -90,11 +92,48 @@ jobs:
           [ "$(cat "$RUNNER_TEMP/pw.exit")" = 0 ] || { cat "$RUNNER_TEMP/pw.log"; exit 1; }
 
       - name: E2E (Playwright + axe)
-        run: pnpm e2e
+        run: pnpm e2e --project=chromium --project=pixel
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
           name: playwright-traces
+          path: test-results/
+          retention-days: 7
+
+  # One job per browser: in Build they ran in a row and tripled its time.
+  e2e:
+    name: E2E (${{ matrix.project }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { project: firefox, browser: firefox }
+          - { project: webkit, browser: webkit }
+          - { project: iphone, browser: webkit }
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      PROJECT: ${{ matrix.project }}
+      BROWSER: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Installs pnpm + Node (from .nvmrc) and runs a frozen-lockfile install.
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          cache: true
+          require-lockfile: true
+      - run: pnpm exec playwright install --with-deps "$BROWSER"
+
+      - run: pnpm build
+
+      - run: pnpm e2e --project="$PROJECT"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: playwright-traces-${{ matrix.project }}
           path: test-results/
           retention-days: 7
