@@ -4,6 +4,7 @@ import type { JSX } from 'react';
 import { usePathname } from 'next/navigation';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from 'components/ui/tabs';
 import { fetchMarkdown, readJsonLd } from './agent-view.utils';
+import { McpTools } from './McpTools';
 import { SourcePanel } from './SourcePanel';
 
 // Each tab reads what an agent gets, so the panel never holds a copy of the content.
@@ -32,6 +33,7 @@ export const AgentView = (): JSX.Element => {
             {label}
           </TabsTrigger>
         ))}
+        <TabsTrigger value="MCP tools">MCP tools</TabsTrigger>
       </TabsList>
       {SOURCES.map((source) => (
         <TabsContent
@@ -46,6 +48,9 @@ export const AgentView = (): JSX.Element => {
           />
         </TabsContent>
       ))}
+      <TabsContent value="MCP tools">
+        <McpTools />
+      </TabsContent>
     </Tabs>
   );
 };

@@ -1,7 +1,6 @@
-interface McpTool {
-  readonly name: string;
-  readonly description: string;
-}
+import type { AgentTool } from 'lib/agent/tools';
+
+export type McpTool = Pick<AgentTool, 'name' | 'description'>;
 
 export interface McpRequest {
   readonly jsonrpc: '2.0';
