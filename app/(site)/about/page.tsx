@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import type { JSX } from 'react';
 import { profile } from 'content-collections';
-import { CvDownload } from 'components/common/cv-download/CvDownload';
+import { CvMenu } from 'components/common/cv-menu/CvMenu';
 import { JsonLd } from 'components/common/json-ld/JsonLd';
 import { ScrollRuler } from 'components/layout/scroll-ruler/ScrollRuler';
 import { Section } from 'components/layout/section/Section';
@@ -44,7 +44,7 @@ export default function AboutPage(): JSX.Element {
           <h1 className="w-min font-display text-display-xl font-extrabold">{profile.name}</h1>
           <p className="max-w-[68ch] text-body-lg text-pretty">{formatBio(profile)}</p>
           <div className="flex flex-col items-start gap-1.5">
-            <CvDownload className="px-4" />
+            <CvMenu className="px-4" />
             <p className="font-mono text-mono-sm font-normal text-fg-muted">
               Updated {formatMonth(profile.cv.updated)} · {profile.cv.size}
             </p>

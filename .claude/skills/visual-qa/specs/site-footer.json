@@ -22,11 +22,15 @@
         { "name": "title block", "design": "footer table", "impl": "footer table" },
         { "name": "th", "design": "footer th", "impl": "footer th" },
         { "name": "td", "design": "footer td", "impl": "footer td" },
-        { "name": "cv link", "design": "footer a[download]", "impl": "footer a[download]" },
+        {
+          "name": "cv link",
+          "design": "footer a[download]",
+          "impl": "footer button[aria-haspopup=menu]"
+        },
         {
           "name": "cv note",
           "design": "footer a[download] + span",
-          "impl": "footer a[download] + span"
+          "impl": "footer button[aria-haspopup=menu] + span"
         }
       ]
     },
@@ -50,11 +54,15 @@
         { "name": "title block", "design": "footer table", "impl": "footer table" },
         { "name": "th", "design": "footer th", "impl": "footer th" },
         { "name": "td", "design": "footer td", "impl": "footer td" },
-        { "name": "cv link", "design": "footer a[download]", "impl": "footer a[download]" },
+        {
+          "name": "cv link",
+          "design": "footer a[download]",
+          "impl": "footer button[aria-haspopup=menu]"
+        },
         {
           "name": "cv note",
           "design": "footer a[download] + span",
-          "impl": "footer a[download] + span"
+          "impl": "footer button[aria-haspopup=menu] + span"
         }
       ]
     }

@@ -32,7 +32,11 @@
           "design": "#hero > div:last-child > div > div > a:first-child",
           "impl": "a[href='#contact']"
         },
-        { "name": "secondary cta", "design": "#hero a[download]", "impl": "a[download]" },
+        {
+          "name": "secondary cta",
+          "design": "#hero a[download]",
+          "impl": "button[aria-haspopup=menu]"
+        },
         {
           "name": "availability",
           "design": "#hero > div:last-child > p",
@@ -79,7 +83,7 @@
         {
           "name": "secondary cta",
           "design": "section[aria-labelledby=hero] a[download]",
-          "impl": "a[download]"
+          "impl": "button[aria-haspopup=menu]"
         },
         {
           "name": "cv note",

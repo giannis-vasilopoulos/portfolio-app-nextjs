@@ -34,9 +34,9 @@ export const Default: Story = {
       'href',
       '#contact',
     );
-    await expect(canvas.getByRole('link', { name: 'Download CV (PDF)' })).toHaveAttribute(
-      'href',
-      '/cv.pdf',
+    await expect(canvas.getByRole('button', { name: 'Download CV (PDF)' })).toHaveAttribute(
+      'aria-haspopup',
+      'menu',
     );
     await expect(canvas.getByText('CV updated December 2026')).toBeVisible();
     await expect(canvas.getByText(/^Available ·/)).toBeVisible();

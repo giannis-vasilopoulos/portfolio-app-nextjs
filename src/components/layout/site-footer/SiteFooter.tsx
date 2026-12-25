@@ -1,7 +1,7 @@
 import type { JSX } from 'react';
 import type { Profile } from 'content-collections';
 import Link from 'next/link';
-import { CvDownload } from 'components/common/cv-download/CvDownload';
+import { CvMenu } from 'components/common/cv-menu/CvMenu';
 import { cn } from 'cn';
 import { formatMonth } from 'lib/content/format-month';
 
@@ -48,7 +48,7 @@ export const SiteFooter = ({ cv, commitSha }: SiteFooterProps): JSX.Element => {
           ))}
         </nav>
         <div className="flex flex-wrap items-center gap-2">
-          <CvDownload
+          <CvMenu
             size="sm"
             className="px-3"
           />

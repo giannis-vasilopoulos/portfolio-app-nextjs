@@ -36,6 +36,9 @@ The script prints three sections (only flagged rows):
 
 1. Before you report a row, read the flagged lines. The script uses grep heuristics, so drop
    false positives and say why in one line (for example, "dup-block is test-id boilerplate").
+   Then read the components in the scanned dir for what grep misses: the same JSX structure with
+   different classes or text. Propose a shared component only at 3+ uses, or 2 that must change
+   together; rule hit `near-dup`.
 2. Present each surviving row as `file:line — rule hit → proposed extraction (target file)`,
    grouped by section, worst first.
 3. End with a slice order:
