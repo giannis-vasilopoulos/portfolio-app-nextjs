@@ -1,0 +1,119 @@
+{
+  "name": "McpTools",
+  "views": [
+    {
+      "width": 1440,
+      "artboard": "site/AgentView-1440.dc.html",
+      "story": "components-signature-mcptools--calls-a-tool",
+      "pairs": [
+        {
+          "name": "panel",
+          "design": "main [role=tabpanel]",
+          "impl": "#storybook-root > div"
+        },
+        {
+          "name": "tool list",
+          "design": "main [role=tabpanel] ul:first-of-type",
+          "impl": "#storybook-root ul"
+        },
+        {
+          "name": "tool row",
+          "design": "main [role=tabpanel] ul li",
+          "impl": "#storybook-root ul li"
+        },
+        {
+          "name": "tool name",
+          "design": "main [role=tabpanel] ul li code",
+          "impl": "#storybook-root ul li code"
+        },
+        {
+          "name": "tool description",
+          "design": "main [role=tabpanel] ul li code + span",
+          "impl": "#storybook-root ul li code + p"
+        },
+        {
+          "name": "call button",
+          "design": "main [role=tabpanel] ul li > button:last-of-type",
+          "impl": "#storybook-root ul li button"
+        },
+        {
+          "name": "wire log",
+          "design": "main section",
+          "impl": "#storybook-root section"
+        },
+        {
+          "name": "wire log header",
+          "design": "main section > div",
+          "impl": "#storybook-root section > div"
+        },
+        {
+          "name": "wire log title",
+          "design": "main section > div > span",
+          "impl": "#storybook-root section > div > span"
+        },
+        {
+          "name": "frame",
+          "design": "main section ol button",
+          "impl": "#storybook-root section summary"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "artboard": "site/AgentView-390.dc.html",
+      "story": "components-signature-mcptools--phone",
+      "pairs": [
+        {
+          "name": "panel",
+          "design": "main [role=tabpanel]",
+          "impl": "#storybook-root > div"
+        },
+        {
+          "name": "tool list",
+          "design": "main [role=tabpanel] ul:first-of-type",
+          "impl": "#storybook-root ul"
+        },
+        {
+          "name": "tool row",
+          "design": "main [role=tabpanel] ul li",
+          "impl": "#storybook-root ul li"
+        },
+        {
+          "name": "tool name",
+          "design": "main [role=tabpanel] ul li code",
+          "impl": "#storybook-root ul li code"
+        },
+        {
+          "name": "tool description",
+          "design": "main [role=tabpanel] ul li code + span",
+          "impl": "#storybook-root ul li code + p"
+        },
+        {
+          "name": "call button",
+          "design": "main [role=tabpanel] ul li > button:last-of-type",
+          "impl": "#storybook-root ul li button"
+        },
+        {
+          "name": "wire log",
+          "design": "main section",
+          "impl": "#storybook-root section"
+        },
+        {
+          "name": "wire log header",
+          "design": "main section > div",
+          "impl": "#storybook-root section > div"
+        },
+        {
+          "name": "wire log title",
+          "design": "main section > div > span",
+          "impl": "#storybook-root section > div > span"
+        },
+        {
+          "name": "frame",
+          "design": "main section ol button",
+          "impl": "#storybook-root section summary"
+        }
+      ]
+    }
+  ]
+}
