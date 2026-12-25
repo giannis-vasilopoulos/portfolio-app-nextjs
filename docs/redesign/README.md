@@ -51,7 +51,7 @@ Sources: [GreatFrontEnd](https://www.greatfrontend.com/blog/frontend-developer-p
    - Maps each requirement to evidence (project, metric, link), flags honest gaps and generates a tailored one-page CV PDF.
    - The most recruiter-useful AI feature you can build.
 3. **Make the agent layer real and visible**
-   - Implement `/api/mcp` with `@modelcontextprotocol/sdk` (already a dependency) over Streamable HTTP. Tools: `get_profile`, `get_experience`, `search_projects`, `get_case_study`, `get_cv`.
+   - Implement `/api/mcp` with `@modelcontextprotocol/server` ([ADR-0014](../adr/0014-mcp-server-sdk-v2.md)) over Streamable HTTP. Tools: `get_profile`, `get_experience`, `search_projects`, `get_case_study`, `get_cv`.
    - An **"Add me to your AI"** section with copy buttons: `claude mcp add giannis https://giannis-vasilopoulos.com/api/mcp`, plus Cursor and ChatGPT config.
    - Generate `llms.txt` and `llms-full.txt`, the markdown negotiation, WebMCP tools and the MCP from **one content source**, so they never drift again.
 4. **Human ⇄ Agent view toggle**

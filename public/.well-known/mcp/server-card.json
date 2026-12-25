@@ -1,13 +1,14 @@
 {
-  "serverInfo": {
-    "name": "Giannis Portfolio Server",
-    "version": "1.0.0"
-  },
-  "transport": {
-    "type": "http",
-    "endpoint": "https://giannis-vasilopoulos.com/api/mcp"
-  },
-  "capabilities": {
-    "tools": true
-  }
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.giannis-vasilopoulos/portfolio",
+  "title": "Giannis Vasilopoulos portfolio",
+  "description": "Read-only tools for Giannis Vasilopoulos's profile, work history and CV.",
+  "version": "1.0.0",
+  "websiteUrl": "https://giannis-vasilopoulos.com/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://giannis-vasilopoulos.com/api/mcp"
+    }
+  ]
 }
