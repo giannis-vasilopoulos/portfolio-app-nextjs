@@ -1,0 +1,23 @@
+{
+  "ignorePatterns": [".claude/**", "plans/**", "docs/**", "content/**"],
+  "ignoreDependencies": ["shadcn"],
+  "duplicates": {
+    "ignoredClones": ["dup:8b68a056:2", "dup:fc003550:2", "dup:911fa1ff:2"]
+  },
+  "health": {
+    "tailwindIgnorePatterns": ["^grid-cols-\\["]
+  },
+  "rules": {
+    "complexity-crap": "off"
+  },
+  "overrides": [
+    {
+      "files": ["src/components/signature/agent-view/agent-view.utils.ts"],
+      "rules": { "security-sink": "off" }
+    },
+    {
+      "files": ["src/styles/design-system.css"],
+      "rules": { "css-dead-surface": "off" }
+    }
+  ]
+}
