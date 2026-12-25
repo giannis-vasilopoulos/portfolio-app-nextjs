@@ -9,7 +9,7 @@ Required for every step that adds or changes UI, after `/ponytail-review` and `/
 
 1. **Spec.** Find or write `.claude/skills/visual-qa/specs/<component>.json`:
    - `views`: one per width, each with `width`, `artboard` (path under `docs/design/canvas/`, from `canvas.json`), `story` (Storybook id) or `path` (a page, served by `pnpm start -p 3100` after `pnpm build`; pass `http://localhost:3100` as the URL) and `pairs`.
-   - `pairs`: `{ name, design, impl }` CSS selectors for matching elements. The first pair is the component root, which is also screenshotted.
+   - `pairs`: `{ name, design, impl }` CSS selectors for matching elements. The first pair is the component root, which is also screenshotted. For a story, start `impl` with `#storybook-root`, or a bare `ul` matches Storybook's own markup.
    - `themes` is optional (default `["light", "dark"]`).
    - `gvc/` sheets have fixed colours and no palette, so the script fails on them: compare with a one-off Playwright script (first match = light, second = dark).
 2. **Storybook.** The script needs a dev server. Storybook may not pick up a file created after it started (Tailwind skips its classes), so after adding files start a fresh one on a free port: `pnpm exec storybook dev -p 6017 --ci` in the background. Don't stop a server you didn't start. Before reusing a running one, check it serves this checkout (`lsof -p <pid> | grep cwd`): another worktree's Storybook times out waiting for the story's elements.

@@ -8,7 +8,7 @@ Every PR must pass the "PR size" check: at most 200 changed lines, counted by `b
 
 ## Mode A: planning new work (a task or redesign step)
 
-1. List the changes the task needs, file by file, with a rough line estimate each.
+1. List the changes the task needs, file by file, with a rough line estimate each. Double the estimate for JSX: oxfmt puts one attribute per line.
 2. Group them into slices using the rules below. Each slice ≤ ~170 counted lines (headroom for review fixes).
 3. Present the slice table (below) and wait for approval before writing code. Then implement one slice at a time and stop after each slice for review.
 
