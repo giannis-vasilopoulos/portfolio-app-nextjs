@@ -7,6 +7,8 @@ description: Compare a component's Storybook story with its design-canvas artboa
 
 Required for every step that adds or changes UI, after `/ponytail-review` and `/code-review`, before stopping for review. Passing tests don't count as a visual check.
 
+Refactor with no intended visual change: screenshot the built page before and after instead (1440/390, light/dark, reduced motion, plus open menus) and expect identical images. Take "before" twice to spot noise. The canvas comparison only repeats old differences.
+
 1. **Spec.** Find or write `.claude/skills/visual-qa/specs/<component>.json`:
    - `views`: one per width, each with `width`, `artboard` (path under `docs/design/canvas/`, from `canvas.json`), `story` (Storybook id) or `path` (a page, served by `pnpm start -p 3100` after `pnpm build`; pass `http://localhost:3100` as the URL) and `pairs`.
    - `pairs`: `{ name, design, impl }` CSS selectors for matching elements. The first pair is the component root, which is also screenshotted. For a story, start `impl` with `#storybook-root`, or a bare `ul` matches Storybook's own markup.
