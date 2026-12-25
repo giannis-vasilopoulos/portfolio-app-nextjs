@@ -3,33 +3,38 @@ import type { NextRequest } from 'next/server';
 import { profile } from 'content-collections';
 import { profileToMarkdown } from 'lib/content/profile-markdown';
 
+const LINK_HEADER =
+  '</.well-known/api-catalog>; rel="api-catalog", </.well-known/mcp/server-card.json>; rel="mcp-server-card"';
+
+const MARKDOWN_PATHS: ReadonlySet<string> = new Set(['/', '/about']);
+
 export const proxy = (request: NextRequest): NextResponse => {
-  const acceptHeader = request.headers.get('accept');
-  const linkHeader =
-    '</.well-known/api-catalog>; rel="api-catalog", </.well-known/agent-skills/index.json>; rel="agent-skills", </.well-known/mcp/server-card.json>; rel="mcp-server-card"';
+  const { pathname } = request.nextUrl;
 
-  if (acceptHeader && acceptHeader.includes('text/markdown') && request.nextUrl.pathname === '/') {
-    const markdownContent = profileToMarkdown(profile);
-
-    return new NextResponse(markdownContent, {
+  if (MARKDOWN_PATHS.has(pathname) && request.headers.get('accept')?.includes('text/markdown')) {
+    return new NextResponse(profileToMarkdown(profile), {
       headers: {
-        'Content-Type': 'text/markdown',
-        'x-markdown-tokens': 'true',
-        Link: linkHeader,
+        'Content-Type': 'text/markdown; charset=utf-8',
+        Link: LINK_HEADER,
+        // The HTML answer can't carry this: Next overwrites a page's Vary, on Vercel too.
+        Vary: 'Accept',
       },
     });
   }
 
   const response = NextResponse.next();
-  response.headers.set('Link', linkHeader);
+  response.headers.set('Link', LINK_HEADER);
 
-  if (request.nextUrl.pathname === '/.well-known/api-catalog') {
-    response.headers.set('Content-Type', 'application/linkset+json');
+  if (pathname === '/.well-known/api-catalog') {
+    response.headers.set(
+      'Content-Type',
+      'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"',
+    );
   }
 
   return response;
 };
 
 export const config = {
-  matcher: ['/', '/api/:path*', '/.well-known/:path*'],
+  matcher: ['/', '/about', '/api/:path*', '/.well-known/:path*'],
 };
