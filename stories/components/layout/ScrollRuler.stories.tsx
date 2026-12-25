@@ -5,6 +5,8 @@ import { Section } from 'components/layout/section/Section';
 import { SiteHeader } from 'components/layout/site-header/SiteHeader';
 import { getSectionTimelineStyle, sectionTimelineClass } from 'lib/section-timeline';
 
+const CV = { updated: '2026-12-07', size: '169 KB' };
+
 const meta = {
   title: 'Components/Layout/ScrollRuler',
   component: ScrollRuler,
@@ -41,7 +43,7 @@ const meta = {
   decorators: [
     (Story) => (
       <>
-        <SiteHeader />
+        <SiteHeader cv={CV} />
         <main id="main">
           <Story />
         </main>

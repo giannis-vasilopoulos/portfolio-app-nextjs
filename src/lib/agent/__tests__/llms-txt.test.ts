@@ -18,6 +18,7 @@ describe('buildLlmsTxt', () => {
 
   it('links the site pages as absolute URLs on the profile website', () => {
     expect(llmsTxt).toContain('- [CV](https://example.com/cv.md): ');
+    expect(llmsTxt).toContain('- [CV (PDF)](https://example.com/cv.pdf): ');
     expect(llmsTxt).toContain('- [Home](https://example.com/): ');
     expect(llmsTxt).toContain('- [About](https://example.com/about): ');
   });

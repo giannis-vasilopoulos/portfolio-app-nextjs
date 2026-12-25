@@ -1,6 +1,9 @@
 import type { JSX } from 'react';
+import type { Profile } from 'content-collections';
 import Link from 'next/link';
+import { CvDownload } from 'components/common/cv-download/CvDownload';
 import { cn } from 'cn';
+import { formatMonth } from 'lib/content/format-month';
 
 const LINKS = [
   { href: '/about', label: 'About' },
@@ -13,10 +16,11 @@ const noteClasses = 'font-mono text-mono-sm font-normal text-fg-muted';
 const YEAR = new Date().getFullYear();
 
 interface SiteFooterProps {
+  readonly cv: Profile['cv'];
   readonly commitSha?: string;
 }
 
-export const SiteFooter = ({ commitSha }: SiteFooterProps): JSX.Element => {
+export const SiteFooter = ({ cv, commitSha }: SiteFooterProps): JSX.Element => {
   const titleBlock = [
     ['PROJECT', 'giannis-vasilopoulos.com'],
     ['REV', commitSha ? `4 · ${commitSha.slice(0, 7)}` : '4'],
@@ -43,6 +47,13 @@ export const SiteFooter = ({ commitSha }: SiteFooterProps): JSX.Element => {
             </Link>
           ))}
         </nav>
+        <div className="flex flex-wrap items-center gap-2">
+          <CvDownload
+            size="sm"
+            className="px-3"
+          />
+          <span className={noteClasses}>Updated {formatMonth(cv.updated)}</span>
+        </div>
         <p className={noteClasses}>
           Cookieless analytics via PostHog:{' '}
           <span className="whitespace-nowrap">no cookies, no storage</span>

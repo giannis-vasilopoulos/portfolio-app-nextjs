@@ -51,7 +51,7 @@ const profileSchema = z.object({
     .array(z.object({ value: z.string(), label: z.string(), context: z.string().optional() }))
     .max(4)
     .optional(),
-  cv: z.object({ updated: z.iso.date(), size: z.string() }).optional(),
+  cv: z.object({ updated: z.iso.date(), size: z.string() }),
 });
 
 const profile = defineSingleton({

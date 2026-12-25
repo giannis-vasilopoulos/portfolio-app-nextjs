@@ -6,7 +6,10 @@ const meta = {
   title: 'Components/Layout/SiteFooter',
   component: SiteFooter,
   parameters: { layout: 'fullscreen' },
-  args: { commitSha: '3d40bed9f1c2a7e4b5d6c8a9e0f1a2b3c4d5e6f7' },
+  args: {
+    cv: { updated: '2026-12-07', size: '169 KB' },
+    commitSha: '3d40bed9f1c2a7e4b5d6c8a9e0f1a2b3c4d5e6f7',
+  },
 } satisfies Meta<typeof SiteFooter>;
 
 export default meta;
@@ -21,6 +24,11 @@ export const Default: Story = {
       'href',
       '/#contact',
     );
+    await expect(canvas.getByRole('link', { name: 'Download CV (PDF)' })).toHaveAttribute(
+      'href',
+      '/cv.pdf',
+    );
+    await expect(canvas.getByText('Updated December 2026')).toBeVisible();
     await expect(canvas.getByText(/no cookies, no storage/)).toBeVisible();
     await expect(canvas.getByRole('cell', { name: '4 · 3d40bed' })).toBeVisible();
   },

@@ -23,7 +23,7 @@ test('llms.txt is a plain-text index whose site links all resolve', async ({ req
 
   const urls = [...(await response.text()).matchAll(/\]\((.+?)\)/g)].map(([, url]) => new URL(url));
   const paths = urls.filter(({ origin }) => origin === SITE_URL).map(({ pathname }) => pathname);
-  expect(paths).toEqual(['/cv.md', '/', '/about', '/.well-known/mcp/server-card.json']);
+  expect(paths).toEqual(['/cv.md', '/cv.pdf', '/', '/about', '/.well-known/mcp/server-card.json']);
 
   await expectAllOk(request, paths);
 });

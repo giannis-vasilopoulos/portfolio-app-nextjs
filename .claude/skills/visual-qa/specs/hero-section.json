@@ -32,11 +32,16 @@
           "design": "#hero > div:last-child > div > div > a:first-child",
           "impl": "a[href='#contact']"
         },
-        { "name": "secondary cta", "design": "#hero a[download]", "impl": "a[href='/about']" },
+        { "name": "secondary cta", "design": "#hero a[download]", "impl": "a[download]" },
         {
           "name": "availability",
           "design": "#hero > div:last-child > p",
           "impl": "section[aria-labelledby=hero-title] > div > p:last-child"
+        },
+        {
+          "name": "cv note",
+          "design": "#hero > div:last-child > div > p",
+          "impl": "section[aria-labelledby=hero-title] > div > div > p"
         }
       ]
     },
@@ -74,7 +79,12 @@
         {
           "name": "secondary cta",
           "design": "section[aria-labelledby=hero] a[download]",
-          "impl": "a[href='/about']"
+          "impl": "a[download]"
+        },
+        {
+          "name": "cv note",
+          "design": "section[aria-labelledby=hero] > div:nth-of-type(3) > p",
+          "impl": "section[aria-labelledby=hero-title] > div > div > p"
         }
       ]
     }

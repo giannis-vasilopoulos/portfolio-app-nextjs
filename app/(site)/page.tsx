@@ -33,6 +33,7 @@ export default function HomePage(): JSX.Element {
           headline={profile.headline}
           headlineHighlight={profile.headlineHighlight}
           availability={profile.availability}
+          cv={profile.cv}
         />
         <ProofSection metrics={profile.metrics} />
         {/* The canvas adds top padding only after a bordered band; here Proof's bottom padding is the gap. */}

@@ -1,14 +1,18 @@
 import type { JSX } from 'react';
 import type { Profile } from 'content-collections';
-import Link from 'next/link';
 import { AvailabilityStatus } from 'components/common/availability-status/AvailabilityStatus';
+import { CvDownload } from 'components/common/cv-download/CvDownload';
 import { buttonVariants } from 'components/ui/button';
 import { cn } from 'cn';
+import { formatMonth } from 'lib/content/format-month';
 import { getSectionTimelineStyle, sectionTimelineClass } from 'lib/section-timeline';
 import { splitAround } from './hero-section.utils';
 
 type HeroSectionProps = Readonly<
-  Pick<Profile, 'name' | 'role' | 'since' | 'headline' | 'headlineHighlight' | 'availability'>
+  Pick<
+    Profile,
+    'name' | 'role' | 'since' | 'headline' | 'headlineHighlight' | 'availability' | 'cv'
+  >
 >;
 
 const ctaClasses = 'max-md:w-full max-md:justify-between';
@@ -20,6 +24,7 @@ export const HeroSection = ({
   headline,
   headlineHighlight,
   availability,
+  cv,
 }: HeroSectionProps): JSX.Element => {
   const headlineParts = splitAround(headline, headlineHighlight);
 
@@ -55,32 +60,35 @@ export const HeroSection = ({
           )}
         </p>
         {/* The canvas puts availability above the CTAs at 390 and below them at 1440. */}
-        <div className="flex flex-col gap-2 max-md:order-1 md:flex-row">
-          <a
-            href="#contact"
-            className={cn(buttonVariants({ size: 'lg' }), ctaClasses)}
-          >
-            Get in touch
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
+        <div className="flex flex-col gap-2 max-md:order-1">
+          <div className="flex flex-col gap-2 md:flex-row">
+            <a
+              href="#contact"
+              className={cn(buttonVariants({ size: 'lg' }), ctaClasses)}
             >
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </a>
-          <Link
-            href="/about"
-            className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), ctaClasses)}
-          >
-            About
-          </Link>
+              Get in touch
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+            <CvDownload
+              size="lg"
+              className={ctaClasses}
+            />
+          </div>
+          <p className="font-mono text-mono-sm font-normal text-fg-muted">
+            CV updated {formatMonth(cv.updated)}
+          </p>
         </div>
         {availability && <AvailabilityStatus {...availability} />}
       </div>

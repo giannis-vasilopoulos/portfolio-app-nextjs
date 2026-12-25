@@ -7,6 +7,7 @@ const tools = getAgentTools(
     role: 'Engineer',
     headline: 'Builds fast interfaces.',
     since: '2016-07',
+    cv: { updated: '2026-12-07', size: '169 KB' },
     bio: 'Shipping for {years} years.',
     stack: [{ group: 'Languages', items: ['TypeScript'] }],
     links: {
@@ -30,8 +31,9 @@ describe('getAgentTools', () => {
     expect(getResult('get_experience')).toEqual({ experience: [] });
   });
 
-  it('returns the CV markdown with its absolute URL', () => {
+  it('returns the CV markdown with absolute URLs for it and the PDF', () => {
     expect(getResult('get_cv')?.url).toBe('https://example.com/cv.md');
+    expect(getResult('get_cv')?.pdfUrl).toBe('https://example.com/cv.pdf');
     expect(getResult('get_cv')?.markdown).toMatch(/^# Ada Example — Engineer/);
   });
 });
