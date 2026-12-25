@@ -28,8 +28,9 @@ jobs:
       # Headless shell's only lib missing on ubuntu-24.04; skips --with-deps' CJK/Thai font installs.
       - name: Install Playwright (background)
         run: |
-          ( sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libasound2t64 &&
-            pnpm exec playwright install --only-shell chromium; echo $? > "$RUNNER_TEMP/pw.exit" ) > "$RUNNER_TEMP/pw.log" 2>&1 &
+          ( code=0; sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libasound2t64 &&
+            pnpm exec playwright install --only-shell chromium || code=$?
+            echo "$code" > "$RUNNER_TEMP/pw.exit" ) > "$RUNNER_TEMP/pw.log" 2>&1 &
 
       - name: Check formatting
         run: pnpm format:check
@@ -68,11 +69,11 @@ jobs:
         with:
           cache: true
           require-lockfile: true
-      # Headless shell's only lib missing on ubuntu-24.04; skips --with-deps' CJK/Thai font installs.
+      # --with-deps here, not in Quality: WebKit needs dozens of system libs.
       - name: Install Playwright (background)
         run: |
-          ( sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libasound2t64 &&
-            pnpm exec playwright install --only-shell chromium; echo $? > "$RUNNER_TEMP/pw.exit" ) > "$RUNNER_TEMP/pw.log" 2>&1 &
+          ( code=0; pnpm exec playwright install --with-deps --only-shell chromium firefox webkit || code=$?
+            echo "$code" > "$RUNNER_TEMP/pw.exit" ) > "$RUNNER_TEMP/pw.log" 2>&1 &
       # Turbopack's build cache (Next 16 default); restore-keys keeps it warm when only source changed.
       # Globs name source dirs only, so hashFiles never walks node_modules.
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

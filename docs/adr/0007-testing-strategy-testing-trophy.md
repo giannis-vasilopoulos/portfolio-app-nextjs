@@ -1,6 +1,6 @@
 # ADR-0007: Testing strategy, the Testing Trophy
 
-- **Status:** Accepted
+- **Status:** Accepted. E2E browsers amended 2026-12-25 (see the amendment).
 - **Date:** 2026-11-30
 - **Related:** [ADR-0002](0002-toolchain-and-quality-gates.md) (this ADR replaces its "Tests" section), [ADR-0001](0001-ui-component-strategy.md), [ADR-0006](0006-ai-chat-vercel-ai-sdk.md)
 
@@ -51,7 +51,7 @@ Two kinds, both run by Vitest:
 
 ### 4. E2E (thin top, real build)
 
-- **Playwright** against `next build && next start`, one desktop Chromium project. Responsive layouts are covered by Storybook viewport stories, not by running every e2e test twice.
+- **Playwright** against `next build && next start`, one desktop Chromium project (extended by the 2026-12-25 amendment). Responsive layouts are covered by Storybook viewport stories, not by running every e2e test twice.
 - **Only:**
   - one smoke test per route: it loads, has the right title and passes axe (WCAG 2.2 AA);
   - the few critical journeys that cross the whole stack: download the CV, send the contact form, the markdown and agent endpoints (`Accept: text/markdown`, `/llms.txt`, `/api/mcp`).
@@ -111,3 +111,18 @@ Two kinds, both run by Vitest:
 
 - The Storybook PR adds `@storybook/addon-vitest` and the `storybook` Vitest project, with `a11y: { test: 'error' }` as the default in `preview.tsx`.
 - Re-enable the home axe e2e test when the App Router home replaces the legacy one.
+
+## Amendment (2026-12-25): page specs in more browsers
+
+**Context.** Every test ran in Chromium, so each UI change was handed over with "not tested in Safari or Firefox". The motion work already hit one bug that only shows where scroll timelines are missing.
+
+**Decision.** The page specs (`home`, `about`, `cv`, `system`) also run in four more Playwright projects: Firefox and WebKit on desktop, an iPhone (WebKit) and a Pixel (Chromium). The other specs stay on desktop Chromium: they test endpoints, metadata and analytics, where the engine makes no difference. A new page spec joins the `pageSpecs` pattern in `playwright.config.ts`.
+
+`pnpm e2e:browsers` builds and runs all projects on port 3100, next to a running `next dev`. CI runs the same projects in the Build job.
+
+**Consequences.**
+
+- A failure in Firefox or WebKit blocks a merge, with one retry as before.
+- The Build job installs two more browsers and their system libraries, so it takes longer.
+- Playwright's WebKit is a patched build, not Safari: a Safari-only bug can still get through, and touch feel and real speed on a phone stay untested.
+- The phone projects run the same flows on a small screen. Layout states are still covered by the Storybook viewport stories, not by extra e2e tests.
