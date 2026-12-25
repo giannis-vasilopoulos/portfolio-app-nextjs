@@ -75,7 +75,7 @@ Two kinds, both run by Vitest:
 | Unit                 | Vitest (node) + fast-check          | `**/__tests__/*.test.ts`         | Quality job, `pnpm test`                |
 | Integration (UI)     | Storybook + addon-vitest (Chromium) | `stories/**/*.stories.tsx`       | Quality job, Vitest `storybook` project |
 | Integration (server) | Vitest (node) + AI SDK mocks        | `app/api/**/__tests__/*.test.ts` | Quality job, `pnpm test`                |
-| E2E                  | Playwright + axe                    | `e2e/*.spec.ts`                  | Build job, after `next build`           |
+| E2E                  | Playwright + axe                    | `e2e/*.spec.ts`                  | Build and E2E jobs, after `next build`  |
 
 **Location rules**
 
@@ -118,11 +118,11 @@ Two kinds, both run by Vitest:
 
 **Decision.** The page specs (`home`, `about`, `cv`, `system`) also run in four more Playwright projects: Firefox and WebKit on desktop, an iPhone (WebKit) and a Pixel (Chromium). The other specs stay on desktop Chromium: they test endpoints, metadata and analytics, where the engine makes no difference. A new page spec joins the `pageSpecs` pattern in `playwright.config.ts`.
 
-`pnpm e2e:browsers` builds and runs all projects on port 3100, next to a running `next dev`. CI runs the same projects in the Build job.
+`pnpm e2e:browsers` builds and runs all projects on port 3100, next to a running `next dev`. In CI the Build job runs desktop Chromium and the Pixel; Firefox, WebKit and the iPhone each get their own parallel job, `E2E (<project>)`.
 
 **Consequences.**
 
-- A failure in Firefox or WebKit blocks a merge, with one retry as before.
-- The Build job installs two more browsers and their system libraries, so it takes longer.
+- A failure in any project blocks a merge, with one retry as before. The `E2E (…)` jobs must be required checks in the master ruleset for that.
+- Three more CI jobs per PR, each with its own browser install and build. Running all projects in the Build job took 2m38s instead of about 50 s.
 - Playwright's WebKit is a patched build, not Safari: a Safari-only bug can still get through, and touch feel and real speed on a phone stay untested.
 - The phone projects run the same flows on a small screen. Layout states are still covered by the Storybook viewport stories, not by extra e2e tests.
