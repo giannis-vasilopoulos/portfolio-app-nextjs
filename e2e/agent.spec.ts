@@ -10,6 +10,12 @@ const expectAllOk = async (request: APIRequestContext, paths: readonly string[])
   expect(statuses).toEqual(paths.map((path) => [path, 200]));
 };
 
+const listTools = (request: APIRequestContext, origin: string): Promise<APIResponse> =>
+  request.post('/api/mcp', {
+    headers: { accept: 'application/json, text/event-stream', origin },
+    data: { jsonrpc: '2.0', id: 1, method: 'tools/list' },
+  });
+
 test('llms.txt is a plain-text index whose site links all resolve', async ({ request }) => {
   const response = await request.get('/llms.txt');
   expect(response.status()).toBe(200);
@@ -66,16 +72,33 @@ test('the MCP server lists its tools over HTTP, to its own origin only', async (
   request,
   baseURL,
 }) => {
-  const listTools = (origin: string): Promise<APIResponse> =>
-    request.post('/api/mcp', {
-      headers: { accept: 'application/json, text/event-stream', origin },
-      data: { jsonrpc: '2.0', id: 1, method: 'tools/list' },
-    });
-
-  const response = await listTools(new URL(baseURL ?? '').origin);
+  const response = await listTools(request, new URL(baseURL ?? '').origin);
   expect(response.status()).toBe(200);
   expect(await response.text()).toContain('"name":"get_profile"');
 
-  expect((await listTools('https://evil.example')).status()).toBe(403);
+  expect((await listTools(request, 'https://evil.example')).status()).toBe(403);
   expect((await request.get('/api/mcp')).status()).toBe(405);
+});
+
+test('a WebMCP browser gets the tools the MCP server lists', async ({ page, request }) => {
+  const registered: object[] = [];
+  await page.exposeFunction('addTool', (tool: object) => registered.push(tool));
+  await page.addInitScript(() => {
+    Object.defineProperty(document, 'modelContext', {
+      value: {
+        registerTool: ({ name, title, description }: ModelContextTool): unknown =>
+          Reflect.apply(Reflect.get(globalThis, 'addTool'), null, [{ name, title, description }]),
+      },
+    });
+  });
+  await page.goto('/');
+
+  const body = await (await listTools(request, new URL(page.url()).origin)).text();
+  // A 2025 client gets the reply as an SSE event.
+  const reply: unknown = JSON.parse(body.slice(body.indexOf('{')));
+
+  await expect(async () => {
+    expect(registered).not.toEqual([]);
+    expect(reply).toMatchObject({ result: { tools: registered } });
+  }).toPass({ timeout: 5000 });
 });

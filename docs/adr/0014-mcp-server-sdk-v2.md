@@ -26,7 +26,7 @@ Docs checked (Context7 and the 2.6.0 package source, 2026-12-24): `createMcpHand
 Adopt **option B**.
 
 - **Stateless.** Each request builds its own server from `getAgentTools(profile)`. No sessions, no store.
-- **One tool list.** `src/lib/agent/tools.ts` holds the names, descriptions and results. WebMCP and the Agent View read the same list in later PRs. A new tool ships in the PR that builds its content.
+- **One tool list.** `src/lib/agent/tools.ts` holds the names, descriptions and results. WebMCP registers the same list, and the Agent View will read it. A new tool ships in the PR that builds its content.
 - **Transport guards from ADR-0011**, in the route:
   - `Origin`: the site and the deployment's own host pass, and so do requests without one (server-side agents). Anything else gets 403.
   - Batches get 400. The SDK would answer up to 100 calls per request for 2025 clients.

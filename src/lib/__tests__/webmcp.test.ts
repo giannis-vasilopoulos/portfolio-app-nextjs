@@ -1,47 +1,48 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { getWebMcpTools, registerWebMcpTools } from '../webmcp';
+import { describe, expect, it, vi } from 'vitest';
+import { registerWebMcpTools } from '../webmcp';
 
-const profile = {
-  bio: 'Building for {years} years.',
-  since: '2016-01',
-  links: {
-    website: 'https://example.com/',
-    github: 'https://github.com/ada',
-    linkedin: 'https://www.linkedin.com/in/ada/',
-  },
-};
+const tools = [
+  { name: 'get_a', title: 'Get A', description: 'Returns A.', result: { a: 1 } },
+  { name: 'get_b', title: 'Get B', description: 'Returns B.', result: { b: 2 } },
+];
 
 const createModelContext = () => ({
   registerTool: vi.fn<ModelContext['registerTool']>(async () => undefined),
 });
 
-describe('getWebMcpTools', () => {
-  beforeEach(() => vi.setSystemTime(new Date('2026-06-01')));
-  afterEach(() => vi.useRealTimers());
-
-  it('returns the summary with the years filled in and the contact links', async () => {
-    const [summary, contact] = getWebMcpTools(profile);
-
-    expect(await summary.execute({})).toEqual({ summary: 'Building for 10 years.' });
-    expect(await contact.execute({})).toEqual(profile.links);
-  });
-});
-
 describe('registerWebMcpTools', () => {
-  it('registers every tool with one signal and aborts it on unregister', async () => {
+  it('registers every tool as read-only, returning its result', async () => {
     const modelContext = createModelContext();
 
-    const unregister = registerWebMcpTools(profile, modelContext);
+    registerWebMcpTools(tools, modelContext);
     await vi.waitFor(() => expect(modelContext.registerTool).toHaveBeenCalledTimes(2));
 
-    expect(modelContext.registerTool.mock.calls.map(([tool]) => tool.name)).toEqual([
-      'get_portfolio_summary',
-      'get_contact_links',
-    ]);
-    const signal = modelContext.registerTool.mock.calls[0][1]?.signal;
-    expect(signal?.aborted).toBe(false);
+    const registered = modelContext.registerTool.mock.calls.map(([tool]) => tool);
+    expect(registered).toMatchObject(
+      tools.map(({ name, title, description }) => ({
+        name,
+        title,
+        description,
+        inputSchema: { type: 'object', properties: {} },
+        annotations: { readOnlyHint: true },
+      })),
+    );
+    expect(registered.map(({ execute }) => execute({}))).toEqual([{ a: 1 }, { b: 2 }]);
+  });
+
+  it('aborts the shared signal on unregister', async () => {
+    const modelContext = createModelContext();
+
+    const unregister = registerWebMcpTools(tools, modelContext);
+    await vi.waitFor(() => expect(modelContext.registerTool).toHaveBeenCalledTimes(2));
+
+    const [first, second] = modelContext.registerTool.mock.calls.map(
+      ([, options]) => options?.signal,
+    );
+    expect(second).toBe(first);
+    expect(first?.aborted).toBe(false);
     unregister();
-    expect(signal?.aborted).toBe(true);
+    expect(first?.aborted).toBe(true);
   });
 
   it.each([
@@ -59,11 +60,11 @@ describe('registerWebMcpTools', () => {
     const modelContext = createModelContext();
     modelContext.registerTool.mockImplementation(registerTool);
 
-    expect(() => registerWebMcpTools(profile, modelContext)).not.toThrow();
+    expect(() => registerWebMcpTools(tools, modelContext)).not.toThrow();
     await vi.waitFor(() => expect(modelContext.registerTool).toHaveBeenCalledTimes(2));
   });
 
   it('does nothing without WebMCP', () => {
-    expect(() => registerWebMcpTools(profile, undefined)()).not.toThrow();
+    expect(() => registerWebMcpTools(tools, undefined)()).not.toThrow();
   });
 });

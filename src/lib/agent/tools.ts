@@ -1,7 +1,7 @@
 import type { Profile } from 'content-collections';
 import { formatBio, profileToMarkdown } from 'lib/content/profile-markdown';
 
-interface AgentTool {
+export interface AgentTool {
   readonly name: string;
   readonly title: string;
   readonly description: string;

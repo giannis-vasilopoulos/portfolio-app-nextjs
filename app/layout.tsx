@@ -4,10 +4,11 @@ import { fontVariables } from 'styles/fonts';
 import 'styles/design-system.css';
 import { siteUrl } from 'lib/site';
 import { profile } from 'content-collections';
+import { getAgentTools } from 'lib/agent/tools';
 import { WebMcpTools } from 'components/common/web-mcp-tools/WebMcpTools';
 
 const siteName = profile.name;
-const webMcpProfile = { bio: profile.bio, since: profile.since, links: profile.links };
+const agentTools = getAgentTools(profile);
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
@@ -34,7 +35,7 @@ export default function RootLayout({ children }: { children: ReactNode }): JSX.E
     >
       <body>
         {children}
-        <WebMcpTools profile={webMcpProfile} />
+        <WebMcpTools tools={agentTools} />
       </body>
     </html>
   );

@@ -1,14 +1,15 @@
 'use client';
 
 import { useEffect } from 'react';
-import { registerWebMcpTools, type WebMcpProfile } from 'lib/webmcp';
+import type { AgentTool } from 'lib/agent/tools';
+import { registerWebMcpTools } from 'lib/webmcp';
 
 interface WebMcpToolsProps {
-  profile: WebMcpProfile;
+  tools: readonly AgentTool[];
 }
 
-export const WebMcpTools = ({ profile }: WebMcpToolsProps): null => {
-  useEffect(() => registerWebMcpTools(profile), [profile]);
+export const WebMcpTools = ({ tools }: WebMcpToolsProps): null => {
+  useEffect(() => registerWebMcpTools(tools), [tools]);
 
   return null;
 };
