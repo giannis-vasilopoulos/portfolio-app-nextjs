@@ -1,6 +1,6 @@
 # ADR-0002: Toolchain and quality gates (oxlint, oxfmt, commitlint, pr-size, Vitest, Playwright)
 
-- **Status:** Accepted. The "Tests" section is superseded by [ADR-0007](0007-testing-strategy-testing-trophy.md). Git hooks amended 2026-12-13 (see the amendment).
+- **Status:** Accepted. The "Tests" section is superseded by [ADR-0007](0007-testing-strategy-testing-trophy.md). Git hooks amended 2026-12-13, fallow added as a local report 2026-12-25 (see the amendments).
 - **Date:** 2026-11-26
 - **Related:** [ADR-0001](0001-ui-component-strategy.md), [docs/redesign/README.md](../redesign/README.md)
 
@@ -119,3 +119,26 @@ Requirements:
 - Dependabot version updates arrive 7 days after a release. Security updates are not delayed.
 - lint-staged doesn't pass deleted files, so a commit that only deletes a JS/TS file skips typecheck. CI catches the broken imports.
 - `HUSKY=0` or `git commit -n` still skips the hooks. CI runs the workflow scans again, and GitGuardian covers secrets.
+
+## Amendment (2026-12-25): fallow as a local report
+
+**Context.** The fallow VS Code extension reports things no gate covers: duplicate code, complexity, security candidates and styling drift. Without a config, most of its findings here were false alarms: 140 unresolved imports came from the design canvas HTML, and most clone groups from the design CSS export.
+
+**Decision.** Use fallow as a local report, not a gate. It isn't in `package.json`, the hooks or CI, and knip stays the dead-code gate. `.fallowrc.json` holds the reviewed exceptions. JSON has no comments, so the reasons are here:
+
+| Setting                                         | Why                                                                                                                             |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `ignorePatterns`                                | `docs/`, `content/`, `plans/` and `.claude/` aren't app source. content-collections loads `content/`, which fallow can't follow |
+| `ignoreDependencies: shadcn`                    | Only a build-time CSS `@import` in `design-system.css`, so it stays a dev dependency                                            |
+| `ignoredClones`                                 | Three small clones where sharing the code would cost more than it saves                                                         |
+| `tailwindIgnorePatterns: grid-cols-[…]`         | Grid tracks have no design token                                                                                                |
+| `complexity-crap: off`                          | CRAP needs a coverage file. Without one, fallow guesses. The cyclomatic and cognitive limits stay on                            |
+| `security-sink: off` for `agent-view.utils.ts`  | The `fetch` runs in the browser on the current page's path, so it isn't server-side request forgery                             |
+| `css-dead-surface: off` for `design-system.css` | It mirrors the GV System export, including tokens and classes no page uses yet                                                  |
+
+**Consequences.**
+
+- An ignored clone is reported again when its code or its number of copies changes.
+- Complex code without tests isn't flagged. Turn `complexity-crap` back on if the repo starts to generate a coverage file.
+- fallow won't say when `shadcn` becomes unused.
+- A new exception needs a row in this table.

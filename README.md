@@ -136,24 +136,26 @@ Three layers, cheapest first. Hooks give feedback in seconds. CI is the gate tha
 
 **actionlint and zizmor** both read the workflow files, for different things. actionlint checks GitHub Actions workflow syntax and correctness: expressions, action inputs, and (in CI, where shellcheck is installed) the shell scripts in `run:` steps. zizmor audits the CI/CD configuration for security vulnerabilities: unpinned actions, template injection, credentials left on the runner, and risky triggers. Details in [ADR-0002](docs/adr/0002-toolchain-and-quality-gates.md) (amendment of 2026-12-13).
 
+**fallow** is a local report, not a gate: the VS Code extension shows duplicate code, complexity, security candidates and styling drift. knip stays the dead-code gate. [`.fallowrc.json`](.fallowrc.json) silences the reviewed false alarms, and ADR-0002 (amendment of 2026-12-25) gives the reason for each.
+
 **Testing Trophy** ([ADR-0007](docs/adr/0007-testing-strategy-testing-trophy.md)), the strategy each new feature follows: static analysis first (types, lint, zod at every trust boundary); unit and fast-check property tests only for pure logic; integration as the biggest layer (stories, route handlers with a mocked model for AI evals); a thin e2e layer; no snapshots.
 
 ## Stack
 
-| Layer     | Choice                                                                                                          | Status                                                  |
-| --------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Framework | Next.js 16, React 19; App Router + RSC                                                                          | ✅ Live                                                 |
-| Language  | TypeScript 7 (`@typescript/native`, the Go port of `tsc`)                                                       | ✅ Live                                                 |
-| UI        | Tailwind CSS v4 (`@theme`, OKLCH tokens), shadcn/ui on `@base-ui/react`, `cva`                                  | ✅ Live                                                 |
-| Content   | MDX + zod via content-collections; Contentful for Writing                                                       | 🔄 Profile and case studies live; Writing not built yet |
-| Workbench | Storybook 11 (Next.js + Vite) with the a11y, docs and Vitest addons                                             | ✅ Live                                                 |
-| Testing   | Vitest 5 (browser mode), fast-check, Playwright + axe-core                                                      | ✅ Live; property tests come with the first pure logic  |
-| Tooling   | oxlint + tsgolint, oxfmt, knip, commitlint, husky + lint-staged, gitleaks, actionlint, zizmor, pnpm, Node 24    | ✅ Live                                                 |
-| AI        | Vercel AI SDK, Claude (Haiku 5.5 and Sonnet 5.5), Model Context Protocol, Voyage embeddings, Chrome built-in AI | 🔜 Planned                                              |
-| Data      | Postgres on Neon (pgvector, full-text search), Drizzle, `/api/v1` + OpenAPI                                     | 🔜 Planned                                              |
-| Go        | `gv` CLI (MCP client), uptime checker in GitHub Actions                                                         | 🔜 Planned                                              |
-| Platform  | Vercel (Fluid compute)                                                                                          | ✅ Live                                                 |
-| Analytics | PostHog EU (cookieless)                                                                                         | ✅ Live                                                 |
+| Layer     | Choice                                                                                                                       | Status                                                  |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Framework | Next.js 16, React 19; App Router + RSC                                                                                       | ✅ Live                                                 |
+| Language  | TypeScript 7 (`@typescript/native`, the Go port of `tsc`)                                                                    | ✅ Live                                                 |
+| UI        | Tailwind CSS v4 (`@theme`, OKLCH tokens), shadcn/ui on `@base-ui/react`, `cva`                                               | ✅ Live                                                 |
+| Content   | MDX + zod via content-collections; Contentful for Writing                                                                    | 🔄 Profile and case studies live; Writing not built yet |
+| Workbench | Storybook 11 (Next.js + Vite) with the a11y, docs and Vitest addons                                                          | ✅ Live                                                 |
+| Testing   | Vitest 5 (browser mode), fast-check, Playwright + axe-core                                                                   | ✅ Live; property tests come with the first pure logic  |
+| Tooling   | oxlint + tsgolint, oxfmt, knip, fallow (local), commitlint, husky + lint-staged, gitleaks, actionlint, zizmor, pnpm, Node 24 | ✅ Live                                                 |
+| AI        | Vercel AI SDK, Claude (Haiku 5.5 and Sonnet 5.5), Model Context Protocol, Voyage embeddings, Chrome built-in AI              | 🔜 Planned                                              |
+| Data      | Postgres on Neon (pgvector, full-text search), Drizzle, `/api/v1` + OpenAPI                                                  | 🔜 Planned                                              |
+| Go        | `gv` CLI (MCP client), uptime checker in GitHub Actions                                                                      | 🔜 Planned                                              |
+| Platform  | Vercel (Fluid compute)                                                                                                       | ✅ Live                                                 |
+| Analytics | PostHog EU (cookieless)                                                                                                      | ✅ Live                                                 |
 
 ## Roadmap
 
