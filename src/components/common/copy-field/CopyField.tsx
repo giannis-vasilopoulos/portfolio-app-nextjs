@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useRef, useState, type JSX } from 'react';
+import { Icon } from 'components/common/icon/Icon';
 import { Button } from 'components/ui/button';
 import { cn } from 'cn';
 
@@ -57,15 +58,7 @@ export const CopyField = ({ value, label }: CopyFieldProps): JSX.Element => {
             aria-hidden={isCopied}
             className={cn(LABEL_CLASS, 'aria-hidden:-translate-y-(--motion-settle)')}
           >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
+            <Icon>
               <rect
                 x="8"
                 y="8"
@@ -74,7 +67,7 @@ export const CopyField = ({ value, label }: CopyFieldProps): JSX.Element => {
                 rx="1"
               />
               <path d="M16 8V4H4v12h4" />
-            </svg>
+            </Icon>
             {copyState === 'error' ? 'Copy failed' : 'Copy'}
           </span>
           <span

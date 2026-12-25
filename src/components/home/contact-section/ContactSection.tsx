@@ -1,6 +1,7 @@
 import type { JSX } from 'react';
 import type { Profile } from 'content-collections';
 import { CopyField } from 'components/common/copy-field/CopyField';
+import { Icon } from 'components/common/icon/Icon';
 import { Section } from 'components/layout/section/Section';
 import { buttonVariants } from 'components/ui/button';
 import { cn } from 'cn';
@@ -10,18 +11,6 @@ interface ContactSectionProps extends Readonly<
 > {
   readonly number: number;
 }
-
-const iconProps = {
-  width: 16,
-  height: 16,
-  viewBox: '0 0 24 24',
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 1.6,
-  strokeLinecap: 'round',
-  strokeLinejoin: 'round',
-  'aria-hidden': true,
-} as const;
 
 export const ContactSection = ({
   number,
@@ -57,9 +46,9 @@ export const ContactSection = ({
             className="inline-flex min-h-11 items-center gap-2 px-1 text-body-sm font-medium underline underline-offset-5"
           >
             {label}
-            <svg {...iconProps}>
+            <Icon>
               <path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" />
-            </svg>
+            </Icon>
           </a>
         ))}
         {calLink && (
@@ -69,7 +58,7 @@ export const ContactSection = ({
             className={cn(buttonVariants({ variant: 'outline' }))}
           >
             Book a call
-            <svg {...iconProps}>
+            <Icon>
               <rect
                 x="4"
                 y="5"
@@ -78,7 +67,7 @@ export const ContactSection = ({
                 rx="1"
               />
               <path d="M4 10h16M9 3v4M15 3v4" />
-            </svg>
+            </Icon>
           </a>
         )}
       </div>
