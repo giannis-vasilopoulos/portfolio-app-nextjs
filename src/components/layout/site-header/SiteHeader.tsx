@@ -1,7 +1,7 @@
 import type { JSX } from 'react';
 import type { Profile } from 'content-collections';
 import Link from 'next/link';
-import { CvDownload } from 'components/common/cv-download/CvDownload';
+import { CvMenu } from 'components/common/cv-menu/CvMenu';
 import { formatMonth } from 'lib/content/format-month';
 import { SiteHeaderNav } from './SiteHeaderNav';
 
@@ -32,13 +32,14 @@ export const SiteHeader = ({ cv }: SiteHeaderProps): JSX.Element => (
         </span>
       </Link>
       <SiteHeaderNav />
-      <CvDownload
+      <CvMenu
         size="sm"
-        aria-label={`Download CV (PDF), updated ${formatMonth(cv.updated)}`}
+        align="end"
+        aria-label={`CV (PDF), updated ${formatMonth(cv.updated)}`}
         className="px-2 md:px-3"
       >
         CV
-      </CvDownload>
+      </CvMenu>
     </header>
   </>
 );

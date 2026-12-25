@@ -1,7 +1,7 @@
 import type { JSX } from 'react';
 import type { Profile } from 'content-collections';
 import { AvailabilityStatus } from 'components/common/availability-status/AvailabilityStatus';
-import { CvDownload } from 'components/common/cv-download/CvDownload';
+import { CvMenu } from 'components/common/cv-menu/CvMenu';
 import { buttonVariants } from 'components/ui/button';
 import { cn } from 'cn';
 import { formatMonth } from 'lib/content/format-month';
@@ -81,7 +81,7 @@ export const HeroSection = ({
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
             </a>
-            <CvDownload
+            <CvMenu
               size="lg"
               className={ctaClasses}
             />

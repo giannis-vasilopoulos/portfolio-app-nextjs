@@ -38,8 +38,8 @@ export const Default: Story = {
       '/#contact',
     );
     await expect(
-      canvas.getByRole('link', { name: 'Download CV (PDF), updated December 2026' }),
-    ).toHaveAttribute('href', '/cv.pdf');
+      canvas.getByRole('button', { name: 'CV (PDF), updated December 2026' }),
+    ).toHaveAttribute('aria-haspopup', 'menu');
     await expect(canvas.getByRole('link', { name: 'About' })).not.toHaveAttribute('aria-current');
   },
 };

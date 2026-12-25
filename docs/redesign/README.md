@@ -381,8 +381,8 @@ Run this after Prompt 4 has drafted Home. Summary first; the paste-ready prompt 
 Home revisions before continuing with the other pages:
 
 1. Download CV
-- Header: "CV ↓" button (secondary style) always visible, incl. condensed header and mobile menu.
-- Hero: secondary CTA "Download CV (PDF)" next to the primary CTA.
+- Header: "CV" button (secondary style; since 2026-12-25 a menu: open in new tab, download) always visible, incl. condensed header and mobile menu.
+- Hero: secondary CTA "Download CV (PDF)" next to the primary CTA; the same menu as the header, as on About and in the footer.
 - Also on About, in the footer, as a ⌘K action, and as a ChatDock tool result card ("Here's my CV" + file size + updated date).
 - Show "Updated [Month YYYY]" next to it.
 

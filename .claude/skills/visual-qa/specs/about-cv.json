@@ -14,12 +14,12 @@
         {
           "name": "cv link",
           "design": "p + div > a[download]",
-          "impl": "section[aria-label=Introduction] a[download]"
+          "impl": "section[aria-label=Introduction] button[aria-haspopup=menu]"
         },
         {
           "name": "cv note",
           "design": "p + div > a[download] + span",
-          "impl": "section[aria-label=Introduction] a[download] + p"
+          "impl": "section[aria-label=Introduction] button[aria-haspopup=menu] + p"
         }
       ]
     },
@@ -36,12 +36,12 @@
         {
           "name": "cv link",
           "design": "p + div > a[download]",
-          "impl": "section[aria-label=Introduction] a[download]"
+          "impl": "section[aria-label=Introduction] button[aria-haspopup=menu]"
         },
         {
           "name": "cv note",
           "design": "p + div > a[download] + span",
-          "impl": "section[aria-label=Introduction] a[download] + p"
+          "impl": "section[aria-label=Introduction] button[aria-haspopup=menu] + p"
         }
       ]
     }
