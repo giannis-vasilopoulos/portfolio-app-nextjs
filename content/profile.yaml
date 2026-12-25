@@ -43,6 +43,8 @@ stack:
     depth: production since 2020
   - group: AI & agents
     items: [Claude Code, Vercel AI SDK, MCP / WebMCP, Context7]
+  - group: Tooling & infra
+    items: [Vite, GitHub Actions, Redis]
   - group: APIs
     items: [GraphQL, REST]
     depth: production since 2020
@@ -58,22 +60,24 @@ experience:
     role: Lead Frontend Engineer (R&D & Geospatial)
     company: nvisionist
     outcome: >-
-      Frontend systems for 3D mapping and real-time geospatial monitoring (Mapbox GL JS, CesiumJS,
-      MVT vector tiles), plus AI-assisted engineering workflows with automated verification.
+      Frontend systems for 3D mapping and real-time geospatial monitoring (Vite, Mapbox GL JS,
+      CesiumJS, MVT vector tiles), plus AI-assisted engineering workflows with automated
+      verification.
   - from: '2023-11'
     to: '2026-07'
     role: Lead Frontend Engineer
     company: Better Collective
     outcome: >-
-      Led the Next.js App Router migration with ISR/SSG: green Core Web Vitals and the #1 performance
-      ranking in the BC portfolio. Moved to agentic engineering with Cursor from February 2026.
+      Led the Next.js App Router migration with ISR/SSG and a Redis cache handler: green Core Web
+      Vitals and the #1 performance ranking in the BC portfolio. CI/CD with GitHub Actions. Moved to
+      agentic engineering with Cursor from February 2026.
   - from: '2022-09'
     to: '2023-11'
     role: Chapter Lead Frontend Development
     company: Vodafone
     outcome: >-
       Wrote the frontend chapter roadmap and coding standards, mentored engineers and set up CI/CD
-      with GitHub Actions.
+      with GitHub Actions. Used a Redis cache handler for Next.js.
   - from: '2022-01'
     to: '2022-09'
     role: Senior Frontend Engineer
