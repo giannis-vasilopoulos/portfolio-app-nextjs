@@ -1,0 +1,89 @@
+{
+  "name": "WireLog",
+  "views": [
+    {
+      "width": 1440,
+      "artboard": "site/AgentView-1440.dc.html",
+      "story": "components-signature-wirelog--error-frame",
+      "pairs": [
+        {
+          "name": "log",
+          "design": "main [role=tabpanel] section:has(ol > li:nth-child(6) > div)",
+          "impl": "#storybook-root section"
+        },
+        {
+          "name": "header",
+          "design": "main [role=tabpanel] section:has(ol > li:nth-child(6) > div) > div",
+          "impl": "#storybook-root section > div"
+        },
+        {
+          "name": "title",
+          "design": "main [role=tabpanel] section:has(ol > li:nth-child(6) > div) > div > span",
+          "impl": "#storybook-root section > div > span"
+        },
+        {
+          "name": "status",
+          "design": "main [role=tabpanel] section:has(ol > li:nth-child(6) > div) > div > span:last-child",
+          "impl": "#storybook-root section > div > span:last-child"
+        },
+        {
+          "name": "frame",
+          "design": "main [role=tabpanel] section:has(ol > li:nth-child(6) > div) ol button",
+          "impl": "#storybook-root summary"
+        },
+        {
+          "name": "error frame",
+          "design": "main [role=tabpanel] section:has(ol > li:nth-child(6) > div) ol li:nth-child(6) > button",
+          "impl": "#storybook-root li:nth-child(6) summary"
+        },
+        {
+          "name": "payload",
+          "design": "main [role=tabpanel] section:has(ol > li:nth-child(6) > div) pre",
+          "impl": "#storybook-root li:nth-child(6) pre"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "artboard": "site/AgentView-390.dc.html",
+      "story": "components-signature-wirelog--phone",
+      "pairs": [
+        {
+          "name": "log",
+          "design": "main [role=tabpanel] section:has(ol > li:nth-child(6) > div)",
+          "impl": "#storybook-root section"
+        },
+        {
+          "name": "header",
+          "design": "main [role=tabpanel] section:has(ol > li:nth-child(6) > div) > div",
+          "impl": "#storybook-root section > div"
+        },
+        {
+          "name": "title",
+          "design": "main [role=tabpanel] section:has(ol > li:nth-child(6) > div) > div > span",
+          "impl": "#storybook-root section > div > span"
+        },
+        {
+          "name": "status",
+          "design": "main [role=tabpanel] section:has(ol > li:nth-child(6) > div) > div > span:last-child",
+          "impl": "#storybook-root section > div > span:last-child"
+        },
+        {
+          "name": "frame",
+          "design": "main [role=tabpanel] section:has(ol > li:nth-child(6) > div) ol button",
+          "impl": "#storybook-root summary"
+        },
+        {
+          "name": "error frame",
+          "design": "main [role=tabpanel] section:has(ol > li:nth-child(6) > div) ol li:nth-child(6) > button",
+          "impl": "#storybook-root li:nth-child(6) summary"
+        },
+        {
+          "name": "payload",
+          "design": "main [role=tabpanel] section:has(ol > li:nth-child(6) > div) pre",
+          "impl": "#storybook-root li:nth-child(6) pre"
+        }
+      ]
+    }
+  ]
+}
