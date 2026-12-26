@@ -30,7 +30,7 @@
         {
           "name": "primary cta",
           "design": "#hero > div:last-child > div > div > a:first-child",
-          "impl": "a[href='#contact']"
+          "impl": "a[href='/#contact']"
         },
         {
           "name": "secondary cta",
@@ -78,7 +78,7 @@
         {
           "name": "primary cta",
           "design": "section[aria-labelledby=hero] > div:nth-of-type(3) > div > a:first-child",
-          "impl": "a[href='#contact']"
+          "impl": "a[href='/#contact']"
         },
         {
           "name": "secondary cta",

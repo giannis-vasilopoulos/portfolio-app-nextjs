@@ -8,24 +8,24 @@ What each role can do, the expected result, and what covers it. Tracked in git i
 
 ## Navigation
 
-| ID    | Role | Use case                                                                                                   | Expected                                                                                                                                               | Covered by                                                         |
-| ----- | ---- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| NAV-1 | V    | Header links from `/`: About, then `G.V.`                                                                  | `/about` with About marked `aria-current="page"`, then back to `/`; client-side, no full page load                                                     | story: SiteHeader (hrefs, aria-current). Navigation itself: manual |
-| NAV-2 | V    | Header Contact from `/about`; again on `/#contact` after scrolling away, in Human view and from Agent View | Lands on `/#contact`; the contact heading is in view, not hidden under the sticky header; a repeat click scrolls there again and adds no history entry | e2e: home, agent-view (repeat clicks). From `/about`: manual       |
-| NAV-3 | V    | Footer About and Contact                                                                                   | Same targets as NAV-1 and NAV-2                                                                                                                        | story: SiteFooter (hrefs)                                          |
-| NAV-4 | V    | First Tab on a page, then Enter                                                                            | "Skip to content" shows, Enter moves focus to `#main`                                                                                                  | story: SiteHeader SkipLink (link only). Focus move: manual         |
-| NAV-5 | V    | Open an unknown URL, e.g. `/nope`                                                                          | 404 status, Next's default page (see Known gaps)                                                                                                       | manual                                                             |
+| ID    | Role | Use case                                                                                                                   | Expected                                                                                                                                                                                                       | Covered by                                                                 |
+| ----- | ---- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| NAV-1 | V    | Header links from `/`: About, then `G.V.`                                                                                  | `/about` with About marked `aria-current="page"`, then back to `/`; client-side, no full page load                                                                                                             | story: SiteHeader (hrefs, aria-current). Navigation itself: manual         |
+| NAV-2 | V    | Header Contact from `/about`; again on `/#contact` after scrolling away, in Human view and from Agent View; from `/?utm=x` | Lands on `/#contact`, or `/?utm=x#contact` when already on Home with a query; the contact heading is in view, not hidden under the sticky header; a repeat click scrolls there again and adds no history entry | e2e: home (repeat clicks, query string), agent-view. From `/about`: manual |
+| NAV-3 | V    | Footer About and Contact                                                                                                   | Same targets as NAV-1 and NAV-2                                                                                                                                                                                | story: SiteFooter (hrefs)                                                  |
+| NAV-4 | V    | First Tab on a page, then Enter                                                                                            | "Skip to content" shows, Enter moves focus to `#main`                                                                                                                                                          | story: SiteHeader SkipLink (link only). Focus move: manual                 |
+| NAV-5 | V    | Open an unknown URL, e.g. `/nope`                                                                                          | 404 status, Next's default page (see Known gaps)                                                                                                                                                               | manual                                                                     |
 
 ## Home `/`
 
-| ID     | Role | Use case                    | Expected                                                                                             | Covered by                                       |
-| ------ | ---- | --------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| HOME-1 | V    | Open `/`                    | Hero, Proof, Experience, Contact, footer; canonical URL; no WCAG 2.2 AA violations in light and dark | e2e: home                                        |
-| HOME-2 | V    | Click "Get in touch"        | URL ends in `#contact`, contact heading in view                                                      | e2e: home                                        |
-| HOME-3 | V    | Click "Full stack on About" | Opens `/about`                                                                                       | story: ExperienceSection (href)                  |
-| HOME-4 | V    | Copy the email              | Button reads "Copied", resets after 2 s; status is announced; failure reads "Copy failed"            | story: CopyField. Real clipboard content: manual |
-| HOME-5 | V    | Click LinkedIn or GitHub    | Opens the profile in the same tab; the URLs match `links` in `content/profile.yaml`                  | story: ContactSection                            |
-| HOME-6 | V    | "Book a call"               | Shown only when `calLink` is set in `content/profile.yaml`; not set today, so absent                 | story: ContactSection                            |
+| ID     | Role | Use case                                    | Expected                                                                                             | Covered by                                       |
+| ------ | ---- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| HOME-1 | V    | Open `/`                                    | Hero, Proof, Experience, Contact, footer; canonical URL; no WCAG 2.2 AA violations in light and dark | e2e: home                                        |
+| HOME-2 | V    | Click "Get in touch"; then About, then Back | URL ends in `/#contact`, contact heading in view; Back shows Home again                              | e2e: home                                        |
+| HOME-3 | V    | Click "Full stack on About"                 | Opens `/about`                                                                                       | story: ExperienceSection (href)                  |
+| HOME-4 | V    | Copy the email                              | Button reads "Copied", resets after 2 s; status is announced; failure reads "Copy failed"            | story: CopyField. Real clipboard content: manual |
+| HOME-5 | V    | Click LinkedIn or GitHub                    | Opens the profile in the same tab; the URLs match `links` in `content/profile.yaml`                  | story: ContactSection                            |
+| HOME-6 | V    | "Book a call"                               | Shown only when `calLink` is set in `content/profile.yaml`; not set today, so absent                 | story: ContactSection                            |
 
 ## About `/about`
 
@@ -98,6 +98,7 @@ What each role can do, the expected result, and what covers it. Tracked in git i
 
 - No custom 404 page: unknown URLs get Next's default page without header or footer.
 - `content/case-studies/agent-readable-portfolio.mdx` has no route yet.
+- Firefox, browser Back to a taller page (e.g. About to `/#contact`): the page is right, but the scroll stops at the shorter page's end. Next restores the page after the browser restores the scroll.
 
 ## QA log
 

@@ -2,6 +2,7 @@
 
 import { useCallback, type ComponentProps, type JSX } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { flushSync } from 'react-dom';
 import { useAgentView } from 'lib/agent/use-agent-view';
 
@@ -11,8 +12,9 @@ interface SiteLinkProps extends Omit<LinkProps, 'href' | 'onNavigate'> {
   readonly href: string;
 }
 
-// For the site chrome, which stays up in Agent View: a link there always lands on the human page.
+// Always lands on the human page: the site chrome stays up in Agent View.
 export const SiteLink = ({ href, ...props }: SiteLinkProps): JSX.Element => {
+  const router = useRouter();
   const { showHumanView } = useAgentView();
 
   const handleNavigate = useCallback<NonNullable<LinkProps['onNavigate']>>(
@@ -20,14 +22,17 @@ export const SiteLink = ({ href, ...props }: SiteLinkProps): JSX.Element => {
       // Flushed, so the target is visible before anything scrolls to it.
       flushSync(showHumanView);
       const { pathname, search, hash } = window.location;
+      const target = new URL(href, window.location.href);
 
-      if (!hash || href !== `${pathname}${search}${hash}`) return;
+      if (!target.hash || target.pathname !== pathname) return;
 
-      // Next doesn't scroll to a hash that is already in the URL.
+      // Next scrolls to a hash on the same page only when the hash is all that changes.
       event.preventDefault();
-      document.getElementById(hash.slice(1))?.scrollIntoView();
+
+      if (target.hash === hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+      else router.push(`${pathname}${search}${target.hash}`);
     },
-    [href, showHumanView],
+    [href, router, showHumanView],
   );
 
   return (
