@@ -2,6 +2,7 @@ import type { JSX } from 'react';
 import type { Profile } from 'content-collections';
 import { AvailabilityStatus } from 'components/common/availability-status/AvailabilityStatus';
 import { CvMenu } from 'components/common/cv-menu/CvMenu';
+import { Icon } from 'components/common/icon/Icon';
 import { buttonVariants } from 'components/ui/button';
 import { cn } from 'cn';
 import { formatMonth } from 'lib/content/format-month';
@@ -67,19 +68,9 @@ export const HeroSection = ({
               className={cn(buttonVariants({ size: 'lg' }), ctaClasses)}
             >
               Get in touch
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
+              <Icon>
                 <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
+              </Icon>
             </a>
             <CvMenu
               size="lg"
