@@ -3,6 +3,7 @@ import type { Profile } from 'content-collections';
 import { AvailabilityStatus } from 'components/common/availability-status/AvailabilityStatus';
 import { CvMenu } from 'components/common/cv-menu/CvMenu';
 import { Icon } from 'components/common/icon/Icon';
+import { SiteLink } from 'components/layout/site-link/SiteLink';
 import { buttonVariants } from 'components/ui/button';
 import { cn } from 'cn';
 import { formatMonth } from 'lib/content/format-month';
@@ -63,15 +64,15 @@ export const HeroSection = ({
         {/* The canvas puts availability above the CTAs at 390 and below them at 1440. */}
         <div className="flex flex-col gap-2 max-md:order-1">
           <div className="flex flex-col gap-2 md:flex-row">
-            <a
-              href="#contact"
+            <SiteLink
+              href="/#contact"
               className={cn(buttonVariants({ size: 'lg' }), ctaClasses)}
             >
               Get in touch
               <Icon>
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </Icon>
-            </a>
+            </SiteLink>
             <CvMenu
               size="lg"
               className={ctaClasses}
