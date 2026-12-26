@@ -25,9 +25,16 @@ export const Default: Story = {
     await expect(items[0]).toHaveTextContent('150%more platform scalability');
     // On screen from the start: CSS measures it on first paint, the observer never hides it.
     await expect(items[0]).not.toHaveAttribute('data-seen');
-    await expect(getComputedStyle(items[0].querySelector('.dim-line')!).animationName).toBe(
-      'gv-measure',
+    const line = items[0].querySelector('.dim-line')!;
+    await expect(getComputedStyle(line).animationName).toBe('gv-measure');
+    // A quarter in, it is partly drawn: without an end keyframe the line pops in whole.
+    const [measure] = line.getAnimations();
+    measure.pause();
+    measure.currentTime = Number(measure.effect!.getTiming().duration) / 4;
+    await expect(getComputedStyle(line).clipPath).toMatch(
+      /^inset\(0px \d{1,2}(\.\d+)?% 0px 0px\)$/,
     );
+    measure.finish();
     // Axe would read a value mid-settle.
     await waitFor(() => expect(getComputedStyle(canvas.getByText('+15%')).opacity).toBe('1'));
   },

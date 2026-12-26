@@ -1,7 +1,8 @@
 import type { JSX } from 'react';
 import type { Profile } from 'content-collections';
-import Link from 'next/link';
 import { CvMenu } from 'components/common/cv-menu/CvMenu';
+import { SiteLink } from 'components/layout/site-link/SiteLink';
+import { AgentToggle } from 'components/signature/agent-toggle/AgentToggle';
 import { formatMonth } from 'lib/content/format-month';
 import { SiteHeaderNav } from './SiteHeaderNav';
 
@@ -15,8 +16,9 @@ export const SiteHeader = ({ cv }: SiteHeaderProps): JSX.Element => (
     >
       Skip to content
     </a>
-    <header className="gv-header-condense sticky top-0 z-(--header-z) flex h-(--header-h) items-center justify-between gap-6 border-b border-transparent bg-header-bg px-5 md:px-16">
-      <Link
+    {/* Its own transition name, or the M5 sweep paints the sheet over it. */}
+    <header className="gv-header-condense sticky top-0 z-(--header-z) flex h-(--header-h) items-center justify-between gap-6 border-b border-transparent bg-header-bg px-5 [view-transition-name:gv-header] md:px-16">
+      <SiteLink
         href="/"
         className="flex min-h-11 items-center gap-2 text-fg"
       >
@@ -30,16 +32,19 @@ export const SiteHeader = ({ cv }: SiteHeaderProps): JSX.Element => (
         >
           rev. 4
         </span>
-      </Link>
+      </SiteLink>
       <SiteHeaderNav />
-      <CvMenu
-        size="sm"
-        align="end"
-        aria-label={`CV (PDF), updated ${formatMonth(cv.updated)}`}
-        className="px-2 md:px-3"
-      >
-        CV
-      </CvMenu>
+      <div className="flex items-center gap-2">
+        <CvMenu
+          size="sm"
+          align="end"
+          aria-label={`CV (PDF), updated ${formatMonth(cv.updated)}`}
+          className="px-2 md:px-3"
+        >
+          CV
+        </CvMenu>
+        <AgentToggle />
+      </div>
     </header>
   </>
 );

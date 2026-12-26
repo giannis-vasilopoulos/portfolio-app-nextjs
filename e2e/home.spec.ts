@@ -27,6 +27,29 @@ test('Get in touch jumps to the contact section', async ({ page }) => {
   ).toBeInViewport();
 });
 
+test('Contact scrolls again when the URL already ends in #contact', async ({ page }) => {
+  const contact = page.getByRole('heading', { level: 2, name: /build something precise/ });
+  const nav = page.getByRole('navigation', { name: 'Primary' });
+  // Instant scrolls: a smooth one still running carries over into the next page.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await nav.getByRole('link', { name: 'Contact' }).click();
+  await expect(page).toHaveURL(/#contact$/);
+  await expect(contact).toBeInViewport();
+
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(contact).not.toBeInViewport();
+  const historyLength = await page.evaluate(() => window.history.length);
+  await nav.getByRole('link', { name: 'Contact' }).click();
+  await expect(contact).toBeInViewport();
+  expect(await page.evaluate(() => window.history.length)).toBe(historyLength);
+
+  // If the second click reached Next, it would keep the hash and open the next page scrolled down.
+  await nav.getByRole('link', { name: 'About' }).click();
+  await expect(page).toHaveURL(/\/about$/);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
+
 test('home carries WebSite JSON-LD authored by the person', async ({ page }) => {
   await page.goto('/');
   const json = await page.locator('script[type="application/ld+json"]').textContent();

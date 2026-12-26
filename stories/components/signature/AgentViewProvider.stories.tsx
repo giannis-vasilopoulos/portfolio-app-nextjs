@@ -50,7 +50,7 @@ export const RestoresScroll: Story = {
   },
 };
 
-// Next doesn't scroll to a hash that is already in the URL, so the old place has to come back.
+// Next doesn't scroll when the URL stays the same (the logo on /), so the old place has to come back.
 export const LinkRestoresScroll: Story = {
   play: async ({ canvas }) => {
     await openAgentView(canvas);

@@ -4,7 +4,7 @@ const isCI = Boolean(process.env.CI);
 // `next start` and `next dev` read PORT too, so one variable moves both sides.
 const baseURL = `http://localhost:${process.env.PORT ?? 3000}`;
 // API specs stay on Chromium: the engine makes no difference there (ADR-0007).
-const pageSpecs = /(home|about|cv|system)\.spec\.ts/;
+const pageSpecs = /(home|about|agent-view|cv|system)\.spec\.ts/;
 
 export default defineConfig({
   testDir: 'e2e',

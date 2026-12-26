@@ -958,6 +958,10 @@ html[data-motion='reduce'] {
       }
     }
     /* M5 re-plot: Human ↔ Agent view transition */
+    /* wipe in place: the switch also changes the scroll position */
+    &::view-transition-group(gv-sheet) {
+      animation: none;
+    }
     &::view-transition-old(gv-sheet) {
       animation: gv-out var(--duration-fast) var(--ease-exit) both;
     }
@@ -1015,14 +1019,21 @@ html[data-motion='reduce'] {
     transform: translateY(var(--motion-rise));
   }
 }
+/* wipes need an explicit end: inset() can't interpolate to the default `none` */
 @keyframes gv-measure {
   from {
     clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
   }
 }
 @keyframes gv-type {
   from {
     clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
   }
 }
 @keyframes gv-out {
@@ -1033,6 +1044,9 @@ html[data-motion='reduce'] {
 @keyframes gv-plot {
   from {
     clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
   }
 }
 @view-transition {
