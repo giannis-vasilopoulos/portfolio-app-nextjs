@@ -1,0 +1,53 @@
+{
+  "name": "AgentViewPage",
+  "views": [
+    {
+      "width": 1440,
+      "artboard": "site/AgentView-1440.dc.html",
+      "story": "components-signature-agentviewpage--home",
+      "pairs": [
+        { "name": "page", "design": "main > div", "impl": "#main > div" },
+        {
+          "name": "caption",
+          "design": "main > div > div:first-of-type",
+          "impl": "#main > div > p"
+        },
+        {
+          "name": "banner",
+          "design": "main [role=status]",
+          "impl": "#main > div > div:first-of-type"
+        },
+        { "name": "banner text", "design": "main [role=status] > span", "impl": "#main output" },
+        {
+          "name": "back button",
+          "design": "main [role=status] button",
+          "impl": "#main output + button"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "artboard": "site/AgentView-390.dc.html",
+      "story": "components-signature-agentviewpage--phone",
+      "pairs": [
+        { "name": "page", "design": "main > div", "impl": "#main > div" },
+        {
+          "name": "caption",
+          "design": "main > div > div:first-of-type",
+          "impl": "#main > div > p"
+        },
+        {
+          "name": "banner",
+          "design": "main [role=status]",
+          "impl": "#main > div > div:first-of-type"
+        },
+        { "name": "banner text", "design": "main [role=status] > span", "impl": "#main output" },
+        {
+          "name": "back button",
+          "design": "main [role=status] button",
+          "impl": "#main output + button"
+        }
+      ]
+    }
+  ]
+}

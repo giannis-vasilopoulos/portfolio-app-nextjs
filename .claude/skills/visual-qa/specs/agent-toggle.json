@@ -1,0 +1,28 @@
+{
+  "name": "AgentToggle",
+  "views": [
+    {
+      "width": 1440,
+      "artboard": "site/AgentView-1440.dc.html",
+      "story": "components-signature-agenttoggle--agent",
+      "pairs": [
+        {
+          "name": "toggle",
+          "design": "[role=radiogroup]",
+          "impl": "#storybook-root [role=radiogroup]"
+        },
+        {
+          "name": "unselected",
+          "design": "[role=radio][aria-checked=false]",
+          "impl": "#storybook-root [role=radio][aria-checked=false]"
+        },
+        {
+          "name": "selected",
+          "design": "[role=radio][aria-checked=true]",
+          "impl": "#storybook-root [role=radio][aria-checked=true]"
+        },
+        { "name": "icon", "design": "[role=radio] svg", "impl": "#storybook-root [role=radio] svg" }
+      ]
+    }
+  ]
+}
