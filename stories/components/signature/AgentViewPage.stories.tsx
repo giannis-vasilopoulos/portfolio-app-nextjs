@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect, spyOn, userEvent, waitFor } from 'storybook/test';
+import { expect, userEvent, waitFor } from 'storybook/test';
 import { AgentToggle } from 'components/signature/agent-toggle/AgentToggle';
 import { AgentViewPage } from 'components/signature/agent-view-page/AgentViewPage';
 import { AgentViewProvider } from 'components/signature/agent-view-provider/AgentViewProvider';
+import { mockMarkdownFetch } from './mock-markdown-fetch';
 
 const meta = {
   title: 'Components/Signature/AgentViewPage',
@@ -11,15 +12,7 @@ const meta = {
     layout: 'fullscreen',
     nextjs: { appDirectory: true, navigation: { pathname: '/' } },
   },
-  beforeEach: () => {
-    spyOn(globalThis, 'fetch').mockImplementation(() =>
-      Promise.resolve(
-        new Response('# Ada Lovelace', {
-          headers: { 'content-type': 'text/markdown; charset=utf-8' },
-        }),
-      ),
-    );
-  },
+  beforeEach: mockMarkdownFetch,
   decorators: [
     (Story) => (
       <main

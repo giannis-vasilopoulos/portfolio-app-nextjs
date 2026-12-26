@@ -1,7 +1,7 @@
 import type { JSX } from 'react';
 import type { Profile } from 'content-collections';
-import Link from 'next/link';
 import { CvMenu } from 'components/common/cv-menu/CvMenu';
+import { SiteLink } from 'components/layout/site-link/SiteLink';
 import { cn } from 'cn';
 import { formatMonth } from 'lib/content/format-month';
 
@@ -38,13 +38,13 @@ export const SiteFooter = ({ cv, commitSha }: SiteFooterProps): JSX.Element => {
           className="flex flex-wrap gap-5"
         >
           {LINKS.map(({ href, label }) => (
-            <Link
+            <SiteLink
               key={href}
               href={href}
               className="flex min-h-11 items-center text-body-sm text-fg underline"
             >
               {label}
-            </Link>
+            </SiteLink>
           ))}
         </nav>
         <div className="flex flex-wrap items-center gap-2">

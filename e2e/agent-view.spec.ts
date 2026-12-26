@@ -1,0 +1,180 @@
+import { expect, test } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
+import { getAxeViolations } from './axe';
+
+// The header toggle starts at `md`; phones get their entry points with the home section.
+test.skip(({ isMobile }) => isMobile);
+
+const getAgentHeading = (page: Page): Locator =>
+  page.getByRole('heading', { level: 1, name: 'Agent View' });
+
+const openAgentView = async (page: Page): Promise<void> => {
+  await page.getByRole('radio', { name: 'Agent' }).click();
+  await expect(getAgentHeading(page)).toBeVisible();
+};
+
+test('the toggle swaps the page for what agents read, and back', async ({ page }) => {
+  await page.goto('/about');
+  await openAgentView(page);
+  await expect(page.getByRole('radio', { name: 'Agent' })).toBeFocused();
+  await expect(page.getByRole('heading', { name: 'Experience' })).toBeHidden();
+  await expect(page.getByRole('tabpanel', { name: 'Markdown' })).toContainText(
+    '# Giannis Vasilopoulos',
+  );
+
+  await page.getByRole('tab', { name: 'JSON-LD' }).click();
+  await expect(page.getByRole('tabpanel', { name: 'JSON-LD' })).toContainText('ProfilePage');
+
+  await page.getByRole('tab', { name: 'MCP tools' }).click();
+  await page.getByRole('button', { name: 'Call get_cv' }).click();
+  await expect(page.getByText('tools/call get_cv', { exact: true })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Back to Human view' }).click();
+  await expect(page.getByRole('heading', { name: 'Experience' })).toBeVisible();
+  await expect(page.getByRole('radio', { name: 'Human' })).toBeChecked();
+  await expect(page.locator('#main')).toBeFocused();
+});
+
+test('the human page keeps its scroll position', async ({ page }) => {
+  await page.goto('/about');
+  await page.evaluate(() => window.scrollTo({ top: 600, behavior: 'instant' }));
+  await openAgentView(page);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+
+  await page.getByRole('radio', { name: 'Human' }).click();
+  await expect(getAgentHeading(page)).toBeHidden();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(600);
+});
+
+test('the stats on Home do not replay after a visit to Agent View', async ({ page }) => {
+  const isMeasured = (): Promise<boolean> =>
+    page.evaluate(() => {
+      const lines = document
+        .getAnimations()
+        .filter((item) => item instanceof CSSAnimation && item.animationName === 'gv-measure');
+      return lines.length > 0 && lines.every((item) => item.playState === 'finished');
+    });
+  await page.goto('/');
+  await page.getByText('site performance ranking').scrollIntoViewIfNeeded();
+  await expect.poll(isMeasured).toBe(true);
+  await page.evaluate(() => {
+    document.body.dataset.replays = '0';
+    document.addEventListener('animationstart', ({ animationName }) => {
+      if (animationName !== 'gv-measure') return;
+      document.body.dataset.replays = String(Number(document.body.dataset.replays) + 1);
+    });
+  });
+  await openAgentView(page);
+  await page.getByRole('radio', { name: 'Human' }).click();
+  await expect(page.getByText('site performance ranking')).toBeInViewport();
+  await expect.poll(isMeasured).toBe(true);
+  await expect(page.locator('body')).toHaveAttribute('data-replays', '0');
+});
+
+test('header links leave Agent View, a hash on the same page included', async ({ page }) => {
+  const contact = page.getByRole('heading', { level: 2, name: /build something precise/ });
+  const contactLink = page.getByRole('navigation', { name: 'Primary' }).getByText('Contact');
+  await page.goto('/');
+
+  await openAgentView(page);
+  await contactLink.click();
+  await expect(contact).toBeInViewport();
+
+  // The URL is already /#contact, and the saved scroll position is the top of the page.
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(contact).not.toBeInViewport();
+  await openAgentView(page);
+  await contactLink.click();
+  await expect(contact).toBeInViewport();
+
+  await openAgentView(page);
+  await page.getByRole('contentinfo').getByRole('link', { name: 'About' }).click();
+  await expect(page).toHaveURL(/\/about$/);
+  await expect(page.getByRole('heading', { name: 'Experience' })).toBeVisible();
+});
+
+test('the panel code loads on first use', async ({ page }) => {
+  const bodies: Promise<string>[] = [];
+  page.on('response', (response) => {
+    if (response.request().resourceType() === 'script') bodies.push(response.text());
+  });
+  const hasPanelCode = async (): Promise<boolean> =>
+    (await Promise.all(bodies)).some((body) => body.includes('Back to Human view'));
+  await page.goto('/', { waitUntil: 'networkidle' });
+  expect(await hasPanelCode()).toBe(false);
+
+  await openAgentView(page);
+  await expect.poll(hasPanelCode).toBe(true);
+});
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`Agent View has no WCAG 2.2 AA violations (${colorScheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    await page.goto('/');
+    await openAgentView(page);
+    expect(await getAxeViolations(page)).toEqual([]);
+  });
+}
+
+test('the switch wipes the new sheet in from the left', async ({ page }) => {
+  await page.goto('/');
+  // Reads the clip half-way through the animation, when a sheet that pops in is already whole.
+  await page.evaluate(() => {
+    const start = document.startViewTransition.bind(document);
+    document.startViewTransition = (options) => {
+      const transition = start(options);
+      void (async () => {
+        await transition.ready;
+        const sweep = document
+          .getAnimations()
+          .find((item) => item instanceof CSSAnimation && item.animationName === 'gv-plot');
+
+        if (!sweep) return;
+
+        sweep.pause();
+        sweep.currentTime = 160;
+        const sheet = '::view-transition-new(gv-sheet)';
+        document.body.dataset.clip = getComputedStyle(document.documentElement, sheet).clipPath;
+        sweep.play();
+      })();
+      return transition;
+    };
+  });
+  await openAgentView(page);
+  await expect(page.locator('body')).toHaveAttribute('data-clip', /^inset\(0px [\d.]+% 0px 0px\)$/);
+  await expect(page.locator('body')).not.toHaveAttribute('data-clip', /100%/);
+});
+
+test('a failed download keeps the page, and the next try works', async ({ page, context }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await context.setOffline(true);
+  const failed = page.waitForEvent('requestfailed');
+  await page.getByRole('radio', { name: 'Agent' }).click();
+  await failed;
+  await expect(page.getByRole('radio', { name: 'Human' })).toBeChecked();
+  await expect(page.getByRole('heading', { name: 'Giannis Vasilopoulos' })).toBeVisible();
+
+  await context.setOffline(false);
+  await openAgentView(page);
+});
+
+test('a link followed while the panel loads wins over the switch', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const gate = Promise.withResolvers<void>();
+  await page.route('**/_next/static/chunks/**', async (route) => {
+    await gate.promise;
+    await route.continue();
+  });
+  const requested = page.waitForRequest('**/_next/static/chunks/**');
+  await page.getByRole('radio', { name: 'Agent' }).click();
+  const chunk = await requested;
+  await page.getByRole('navigation', { name: 'Primary' }).getByText('Contact').click();
+  await expect(page).toHaveURL(/#contact$/);
+
+  gate.resolve();
+  await (await chunk.response())?.finished();
+  // Long enough for a pending switch to show.
+  await page.waitForTimeout(300);
+  await expect(getAgentHeading(page)).toBeHidden();
+  await expect(page.getByRole('radio', { name: 'Human' })).toBeChecked();
+});
