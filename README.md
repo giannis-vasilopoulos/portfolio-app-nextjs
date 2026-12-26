@@ -145,7 +145,7 @@ Four layers, cheapest first. Hooks give feedback in seconds. CI is the gate that
 | `/conventions-scan`                                     | –                    | TS                | TS             | TS              |
 | `/ponytail-review`                                      | ✅                   | ✅                | –              | under 100 lines |
 | `/simplify`                                             | –                    | –                 | ✅             | 100+ lines      |
-| `/code-review`                                          | –                    | –                 | medium         | high            |
+| `/code-review`                                          | low                  | medium            | medium         | high            |
 | `/security-review`                                      | –                    | –                 | –              | ✅              |
 | `/visual-qa` against the design                         | UI                   | UI                | UI             | UI              |
 | `pnpm e2e:browsers`, five browser setups                | UI                   | UI                | UI             | UI              |
