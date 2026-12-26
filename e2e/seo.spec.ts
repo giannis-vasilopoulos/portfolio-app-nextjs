@@ -53,3 +53,20 @@ test('pages share the generated Open Graph image', async ({ page, request }) => 
   expect(response.ok()).toBe(true);
   expect(response.headers()['content-type']).toBe('image/png');
 });
+
+test('pages link the GV favicon, SVG icon and Apple touch icon', async ({ page, request }) => {
+  await page.goto('/about');
+  const icons = [
+    { link: 'link[rel="icon"][href^="/favicon.ico"]', type: 'image/x-icon' },
+    { link: 'link[rel="icon"][href^="/icon.svg"]', type: 'image/svg+xml' },
+    { link: 'link[rel="apple-touch-icon"][href^="/apple-icon.png"]', type: 'image/png' },
+  ];
+  await Promise.all(
+    icons.map(async ({ link, type }) => {
+      const href = await page.locator(link).getAttribute('href');
+      const response = await request.get(href ?? '');
+      expect(response.ok()).toBe(true);
+      expect(response.headers()['content-type']).toBe(type);
+    }),
+  );
+});
