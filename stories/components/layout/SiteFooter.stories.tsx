@@ -5,7 +5,7 @@ import { SiteFooter } from 'components/layout/site-footer/SiteFooter';
 const meta = {
   title: 'Components/Layout/SiteFooter',
   component: SiteFooter,
-  parameters: { layout: 'fullscreen' },
+  parameters: { layout: 'fullscreen', nextjs: { appDirectory: true } },
   args: {
     cv: { updated: '2026-12-07', size: '169 KB' },
     commitSha: '3d40bed9f1c2a7e4b5d6c8a9e0f1a2b3c4d5e6f7',

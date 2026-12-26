@@ -27,6 +27,69 @@ test('Get in touch jumps to the contact section', async ({ page }) => {
   ).toBeInViewport();
 });
 
+test('Contact scrolls again when the URL already ends in #contact', async ({ page }) => {
+  const contact = page.getByRole('heading', { level: 2, name: /build something precise/ });
+  const nav = page.getByRole('navigation', { name: 'Primary' });
+  // Instant scrolls: a smooth one still running carries over into the next page.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await nav.getByRole('link', { name: 'Contact' }).click();
+  await expect(page).toHaveURL(/#contact$/);
+  await expect(contact).toBeInViewport();
+
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(contact).not.toBeInViewport();
+  const historyLength = await page.evaluate(() => window.history.length);
+  await nav.getByRole('link', { name: 'Contact' }).click();
+  await expect(contact).toBeInViewport();
+  expect(await page.evaluate(() => window.history.length)).toBe(historyLength);
+
+  // If the second click reached Next, it would keep the hash and open the next page scrolled down.
+  await nav.getByRole('link', { name: 'About' }).click();
+  await expect(page).toHaveURL(/\/about$/);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+test('Back from About returns to Home after Get in touch', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Get in touch' }).click();
+  await expect(page).toHaveURL(/\/#contact$/);
+  await page
+    .getByRole('navigation', { name: 'Primary' })
+    .getByRole('link', { name: 'About' })
+    .click();
+  await expect(page).toHaveURL(/\/about$/);
+  await expect(page.locator('#contact')).toHaveCount(0);
+
+  await page.goBack();
+  await expect(page).toHaveURL(/\/#contact$/);
+  // Not toBeInViewport: Firefox restores the scroll before the taller page is back.
+  await expect(
+    page.getByRole('heading', { level: 2, name: /build something precise/ }),
+  ).toBeVisible();
+});
+
+test('Contact keeps the query string and still scrolls', async ({ page }) => {
+  const contact = page.getByRole('heading', { level: 2, name: /build something precise/ });
+  const nav = page.getByRole('navigation', { name: 'Primary' });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/?utm=x');
+  await nav.getByRole('link', { name: 'Contact' }).click();
+  await expect(page).toHaveURL(/\/\?utm=x#contact$/);
+  await expect(contact).toBeInViewport();
+
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(contact).not.toBeInViewport();
+  await nav.getByRole('link', { name: 'Contact' }).click();
+  await expect(contact).toBeInViewport();
+
+  // A hash Next never scrolled to would leave the next page scrolled down.
+  await nav.getByRole('link', { name: 'About' }).click();
+  await expect(page).toHaveURL(/\/about$/);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
+
 test('home carries WebSite JSON-LD authored by the person', async ({ page }) => {
   await page.goto('/');
   const json = await page.locator('script[type="application/ld+json"]').textContent();

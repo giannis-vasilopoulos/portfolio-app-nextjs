@@ -20,7 +20,12 @@
         },
         { "name": "nav", "design": "header nav", "impl": "header nav" },
         { "name": "nav link", "design": "header nav a", "impl": "header nav a" },
-        { "name": "cv menu", "design": "header a[download]", "impl": "header button" }
+        { "name": "cv menu", "design": "header a[download]", "impl": "header button" },
+        {
+          "name": "toggle",
+          "design": "header [role=radiogroup]",
+          "impl": "header [role=radiogroup]"
+        }
       ]
     },
     {

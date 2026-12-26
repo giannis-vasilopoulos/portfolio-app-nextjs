@@ -5,7 +5,7 @@ import { HeroSection } from 'components/home/hero-section/HeroSection';
 const meta = {
   title: 'Components/Home/HeroSection',
   component: HeroSection,
-  parameters: { layout: 'fullscreen' },
+  parameters: { layout: 'fullscreen', nextjs: { appDirectory: true } },
   args: {
     name: 'Giannis Vasilopoulos',
     role: 'Lead Frontend Engineer · Frontend Architecture',
@@ -32,7 +32,7 @@ export const Default: Story = {
     ).toBeVisible();
     await expect(canvas.getByRole('link', { name: 'Get in touch' })).toHaveAttribute(
       'href',
-      '#contact',
+      '/#contact',
     );
     await expect(canvas.getByRole('button', { name: 'Download CV (PDF)' })).toHaveAttribute(
       'aria-haspopup',
