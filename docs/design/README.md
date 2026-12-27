@@ -45,4 +45,8 @@ The Home fold is specified by `site/Motion-Proto-*`, not only `site/Home-*`: the
 
 The canvas keeps changing in Claude. To update this folder, run `/refresh-design` in Claude Code (or say "refresh the design snapshot"). The steps are in [`.claude/skills/refresh-design/SKILL.md`](../../.claude/skills/refresh-design/SKILL.md): download the artifact's `project/*` files, replace `canvas/`, update the version and date above, and summarise what changed.
 
+## Reviewing a design before it is final
+
+`/design-review` works on the live canvas, not on this snapshot: it measures the artboards (text, contrast, click areas, overflow, motion), then edits them or writes a prompt for Claude Design. See [`.claude/skills/design-review/SKILL.md`](../../.claude/skills/design-review/SKILL.md).
+
 `canvas/` is excluded from oxfmt (`.oxfmtrc.json`) so it stays identical to the published files and diffs show only real design changes.
