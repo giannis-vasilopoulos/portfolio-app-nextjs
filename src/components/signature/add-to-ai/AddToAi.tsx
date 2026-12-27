@@ -3,6 +3,9 @@ import { CopySnippet } from 'components/common/copy-snippet/CopySnippet';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from 'components/ui/tabs';
 import { buildAiClients } from './add-to-ai.utils';
 
+const SOURCE_URL =
+  'https://github.com/giannis-vasilopoulos/portfolio-app-nextjs/blob/master/app/api/mcp/route.ts';
+
 interface AddToAiProps {
   readonly mcpUrl: string;
 }
@@ -25,6 +28,9 @@ export const AddToAi = ({ mcpUrl }: AddToAiProps): JSX.Element => {
       >
         Add me to your AI
       </h3>
+      <p className="px-3 pb-1.5 text-body-sm text-fg-muted">
+        Then ask it: “What has Giannis built with Next.js?”
+      </p>
       <Tabs defaultValue={clients[0].name}>
         <TabsList
           aria-label="Client"
@@ -60,6 +66,18 @@ export const AddToAi = ({ mcpUrl }: AddToAiProps): JSX.Element => {
           </TabsContent>
         ))}
       </Tabs>
+      <p className="border-t border-border px-3 py-2 text-body-sm text-fg-muted">
+        This server is read-only, no sign-in. It uses only public information and can’t open your
+        files.{' '}
+        <a
+          href={SOURCE_URL}
+          className="whitespace-nowrap text-fg underline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Read the code
+        </a>
+      </p>
     </section>
   );
 };
