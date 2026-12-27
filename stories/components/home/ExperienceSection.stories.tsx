@@ -71,18 +71,18 @@ export const Default: Story = {
     await expect(canvas.getByText('§ 01')).toBeVisible();
     await expect(
       within(canvas.getByRole('list', { name: 'Experience' })).getAllByRole('listitem'),
-    ).toHaveLength(5);
-    // Globex has no logo, so it's left out.
+    ).toHaveLength(3);
+    // Logos come from every role, not only the three shown; Globex has none.
     const companies = within(canvas.getByRole('list', { name: 'Companies' }));
     await expect(
       companies.getAllByRole('img').map((logo) => logo.getAttribute('aria-label')),
     ).toEqual(['nvisionist', 'Better Collective', 'Vodafone', 'Nelios']);
-    // Compact sheet: 6 of the 8 rows, in the table or the list, whichever is shown.
-    await expect(canvas.getAllByText('Tooling').filter((el) => el.checkVisibility())).toHaveLength(
-      1,
-    );
-    await expect(canvas.queryAllByText('Accessibility')).toHaveLength(0);
-    const link = canvas.getByRole('link', { name: 'Full stack on About' });
+    // Compact sheet: 7 of the 8 rows, in the table or the list, whichever is shown.
+    await expect(
+      canvas.getAllByText('Accessibility').filter((el) => el.checkVisibility()),
+    ).toHaveLength(1);
+    await expect(canvas.queryAllByText('AI & agents')).toHaveLength(0);
+    const link = canvas.getByRole('link', { name: 'Full history and stack on About' });
     await expect(link).toHaveAttribute('href', '/about');
     // Learn-more arrow: a chevron at rest, a shaft on keyboard focus.
     const shaft = link.querySelector('.arrow-shaft')!;
