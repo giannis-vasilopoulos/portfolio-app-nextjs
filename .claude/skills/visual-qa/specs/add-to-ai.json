@@ -1,0 +1,76 @@
+{
+  "name": "AddToAi",
+  "views": [
+    {
+      "width": 1440,
+      "artboard": "site/Home-1440.dc.html",
+      "story": "components-signature-addtoai--claude-code",
+      "pairs": [
+        {
+          "name": "sheet",
+          "design": "section[aria-labelledby=addme]",
+          "impl": "#storybook-root section"
+        },
+        {
+          "name": "caption",
+          "design": "section[aria-labelledby=addme] > div:first-child",
+          "impl": "#storybook-root section > p"
+        },
+        { "name": "heading", "design": "#addme", "impl": "#add-to-ai" },
+        {
+          "name": "tab list",
+          "design": "section[aria-labelledby=addme] [role=tablist]",
+          "impl": "[role=tablist]"
+        },
+        {
+          "name": "active tab",
+          "design": "section[aria-labelledby=addme] [role=tab][aria-selected=true]",
+          "impl": "[role=tab][aria-selected=true]"
+        },
+        {
+          "name": "snippet",
+          "design": "section[aria-labelledby=addme] [role=tabpanel] > div",
+          "impl": "[role=tabpanel] > div"
+        },
+        {
+          "name": "code",
+          "design": "section[aria-labelledby=addme] pre",
+          "impl": "[role=tabpanel] pre"
+        },
+        {
+          "name": "copy button",
+          "design": "section[aria-labelledby=addme] [role=tabpanel] button",
+          "impl": "[role=tabpanel] button"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "artboard": "site/Home-390-2.dc.html",
+      "story": "components-signature-addtoai--claude-code",
+      "pairs": [
+        {
+          "name": "sheet",
+          "design": "section[aria-labelledby=addme]",
+          "impl": "#storybook-root section"
+        },
+        { "name": "heading", "design": "#addme", "impl": "#add-to-ai" },
+        {
+          "name": "active tab",
+          "design": "section[aria-labelledby=addme] [role=tab][aria-selected=true]",
+          "impl": "[role=tab][aria-selected=true]"
+        },
+        {
+          "name": "code",
+          "design": "section[aria-labelledby=addme] pre",
+          "impl": "[role=tabpanel] pre"
+        },
+        {
+          "name": "copy button",
+          "design": "section[aria-labelledby=addme] [role=tabpanel] button",
+          "impl": "[role=tabpanel] button"
+        }
+      ]
+    }
+  ]
+}
