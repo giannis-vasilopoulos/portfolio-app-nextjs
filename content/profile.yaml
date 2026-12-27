@@ -54,11 +54,13 @@ stack:
   - group: Accessibility
     items: [WCAG 2.2 AA, screen readers, EAA]
 
-# From the CV (updated 2026-12-07), newest first.
+# From the CV (updated 2026-12-07), newest first. A company's logo goes on its newest role only.
+# homeOutcome replaces outcome on Home, where one entry stands for several roles.
 experience:
   - from: '2026-08'
     role: Lead Frontend Engineer (R&D & Geospatial)
     company: nvisionist
+    logo: nvisionist
     outcome: >-
       Frontend systems for 3D mapping and real-time geospatial monitoring (Vite, Mapbox GL JS,
       CesiumJS, MVT vector tiles), plus AI-assisted engineering workflows with automated
@@ -67,6 +69,7 @@ experience:
     to: '2026-07'
     role: Lead Frontend Engineer
     company: Better Collective
+    logo: better-collective
     outcome: >-
       Led the Next.js App Router migration with ISR/SSG and a Redis cache handler: green Core Web
       Vitals and the #1 performance ranking in the BC portfolio. CI/CD with GitHub Actions. Moved to
@@ -75,9 +78,14 @@ experience:
     to: '2023-11'
     role: Chapter Lead Frontend Development
     company: Vodafone
+    logo: vodafone
     outcome: >-
       Wrote the frontend chapter roadmap and coding standards, mentored engineers and set up CI/CD
       with GitHub Actions. Used a Redis cache handler for Next.js.
+    homeOutcome: >-
+      Promoted twice, from Frontend Engineer to Senior to Chapter Lead. Cut page load times by ~57%
+      with Next.js, lifted prepaid online conversions by 15%, then set the frontend roadmap and
+      coding standards.
   - from: '2022-01'
     to: '2022-09'
     role: Senior Frontend Engineer
@@ -92,7 +100,9 @@ experience:
     to: '2020-05'
     role: Full Stack Web Developer
     company: Nelios
+    logo: nelios
     outcome: Laravel, WordPress and React sites.
+    homeOutcome: Laravel, WordPress, PHP and React sites.
   - from: '2018-10'
     to: '2019-10'
     role: Full Stack Web Developer
