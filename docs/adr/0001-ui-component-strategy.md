@@ -15,7 +15,7 @@ The portfolio is being redesigned and moved from the Pages Router to the App Rou
 The redesign introduces a token-based design system ("GV System", authored in Claude Design and exported as Tailwind v4 `@theme` variables). It also needs two kinds of components:
 
 1. **Commodity UI:** dialog, menu, popover, tooltip, toast, tabs, sheet, and a command palette (⌘K). These need correct accessibility, focus management and keyboard behaviour, but have no differentiating value.
-2. **Signature UI:** ChatDock (AI chat), JD Fit Report, Human ⇄ Agent view toggle, the "under the hood" HUD, case-study hero, MetricStat and timeline. These are the portfolio's proof of craft.
+2. **Signature UI:** ChatDock (AI chat), JD Fit Report, Human ⇄ Agent ⇄ Code view toggle, the "Under the hood" Code view ([ADR-0015](0015-under-the-hood-code-view.md)), case-study hero, MetricStat and timeline. These are the portfolio's proof of craft.
 
 The site is a showcase for a senior frontend engineer and architect, so two failure modes matter:
 
@@ -45,7 +45,7 @@ Adopt **option B**.
 - **State styling:**
   - Use Base UI's data attributes (`data-highlighted`, `data-open`, `data-disabled`, `data-starting-style`, `data-ending-style`) and its CSS variables (`--transform-origin`, `--anchor-width`) through Tailwind variants.
   - Every motion rule has a `prefers-reduced-motion` fallback.
-- **Client boundaries:** Server Components by default. `"use client"` only in interactive leaf components (Base UI parts, ChatDock, ⌘K, ThemeSwitcher, HUD).
+- **Client boundaries:** Server Components by default. `"use client"` only in interactive leaf components (Base UI parts, ChatDock, ⌘K, ThemeSwitcher, the Code view).
 - **PR workflow:** shadcn CLI output lands in its own PR with the `size/override` label, because generated code can't be split meaningfully. Re-theming and usage follow in separate PRs of ≤200 changed lines.
 
 ## Consequences

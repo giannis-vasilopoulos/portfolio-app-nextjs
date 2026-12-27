@@ -59,7 +59,7 @@ Adopt **option C** now. Option A or B can come back later as a time-boxed experi
   - `/cv.pdf` and `/sitemap.xml`;
   - `/openapi.json`.
 - Checks run concurrently (`errgroup`) with timeouts. Results go to Postgres through the `prober` role with pgx (ADR-0012), then the job calls a signed revalidate endpoint.
-- The HUD's status dots and the 30-day uptime on `/system` show this data instead of placeholders.
+- The status dots in the "Under the hood" status strip ([ADR-0015](0015-under-the-hood-code-view.md)) and the 30-day uptime on `/system` show this data instead of placeholders.
 - Hourly, not every 15 minutes: each check wakes Neon for at least 5 minutes. Hourly costs about 15 of the 100 free CU-hours a month; every 15 minutes would cost about 60.
 
 **3. A "Learning Go" entry in Labs.** Honest notes on what was learned, plus a later comparison of the evidence ingest step in Node and in Go (throughput, memory, code size) on the same corpus.
@@ -69,7 +69,7 @@ Adopt **option C** now. Option A or B can come back later as a time-boxed experi
 **Positive**
 
 - Go in real use (an MCP client, concurrent network work, Postgres) at €0, with no risk to deploys.
-- The HUD shows measured uptime, not decoration.
+- The status strip shows measured uptime, not decoration.
 - `gv` is a memorable way to meet the portfolio: from a terminal, through MCP.
 
 **Negative / risks**
