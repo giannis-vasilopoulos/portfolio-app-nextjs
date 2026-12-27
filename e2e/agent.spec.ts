@@ -102,3 +102,18 @@ test('a WebMCP browser gets the tools the MCP server lists', async ({ page, requ
     expect(reply).toMatchObject({ result: { tools: registered } });
   }).toPass({ timeout: 5000 });
 });
+
+test('pages carry a WebMCP origin trial token for the live site', async ({ page }) => {
+  await page.goto('/about');
+  const token = await page
+    .locator('head > meta[http-equiv="origin-trial"]')
+    .getAttribute('content');
+
+  // Version (1 byte), signature (64) and length (4) come before the JSON payload.
+  const payload: unknown = JSON.parse(
+    Buffer.from(token ?? '', 'base64')
+      .subarray(69)
+      .toString('utf8'),
+  );
+  expect(payload).toMatchObject({ origin: `${SITE_URL}:443`, feature: 'WebMCP' });
+});

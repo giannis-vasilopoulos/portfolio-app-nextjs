@@ -22,6 +22,17 @@ npx -y @modelcontextprotocol/inspector@2.21.0 --cli http://localhost:3000/api/mc
 - Call a tool: `--method tools/call --tool-name get_cv`, without `--strict`.
 - Web UI: `npx -y @modelcontextprotocol/inspector@2.21.0`.
 
+## WebMCP in Chrome
+
+Chrome only exposes `document.modelContext` where WebMCP is turned on:
+
+- **Live site:** the [origin trial](https://developer.chrome.com/origintrials) token in `app/layout.tsx` turns it on for visitors on Chrome 149 to 166.
+- **Local and preview:** the token doesn't match those origins, so enable `chrome://flags/#enable-webmcp-testing` and relaunch.
+
+To check, open DevTools → Application → WebMCP: the tools are under "Available tools".
+
+The token and the trial both end on **2027-05-25**. Before then, see whether Chrome extended the trial or shipped WebMCP. If extended, renew the token for `https://giannis-vasilopoulos.com` and replace it in `app/layout.tsx`. If the trial is over, remove the tag and its e2e test. An expired token breaks nothing: the page just stops registering tools.
+
 ## Upgrade `@modelcontextprotocol/server`
 
 1. Read the changelog and run the tests.
