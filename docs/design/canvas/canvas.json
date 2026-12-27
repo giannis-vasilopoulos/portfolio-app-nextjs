@@ -77,6 +77,14 @@
   {
    "id": "motion",
    "name": "Motion · signature (GV 1.3)"
+  },
+  {
+   "id": "code-view",
+   "name": "Under the hood · Code view"
+  },
+  {
+   "id": "code-light",
+   "name": "Under the hood · Code view, light"
   }
  ],
  "boards": {
@@ -147,7 +155,7 @@
    "x": 0,
    "y": 0,
    "w": 1440,
-   "h": 5600,
+   "h": 7060,
    "title": "System · B locked",
    "page": "b"
   },
@@ -310,7 +318,7 @@
    "x": 7600,
    "y": 0,
    "w": 1440,
-   "h": 5800,
+   "h": 6000,
    "title": "06 · Signature ★",
    "page": "gv-components"
   },
@@ -334,7 +342,7 @@
    "x": 12160,
    "y": 0,
    "w": 1440,
-   "h": 5200,
+   "h": 6560,
    "title": "09 · Utilities",
    "page": "gv-components"
   },
@@ -342,7 +350,7 @@
    "x": 10640,
    "y": 0,
    "w": 1440,
-   "h": 3800,
+   "h": 3870,
    "title": "8 · Changelog (1.0 → 1.3)",
    "page": "gv-tokens"
   },
@@ -590,7 +598,7 @@
    "x": 0,
    "y": 0,
    "w": 1440,
-   "h": 2000,
+   "h": 2420,
    "title": "⌘K + ChatDock + HUD rows — 1440",
    "page": "site-global"
   },
@@ -598,7 +606,7 @@
    "x": 1520,
    "y": 0,
    "w": 390,
-   "h": 3400,
+   "h": 4470,
    "title": "⌘K + ChatDock + HUD rows — 390",
    "page": "site-global"
   },
@@ -620,7 +628,7 @@
   },
   "site/404-1440.dc.html": {
    "x": 0,
-   "y": 2120,
+   "y": 2540,
    "w": 1440,
    "h": 1400,
    "title": "404 — 1440",
@@ -628,7 +636,7 @@
   },
   "site/404-390.dc.html": {
    "x": 1520,
-   "y": 3520,
+   "y": 4590,
    "w": 390,
    "h": 2000,
    "title": "404 — 390",
@@ -950,7 +958,7 @@
    "x": 0,
    "y": 29180,
    "w": 1440,
-   "h": 2000,
+   "h": 2420,
    "title": "Global — 1440 · light",
    "page": "site-light-ee"
   },
@@ -958,13 +966,13 @@
    "x": 1520,
    "y": 29180,
    "w": 390,
-   "h": 3400,
+   "h": 4470,
    "title": "Global — 390 · light",
    "page": "site-light-ee"
   },
   "site/About-1440-Light.dc.html": {
    "x": 0,
-   "y": 32740,
+   "y": 33770,
    "w": 1440,
    "h": 3500,
    "title": "About — 1440 · light",
@@ -972,7 +980,7 @@
   },
   "site/About-390-Light.dc.html": {
    "x": 1520,
-   "y": 32740,
+   "y": 33770,
    "w": 390,
    "h": 4600,
    "title": "About — 390 · light",
@@ -980,7 +988,7 @@
   },
   "site/Api-1440-Light.dc.html": {
    "x": 0,
-   "y": 37500,
+   "y": 38530,
    "w": 1440,
    "h": 2500,
    "title": "Api — 1440 · light",
@@ -988,7 +996,7 @@
   },
   "site/Api-390-Light.dc.html": {
    "x": 1520,
-   "y": 37500,
+   "y": 38530,
    "w": 390,
    "h": 3300,
    "title": "Api — 390 · light",
@@ -996,7 +1004,7 @@
   },
   "site/Case-DB-1440-Light.dc.html": {
    "x": 0,
-   "y": 40960,
+   "y": 41990,
    "w": 1440,
    "h": 5900,
    "title": "Case-DB — 1440 · light",
@@ -1004,7 +1012,7 @@
   },
   "site/Case-DB-390-Light.dc.html": {
    "x": 1520,
-   "y": 40960,
+   "y": 41990,
    "w": 390,
    "h": 3800,
    "title": "Case-DB — 390 · light",
@@ -1012,7 +1020,7 @@
   },
   "site/Case-DB-390-2-Light.dc.html": {
    "x": 1990,
-   "y": 40960,
+   "y": 41990,
    "w": 390,
    "h": 3600,
    "title": "Case-DB — 390-2 · light",
@@ -1022,7 +1030,7 @@
    "x": 12160,
    "y": 0,
    "w": 1440,
-   "h": 5600,
+   "h": 6050,
    "title": "9 · Motion · signature (GV 1.3)",
    "page": "gv-tokens"
   },
@@ -1211,6 +1219,324 @@
    "title": "Lab · Earthquakes in 3D — 390 · light",
    "page": "site-labs-system",
    "is_interactive": true
+  },
+  "site/Code-Home-A-1440.dc.html": {
+   "x": 0,
+   "y": 7000,
+   "w": 1440,
+   "h": 6260,
+   "title": "Earlier take A · restrained",
+   "page": "code-view"
+  },
+  "site/Code-Home-B-1440.dc.html": {
+   "x": 1520,
+   "y": 7000,
+   "w": 1440,
+   "h": 6360,
+   "title": "Earlier take B · bold",
+   "page": "code-view"
+  },
+  "site/Code-Home-1440.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 6400,
+   "title": "1 · The drawing, Home · 1440 · dark",
+   "page": "code-view",
+   "is_interactive": true
+  },
+  "site/Code-Workbench-1440.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1920,
+   "title": "2 · The workbench, Part 6 · 1440 · dark",
+   "page": "code-view",
+   "is_interactive": true
+  },
+  "site/Code-About-1440.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 3800,
+   "title": "4 · The drawing, About · 1440 · dark",
+   "page": "code-view",
+   "is_interactive": true
+  },
+  "site/Code-Home-1440-Light.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 6400,
+   "title": "1 · The drawing, Home · 1440 · light",
+   "page": "code-light",
+   "is_interactive": true
+  },
+  "site/Code-Workbench-1440-Light.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1920,
+   "title": "2 · The workbench, Part 6 · 1440 · light",
+   "page": "code-light",
+   "is_interactive": true
+  },
+  "site/Code-Workbench-Timeline-1440.dc.html": {
+   "x": 1520,
+   "y": 2040,
+   "w": 1440,
+   "h": 1440,
+   "title": "3 · Workbench, a server-only part · 1440 · dark",
+   "page": "code-view",
+   "is_interactive": true
+  },
+  "site/Code-Workbench-Timeline-1440-Light.dc.html": {
+   "x": 1520,
+   "y": 2040,
+   "w": 1440,
+   "h": 1440,
+   "title": "3 · Workbench, a server-only part · 1440 · light",
+   "page": "code-light",
+   "is_interactive": true
+  },
+  "site/Code-About-1440-Light.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 3800,
+   "title": "4 · The drawing, About · 1440 · light",
+   "page": "code-light",
+   "is_interactive": true
+  },
+  "site/Code-States-1440.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 5830,
+   "title": "5 · States, workbench + status strip · 1440 · dark",
+   "page": "code-view"
+  },
+  "site/Code-States-1440-Light.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 5830,
+   "title": "5 · States, workbench + status strip · 1440 · light",
+   "page": "code-light"
+  },
+  "site/Code-Home-390.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 390,
+   "h": 5140,
+   "title": "6 · Drawing, Home · 390 · 1/2 · dark",
+   "page": "code-view",
+   "is_interactive": true
+  },
+  "site/Code-Home-390-Light.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 390,
+   "h": 5140,
+   "title": "6 · Drawing, Home · 390 · 1/2 · light",
+   "page": "code-light",
+   "is_interactive": true
+  },
+  "site/Code-Home-390-2.dc.html": {
+   "x": 6550,
+   "y": 0,
+   "w": 390,
+   "h": 5440,
+   "title": "7 · Drawing, Home · 390 · 2/2 · dark",
+   "page": "code-view",
+   "is_interactive": true
+  },
+  "site/Code-Home-390-2-Light.dc.html": {
+   "x": 6550,
+   "y": 0,
+   "w": 390,
+   "h": 5440,
+   "title": "7 · Drawing, Home · 390 · 2/2 · light",
+   "page": "code-light",
+   "is_interactive": true
+  },
+  "site/Code-Workbench-390.dc.html": {
+   "x": 7020,
+   "y": 0,
+   "w": 390,
+   "h": 3570,
+   "title": "8 · Workbench, Part 6 · 390 · dark",
+   "page": "code-view",
+   "is_interactive": true
+  },
+  "site/Code-Workbench-390-Light.dc.html": {
+   "x": 7020,
+   "y": 0,
+   "w": 390,
+   "h": 3570,
+   "title": "8 · Workbench, Part 6 · 390 · light",
+   "page": "code-light",
+   "is_interactive": true
+  },
+  "site/Code-Workbench-Timeline-390.dc.html": {
+   "x": 7020,
+   "y": 3690,
+   "w": 390,
+   "h": 2624,
+   "title": "9 · Workbench, Timeline · 390 · dark",
+   "page": "code-view",
+   "is_interactive": true
+  },
+  "site/Code-Workbench-Timeline-390-Light.dc.html": {
+   "x": 7020,
+   "y": 3690,
+   "w": 390,
+   "h": 2624,
+   "title": "9 · Workbench, Timeline · 390 · light",
+   "page": "code-light",
+   "is_interactive": true
+  },
+  "site/Code-About-390.dc.html": {
+   "x": 7490,
+   "y": 0,
+   "w": 390,
+   "h": 4840,
+   "title": "10 · Drawing, About · 390 · dark",
+   "page": "code-view",
+   "is_interactive": true
+  },
+  "site/Code-About-390-Light.dc.html": {
+   "x": 7490,
+   "y": 0,
+   "w": 390,
+   "h": 4840,
+   "title": "10 · Drawing, About · 390 · light",
+   "page": "code-light",
+   "is_interactive": true
+  },
+  "site/Code-States-390.dc.html": {
+   "x": 7960,
+   "y": 0,
+   "w": 390,
+   "h": 3800,
+   "title": "11 · States · 390 · 1/2 · dark",
+   "page": "code-view"
+  },
+  "site/Code-States-390-Light.dc.html": {
+   "x": 7960,
+   "y": 0,
+   "w": 390,
+   "h": 3800,
+   "title": "11 · States · 390 · 1/2 · light",
+   "page": "code-light"
+  },
+  "site/Code-States-390-2.dc.html": {
+   "x": 8430,
+   "y": 0,
+   "w": 390,
+   "h": 7300,
+   "title": "12 · States · 390 · 2/2 · dark",
+   "page": "code-view"
+  },
+  "site/Code-States-390-2-Light.dc.html": {
+   "x": 8430,
+   "y": 0,
+   "w": 390,
+   "h": 7300,
+   "title": "12 · States · 390 · 2/2 · light",
+   "page": "code-light"
+  },
+  "site/Motion-Proto-Code-1440.dc.html": {
+   "x": 6200,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "M7 prototype · 1440 · dark · press Play",
+   "page": "motion",
+   "is_interactive": true
+  },
+  "site/Motion-Proto-Code-390.dc.html": {
+   "x": 7720,
+   "y": 0,
+   "w": 390,
+   "h": 900,
+   "title": "M7 prototype · 390 · dark",
+   "page": "motion",
+   "is_interactive": true
+  },
+  "site/Motion-Proto-Code-1440-Light.dc.html": {
+   "x": 8190,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "M7 prototype · 1440 · light",
+   "page": "motion",
+   "is_interactive": true
+  },
+  "site/Motion-Proto-Code-390-Light.dc.html": {
+   "x": 9710,
+   "y": 0,
+   "w": 390,
+   "h": 900,
+   "title": "M7 prototype · 390 · light",
+   "page": "motion",
+   "is_interactive": true
+  },
+  "site/Motion-Storyboard-Code-1440.dc.html": {
+   "x": 6200,
+   "y": 1400,
+   "w": 1440,
+   "h": 2720,
+   "title": "M7 storyboard · 1440 · dark",
+   "page": "motion"
+  },
+  "site/Motion-Storyboard-Code-390.dc.html": {
+   "x": 7720,
+   "y": 1400,
+   "w": 1440,
+   "h": 2720,
+   "title": "M7 storyboard · 390 · dark",
+   "page": "motion"
+  },
+  "site/Motion-Storyboard-Code-1440-Light.dc.html": {
+   "x": 9240,
+   "y": 1400,
+   "w": 1440,
+   "h": 2720,
+   "title": "M7 storyboard · 1440 · light",
+   "page": "motion"
+  },
+  "site/Motion-Storyboard-Code-390-Light.dc.html": {
+   "x": 10760,
+   "y": 1400,
+   "w": 1440,
+   "h": 2720,
+   "title": "M7 storyboard · 390 · light",
+   "page": "motion"
+  },
+  "site/Audit-2.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1720,
+   "title": "Audit 9 · Under the hood + M7 vs B1–B8",
+   "page": "audit"
+  },
+  "site/Code-Edge-Text-1440.dc.html": {
+   "x": 1520,
+   "y": 3600,
+   "w": 1440,
+   "h": 1880,
+   "title": "Where the edge text goes, 390 to 1440 · dark",
+   "page": "code-view"
+  },
+  "site/Code-Edge-Text-1440-Light.dc.html": {
+   "x": 1520,
+   "y": 3600,
+   "w": 1440,
+   "h": 1880,
+   "title": "Where the edge text goes, 390 to 1440 · light",
+   "page": "code-light"
   }
  },
  "order": [
@@ -1353,7 +1679,44 @@
   "site/Lab-Geo-1440.dc.html",
   "site/Lab-Geo-390.dc.html",
   "site/Lab-Geo-1440-Light.dc.html",
-  "site/Lab-Geo-390-Light.dc.html"
+  "site/Lab-Geo-390-Light.dc.html",
+  "site/Code-Home-A-1440.dc.html",
+  "site/Code-Home-B-1440.dc.html",
+  "site/Code-Home-1440.dc.html",
+  "site/Code-Workbench-1440.dc.html",
+  "site/Code-About-1440.dc.html",
+  "site/Code-Home-1440-Light.dc.html",
+  "site/Code-Workbench-1440-Light.dc.html",
+  "site/Code-Workbench-Timeline-1440.dc.html",
+  "site/Code-Workbench-Timeline-1440-Light.dc.html",
+  "site/Code-About-1440-Light.dc.html",
+  "site/Code-States-1440.dc.html",
+  "site/Code-States-1440-Light.dc.html",
+  "site/Code-Home-390.dc.html",
+  "site/Code-Home-390-Light.dc.html",
+  "site/Code-Home-390-2.dc.html",
+  "site/Code-Home-390-2-Light.dc.html",
+  "site/Code-Workbench-390.dc.html",
+  "site/Code-Workbench-390-Light.dc.html",
+  "site/Code-Workbench-Timeline-390.dc.html",
+  "site/Code-Workbench-Timeline-390-Light.dc.html",
+  "site/Code-About-390.dc.html",
+  "site/Code-About-390-Light.dc.html",
+  "site/Code-States-390.dc.html",
+  "site/Code-States-390-Light.dc.html",
+  "site/Code-States-390-2.dc.html",
+  "site/Code-States-390-2-Light.dc.html",
+  "site/Motion-Proto-Code-1440.dc.html",
+  "site/Motion-Proto-Code-390.dc.html",
+  "site/Motion-Proto-Code-1440-Light.dc.html",
+  "site/Motion-Proto-Code-390-Light.dc.html",
+  "site/Motion-Storyboard-Code-1440.dc.html",
+  "site/Motion-Storyboard-Code-390.dc.html",
+  "site/Motion-Storyboard-Code-1440-Light.dc.html",
+  "site/Motion-Storyboard-Code-390-Light.dc.html",
+  "site/Audit-2.dc.html",
+  "site/Code-Edge-Text-1440.dc.html",
+  "site/Code-Edge-Text-1440-Light.dc.html"
  ],
  "notes": {
   "tA": {
@@ -1588,9 +1951,9 @@
   "t-audit": {
    "x": 0,
    "y": -300,
-   "text": "Audit · rev 4.4",
+   "text": "Audit · rev 4.5",
    "kind": "title1",
-   "maxW": 1440,
+   "maxW": 2960,
    "page": "audit"
   },
   "tLightEE": {
@@ -1656,6 +2019,54 @@
    "fill": "blue",
    "page": "site-labs-system",
    "text": "Earthquakes in 3D · how to play\n\nUse the state rail: Facade (first paint: poster + table, 0 KB WebGL) → Load 3D globe → Loading (mono progress, ruler bar) → Running (legend, updated · source USGS, Reset view, Pause updates) → Reduced motion (no fly-to) → WebGL unavailable (points to the table).\n\nPositions in the drawings are illustrative; the table is the real, agent-readable version."
+  },
+  "t-code": {
+   "x": 0,
+   "y": -300,
+   "text": "Under the hood · Code view",
+   "kind": "title1",
+   "maxW": 8820,
+   "page": "code-view"
+  },
+  "n-code": {
+   "x": 8900,
+   "y": 0,
+   "w": 420,
+   "fill": "blue",
+   "page": "code-view",
+   "text": "Start with the prototype\n\nIt is on the page “Motion · signature”, under M7 · Taken apart.\n\nStates drawn on the drawing: Part 3 hover · Part 4 focus · Part 7 pressed. Part 6 on Home and Part 3 on About open the workbench in Play.\n\nNames in [brackets] are guesses; check them against the repo. The TSX is a realistic sample, not the repo’s files."
+  },
+  "t-code-old": {
+   "x": 0,
+   "y": 6700,
+   "text": "Earlier takes",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "code-view"
+  },
+  "t-code-light": {
+   "x": 0,
+   "y": -300,
+   "text": "Under the hood · Code view, light",
+   "kind": "title1",
+   "maxW": 8820,
+   "page": "code-light"
+  },
+  "t-m7": {
+   "x": 6200,
+   "y": -300,
+   "text": "M7 · Taken apart — feel it here",
+   "kind": "title1",
+   "maxW": 3900,
+   "page": "motion"
+  },
+  "n-m7": {
+   "x": 10180,
+   "y": 0,
+   "w": 420,
+   "fill": "blue",
+   "page": "motion",
+   "text": "How to try it\n\nPress Play. Pick Code. Scroll: lower parts draw as they arrive. Hover or Tab to a label, open it, pick a note, go Next, go Back.\n\nSpeed 1/5 slows every step. Motion: off shows the reduced version. New reading changes two values in the strip.\n\n390: on the site the toggle sits in “This site talks to agents.” It is in the grey bar here only so you can reach it."
   }
  },
  "designSystems": []
