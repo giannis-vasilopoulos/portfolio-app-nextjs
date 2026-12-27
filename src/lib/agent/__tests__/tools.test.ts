@@ -1,23 +1,23 @@
 import { describe, expect, it } from 'vitest';
 import { getAgentTools } from '../tools';
 
-const tools = getAgentTools(
-  {
-    name: 'Ada Example',
-    role: 'Engineer',
-    headline: 'Builds fast interfaces.',
-    since: '2016-07',
-    cv: { updated: '2026-12-07', size: '169 KB' },
-    bio: 'Shipping for {years} years.',
-    stack: [{ group: 'Languages', items: ['TypeScript'] }],
-    links: {
-      website: 'https://example.com/',
-      github: 'https://github.com/ada',
-      linkedin: 'https://www.linkedin.com/in/ada/',
-    },
+const PROFILE: Parameters<typeof getAgentTools>[0] = {
+  name: 'Ada Example',
+  role: 'Engineer',
+  headline: 'Builds fast interfaces.',
+  since: '2016-07',
+  cv: { updated: '2026-12-07', size: '169 KB' },
+  bio: 'Shipping for {years} years.',
+  stack: [{ group: 'Languages', items: ['TypeScript'] }],
+  links: {
+    website: 'https://example.com/',
+    github: 'https://github.com/ada',
+    linkedin: 'https://www.linkedin.com/in/ada/',
   },
-  new Date('2026-12-24'),
-);
+};
+
+const NOW = new Date('2026-12-24');
+const tools = getAgentTools(PROFILE, NOW);
 
 const getResult = (name: string) => tools.find((tool) => tool.name === name)?.result;
 
@@ -29,6 +29,16 @@ describe('getAgentTools', () => {
   it('returns empty lists for optional sections the profile leaves out', () => {
     expect(getResult('get_profile')).toMatchObject({ education: [], languages: [] });
     expect(getResult('get_experience')).toEqual({ experience: [] });
+  });
+
+  it('leaves the logo out of the experience entries', () => {
+    const entry = { from: '2020-05', role: 'Engineer', company: 'Acme', outcome: 'Shipped it.' };
+    const [, experienceTool] = getAgentTools(
+      { ...PROFILE, experience: [{ ...entry, logo: 'vodafone' }] },
+      NOW,
+    );
+
+    expect(experienceTool.result).toEqual({ experience: [entry] });
   });
 
   it('returns the CV markdown with absolute URLs for it and the PDF', () => {

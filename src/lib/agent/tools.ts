@@ -40,7 +40,7 @@ export const getAgentTools = (
       name: 'get_experience',
       title: 'Get experience',
       description: `${name}'s work history, newest first: role, company, dates and outcome. No end date means the current job.`,
-      result: { experience },
+      result: { experience: experience.map(({ logo: _logo, ...entry }) => entry) },
     },
     {
       name: 'get_cv',

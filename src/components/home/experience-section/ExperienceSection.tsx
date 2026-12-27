@@ -5,6 +5,7 @@ import { Section } from 'components/layout/section/Section';
 import { StackSpecSheet } from 'components/signature/stack-spec-sheet/StackSpecSheet';
 import { Timeline } from 'components/signature/timeline/Timeline';
 import { cn } from 'cn';
+import { LogoStrip } from './LogoStrip';
 
 interface ExperienceSectionProps extends Readonly<Pick<Profile, 'experience' | 'stack'>> {
   readonly number: number;
@@ -31,6 +32,11 @@ export const ExperienceSection = ({
       {!!experience?.length && (
         <div className="lg:col-span-7">
           <Timeline entries={experience} />
+        </div>
+      )}
+      {experience?.some(({ logo }) => logo) && (
+        <div className="lg:col-span-4 lg:col-start-9">
+          <LogoStrip entries={experience} />
         </div>
       )}
       <div className="flex flex-col gap-2 lg:col-span-12">

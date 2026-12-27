@@ -12,15 +12,33 @@ const meta = {
       {
         from: '2026-08',
         role: 'Lead Frontend Engineer',
-        company: 'Acme',
+        company: 'nvisionist',
+        logo: 'nvisionist',
         outcome: 'Frontend architecture, design system, agentic workflow.',
       },
       {
         from: '2023-11',
         to: '2026-07',
         role: 'Lead Frontend Engineer',
-        company: 'Initech',
+        company: 'Better Collective',
+        logo: 'better-collective',
         outcome: 'Led the Next.js App Router migration.',
+      },
+      {
+        from: '2020-05',
+        to: '2023-11',
+        role: 'Chapter Lead Frontend',
+        company: 'Vodafone',
+        logo: 'vodafone',
+        outcome: 'Frontend roadmap and coding standards.',
+      },
+      {
+        from: '2019-11',
+        to: '2020-05',
+        role: 'Full Stack Web Developer',
+        company: 'Nelios',
+        logo: 'nelios',
+        outcome: 'Laravel, WordPress and React sites.',
       },
       {
         from: '2016-07',
@@ -53,7 +71,12 @@ export const Default: Story = {
     await expect(canvas.getByText('§ 01')).toBeVisible();
     await expect(
       within(canvas.getByRole('list', { name: 'Experience' })).getAllByRole('listitem'),
-    ).toHaveLength(3);
+    ).toHaveLength(5);
+    // Globex has no logo, so it's left out.
+    const companies = within(canvas.getByRole('list', { name: 'Companies' }));
+    await expect(
+      companies.getAllByRole('img').map((logo) => logo.getAttribute('aria-label')),
+    ).toEqual(['nvisionist', 'Better Collective', 'Vodafone', 'Nelios']);
     // Compact sheet: 6 of the 8 rows, in the table or the list, whichever is shown.
     await expect(canvas.getAllByText('Tooling').filter((el) => el.checkVisibility())).toHaveLength(
       1,
@@ -67,6 +90,14 @@ export const Default: Story = {
     await userEvent.tab();
     await expect(link).toHaveFocus();
     await waitFor(() => expect(getComputedStyle(shaft).transform).toBe('none'));
+  },
+};
+
+export const WithoutLogos: Story = {
+  args: { experience: meta.args.experience.filter(({ company }) => company === 'Globex') },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('list', { name: 'Experience' })).toBeVisible();
+    await expect(canvas.queryByRole('list', { name: 'Companies' })).toBeNull();
   },
 };
 
