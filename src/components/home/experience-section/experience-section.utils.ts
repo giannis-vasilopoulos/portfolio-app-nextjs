@@ -2,26 +2,36 @@ import type { ComponentProps } from 'react';
 import type { Profile } from 'content-collections';
 import type { Timeline } from 'components/signature/timeline/Timeline';
 
-// Home is the short version: one entry per logo company, spanning all its roles, plus the first job.
-export const getHomeTimeline = (
-  experience: Readonly<NonNullable<Profile['experience']>>,
-): ComponentProps<typeof Timeline>['entries'] => {
-  const newestRoles = experience.filter(
-    ({ company }, index) => company !== experience[index - 1]?.company,
-  );
-  const shown = newestRoles.filter((entry) => entry.logo ?? entry === newestRoles.at(-1));
+type Experience = Readonly<NonNullable<Profile['experience']>>;
 
-  return shown.map((newest, index) => {
-    const { to, role, company, outcome } = newest;
-    const first = experience.findLast((entry) => entry.company === company) ?? newest;
+// A date, not a row count: a new job must not push a later role into the early-career entry.
+const EARLY_CAREER_END = '2020-05';
+
+const getCompanies = (roles: Experience): readonly string[] => [
+  ...new Set(roles.map(({ company }) => company)),
+];
+
+// Home is the short version: one entry per company, then one for the whole early career.
+export const getHomeTimeline = (
+  experience: Experience,
+): ComponentProps<typeof Timeline>['entries'] => {
+  const early = experience.filter(({ to }) => to && to <= EARLY_CAREER_END);
+  const recent = experience.filter((role) => !early.includes(role));
+  const groups = [
+    ...getCompanies(recent).map((name) => recent.filter(({ company }) => company === name)),
+    early,
+  ].filter((roles) => roles.length > 0);
+
+  return groups.map((roles, index) => {
+    const [{ to, role, outcome, homeOutcome }] = roles;
 
     return {
-      from: first.from,
+      from: roles.at(-1)!.from,
       to,
-      role: first.role === role ? role : `${first.role} → ${role}`,
-      company,
-      outcome,
-      hasSkippedRoles: newestRoles[newestRoles.indexOf(newest) + 1] !== shown[index + 1],
+      role,
+      company: getCompanies(roles).join(', '),
+      outcome: homeOutcome ?? outcome,
+      isLineDashed: groups[index + 1] === early,
     };
   });
 };

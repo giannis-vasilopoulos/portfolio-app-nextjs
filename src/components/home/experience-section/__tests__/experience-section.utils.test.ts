@@ -2,40 +2,46 @@ import { describe, expect, it } from 'vitest';
 import { getHomeTimeline } from '../experience-section.utils';
 
 const outcome = 'Shipped it.';
-const lead = { from: '2022-09', to: '2023-11', role: 'Lead', company: 'Vodafone', outcome };
-const senior = { from: '2022-01', to: '2022-09', role: 'Senior', company: 'Vodafone', outcome };
-const engineer = { from: '2020-05', to: '2022-01', role: 'Engineer', company: 'Vodafone', outcome };
-const nelios = { from: '2019-11', to: '2020-05', role: 'Developer', company: 'Nelios', outcome };
-const skipped = { from: '2018-10', to: '2019-10', role: 'Developer', company: 'Globex', outcome };
-const firstJob = { from: '2016-07', to: '2018-10', role: 'Developer', company: 'Acme', outcome };
-
-const summarize = (experience: Parameters<typeof getHomeTimeline>[0]) =>
-  getHomeTimeline(experience).map(({ from, to, role, company, hasSkippedRoles }) => [
-    `${from}/${to} ${role} · ${company}`,
-    hasSkippedRoles,
-  ]);
+const current = { from: '2026-08', role: 'Lead', company: 'Acme', outcome };
+const previous = { from: '2023-11', to: '2026-07', role: 'Lead', company: 'Initech', outcome };
+const lead = { from: '2022-09', to: '2023-11', role: 'Chapter Lead', company: 'Hooli', outcome };
+const engineer = { from: '2020-05', to: '2022-09', role: 'Engineer', company: 'Hooli', outcome };
+const older = { from: '2019-11', to: '2020-05', role: 'Developer', company: 'Globex', outcome };
+const firstJob = {
+  from: '2016-07',
+  to: '2018-10',
+  role: 'Developer',
+  company: 'Umbrella',
+  outcome,
+};
 
 describe('getHomeTimeline', () => {
-  it('spans every role at a company and shows the promotion', () => {
-    expect(summarize([{ ...lead, logo: 'vodafone' }, senior, engineer])).toEqual([
-      ['2020-05/2023-11 Engineer → Lead · Vodafone', false],
+  it('merges the roles at one company under the newest title', () => {
+    expect(getHomeTimeline([{ ...lead, homeOutcome: 'Promoted.' }, engineer])).toEqual([
+      { ...lead, from: '2020-05', outcome: 'Promoted.', isLineDashed: false },
     ]);
   });
 
-  it('leaves out companies without a logo, except the first job, and marks the skip', () => {
-    expect(
-      summarize([{ ...lead, logo: 'vodafone' }, { ...nelios, logo: 'nelios' }, skipped, firstJob]),
-    ).toEqual([
-      ['2022-09/2023-11 Lead · Vodafone', false],
-      ['2019-11/2020-05 Developer · Nelios', true],
-      ['2016-07/2018-10 Developer · Acme', false],
+  it('sums up the early career in one last entry, after a dashed line', () => {
+    const entries = getHomeTimeline([lead, engineer, older, firstJob]);
+
+    expect(entries.map(({ company, isLineDashed }) => [company, isLineDashed])).toEqual([
+      ['Hooli', true],
+      ['Globex, Umbrella', false],
     ]);
+    expect(entries.at(-1)).toMatchObject({ from: '2016-07', to: '2020-05', role: 'Developer' });
   });
 
-  it('marks no skip when every company is shown', () => {
-    expect(summarize([{ ...nelios, logo: 'nelios' }, firstJob]).map(([, skip]) => skip)).toEqual([
-      false,
-      false,
+  it('gives a new job its own entry without moving a later role into the early career', () => {
+    const next = { from: '2027-01', role: 'Staff', company: 'Next', outcome };
+    const entries = getHomeTimeline([next, current, previous, lead, engineer, older, firstJob]);
+
+    expect(entries.map(({ company }) => company)).toEqual([
+      'Next',
+      'Acme',
+      'Initech',
+      'Hooli',
+      'Globex, Umbrella',
     ]);
   });
 });

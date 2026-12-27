@@ -55,6 +55,7 @@ stack:
     items: [WCAG 2.2 AA, screen readers, EAA]
 
 # From the CV (updated 2026-12-07), newest first. A company's logo goes on its newest role only.
+# homeOutcome replaces outcome on Home, where one entry stands for several roles.
 experience:
   - from: '2026-08'
     role: Lead Frontend Engineer (R&D & Geospatial)
@@ -81,6 +82,10 @@ experience:
     outcome: >-
       Wrote the frontend chapter roadmap and coding standards, mentored engineers and set up CI/CD
       with GitHub Actions. Used a Redis cache handler for Next.js.
+    homeOutcome: >-
+      Promoted twice, from Frontend Engineer to Senior to Chapter Lead. Cut page load times by ~57%
+      with Next.js, lifted prepaid online conversions by 15%, then set the frontend roadmap and
+      coding standards.
   - from: '2022-01'
     to: '2022-09'
     role: Senior Frontend Engineer
@@ -97,6 +102,7 @@ experience:
     company: Nelios
     logo: nelios
     outcome: Laravel, WordPress and React sites.
+    homeOutcome: Laravel, WordPress, PHP and React sites.
   - from: '2018-10'
     to: '2019-10'
     role: Full Stack Web Developer

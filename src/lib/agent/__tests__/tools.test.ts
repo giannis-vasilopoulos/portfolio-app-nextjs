@@ -31,10 +31,10 @@ describe('getAgentTools', () => {
     expect(getResult('get_experience')).toEqual({ experience: [] });
   });
 
-  it('leaves the logo out of the experience entries', () => {
+  it('leaves the fields only Home uses out of the experience entries', () => {
     const entry = { from: '2020-05', role: 'Engineer', company: 'Acme', outcome: 'Shipped it.' };
     const [, experienceTool] = getAgentTools(
-      { ...PROFILE, experience: [{ ...entry, logo: 'vodafone' }] },
+      { ...PROFILE, experience: [{ ...entry, logo: 'vodafone', homeOutcome: 'Promoted.' }] },
       NOW,
     );
 

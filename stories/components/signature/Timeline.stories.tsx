@@ -26,7 +26,7 @@ const meta = {
         role: 'Senior Frontend Engineer',
         company: 'Initech',
         outcome: 'Cut page load times.',
-        hasSkippedRoles: true,
+        isLineDashed: true,
       },
       {
         from: '2016-07',
@@ -56,7 +56,7 @@ export const Default: Story = {
     await expect(getComputedStyle(items[0].querySelector('.gv-spine')!).animationName).toBe(
       'gv-spine',
     );
-    // Dashed only where roles are left out.
+    // Dashed only where the entry asks for it.
     await expect(getComputedStyle(items[1].querySelector('.gv-spine')!).borderLeftStyle).toBe(
       'solid',
     );
