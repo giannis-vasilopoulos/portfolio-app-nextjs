@@ -1,45 +1,22 @@
 'use client';
 
-import { useCallback, useRef, useState, type JSX } from 'react';
+import type { JSX } from 'react';
 import { Icon } from 'components/common/icon/Icon';
+import { useCopy } from 'components/common/use-copy';
 import { Button } from 'components/ui/button';
 import { cn } from 'cn';
-
-type CopyState = 'idle' | 'copied' | 'error';
 
 interface CopyFieldProps {
   readonly value: string;
   readonly label: string;
 }
 
-// gvc/03 CopyButton: the label switches for 2s, then resets; a polite live region announces it.
-const RESET_DELAY_MS = 2000;
 const LABEL_CLASS =
   'col-start-1 row-start-1 inline-flex items-center justify-center gap-1 aria-hidden:opacity-0 motion-ok:transition-[opacity,translate]';
-const STATUS_TEXT = {
-  idle: '',
-  copied: 'Copied to clipboard',
-  error: 'Copy failed. Select the text to copy it.',
-} as const;
 
 export const CopyField = ({ value, label }: CopyFieldProps): JSX.Element => {
-  const [copyState, setCopyState] = useState<CopyState>('idle');
+  const { copyState, statusText, handleCopy } = useCopy(value);
   const isCopied = copyState === 'copied';
-  const resetTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
-
-  const handleClick = useCallback((): void => {
-    // Inside then(), so a missing navigator.clipboard (insecure context) lands in the error state too.
-    void Promise.resolve()
-      .then(() => navigator.clipboard.writeText(value))
-      .then(
-        () => setCopyState('copied'),
-        () => setCopyState('error'),
-      )
-      .finally(() => {
-        clearTimeout(resetTimer.current);
-        resetTimer.current = setTimeout(() => setCopyState('idle'), RESET_DELAY_MS);
-      });
-  }, [value]);
 
   return (
     <div className="flex items-center gap-2 rounded-lg border-[1.5px] border-fg bg-surface py-1 pr-1 pl-4">
@@ -50,7 +27,7 @@ export const CopyField = ({ value, label }: CopyFieldProps): JSX.Element => {
         size="sm"
         className="rounded-md px-3"
         data-state={copyState}
-        onClick={handleClick}
+        onClick={handleCopy}
       >
         {/* Both labels share one cell, so the swap never changes the button's width. */}
         <span className="grid">
@@ -96,7 +73,7 @@ export const CopyField = ({ value, label }: CopyFieldProps): JSX.Element => {
         aria-live="polite"
         className="sr-only"
       >
-        {STATUS_TEXT[copyState]}
+        {statusText}
       </output>
     </div>
   );
