@@ -4,11 +4,9 @@ import Link from 'next/link';
 import { Section } from 'components/layout/section/Section';
 import { StackSpecSheet } from 'components/signature/stack-spec-sheet/StackSpecSheet';
 import { Timeline } from 'components/signature/timeline/Timeline';
-import { cn } from 'cn';
 
 interface ExperienceSectionProps extends Readonly<Pick<Profile, 'experience' | 'stack'>> {
   readonly number: number;
-  readonly className?: string;
 }
 
 // Home shows a compact sheet; About shows every row.
@@ -18,14 +16,13 @@ export const ExperienceSection = ({
   number,
   experience,
   stack,
-  className,
 }: ExperienceSectionProps): JSX.Element => (
   <Section
     id="experience"
     number={number}
     title="Experience"
     titleClassName="text-display-md"
-    className={cn('gap-6 md:gap-10', className)}
+    className="gap-6 md:gap-10"
   >
     <div className="grid gap-y-10 lg:grid-cols-12 lg:gap-x-6">
       {!!experience?.length && (

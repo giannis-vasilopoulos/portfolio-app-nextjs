@@ -8,6 +8,11 @@ import { Button } from 'components/ui/button';
 import { useAgentView } from 'lib/agent/use-agent-view';
 import { AGENT_ICON_PATH, HUMAN_ICON_PATH } from 'components/signature/view-icons';
 
+// The header toggle keeps focus; every other entry point is hidden by now, or far down the page.
+const focusHeading = (heading: HTMLHeadingElement | null): void => {
+  if (!document.activeElement?.closest('header')) heading?.focus({ preventScroll: true });
+};
+
 export const AgentViewPage = (): JSX.Element => {
   const path = usePathname();
   const { replotView } = useAgentView();
@@ -21,7 +26,13 @@ export const AgentViewPage = (): JSX.Element => {
 
   return (
     <div className="flex flex-col gap-5 px-5 pt-6 pb-12 md:px-16 md:pt-12 md:pb-24">
-      <h1 className="sr-only">{pageName} — Agent View</h1>
+      <h1
+        ref={focusHeading}
+        tabIndex={-1}
+        className="sr-only"
+      >
+        {pageName} — Agent View
+      </h1>
       <p className="font-mono text-mono text-fg-muted">§ {pageName} · Agent View on</p>
       <div className="flex flex-col items-start justify-between gap-3 border-[1.5px] border-fg bg-surface px-4 py-3 md:flex-row md:items-center">
         <output className="flex items-center gap-2 text-body-sm [&_svg]:size-4.5 [&_svg]:shrink-0">

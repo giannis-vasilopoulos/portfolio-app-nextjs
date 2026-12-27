@@ -43,7 +43,7 @@ export const SiteHeader = ({ cv }: SiteHeaderProps): JSX.Element => (
         >
           CV
         </CvMenu>
-        <AgentToggle />
+        <AgentToggle className="max-md:hidden" />
       </div>
     </header>
   </>

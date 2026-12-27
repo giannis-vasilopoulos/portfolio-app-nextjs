@@ -4,6 +4,7 @@ import type { JSX } from 'react';
 import { Radio } from '@base-ui/react/radio';
 import { RadioGroup } from '@base-ui/react/radio-group';
 import { Icon } from 'components/common/icon/Icon';
+import { cn } from 'cn';
 import { useAgentView } from 'lib/agent/use-agent-view';
 import { AGENT_ICON_PATH, HUMAN_ICON_PATH } from 'components/signature/view-icons';
 
@@ -12,7 +13,11 @@ const VIEWS = [
   { label: 'Agent', isAgentView: true, icon: AGENT_ICON_PATH },
 ] as const;
 
-export const AgentToggle = (): JSX.Element => {
+interface AgentToggleProps {
+  readonly className?: string;
+}
+
+export const AgentToggle = ({ className }: AgentToggleProps): JSX.Element => {
   const { isAgentView, replotView } = useAgentView();
 
   return (
@@ -20,7 +25,7 @@ export const AgentToggle = (): JSX.Element => {
       aria-label="View as"
       value={isAgentView}
       onValueChange={replotView}
-      className="inline-flex rounded-lg border-[1.5px] border-fg p-0.5 max-md:hidden"
+      className={cn('inline-flex rounded-lg border-[1.5px] border-fg p-0.5', className)}
     >
       {VIEWS.map((view) => (
         <Radio.Root

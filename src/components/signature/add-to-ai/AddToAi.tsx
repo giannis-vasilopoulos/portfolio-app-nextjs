@@ -16,7 +16,7 @@ export const AddToAi = ({ mcpUrl }: AddToAiProps): JSX.Element => {
       className="min-w-0 border-[1.5px] border-title-block-border bg-title-block-bg"
     >
       <p className="flex justify-between border-b border-border px-3 py-2 font-mono text-mono-xs text-fg-muted">
-        <span>SHEET 3</span>
+        <span>SHEET · INSTALL</span>
         <span>{new URL(mcpUrl).pathname}</span>
       </p>
       <h3
