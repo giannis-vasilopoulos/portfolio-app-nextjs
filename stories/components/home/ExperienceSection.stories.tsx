@@ -71,8 +71,8 @@ export const Default: Story = {
     await expect(canvas.getByText('§ 01')).toBeVisible();
     await expect(
       within(canvas.getByRole('list', { name: 'Experience' })).getAllByRole('listitem'),
-    ).toHaveLength(3);
-    // Logos come from every role, not only the three shown; Globex has none.
+    ).toHaveLength(5);
+    // Globex is the first job, so it's on the timeline, but it has no logo.
     const companies = within(canvas.getByRole('list', { name: 'Companies' }));
     await expect(
       companies.getAllByRole('img').map((logo) => logo.getAttribute('aria-label')),

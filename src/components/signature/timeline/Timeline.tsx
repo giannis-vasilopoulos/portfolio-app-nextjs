@@ -7,6 +7,8 @@ interface TimelineEntry {
   readonly role: string;
   readonly company: string;
   readonly outcome: string;
+  /** Dashes the line to the next entry: roles between them are left out. */
+  readonly hasSkippedRoles?: boolean;
 }
 
 interface TimelineProps {
@@ -22,7 +24,7 @@ export const Timeline = ({ entries, label = 'Experience' }: TimelineProps): JSX.
       aria-label={label}
       className="m-0 list-none p-0"
     >
-      {entries.map(({ from, to, role, company, outcome }) => (
+      {entries.map(({ from, to, role, company, outcome, hasSkippedRoles }) => (
         <li
           key={`${company}-${from}`}
           className="group grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-3 @md:grid-cols-[8.75rem_1.5rem_minmax(0,1fr)]"
@@ -37,7 +39,12 @@ export const Timeline = ({ entries, label = 'Experience' }: TimelineProps): JSX.
             aria-hidden="true"
             className="relative col-start-1 row-span-2 row-start-1 flex justify-center @md:col-start-2 @md:row-span-1"
           >
-            <span className="gv-spine absolute top-1 -bottom-1.5 border-l-[1.5px] border-line group-last:hidden" />
+            <span
+              className={cn(
+                'gv-spine absolute top-1 -bottom-1.5 border-l-[1.5px] border-line group-last:hidden',
+                hasSkippedRoles && 'border-dashed',
+              )}
+            />
             <span
               className={cn(
                 'relative mt-1 size-[11px] rounded-full border-[1.5px] border-line',

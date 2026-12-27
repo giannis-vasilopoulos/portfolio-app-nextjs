@@ -5,6 +5,7 @@ import { Section } from 'components/layout/section/Section';
 import { StackSpecSheet } from 'components/signature/stack-spec-sheet/StackSpecSheet';
 import { Timeline } from 'components/signature/timeline/Timeline';
 import { cn } from 'cn';
+import { getHomeTimeline } from './experience-section.utils';
 import { LogoStrip } from './LogoStrip';
 
 interface ExperienceSectionProps extends Readonly<Pick<Profile, 'experience' | 'stack'>> {
@@ -12,8 +13,7 @@ interface ExperienceSectionProps extends Readonly<Pick<Profile, 'experience' | '
   readonly className?: string;
 }
 
-// Home is the short version; About shows every role and row.
-const HOME_ROLES = 3;
+// Home is the short version; About shows every row.
 const HOME_STACK_ROWS = 7;
 
 export const ExperienceSection = ({
@@ -32,7 +32,7 @@ export const ExperienceSection = ({
     <div className="grid gap-y-10 lg:grid-cols-12 lg:gap-x-6">
       {!!experience?.length && (
         <div className="lg:col-span-7">
-          <Timeline entries={experience.slice(0, HOME_ROLES)} />
+          <Timeline entries={getHomeTimeline(experience)} />
         </div>
       )}
       {experience?.some(({ logo }) => logo) && (
