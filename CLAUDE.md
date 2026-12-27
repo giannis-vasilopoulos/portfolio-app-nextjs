@@ -16,7 +16,7 @@ See `scripts` in `package.json` (pnpm). Beyond those:
 - Tailwind v4 with GV tokens (`src/styles/design-system.css`) and shadcn/ui on Base UI. Contentful returns for Writing only (ADR-0009); no client in the repo yet.
 - New content lives in `content/` via content-collections (`content-collections.ts`, generated into `.content-collections/`); `pnpm install` generates it (`postinstall`), so lint, typecheck and tests resolve `content-collections`; `pnpm content` regenerates it by hand.
 - Imports resolve through `tsconfig` `paths` (`components/*`, `lib/*`, `styles/*`, … → `src/*`), not `baseUrl`.
-- `proxy.ts` serves markdown to `Accept: text/markdown` clients; `app/api/mcp/route.ts` is the MCP server, its tools in `src/lib/agent/tools.ts`.
+- `proxy.ts` serves markdown to `Accept: text/markdown` clients; `app/api/mcp/route.ts` is the MCP server, its tools in `src/lib/agent/tools.ts`. Read [docs/mcp-server.md](docs/mcp-server.md) before changing it.
 
 ## Redesign direction
 
