@@ -75,6 +75,7 @@
   "knip": {
     "entry": [
       "content-collections.ts",
+      ".claude/skills/design-review/measure.mjs",
       ".claude/skills/visual-qa/visual-qa.mjs"
     ],
     "project": [
