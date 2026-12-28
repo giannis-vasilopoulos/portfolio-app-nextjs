@@ -6,12 +6,7 @@ import { RadioGroup } from '@base-ui/react/radio-group';
 import { Icon } from 'components/common/icon/Icon';
 import { cn } from 'cn';
 import { useAgentView } from 'lib/agent/use-agent-view';
-import { AGENT_ICON_PATH, HUMAN_ICON_PATH } from 'components/signature/view-icons';
-
-const VIEWS = [
-  { label: 'Human', isAgentView: false, icon: HUMAN_ICON_PATH },
-  { label: 'Agent', isAgentView: true, icon: AGENT_ICON_PATH },
-] as const;
+import { VIEWS } from 'components/signature/views';
 
 interface AgentToggleProps {
   readonly className?: string;

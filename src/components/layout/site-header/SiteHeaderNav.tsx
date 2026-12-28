@@ -15,7 +15,7 @@ export const SiteHeaderNav = (): JSX.Element => {
   return (
     <nav
       aria-label="Primary"
-      className="flex gap-6"
+      className="flex gap-6 narrow:gap-3"
     >
       {LINKS.map(({ href, label }) => (
         <SiteLink
