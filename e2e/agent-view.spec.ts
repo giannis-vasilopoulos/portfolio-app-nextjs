@@ -83,6 +83,28 @@ test('opening Agent View does not shift the page', async ({ page, browserName })
   reportTiming(`Agent View, slowest interaction, limit 200ms: ${slowest || 'under 104'}ms`);
 });
 
+test('the MCP tools do not push the wire log down on a phone', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'only Chromium reports layout shifts');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const gate = Promise.withResolvers<void>();
+  await page.route('**/api/mcp', async (route) => {
+    await gate.promise;
+    await route.continue();
+  });
+  await page.getByRole('contentinfo').getByRole('button', { name: 'Agent View' }).click();
+  await page.getByRole('tab', { name: 'MCP tools' }).click();
+  const panel = page.getByRole('tabpanel', { name: 'MCP tools' });
+  await expect(panel).toContainText('Loading…');
+  // The tab's own swap of content is not what this test is about.
+  const shiftBefore = await getLayoutShift(page);
+
+  gate.resolve();
+  await expect(panel.getByRole('region', { name: 'Wire log' })).toContainText('3 tools');
+  // The jump measured 0.10 to 0.13, too close to MAX_LAYOUT_SHIFT; without it, 0.
+  expect((await getLayoutShift(page)) - shiftBefore).toBeLessThan(0.05);
+});
+
 test('the human page keeps its scroll position', async ({ page }) => {
   await page.goto('/about');
   await page.evaluate(() => window.scrollTo({ top: 600, behavior: 'instant' }));
