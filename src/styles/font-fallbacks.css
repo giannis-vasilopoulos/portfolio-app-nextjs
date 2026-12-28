@@ -1,0 +1,9 @@
+/* next/font matches only Arial, which Linux and Android lack; Arial's numbers fit these too (Roboto within 0.3%). */
+@font-face {
+  font-family: 'IBM Plex Sans Local Fallback';
+  src: local('Liberation Sans'), local('Arimo'), local('Roboto');
+  ascent-override: 101.32%;
+  descent-override: 27.18%;
+  line-gap-override: 0%;
+  size-adjust: 101.17%;
+}
