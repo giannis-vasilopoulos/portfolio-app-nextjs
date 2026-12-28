@@ -7,6 +7,10 @@ import { Icon } from 'components/common/icon/Icon';
 const itemClasses =
   'flex min-h-11 items-center justify-between gap-6 rounded-md px-3 text-label whitespace-nowrap select-none data-highlighted:bg-accent [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0';
 
+// Shared with the phone menu, a popover.
+const popupClasses =
+  'max-h-(--available-height) min-w-(--anchor-width) origin-(--transform-origin) overflow-y-auto rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-lg outline-none data-ending-style:scale-97 data-ending-style:opacity-0 data-starting-style:scale-97 data-starting-style:opacity-0 motion-ok:transition-[opacity,scale] motion-ok:duration-(--duration-base) motion-ok:ease-emphasized motion-ok:data-ending-style:duration-(--duration-fast) motion-ok:data-ending-style:ease-exit';
+
 // GV: only the parts in use, so shadcn's groups, submenus and checkbox items are gone.
 function DropdownMenu(props: MenuPrimitive.Root.Props) {
   return (
@@ -41,10 +45,7 @@ function DropdownMenuContent({
       >
         <MenuPrimitive.Popup
           data-slot="dropdown-menu-content"
-          className={cn(
-            'max-h-(--available-height) min-w-(--anchor-width) origin-(--transform-origin) overflow-y-auto rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-lg outline-none data-ending-style:scale-97 data-ending-style:opacity-0 data-starting-style:scale-97 data-starting-style:opacity-0 motion-ok:transition-[opacity,scale] motion-ok:duration-(--duration-base) motion-ok:ease-emphasized motion-ok:data-ending-style:duration-(--duration-fast) motion-ok:data-ending-style:ease-exit',
-            className,
-          )}
+          className={cn(popupClasses, className)}
           {...props}
         />
       </MenuPrimitive.Positioner>
@@ -91,6 +92,7 @@ function DropdownMenuRadioItem({ className, children, ...props }: MenuPrimitive.
 }
 
 export {
+  popupClasses,
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuContent,

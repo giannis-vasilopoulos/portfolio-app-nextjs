@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { getAxeViolations } from './axe';
+import { openSiteNav } from './site-nav';
 
 test('about shows the bio, experience and stack inside the site chrome', async ({ page }) => {
   await page.goto('/about');
@@ -8,11 +9,9 @@ test('about shows the bio, experience and stack inside the site chrome', async (
   await expect(page.getByText(/^Lead Frontend Engineer with \d+ years/)).toBeVisible();
   await expect(page.getByRole('heading', { level: 2, name: 'Experience & stack' })).toBeVisible();
   await expect(page.getByRole('list', { name: 'Experience' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'About' }).first()).toHaveAttribute(
-    'aria-current',
-    'page',
-  );
   await expect(page.getByRole('contentinfo')).toBeVisible();
+  const nav = await openSiteNav(page);
+  await expect(nav.getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'page');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
     'https://giannis-vasilopoulos.com/about',

@@ -3,11 +3,7 @@
 import type { JSX } from 'react';
 import { usePathname } from 'next/navigation';
 import { SiteLink } from 'components/layout/site-link/SiteLink';
-
-const LINKS = [
-  { href: '/about', label: 'About' },
-  { href: '/#contact', label: 'Contact' },
-] as const;
+import { NAV_LINKS } from './site-header.constants';
 
 export const SiteHeaderNav = (): JSX.Element => {
   const pathname = usePathname();
@@ -15,9 +11,9 @@ export const SiteHeaderNav = (): JSX.Element => {
   return (
     <nav
       aria-label="Primary"
-      className="flex gap-6 narrow:gap-3"
+      className="flex gap-6 max-md:hidden"
     >
-      {LINKS.map(({ href, label }) => (
+      {NAV_LINKS.map(({ href, label }) => (
         <SiteLink
           key={href}
           href={href}
