@@ -16,7 +16,7 @@ export const ContactSection = ({
   number,
   email,
   contactNote,
-  links,
+  links: { linkedin, github },
   calLink,
 }: ContactSectionProps): JSX.Element => (
   <Section
@@ -37,8 +37,8 @@ export const ContactSection = ({
       )}
       <div className="flex flex-wrap items-center gap-4 md:gap-5">
         {[
-          { href: links.linkedin, label: 'LinkedIn' },
-          { href: links.github, label: 'GitHub' },
+          { href: linkedin, label: 'LinkedIn' },
+          { href: github, label: 'GitHub' },
         ].map(({ href, label }) => (
           <a
             key={label}

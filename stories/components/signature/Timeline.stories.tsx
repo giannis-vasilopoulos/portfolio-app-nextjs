@@ -46,30 +46,31 @@ export const Default: Story = {
   play: async ({ canvas }) => {
     const items = within(canvas.getByRole('list', { name: 'Experience' })).getAllByRole('listitem');
     await expect(items).toHaveLength(4);
-    await expect(items[0]).toHaveTextContent('2026–now');
-    await expect(items[0]).toHaveTextContent('Lead Frontend Engineer · Acme · now');
-    await expect(items[1]).toHaveTextContent('2023–2026');
-    await expect(items[1]).not.toHaveTextContent('· now');
-    await expect(items[1].querySelector('time')).toHaveAttribute('datetime', '2023-11');
-    await expect(items[2]).toHaveTextContent(/^2022Senior/);
+    const [current, previous, dashed, oldest] = items;
+    await expect(current).toHaveTextContent('2026–now');
+    await expect(current).toHaveTextContent('Lead Frontend Engineer · Acme · now');
+    await expect(previous).toHaveTextContent('2023–2026');
+    await expect(previous).not.toHaveTextContent('· now');
+    await expect(previous.querySelector('time')).toHaveAttribute('datetime', '2023-11');
+    await expect(dashed).toHaveTextContent(/^2022Senior/);
     // M3's mechanism: the rail draws on its own view timeline.
-    await expect(getComputedStyle(items[0].querySelector('.gv-spine')!).animationName).toBe(
+    await expect(getComputedStyle(current.querySelector('.gv-spine')!).animationName).toBe(
       'gv-spine',
     );
     // Dashed only where the entry asks for it.
-    await expect(getComputedStyle(items[1].querySelector('.gv-spine')!).borderLeftStyle).toBe(
+    await expect(getComputedStyle(previous.querySelector('.gv-spine')!).borderLeftStyle).toBe(
       'solid',
     );
-    await expect(getComputedStyle(items[2].querySelector('.gv-spine')!).borderLeftStyle).toBe(
+    await expect(getComputedStyle(dashed.querySelector('.gv-spine')!).borderLeftStyle).toBe(
       'dashed',
     );
     // The last rail runs under the last dot, so no gap shows between them.
-    const lastRail = items[2].querySelector<HTMLElement>('.gv-spine')!;
+    const lastRail = dashed.querySelector<HTMLElement>('.gv-spine')!;
     const railEnd =
       lastRail.parentElement!.getBoundingClientRect().top +
       lastRail.offsetTop +
       lastRail.offsetHeight;
-    const lastDot = items[3].querySelector('.rounded-full')!;
+    const lastDot = oldest.querySelector('.rounded-full')!;
     await expect(railEnd).toBeGreaterThan(lastDot.getBoundingClientRect().top);
   },
 };

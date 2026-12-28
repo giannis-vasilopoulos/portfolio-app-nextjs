@@ -75,14 +75,14 @@ const initialGlobals: Preview['initialGlobals'] = {
 };
 
 // On <html> like the app: tokens read `html.light|dark`, rem follows the root font size.
-const applyGlobals = (globals: Globals): void => {
+const applyGlobals = ({ theme, textSize, textSpacing, motion }: Globals): void => {
   const html = document.documentElement;
-  html.classList.toggle('light', globals.theme === 'light');
-  html.classList.toggle('dark', globals.theme === 'dark');
-  html.style.fontSize = globals.textSize === '100' ? '' : `${globals.textSize}%`;
-  html.toggleAttribute('data-text-spacing', globals.textSpacing === 'on');
+  html.classList.toggle('light', theme === 'light');
+  html.classList.toggle('dark', theme === 'dark');
+  html.style.fontSize = textSize === '100' ? '' : `${textSize}%`;
+  html.toggleAttribute('data-text-spacing', textSpacing === 'on');
   // The site's own motion switch (design-system.css), so Storybook tests the real rules.
-  if (globals.motion === 'reduce') html.dataset.motion = 'reduce';
+  if (motion === 'reduce') html.dataset.motion = 'reduce';
   else delete html.dataset.motion;
 };
 
@@ -123,8 +123,8 @@ const DocsWithGlobals = (props: PropsWithChildren<DocsContainerProps>): JSX.Elem
 );
 
 // Device chrome shrinks the viewport, as on a phone; off in docs, where a fixed frame covers the page.
-const withFrame: Decorator = (Story, { globals, viewMode }) =>
-  globals.frame === 'off' || viewMode === 'docs' ? (
+const withFrame: Decorator = (Story, { globals: { frame }, viewMode }) =>
+  frame === 'off' || viewMode === 'docs' ? (
     <Story />
   ) : (
     <div className="sb-frame">
@@ -142,7 +142,7 @@ const withFrame: Decorator = (Story, { globals, viewMode }) =>
         <Story />
       </div>
       <div
-        className={globals.frame === 'keyboard' ? 'sb-frame-keyboard' : 'sb-frame-home'}
+        className={frame === 'keyboard' ? 'sb-frame-keyboard' : 'sb-frame-home'}
         aria-hidden="true"
       />
     </div>

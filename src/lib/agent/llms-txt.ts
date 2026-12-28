@@ -4,9 +4,9 @@ import type { Profile } from 'content-collections';
 export const buildLlmsTxt = ({
   name,
   headline,
-  links,
+  links: { website, github, linkedin },
 }: Pick<Profile, 'name' | 'headline' | 'links'>): string => {
-  const getUrl = (path: string): string => new URL(path, links.website).href;
+  const getUrl = (path: string): string => new URL(path, website).href;
 
   return `# ${name}
 
@@ -27,7 +27,7 @@ The home and About pages return markdown when requested with \`Accept: text/mark
 
 ## Elsewhere
 
-- [GitHub](${links.github}): Code, including this site's repository
-- [LinkedIn](${links.linkedin}): Professional profile
+- [GitHub](${github}): Code, including this site's repository
+- [LinkedIn](${linkedin}): Professional profile
 `;
 };
