@@ -14,7 +14,6 @@ export const RulerMarks = ({ sections }: RulerMarksProps): JSX.Element => {
   useEffect(() => {
     const marks = ref.current?.querySelectorAll<HTMLElement>(':scope > span');
     if (!marks) return undefined;
-    const root = document.documentElement;
     const placeMarks = (): void => {
       // Hidden below md: skip measuring; crossing to md fires a resize.
       if (!ref.current?.offsetParent) return;
@@ -31,13 +30,14 @@ export const RulerMarks = ({ sections }: RulerMarksProps): JSX.Element => {
       if (found.includes(undefined)) return;
 
       const boxes = found.map((section) => {
-        const box = section!.getBoundingClientRect();
-        return { top: box.top + window.scrollY, height: box.height };
+        const { top, height } = section!.getBoundingClientRect();
+        return { top: top + window.scrollY, height };
       });
+      const { clientHeight, scrollHeight } = document.documentElement;
       const offsets = getMarkOffsets({
         boxes,
-        viewport: root.clientHeight,
-        scrollable: root.scrollHeight - root.clientHeight,
+        viewport: clientHeight,
+        scrollable: scrollHeight - clientHeight,
       });
       offsets.forEach((offset, index) => {
         marks[index]?.style.setProperty('--mark-at', `${(offset * 100).toFixed(2)}%`);

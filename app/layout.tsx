@@ -7,7 +7,7 @@ import { profile } from 'content-collections';
 import { getAgentTools } from 'lib/agent/tools';
 import { WebMcpTools } from 'components/common/web-mcp-tools/WebMcpTools';
 
-const siteName = profile.name;
+const { name: siteName } = profile;
 const agentTools = getAgentTools(profile);
 // Public by design; expires 2027-05-25, renewal steps in docs/mcp-server.md.
 const WEBMCP_ORIGIN_TRIAL =

@@ -27,16 +27,16 @@ export const AgentToggle = ({ className }: AgentToggleProps): JSX.Element => {
       onValueChange={replotView}
       className={cn('inline-flex rounded-lg border-[1.5px] border-fg p-0.5', className)}
     >
-      {VIEWS.map((view) => (
+      {VIEWS.map(({ label, isAgentView: isAgentOption, icon }) => (
         <Radio.Root
-          key={view.label}
-          value={view.isAgentView}
+          key={label}
+          value={isAgentOption}
           className="inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-md px-2 text-label text-fg select-none data-checked:bg-fg data-checked:text-bg forced-colors:data-checked:underline [&_svg]:size-3.5"
         >
           <Icon>
-            <path d={view.icon} />
+            <path d={icon} />
           </Icon>
-          {view.label}
+          {label}
         </Radio.Root>
       ))}
     </RadioGroup>

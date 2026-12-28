@@ -82,8 +82,8 @@ const DesignKitPanel = (): JSX.Element => {
 
   // A select's name is the global it sets; '' clears it.
   const setGlobal = useCallback(
-    ({ target }: ChangeEvent<HTMLSelectElement>) =>
-      updateGlobals({ [target.name]: target.value || undefined }),
+    ({ target: { name, value } }: ChangeEvent<HTMLSelectElement>) =>
+      updateGlobals({ [name]: value || undefined }),
     [updateGlobals],
   );
   const setSize = useCallback(

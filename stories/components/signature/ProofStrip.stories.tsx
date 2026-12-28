@@ -22,10 +22,11 @@ export const Default: Story = {
   play: async ({ canvas }) => {
     const items = within(canvas.getByRole('list', { name: 'Proof' })).getAllByRole('listitem');
     await expect(items).toHaveLength(4);
-    await expect(items[0]).toHaveTextContent('150%more platform scalability');
+    const [first] = items;
+    await expect(first).toHaveTextContent('150%more platform scalability');
     // On screen from the start: CSS measures it on first paint, the observer never hides it.
-    await expect(items[0]).not.toHaveAttribute('data-seen');
-    const line = items[0].querySelector('.dim-line')!;
+    await expect(first).not.toHaveAttribute('data-seen');
+    const line = first.querySelector('.dim-line')!;
     await expect(getComputedStyle(line).animationName).toBe('gv-measure');
     // A quarter in, it is partly drawn: without an end keyframe the line pops in whole.
     const [measure] = line.getAnimations();
