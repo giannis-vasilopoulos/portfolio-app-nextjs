@@ -3,7 +3,7 @@ title: Rebuilding SvenskaFans.com in two launches
 fig: 2
 year: 2025
 role: Lead Frontend Engineer, leading a cross-functional team
-outcome: "Green Core Web Vitals and the #1 performance ranking among Better Collective's sites."
+outcome: "Real-user LCP from 3.3 s to 1.3 s, and the #1 performance ranking among Better Collective's sites."
 deck: >-
   A Swedish sports community with around 5 million monthly visits moved from a client-rendered React
   app to the Next.js App Router, then to a new design and a new backend. Two launches, a year apart.
@@ -11,21 +11,9 @@ tldr: >-
   The old homepage reached the browser as an empty page. Phase 1 replaced the frontend and kept the
   CMS. Phase 2 redesigned the site on a new Laravel backend.
 team: Frontend, backend and DevOps
-tech:
-  [
-    Next.js App Router,
-    React,
-    TypeScript,
-    ISR,
-    Redis,
-    Laravel,
-    AWS ECS,
-    Kubernetes,
-    CloudFront,
-    GitHub Actions,
-  ]
+tech: [Next.js App Router, React, TypeScript, ISR, Redis, Laravel, AWS, CloudFront, GitHub Actions]
 category: Performance
-# Before publishing: add field data (CrUX) for both launches.
+# Publish with the case-study page.
 draft: true
 ---
 
@@ -64,8 +52,7 @@ CMS to a new Laravel backend. The page cache moved to Redis.
   progress, and proposed launching the Next.js frontend first on the existing CMS. Readers got the
   new site about a year before the new backend was ready.
 - **Move the page cache to Redis.** By default, Next.js kept its cache on the containers' own storage,
-  and on AWS ECS those volumes kept growing. I proposed a Redis cache handler, which shipped with
-  phase 2.
+  which kept growing. I proposed a Redis cache handler, which shipped with phase 2.
 - **Serve from cache, refresh in the background.** After the first launch the CDN could keep the
   homepage for 60 seconds, then serve the old copy while a new one was built. A traffic peak mostly
   hits the cache, not the servers.
@@ -85,7 +72,18 @@ Homepage, measured from public Internet Archive captures[^archive]:
 Before, a reader waited for three steps in a row: the HTML, then the JavaScript, then the content from
 the API. Now the content comes with the first one.
 
-The site reached green Core Web Vitals and ranked #1 for performance among Better Collective's sites.
+Real Chrome users felt it. None of the three Core Web Vitals passed before the rebuild; all three did
+in the first full month after the first launch[^crux]:
+
+| 75th percentile of visits        | Before (May 2024) | Phase 1 (Jul 2024) | Phase 2 (Jul 2025) | Good is      |
+| -------------------------------- | ----------------- | ------------------ | ------------------ | ------------ |
+| Main content shown (LCP)         | 3.3 s             | 1.3 s              | 1.2 s              | up to 2.5 s  |
+| Response to a tap or click (INP) | 300 ms            | 100 ms             | 100 ms             | up to 200 ms |
+| Layout shift (CLS)               | 0.6               | 0.05               | under 0.05         | up to 0.1    |
+| Visits with a good LCP           | 60%               | 88%                | 93%                | 75% or more  |
+
+LCP rose slightly to 1.4 s by December 2025, still well inside the limit. The site ranked #1 for
+performance among Better Collective's sites.
 
 ## Security and infrastructure
 
@@ -93,8 +91,7 @@ The site reached green Core Web Vitals and ranked #1 for performance among Bette
   fix. Posting now needs authorisation and leaves a trace, which closed a route for spam and
   malicious content.
 - **Containers behind a load balancer.** The old frontend was a set of static files on S3. The new
-  one runs in containers on AWS, with ECS and Kubernetes, and a load balancer spreads the traffic
-  across them.
+  one runs in containers on AWS, and a load balancer spreads the traffic across them.
 - **Routine releases.** Changes go out through a GitHub Actions pipeline to AWS.
 
 ## Trade-offs
@@ -121,6 +118,11 @@ undo. I'd also ask to be more involved in the backend from the start, to help it
 [^archive]:
     Captures from 1 January 2024, 1 August 2024 and 1 July 2025. They show what the server sent, not
     how fast it loaded for real users.
+
+[^crux]:
+    Field data from Google's public Chrome UX Report for `https://www.svenskafans.com`, all devices.
+    Values are rounded: LCP to 100 ms and CLS to 0.05. June 2024 is left out because it mixes both
+    sites.
 
 [^strangler]: Replacing an old system piece by piece while it keeps running, until nothing of it is left.
 
