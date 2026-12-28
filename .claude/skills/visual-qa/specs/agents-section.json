@@ -1,0 +1,99 @@
+{
+  "name": "AgentsSection",
+  "views": [
+    {
+      "width": 1440,
+      "artboard": "site/Home-1440.dc.html",
+      "story": "components-home-agentssection--default",
+      "pairs": [
+        {
+          "name": "section",
+          "design": "section[aria-labelledby=ai]",
+          "impl": "section[aria-labelledby=agents]"
+        },
+        {
+          "name": "kicker",
+          "design": "section[aria-labelledby=ai] > div > div:first-child > div > div:first-child > div:first-child",
+          "impl": "section[aria-labelledby=agents] > header p:first-child"
+        },
+        {
+          "name": "h2",
+          "design": "#ai",
+          "impl": "#agents"
+        },
+        {
+          "name": "lede",
+          "design": "section[aria-labelledby=ai] > div > div:first-child > div > div:first-child > p",
+          "impl": "section[aria-labelledby=agents] > header p:last-child"
+        },
+        {
+          "name": "toggle",
+          "design": "section[aria-labelledby=ai] [role=radiogroup]",
+          "impl": "section[aria-labelledby=agents] [role=radiogroup]"
+        },
+        {
+          "name": "unselected",
+          "design": "section[aria-labelledby=ai] [role=radio][aria-checked=false]",
+          "impl": "section[aria-labelledby=agents] [role=radio][aria-checked=false]"
+        },
+        {
+          "name": "note",
+          "design": "section[aria-labelledby=ai] [role=radiogroup] + span",
+          "impl": "section[aria-labelledby=agents] [role=radiogroup] + p"
+        },
+        {
+          "name": "install sheet",
+          "design": "section[aria-labelledby=addme]",
+          "impl": "section[aria-labelledby=add-to-ai]"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "artboard": "site/Home-390-2.dc.html",
+      "story": "components-home-agentssection--default",
+      "pairs": [
+        {
+          "name": "section",
+          "design": "section[aria-labelledby=ai]",
+          "impl": "section[aria-labelledby=agents]"
+        },
+        {
+          "name": "kicker",
+          "design": "section[aria-labelledby=ai] > div:first-child > div:first-child > div:first-child",
+          "impl": "section[aria-labelledby=agents] > header p:first-child"
+        },
+        {
+          "name": "h2",
+          "design": "#ai",
+          "impl": "#agents"
+        },
+        {
+          "name": "lede",
+          "design": "section[aria-labelledby=ai] > div:first-child > div:first-child > p",
+          "impl": "section[aria-labelledby=agents] > header p:last-child"
+        },
+        {
+          "name": "toggle",
+          "design": "section[aria-labelledby=ai] [role=radiogroup]",
+          "impl": "section[aria-labelledby=agents] [role=radiogroup]"
+        },
+        {
+          "name": "unselected",
+          "design": "section[aria-labelledby=ai] [role=radio][aria-checked=false]",
+          "impl": "section[aria-labelledby=agents] [role=radio][aria-checked=false]"
+        },
+        {
+          "name": "note",
+          "design": "section[aria-labelledby=ai] [role=radiogroup] + span",
+          "impl": "section[aria-labelledby=agents] [role=radiogroup] + p"
+        },
+        {
+          "name": "install sheet",
+          "design": "section[aria-labelledby=addme]",
+          "impl": "section[aria-labelledby=add-to-ai]"
+        }
+      ]
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import { CvMenu } from 'components/common/cv-menu/CvMenu';
 import { SiteLink } from 'components/layout/site-link/SiteLink';
 import { cn } from 'cn';
 import { formatMonth } from 'lib/content/format-month';
+import { AgentViewButton } from './AgentViewButton';
 
 const LINKS = [
   { href: '/about', label: 'About' },
@@ -24,6 +25,7 @@ export const SiteFooter = ({ cv, commitSha }: SiteFooterProps): JSX.Element => {
   const titleBlock = [
     ['PROJECT', 'giannis-vasilopoulos.com'],
     ['REV', commitSha ? `4 · ${commitSha.slice(0, 7)}` : '4'],
+    ['READ BY', 'humans · agents — /llms.txt · /api/mcp'],
     ['CHECKED', 'vitest · playwright · axe'],
   ] as const;
 
@@ -58,7 +60,10 @@ export const SiteFooter = ({ cv, commitSha }: SiteFooterProps): JSX.Element => {
           Cookieless analytics via PostHog:{' '}
           <span className="whitespace-nowrap">no cookies, no storage</span>
         </p>
-        <p className={noteClasses}>© {YEAR}</p>
+        <p className={`flex items-center gap-3 ${noteClasses}`}>
+          <AgentViewButton />
+          <span>© {YEAR}</span>
+        </p>
       </div>
       <table className="border-collapse border-[1.5px] border-title-block-border bg-title-block-bg font-mono text-mono-xs">
         <tbody>

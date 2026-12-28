@@ -6,6 +6,9 @@ test('home renders the App Router sections inside the site chrome', async ({ pag
   await expect(page).toHaveTitle('Giannis Vasilopoulos');
   await expect(page.getByRole('heading', { level: 1, name: 'Giannis Vasilopoulos' })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Proof' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { level: 2, name: 'This site talks to agents.' }),
+  ).toBeVisible();
   await expect(page.getByRole('heading', { level: 2, name: 'Experience' })).toBeVisible();
   await expect(page.getByRole('list', { name: 'Experience' })).toBeVisible();
   await expect(
@@ -88,6 +91,29 @@ test('Contact keeps the query string and still scrolls', async ({ page }) => {
   await nav.getByRole('link', { name: 'About' }).click();
   await expect(page).toHaveURL(/\/about$/);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+test('the agents section and the footer open Agent View', async ({ page }) => {
+  const heading = page.getByRole('heading', { level: 1, name: 'Home — Agent View' });
+  const back = page.getByRole('button', { name: 'Back to Human view' });
+  await page.goto('/');
+  await page
+    .getByRole('region', { name: 'This site talks to agents.' })
+    .getByRole('radio', { name: 'Agent' })
+    .click();
+  // Their own control is hidden or far below, so focus moves to the panel.
+  await expect(heading).toBeFocused();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await back.click();
+  await expect(heading).toBeHidden();
+
+  const footerEntry = page.getByRole('contentinfo').getByRole('button', { name: 'Agent View' });
+  await footerEntry.click();
+  await expect(heading).toBeFocused();
+  await expect(footerEntry).toBeHidden();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await back.click();
+  await expect(footerEntry).toBeInViewport();
 });
 
 test('home carries WebSite JSON-LD authored by the person', async ({ page }) => {
