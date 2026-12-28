@@ -116,6 +116,20 @@ test('the agents section and the footer open Agent View', async ({ page }) => {
   await expect(footerEntry).toBeInViewport();
 });
 
+test('the source link sits in the header from 768px, and in the footer on phones too', async ({
+  page,
+}) => {
+  const headerLink = page.getByRole('banner').getByRole('link', { name: 'Source on GitHub' });
+  const footerLink = page.getByRole('contentinfo').getByRole('link', { name: 'Source on GitHub' });
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.goto('/');
+  await expect(headerLink).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(headerLink).toBeHidden();
+  await expect(footerLink).toBeVisible();
+});
+
 test('home carries WebSite JSON-LD authored by the person', async ({ page }) => {
   await page.goto('/');
   const json = await page.locator('script[type="application/ld+json"]').textContent();

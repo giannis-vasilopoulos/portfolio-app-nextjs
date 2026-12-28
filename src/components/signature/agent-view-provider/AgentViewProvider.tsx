@@ -61,7 +61,10 @@ export const AgentViewProvider = ({ children }: AgentViewProviderProps): JSX.Ele
           // A link was followed while the code was loading.
           if (switchCount !== switchCountRef.current) return;
 
-          humanScrollRef.current = { path: window.location.pathname, top: window.scrollY };
+          // Agent View can be picked again while it is on.
+          if (!isAgentView) {
+            humanScrollRef.current = { path: window.location.pathname, top: window.scrollY };
+          }
         }
 
         startTransition(() => {

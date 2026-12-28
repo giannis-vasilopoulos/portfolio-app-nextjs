@@ -14,6 +14,8 @@
 @source not inline('table');
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* phones below 360px: the header tightens its gaps to fit on one line */
+@custom-variant narrow (@media (width < 22.5rem));
 /* motion allowed: the OS setting and the site switch (html[data-motion="reduce"] turns it off) */
 @custom-variant motion-ok {
   @media (prefers-reduced-motion: no-preference) {

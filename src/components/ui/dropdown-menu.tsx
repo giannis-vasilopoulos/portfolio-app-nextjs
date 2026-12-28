@@ -2,8 +2,12 @@
 
 import { Menu as MenuPrimitive } from '@base-ui/react/menu';
 import { cn } from 'cn';
+import { Icon } from 'components/common/icon/Icon';
 
-// GV: only the parts in use, so shadcn's groups, submenus, checkbox and radio items are gone.
+const itemClasses =
+  'flex min-h-11 items-center justify-between gap-6 rounded-md px-3 text-label whitespace-nowrap select-none data-highlighted:bg-accent [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0';
+
+// GV: only the parts in use, so shadcn's groups, submenus and checkbox items are gone.
 function DropdownMenu(props: MenuPrimitive.Root.Props) {
   return (
     <MenuPrimitive.Root
@@ -53,13 +57,44 @@ function DropdownMenuLinkItem({ className, ...props }: MenuPrimitive.LinkItem.Pr
     <MenuPrimitive.LinkItem
       data-slot="dropdown-menu-link-item"
       closeOnClick
-      className={cn(
-        'flex min-h-11 items-center justify-between gap-6 rounded-md px-3 text-label whitespace-nowrap select-none data-highlighted:bg-accent [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
-        className,
-      )}
+      className={cn(itemClasses, className)}
       {...props}
     />
   );
 }
 
-export { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuLinkItem };
+function DropdownMenuRadioGroup(props: MenuPrimitive.RadioGroup.Props) {
+  return (
+    <MenuPrimitive.RadioGroup
+      data-slot="dropdown-menu-radio-group"
+      {...props}
+    />
+  );
+}
+
+function DropdownMenuRadioItem({ className, children, ...props }: MenuPrimitive.RadioItem.Props) {
+  return (
+    <MenuPrimitive.RadioItem
+      data-slot="dropdown-menu-radio-item"
+      closeOnClick
+      className={cn(itemClasses, 'cursor-pointer', className)}
+      {...props}
+    >
+      <span className="flex items-center gap-2">{children}</span>
+      <MenuPrimitive.RadioItemIndicator>
+        <Icon>
+          <path d="M5 12.5l4.5 4.5L19 7.5" />
+        </Icon>
+      </MenuPrimitive.RadioItemIndicator>
+    </MenuPrimitive.RadioItem>
+  );
+}
+
+export {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuLinkItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+};

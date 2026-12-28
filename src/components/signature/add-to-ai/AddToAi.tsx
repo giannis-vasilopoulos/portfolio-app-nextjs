@@ -1,10 +1,10 @@
 import type { JSX } from 'react';
 import { CopySnippet } from 'components/common/copy-snippet/CopySnippet';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from 'components/ui/tabs';
+import { REPO_URL } from 'lib/repo-url';
 import { buildAiClients } from './add-to-ai.utils';
 
-const SOURCE_URL =
-  'https://github.com/giannis-vasilopoulos/portfolio-app-nextjs/blob/master/app/api/mcp/route.ts';
+const SOURCE_URL = `${REPO_URL}/blob/master/app/api/mcp/route.ts`;
 
 interface AddToAiProps {
   readonly mcpUrl: string;
