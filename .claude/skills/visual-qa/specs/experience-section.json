@@ -23,6 +23,21 @@
           "impl": "section[aria-labelledby=experience] ol"
         },
         {
+          "name": "logo caption",
+          "design": "section[aria-labelledby=exp] div:has(> ul[aria-label=Companies]) > div:first-child",
+          "impl": "section[aria-labelledby=experience] div:has(> ul[aria-label=Companies]) > p"
+        },
+        {
+          "name": "logo grid",
+          "design": "section[aria-labelledby=exp] ul[aria-label=Companies]",
+          "impl": "section[aria-labelledby=experience] ul[aria-label=Companies]"
+        },
+        {
+          "name": "logo cell",
+          "design": "section[aria-labelledby=exp] ul[aria-label=Companies] > li:first-child",
+          "impl": "section[aria-labelledby=experience] ul[aria-label=Companies] > li:first-child"
+        },
+        {
           "name": "first entry title",
           "design": "section[aria-labelledby=exp] ol > li:first-child > div > span:first-child",
           "impl": "section[aria-labelledby=experience] ol > li:first-child > div > span:first-child"
@@ -54,6 +69,21 @@
           "name": "timeline",
           "design": "section[aria-labelledby=exp] ol",
           "impl": "section[aria-labelledby=experience] ol"
+        },
+        {
+          "name": "logo caption",
+          "design": "section[aria-labelledby=exp] div:has(> ul[aria-label=Companies]) > div:first-child",
+          "impl": "section[aria-labelledby=experience] div:has(> ul[aria-label=Companies]) > p"
+        },
+        {
+          "name": "logo grid",
+          "design": "section[aria-labelledby=exp] ul[aria-label=Companies]",
+          "impl": "section[aria-labelledby=experience] ul[aria-label=Companies]"
+        },
+        {
+          "name": "logo cell",
+          "design": "section[aria-labelledby=exp] ul[aria-label=Companies] > li:first-child",
+          "impl": "section[aria-labelledby=experience] ul[aria-label=Companies] > li:first-child"
         },
         {
           "name": "stack sheet",

@@ -26,6 +26,7 @@ const meta = {
         role: 'Senior Frontend Engineer',
         company: 'Initech',
         outcome: 'Cut page load times.',
+        isLineDashed: true,
       },
       {
         from: '2016-07',
@@ -54,6 +55,13 @@ export const Default: Story = {
     // M3's mechanism: the rail draws on its own view timeline.
     await expect(getComputedStyle(items[0].querySelector('.gv-spine')!).animationName).toBe(
       'gv-spine',
+    );
+    // Dashed only where the entry asks for it.
+    await expect(getComputedStyle(items[1].querySelector('.gv-spine')!).borderLeftStyle).toBe(
+      'solid',
+    );
+    await expect(getComputedStyle(items[2].querySelector('.gv-spine')!).borderLeftStyle).toBe(
+      'dashed',
     );
     // The last rail runs under the last dot, so no gap shows between them.
     const lastRail = items[2].querySelector<HTMLElement>('.gv-spine')!;
