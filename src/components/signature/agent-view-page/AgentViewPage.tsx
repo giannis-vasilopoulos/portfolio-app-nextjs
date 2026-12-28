@@ -6,9 +6,9 @@ import { Icon } from 'components/common/icon/Icon';
 import { AgentView } from 'components/signature/agent-view/AgentView';
 import { Button } from 'components/ui/button';
 import { useAgentView } from 'lib/agent/use-agent-view';
-import { AGENT_ICON_PATH, HUMAN_ICON_PATH } from 'components/signature/view-icons';
+import { AGENT_ICON_PATH, HUMAN_ICON_PATH } from 'components/signature/views';
 
-// The header toggle keeps focus; every other entry point is hidden by now, or far down the page.
+// The header's own controls keep focus; every other entry point is hidden by now, or far down the page.
 const focusHeading = (heading: HTMLHeadingElement | null): void => {
   if (!document.activeElement?.closest('header')) heading?.focus({ preventScroll: true });
 };
