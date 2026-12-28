@@ -44,13 +44,13 @@ stack:
   - group: AI & agents
     items: [Claude Code, Vercel AI SDK, MCP / WebMCP, Context7]
   - group: Tooling & infra
-    items: [Vite, GitHub Actions, Redis]
+    items: [Vite, GitHub Actions, Redis, Contentful, AWS]
   - group: APIs
     items: [GraphQL, REST]
     depth: production since 2020
   - group: Performance
     items: [Core Web Vitals, Lighthouse CI, bundle analysis]
-    depth: led 2 Next.js migrations
+    depth: 2 large Next.js migrations
   - group: Accessibility
     items: [WCAG 2.2 AA, screen readers, EAA]
 
@@ -90,21 +90,27 @@ experience:
     logo: vodafone
     outcome: >-
       Wrote the frontend chapter roadmap and coding standards, mentored engineers and set up CI/CD
-      with GitHub Actions. Used a Redis cache handler for Next.js.
+      with GitHub Actions. Improved Next.js caching with correct
+      cache headers, while real-user load time (LCP) on vodafone.gr fell from 4.9 s to 2.5 s in a year.
     homeOutcome: >-
-      Promoted twice, from Frontend Engineer to Senior to Chapter Lead. Cut page load times by ~57%
-      with Next.js, lifted prepaid online conversions by 15%, then set the frontend roadmap and
-      coding standards.
+      Promoted twice, from Frontend Engineer to Senior to Chapter Lead. Built a page builder that lets
+      marketers publish campaign pages without a developer, lifted prepaid online conversions by 15%,
+      then set the frontend roadmap and improved caching while real-user load time (LCP) fell from
+      4.9 s to 2.5 s in a year.
   - from: '2022-01'
     to: '2022-09'
     role: Senior Frontend Engineer
     company: Vodafone
-    outcome: Cut page load times by ~57% by migrating to Next.js.
+    outcome: >-
+      Built a Contentful page builder that lets marketers publish campaign pages without a developer,
+      and the online identity check (KYC) for prepaid.
   - from: '2020-05'
     to: '2022-01'
     role: Frontend Engineer
     company: Vodafone
-    outcome: Lifted prepaid online mobile contract conversions by 15%, working with UX.
+    outcome: >-
+      Lifted prepaid online mobile contract conversions by 15%, working with UX. Helped plan the move
+      of vodafone.gr to Next.js and its architecture.
   - from: '2019-11'
     to: '2020-05'
     role: Full Stack Web Developer
@@ -140,14 +146,14 @@ languages:
   - name: English
     level: Proficient
 
-# Sourced from the CV; the Proof strip shows at most 4.
+# Sourced from the CV or public field data (CrUX); the Proof strip shows at most 4.
 metrics:
   - value: '#1'
     label: site performance ranking
     context: SvenskaFans.com, across Better Collective's sites
-  - value: −57%
-    label: page load time
-    context: Next.js migration, Vodafone
+  - value: −49%
+    label: real-user load time (LCP)
+    context: vodafone.gr, Sep 2022 to Sep 2023
   - value: Lead
     label: of the frontend chapter
     context: roadmap, standards, mentoring, Vodafone
@@ -157,5 +163,5 @@ metrics:
 
 # The file is public/cv.pdf; a test checks its size.
 cv:
-  updated: '2026-12-28'
-  size: 411 KB
+  updated: '2026-12-29'
+  size: 399 KB

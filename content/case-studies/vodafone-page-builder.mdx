@@ -1,0 +1,120 @@
+---
+title: A page builder for vodafone.gr
+fig: 3
+year: 2022
+role: Frontend Engineer, then Senior and Chapter Lead
+outcome: 'Marketers publish campaign pages without a developer. Real-user LCP later fell from 4.9 s to 2.5 s in a year.'
+deck: >-
+  Every campaign page on vodafone.gr used to need a developer. After the move to Next.js and
+  Contentful, marketers build those pages themselves from a fixed set of components.
+tldr: >-
+  I helped plan the move to Next.js, then built the page builder and the prepaid identity check end
+  to end. As Chapter Lead I worked on caching, while real-user load time nearly halved.
+tech: [Next.js, React, TypeScript, Contentful, AWS, CloudFront]
+category: Architecture
+# Publish with the case-study page.
+draft: true
+---
+
+## A developer for every campaign
+
+Vodafone Greece runs many short-lived pages: offers, campaigns and click-to-call pages, where a
+customer leaves a number and gets a call back. Each one was written in code, so each one needed a
+developer.
+
+The site itself ran on Oracle WebCenter Sites, with jQuery in the browser. The company had decided to
+move it to a new stack: Next.js, Contentful as a headless CMS, and AWS[^timeline].
+
+## Constraints
+
+- **Two stacks at once.** The site moved in parts, so old and new pages had to work side by side.
+- **Pages that marketers own.** They had to be able to create a page without writing code.
+- **Visitors from ads and search.** Many arrive straight on a campaign page, so its content comes in the first HTML response.
+
+## Moving page by page
+
+I was one of the main people planning the migration and the architecture of the Next.js app,
+together with the frontend lead.
+
+The homepage moved between 1 and 15 June 2021. In the weeks around it, 11 other pages I checked in
+the Internet Archive, including the shop, support and TV, still ran the old code[^archive]. The rest
+of the site followed over time.
+
+## The page builder
+
+I owned the page builder end to end and built it. It was live by January 2022.
+
+- **One route for every page.** A single catch-all route takes the address, finds the page with that
+  address in Contentful and renders it. A new page needs no new code and no release.
+- **A fixed set of components.** Marketers put a page together from predefined blocks: plan cards,
+  benefits, carousels, image and text, collapsible lists and click-to-call. The code controls how each
+  block looks and works; Contentful holds what it says and in what order.
+- **Search settings in the same place.** The page title, the description and whether search engines
+  may index the page are fields next to the content.
+
+Five offer pages archived between January 2022 and January 2024 all use this route and the same page
+template[^archive].
+
+## An identity check for prepaid
+
+I also built the online identity check (KYC) for prepaid, end to end. Customers used it to buy a
+prepaid SIM and to update the details of a number they already had. It covers a one-time code by SMS,
+a photo of an ID card or passport, a live face scan, and personal details with an address. Customers
+without a working camera can upload a file of the document instead.
+
+## Caching
+
+As Chapter Lead I worked on the caching of the Next.js Pages Router, mainly by setting correct cache
+headers.
+
+The homepage shows the change. On 3 June 2023 the server still rendered it on request, and the CDN
+kept each copy for 30 minutes. By 2 July it was prerendered: the CDN serves the stored copy while a
+new one is built in the background[^archive].
+
+## What changed
+
+**The homepage move, 2021.** Lab tests on a simulated phone, before the move and four months
+after[^lab]:
+
+| Homepage on mobile          | Before (June 2021) | After (October 2021) | Change |
+| --------------------------- | ------------------ | -------------------- | ------ |
+| Main content shown (LCP)    | 14.3 s             | 5.2 s                | −64%   |
+| Page parsed and ready[^dcl] | 9.1 s              | 5.2 s                | −43%   |
+| Page weight                 | 2.13 MB            | 1.21 MB              | −43%   |
+| JavaScript                  | 1.04 MB            | 0.70 MB              | −32%   |
+
+Server response time barely moved, from 3.1 s to 2.9 s.
+
+**The whole site, 2022 to 2023.** Real Chrome users, in my first year as Chapter Lead[^crux]:
+
+| 75th percentile of visits | September 2022 | September 2023 | Good is     |
+| ------------------------- | -------------- | -------------- | ----------- |
+| Main content shown (LCP)  | 4.9 s          | 2.5 s          | up to 2.5 s |
+| Layout shift (CLS)        | 0.3            | 0.05           | up to 0.1   |
+| Visits with a good LCP    | 46%            | 74%            | 75% or more |
+
+Caching is part of this, not all of it: LCP was already down to 3.2 s in June 2023, before the
+homepage was prerendered. It rose again to 3.0 s by November 2023.
+
+## Trade-offs
+
+| Chose                 | Gained                              | Gave up                                               |
+| --------------------- | ----------------------------------- | ----------------------------------------------------- |
+| Predefined components | Consistent pages, made without code | A new kind of block still needs a developer           |
+| Content in Contentful | Publishing without a release        | Pages depend on an outside service                    |
+| Moving page by page   | Smaller, separate risks             | Two stacks to run and keep consistent for a long time |
+| Caching pages         | Fast responses under load           | A change can take a while to reach every visitor      |
+
+[^timeline]: Vodafone Greece's [public engineering timeline](https://tech.gr.vodafone.com/timeline) lists Next.js, Contentful, Node.js and the AWS launch under May 2021. A [later post](https://tech.gr.vodafone.com/post/nextjs-vodafone) names the old Oracle system.
+
+[^archive]: Public [Internet Archive](https://web.archive.org) captures of vodafone.gr from May 2021 to January 2024. They show what the server sent, not how fast it loaded.
+
+[^lab]:
+    [HTTP Archive](https://httparchive.org) tests of `https://www.vodafone.gr/` on 1 June and 3 October
+    2021: one lab test each, so the values are approximate.
+
+[^dcl]: The browser's `DOMContentLoaded` event.
+
+[^crux]:
+    Field data from Google's public Chrome UX Report for `https://www.vodafone.gr`, all devices. Values
+    are rounded: LCP to 100 ms and CLS to 0.05.
