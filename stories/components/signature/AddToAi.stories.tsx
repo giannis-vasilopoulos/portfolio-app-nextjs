@@ -17,6 +17,13 @@ export const ClaudeCode: Story = {
   play: async ({ canvas }) => {
     const writeText = spyOn(navigator.clipboard, 'writeText').mockResolvedValue();
     await expect(canvas.getByRole('region', { name: 'Add me to your AI' })).toBeVisible();
+    await expect(canvas.getByText(/^This server is read-only, no sign-in\./)).toBeVisible();
+    const source = canvas.getByRole('link', { name: 'Read the code' });
+    await expect(source).toHaveAttribute(
+      'href',
+      expect.stringMatching(/\/app\/api\/mcp\/route\.ts$/),
+    );
+    await expect(source).toHaveAttribute('target', '_blank');
     await userEvent.click(canvas.getByRole('button', { name: 'Copy Claude Code command' }));
     await expect(writeText).toHaveBeenCalledWith(
       `claude mcp add --transport http giannis ${mcpUrl}`,
