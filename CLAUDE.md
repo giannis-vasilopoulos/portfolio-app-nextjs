@@ -43,7 +43,7 @@ The site is moving to App Router + Tailwind v4 + shadcn/ui on Base UI. Read befo
 
 ## React component size & splitting
 
-TS/TSX code follows [.claude/rules/conventions.md](.claude/rules/conventions.md) (stable IDs A1–D13; oxlint enforces most of them). `/split-scan` lists refactor candidates; `/conventions-scan` checks a diff against the conventions.
+TS/TSX code follows [.claude/rules/conventions.md](.claude/rules/conventions.md) (stable IDs A1–E2; oxlint enforces most of them). `/split-scan` lists refactor candidates; `/conventions-scan` checks a diff against the conventions.
 
 Target 150–250 lines per component file (tests excluded); past 250, split _before_ adding more. Hard ceiling 300 effective lines (blank and comment lines skipped): a PostToolUse hook warns when an edit crosses it. Then stop and propose a split instead of growing the file. Split on responsibility, not line count: under ~100 lines with single-use pieces stays one file.
 
