@@ -71,9 +71,17 @@ experience:
     company: Better Collective
     logo: better-collective
     outcome: >-
-      Led the Next.js App Router migration with ISR/SSG and a Redis cache handler: green Core Web
-      Vitals and the #1 performance ranking in the BC portfolio. CI/CD with GitHub Actions. Moved to
+      Led a frontend, backend and DevOps team through the two-phase rebuild of SvenskaFans.com, a
+      sports community with around 5 million monthly visits (2023): a new Next.js App Router frontend
+      with ISR/SSG (June 2024), then a redesign on a new Laravel backend with a Redis cache handler
+      (2025). Green Core Web Vitals and the #1 performance ranking among Better Collective's sites.
+      Also built features for DailyFaceoff.com and HockeyFights.com. CI/CD with GitHub Actions;
       agentic engineering with Cursor from February 2026.
+    homeOutcome: >-
+      Led the two-phase rebuild of SvenskaFans.com (around 5 million monthly visits in 2023): a new
+      Next.js frontend, then a redesign on a new Laravel backend. Green Core Web Vitals and #1 for
+      performance among Better Collective's sites. Also built features for DailyFaceoff.com and
+      HockeyFights.com.
   - from: '2022-09'
     to: '2023-11'
     role: Chapter Lead Frontend Development
@@ -135,7 +143,7 @@ languages:
 metrics:
   - value: '#1'
     label: site performance ranking
-    context: across the Better Collective portfolio
+    context: SvenskaFans.com, across Better Collective's sites
   - value: −57%
     label: page load time
     context: Next.js migration, Vodafone

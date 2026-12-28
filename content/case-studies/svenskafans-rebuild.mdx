@@ -1,0 +1,129 @@
+---
+title: Rebuilding SvenskaFans.com in two launches
+fig: 2
+year: 2025
+role: Lead Frontend Engineer, leading a cross-functional team
+outcome: "Green Core Web Vitals and the #1 performance ranking among Better Collective's sites."
+deck: >-
+  A Swedish sports community with around 5 million monthly visits moved from a client-rendered React
+  app to the Next.js App Router, then to a new design and a new backend. Two launches, a year apart.
+tldr: >-
+  The old homepage reached the browser as an empty page. Phase 1 replaced the frontend and kept the
+  CMS. Phase 2 redesigned the site on a new Laravel backend.
+team: Frontend, backend and DevOps
+tech:
+  [
+    Next.js App Router,
+    React,
+    TypeScript,
+    ISR,
+    Redis,
+    Laravel,
+    AWS ECS,
+    Kubernetes,
+    CloudFront,
+    GitHub Actions,
+  ]
+category: Performance
+# Before publishing: add field data (CrUX) for both launches.
+draft: true
+---
+
+## An empty first response
+
+SvenskaFans.com is a Swedish community for football, hockey, motorsport and bandy fans, running
+since 2000. When Better Collective bought it in 2023, it had around 5 million monthly visits and
+more than 750 active contributors[^audience].
+
+Its frontend was a React 16 single-page app with Redux and GraphQL, served as static files from S3
+through CloudFront. The HTML held one empty `<div>`. Readers saw nothing until the JavaScript had
+loaded, run and fetched the content, and any crawler that doesn't run JavaScript saw nothing at all.
+
+## Constraints
+
+- **A live community at scale.** The forums are the heart of the site: on 1 July 2025 the homepage
+  showed 1,264 new posts in the Malmö forum alone[^archive]. It had to keep running while everything
+  under it changed.
+- **A custom CMS.** It stayed in place for the first launch, so the new frontend had to fit it.
+- **A fixed deadline.** The new backend needed more time than the date allowed.
+- **Third-party scripts.** Ads, analytics and social embeds load on the same pages the team had to
+  make fast.
+
+## Two launches
+
+**Phase 1, June 2024: the frontend.** A new Next.js App Router app replaced the whole React app, on
+top of the existing CMS. Pages are prerendered and regenerated in the background (ISR)[^isr].
+
+**Phase 2, 2025: the design and the backend.** The site got a full redesign and moved from the custom
+CMS to a new Laravel backend. The page cache moved to Redis.
+
+## Key decisions
+
+- **Split the release.** The plan was to ship the new frontend and backend together. I raised the risk
+  of replacing the whole system in one release, with a deadline ahead and the backend still in
+  progress, and proposed launching the Next.js frontend first on the existing CMS. Readers got the
+  new site about a year before the new backend was ready.
+- **Move the page cache to Redis.** By default, Next.js kept its cache on the containers' own storage,
+  and on AWS ECS those volumes kept growing. I proposed a Redis cache handler, which shipped with
+  phase 2.
+- **Serve from cache, refresh in the background.** After the first launch the CDN could keep the
+  homepage for 60 seconds, then serve the old copy while a new one was built. A traffic peak mostly
+  hits the cache, not the servers.
+- **Put the content in the HTML.** Text, links and headings arrive in the first response. JavaScript
+  adds to the page instead of creating it.
+
+## What changed
+
+Homepage, measured from public Internet Archive captures[^archive]:
+
+| In the first response | Before (Jan 2024) | Phase 1 (Aug 2024) | Phase 2 (Jul 2025) |
+| --------------------- | ----------------- | ------------------ | ------------------ |
+| Words of content      | 0                 | about 4,600        | about 1,700        |
+| Links                 | 0                 | 804                | 313                |
+| HTML size, gzip       | 2 KB              | 195 KB             | 129 KB             |
+
+Before, a reader waited for three steps in a row: the HTML, then the JavaScript, then the content from
+the API. Now the content comes with the first one.
+
+The site reached green Core Web Vitals and ranked #1 for performance among Better Collective's sites.
+
+## Security and infrastructure
+
+- **Comments that can be traced.** I noticed a gap in how comments were authorised and started the
+  fix. Posting now needs authorisation and leaves a trace, which closed a route for spam and
+  malicious content.
+- **Containers behind a load balancer.** The old frontend was a set of static files on S3. The new
+  one runs in containers on AWS, with ECS and Kubernetes, and a load balancer spreads the traffic
+  across them.
+- **Routine releases.** Changes go out through a GitHub Actions pipeline to AWS.
+
+## Trade-offs
+
+| Chose                      | Gained                                            | Gave up                                                  |
+| -------------------------- | ------------------------------------------------- | -------------------------------------------------------- |
+| Prerendered pages with ISR | Content in the first response, cached at the edge | Pages can be a little out of date                        |
+| Server-rendered content    | Readable before any JavaScript runs               | Much heavier HTML than an empty shell                    |
+| Two launches               | Smaller, separate risks                           | The new frontend had to work with two backends over time |
+
+The JavaScript didn't shrink much: the site's own files went from about 203 KB to about 181 KB gzip.
+The big change is what the page shows before they run.
+
+## What I'd do differently
+
+I'd use the strangler fig pattern[^strangler] for the releases. Phase 1 still replaced the whole
+frontend in one launch; moving it route by route would have made each release smaller and easier to
+undo. I'd also ask to be more involved in the backend from the start, to help it move faster.
+
+[^isr]:
+    Incremental Static Regeneration: a page is built once, served from cache, and rebuilt in the
+    background when it gets old.
+
+[^archive]:
+    Captures from 1 January 2024, 1 August 2024 and 1 July 2025. They show what the server sent, not
+    how fast it loaded for real users.
+
+[^strangler]: Replacing an old system piece by piece while it keeps running, until nothing of it is left.
+
+[^audience]:
+    Figures from [Better Collective's announcement](https://www.inderes.dk/en/releases/better-collective-expands-its-swedish-position-with-acquisition-of-leading-sports-media-brands-including-svenskafanscom-and-hockeysverigese)
+    of 15 August 2023, before the rebuild.
