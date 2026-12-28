@@ -10,7 +10,7 @@ deck: >-
 tldr: >-
   I helped plan the move to Next.js, then built the page builder and the prepaid identity check end
   to end. As Chapter Lead I worked on caching, while real-user load time nearly halved.
-tech: [Next.js, React, TypeScript, Contentful, Redis, AWS, CloudFront]
+tech: [Next.js, React, TypeScript, Contentful, AWS, CloudFront]
 category: Architecture
 # Publish with the case-study page.
 draft: true
@@ -64,8 +64,8 @@ without a working camera can upload a file of the document instead.
 
 ## Caching
 
-As Chapter Lead I worked on the caching of the Next.js Pages Router: correct cache headers, and a
-Redis cache handler, so that every server shares one page cache.
+As Chapter Lead I worked on the caching of the Next.js Pages Router, mainly by setting correct cache
+headers.
 
 The homepage shows the change. On 3 June 2023 the server still rendered it on request, and the CDN
 kept each copy for 30 minutes. By 2 July it was prerendered: the CDN serves the stored copy while a
