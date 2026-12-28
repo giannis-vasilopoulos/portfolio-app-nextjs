@@ -1,6 +1,13 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { getAxeViolations } from './axe';
+import {
+  MAX_LAYOUT_SHIFT,
+  getLayoutShift,
+  getSlowestInteraction,
+  reportTiming,
+  slowDown,
+} from './vitals';
 
 // The header toggle starts at `md`; home.spec covers the entry points phones have.
 test.skip(({ isMobile }) => isMobile);
@@ -54,6 +61,26 @@ test('the footer stays out of view while the markdown loads', async ({ page }) =
   gate.resolve();
   await expect(panel).toContainText('# Giannis Vasilopoulos');
   await expect(page.getByRole('contentinfo')).not.toBeInViewport();
+});
+
+test('opening Agent View does not shift the page', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'only Chromium reports these timings');
+  await page.goto('/', { waitUntil: 'networkidle' });
+  // After the load: on a slowed `next dev` the click comes before hydration and is lost.
+  await slowDown(page);
+  await openAgentView(page);
+  await expect(page.getByRole('tabpanel', { name: 'Markdown' })).toContainText(
+    '# Giannis Vasilopoulos',
+  );
+  expect(await getLayoutShift(page)).toBeLessThan(MAX_LAYOUT_SHIFT);
+
+  await page.getByRole('tab', { name: 'MCP tools' }).click();
+  await expect(page.getByRole('button', { name: 'Call get_cv' })).toBeVisible();
+  await page.getByRole('button', { name: 'Back to Human view' }).click();
+  await expect(getAgentHeading(page)).toBeHidden();
+  // Report only, until the CI runners' normal range is known.
+  const slowest = await getSlowestInteraction(page);
+  reportTiming(`Agent View, slowest interaction, limit 200ms: ${slowest || 'under 104'}ms`);
 });
 
 test('the human page keeps its scroll position', async ({ page }) => {
