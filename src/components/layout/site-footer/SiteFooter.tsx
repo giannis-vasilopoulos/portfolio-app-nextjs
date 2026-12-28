@@ -4,11 +4,18 @@ import { CvMenu } from 'components/common/cv-menu/CvMenu';
 import { SiteLink } from 'components/layout/site-link/SiteLink';
 import { cn } from 'cn';
 import { formatMonth } from 'lib/content/format-month';
+import { REPO_URL } from 'lib/repo-url';
 import { AgentViewButton } from './AgentViewButton';
 
 const LINKS = [
   { href: '/about', label: 'About' },
   { href: '/#contact', label: 'Contact' },
+  {
+    href: REPO_URL,
+    label: 'Source on GitHub',
+    target: '_blank',
+    rel: 'noopener noreferrer',
+  },
 ] as const;
 
 const cellClasses = 'border border-border px-2 py-1.5 leading-[normal]';
@@ -39,10 +46,10 @@ export const SiteFooter = ({ cv, commitSha }: SiteFooterProps): JSX.Element => {
           aria-label="Footer"
           className="flex flex-wrap gap-5"
         >
-          {LINKS.map(({ href, label }) => (
+          {LINKS.map(({ label, ...link }) => (
             <SiteLink
-              key={href}
-              href={href}
+              key={link.href}
+              {...link}
               className="flex min-h-11 items-center text-body-sm text-fg underline"
             >
               {label}
