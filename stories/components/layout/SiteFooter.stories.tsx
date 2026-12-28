@@ -25,6 +25,10 @@ export const Default: Story = {
       'href',
       '/#contact',
     );
+    await expect(canvas.getByRole('link', { name: 'Source on GitHub' })).toHaveAttribute(
+      'href',
+      'https://github.com/giannis-vasilopoulos/portfolio-app-nextjs',
+    );
     await expect(canvas.getByRole('button', { name: 'Download CV (PDF)' })).toHaveAttribute(
       'aria-haspopup',
       'menu',
