@@ -497,5 +497,51 @@ const FORMAT_PRICE: Record<Currency, (cents: number) => string> = {
 };
 ```
 
+## E. Modern syntax
+
+**E1 — Destructure where possible:** props and params in the signature, objects, tuples, defaults,
+and rest to omit a key. Keep `obj.field` when destructuring breaks something: a method that needs its
+`this`, a discriminated union not narrowed yet, a clashing name that reads better qualified, or
+`process.env.NEXT_PUBLIC_*`: Next inlines only the literal access, and the pre-commit `oxlint --fix`
+destructures a same-name const, so give it a camelCase name. One item by position: `.at()`, not `[, , x]`.
+*Names the fields used once, up front · oxlint `prefer-destructuring` (same-name object
+fields only; the rest by review)*
+```ts
+const status = order.status;                          // ❌
+const total = order.total;                            // ❌
+const { status, total } = order;                      // ✅
+const Row = (props: RowProps): JSX.Element => …;      // ❌
+const Row = ({ order }: RowProps): JSX.Element => …;  // ✅
+const { NEXT_PUBLIC_KEY } = process.env;              // ❌ undefined in the browser
+const NEXT_PUBLIC_KEY = process.env.NEXT_PUBLIC_KEY;  // ❌ --fix turns it into the line above
+const key = process.env.NEXT_PUBLIC_KEY;              // ✅
+```
+
+**E2 — Prefer the modern ESNext form when it's safe where the code runs.** Next compiles new
+*syntax* but polyfills few new *methods*, and `lib: esnext` lets `tsc` accept them all, so check
+MDN for a method not listed here:
+- **Everywhere:** `?.`, `??`, `??=`, `.at()`, `findLast`, `Object.hasOwn`, `structuredClone`,
+  `replaceAll`, `Error` `cause`; `toSorted`/`toReversed`/`toSpliced`/`with` too (missing only in
+  Firefox 111–114, accepted).
+- **Server, build scripts and tests only** (Node 24): `Object.groupBy`, `Promise.withResolvers`,
+  `Promise.try`, `Array.fromAsync`, `Set` methods (`union`, …), iterator helpers, `RegExp.escape`.
+  Client components, and `lib/` files they import, must run on Next's browser floor (Chrome/Edge/Firefox
+  111, Safari 16.4).
+- **Nowhere:** proposals below stage 4, or a polyfill added only for nicer syntax.
+
+*Shorter and non-mutating, but a missing method crashes at runtime with every check green · oxlint
+`unicorn/no-array-sort`, `unicorn/no-array-reverse`, `unicorn/prefer-at`, `prefer-object-has-own`,
+`unicorn/prefer-structured-clone`, `unicorn/prefer-string-replace-all`, `preserve-caught-error`; browser
+safety by review*
+```ts
+const last = orders[orders.length - 1];                   // ❌
+const last = orders.at(-1);                               // ✅
+const sorted = [...orders].sort(compareByDate);           // ❌
+const sorted = orders.toSorted(compareByDate);            // ✅
+const copy = JSON.parse(JSON.stringify(order)) as Order;  // ❌
+const copy = structuredClone(order);                      // ✅
+Object.groupBy(orders, ({ status }) => status);           // ❌ in a client component, ✅ in a route handler
+```
+
 Styling (Tailwind utilities + `cva` variants) and component splitting: see "React component size
 & splitting" in `CLAUDE.md`.

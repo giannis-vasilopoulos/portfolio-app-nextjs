@@ -50,6 +50,17 @@
         "typescript/prefer-nullish-coalescing": "error",
         "typescript/prefer-optional-chain": "error",
         "prefer-const": "error",
+        "prefer-destructuring": [
+          "error",
+          {
+            "VariableDeclarator": { "object": true, "array": false },
+            "AssignmentExpression": { "object": false, "array": false }
+          }
+        ],
+        "prefer-object-has-own": "error",
+        "unicorn/prefer-at": "error",
+        "unicorn/prefer-string-replace-all": "error",
+        "unicorn/prefer-structured-clone": "error",
         "import/no-cycle": "error",
         "import/no-relative-parent-imports": "error",
         "eqeqeq": "error",
