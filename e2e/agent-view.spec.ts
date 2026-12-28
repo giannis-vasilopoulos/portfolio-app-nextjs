@@ -39,6 +39,23 @@ test('the toggle swaps the page for what agents read, and back', async ({ page }
   await expect(page.locator('#main')).toBeFocused();
 });
 
+test('the footer stays out of view while the markdown loads', async ({ page }) => {
+  await page.goto('/about');
+  const gate = Promise.withResolvers<void>();
+  await page.route('**/about', async (route) => {
+    await gate.promise;
+    await route.continue();
+  });
+  await openAgentView(page);
+  const panel = page.getByRole('tabpanel', { name: 'Markdown' });
+  await expect(panel).toContainText('Loading…');
+  await expect(page.getByRole('contentinfo')).not.toBeInViewport();
+
+  gate.resolve();
+  await expect(panel).toContainText('# Giannis Vasilopoulos');
+  await expect(page.getByRole('contentinfo')).not.toBeInViewport();
+});
+
 test('the human page keeps its scroll position', async ({ page }) => {
   await page.goto('/about');
   await page.evaluate(() => window.scrollTo({ top: 600, behavior: 'instant' }));

@@ -25,7 +25,7 @@ export const AgentViewPage = (): JSX.Element => {
   }, [replotView]);
 
   return (
-    <div className="flex flex-col gap-5 px-5 pt-6 pb-12 md:px-16 md:pt-12 md:pb-24">
+    <div className="flex min-h-lvh flex-col gap-5 px-5 pt-6 pb-12 md:px-16 md:pt-12 md:pb-24">
       <h1
         ref={focusHeading}
         tabIndex={-1}
