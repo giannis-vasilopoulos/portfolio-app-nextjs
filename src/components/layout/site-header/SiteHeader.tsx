@@ -41,6 +41,8 @@ export const SiteHeader = ({ cv }: SiteHeaderProps): JSX.Element => (
       <div className="flex items-center gap-2">
         <a
           href={REPO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           aria-label="Source on GitHub"
           className={cn(buttonVariants({ variant: 'ghost', size: 'icon-sm' }), 'max-md:hidden')}
         >
