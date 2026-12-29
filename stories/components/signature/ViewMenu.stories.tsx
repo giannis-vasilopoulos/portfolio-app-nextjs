@@ -2,12 +2,14 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, screen, userEvent, waitFor } from 'storybook/test';
 import { AgentViewProvider } from 'components/signature/agent-view-provider/AgentViewProvider';
 import { ViewMenu } from 'components/signature/view-menu/ViewMenu';
+import { preloadAgentViewPage } from './preload-agent-view-page';
 
 const meta = {
   title: 'Components/Signature/ViewMenu',
   component: ViewMenu,
   // Base UI's focus guards are focusable on purpose: they hand focus on as soon as they get it.
   parameters: { a11y: { context: { exclude: ['[data-base-ui-focus-guard]'] } } },
+  beforeEach: preloadAgentViewPage,
   decorators: [
     (Story) => (
       <AgentViewProvider>
