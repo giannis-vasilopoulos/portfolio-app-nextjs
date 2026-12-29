@@ -18,5 +18,15 @@ export const Default: Story = {
     const label = canvas.getByText(/edge ends here/).getBoundingClientRect();
     const leader = canvas.getByRole('img').querySelector('.stroke-line-muted');
     await expect(label.right).toBeLessThan(leader?.getBoundingClientRect().left ?? 0);
+    // The canvas starts both names 24 units in, which leaves the short one off centre.
+    const [you, link] = ['You', 'This link'].map((name) => {
+      const { left, width } = canvas.getByText(name).getBoundingClientRect();
+
+      return left + width / 2;
+    });
+    const drawing = canvas.getByRole('img').getBoundingClientRect();
+    const getCenter = (x: number): number => drawing.left + (x / 420) * drawing.width;
+    await expect(you).toBeCloseTo(getCenter(75), 0);
+    await expect(link).toBeCloseTo(getCenter(235), 0);
   },
 };

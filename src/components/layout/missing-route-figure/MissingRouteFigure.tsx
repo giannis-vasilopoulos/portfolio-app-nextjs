@@ -8,7 +8,7 @@ export const MissingRouteFigure = (): JSX.Element => (
       aria-label="Drawing: two connected nodes, You and This link, and a third node, 404, whose connection stops short."
       className="h-auto w-full max-w-130 fill-none stroke-line stroke-(length:--figure-stroke-width) [&_text]:stroke-none"
     >
-      <path d="M20 70h110v56H20zM180 70h110v56H180zM130 98h46M290 98h32" />
+      <path d="M20 70h110v56H20zM180 70h110v56H180zM130 98h50M290 98h32" />
       <path
         d="M330 70h80v56h-80z"
         className="stroke-[1.2] [stroke-dasharray:var(--figure-placeholder-dash)]"
@@ -17,15 +17,15 @@ export const MissingRouteFigure = (): JSX.Element => (
         d="M326 126v34h-36"
         className="stroke-line-muted stroke-(length:--figure-leader-width) [stroke-dasharray:var(--figure-leader-dash)]"
       />
-      <g className="fill-fg text-[13px] font-semibold">
+      <g className="fill-fg text-[13px] font-semibold [text-anchor:middle]">
         <text
-          x="44"
+          x="75"
           y="102"
         >
           You
         </text>
         <text
-          x="204"
+          x="235"
           y="102"
         >
           This link
