@@ -350,7 +350,7 @@
    "x": 10640,
    "y": 0,
    "w": 1440,
-   "h": 3870,
+   "h": 4240,
    "title": "8 · Changelog (1.0 → 1.3)",
    "page": "gv-tokens"
   },
@@ -358,7 +358,7 @@
    "x": 0,
    "y": 0,
    "w": 1440,
-   "h": 6400,
+   "h": 6565,
    "title": "Home — 1440 · dark (primary)",
    "page": "site-home"
   },
@@ -374,7 +374,7 @@
    "x": 1990,
    "y": 0,
    "w": 1440,
-   "h": 6400,
+   "h": 6565,
    "title": "Home — 1440 · light",
    "page": "site-home"
   },
@@ -390,7 +390,7 @@
    "x": 1520,
    "y": 5420,
    "w": 390,
-   "h": 5400,
+   "h": 5733,
    "title": "Home — 390 · dark · 2/2",
    "page": "site-home"
   },
@@ -398,13 +398,13 @@
    "x": 3510,
    "y": 5420,
    "w": 390,
-   "h": 5400,
+   "h": 5733,
    "title": "Home — 390 · light · 2/2",
    "page": "site-home"
   },
   "site/CV-States.dc.html": {
    "x": 0,
-   "y": 6420,
+   "y": 6700,
    "w": 1440,
    "h": 1500,
    "title": "Download CV — global states · dark",
@@ -412,7 +412,7 @@
   },
   "site/CV-States-Light.dc.html": {
    "x": 1990,
-   "y": 6420,
+   "y": 6700,
    "w": 1440,
    "h": 1500,
    "title": "Download CV — global states · light",
@@ -462,25 +462,28 @@
    "x": 0,
    "y": 0,
    "w": 1440,
-   "h": 6500,
-   "title": "/workflow — 1440 (+ By the numbers)",
-   "page": "site-workflow"
+   "h": 6582,
+   "title": "/workflow — 1440 · dark",
+   "page": "site-workflow",
+   "is_interactive": true
   },
   "site/Workflow-390.dc.html": {
    "x": 1520,
    "y": 0,
    "w": 390,
-   "h": 3900,
-   "title": "/workflow — 390 · 1/2",
-   "page": "site-workflow"
+   "h": 3538,
+   "title": "/workflow — 390 · dark · 1/2",
+   "page": "site-workflow",
+   "is_interactive": true
   },
   "site/Workflow-390-2.dc.html": {
    "x": 1520,
-   "y": 4020,
+   "y": 3658,
    "w": 390,
-   "h": 6000,
-   "title": "/workflow — 390 · 2/2 (+ By the numbers)",
-   "page": "site-workflow"
+   "h": 4031,
+   "title": "/workflow — 390 · dark · 2/2",
+   "page": "site-workflow",
+   "is_interactive": true
   },
   "site/Caught-1440.dc.html": {
    "x": 1990,
@@ -662,7 +665,7 @@
    "x": 13680,
    "y": 0,
    "w": 1440,
-   "h": 5000,
+   "h": 8000,
    "title": "10 · Site components I ★",
    "page": "gv-components"
   },
@@ -862,25 +865,28 @@
    "x": 0,
    "y": 2980,
    "w": 1440,
-   "h": 6500,
+   "h": 6582,
    "title": "Workflow — 1440 · light",
-   "page": "site-light-ee"
+   "page": "site-light-ee",
+   "is_interactive": true
   },
   "site/Workflow-390-Light.dc.html": {
    "x": 1520,
    "y": 2980,
    "w": 390,
-   "h": 3900,
+   "h": 3538,
    "title": "Workflow — 390 · light",
-   "page": "site-light-ee"
+   "page": "site-light-ee",
+   "is_interactive": true
   },
   "site/Workflow-390-2-Light.dc.html": {
    "x": 1990,
    "y": 2980,
    "w": 390,
-   "h": 6000,
+   "h": 4031,
    "title": "Workflow — 390-2 · light",
-   "page": "site-light-ee"
+   "page": "site-light-ee",
+   "is_interactive": true
   },
   "site/System-1440-Light.dc.html": {
    "x": 0,
@@ -1030,7 +1036,7 @@
    "x": 12160,
    "y": 0,
    "w": 1440,
-   "h": 6050,
+   "h": 6200,
    "title": "9 · Motion · signature (GV 1.3)",
    "page": "gv-tokens"
   },
@@ -1537,6 +1543,133 @@
    "h": 1880,
    "title": "Where the edge text goes, 390 to 1440 · light",
    "page": "code-light"
+  },
+  "site/Workflow-Loop-States-1440.dc.html": {
+   "x": 1990,
+   "y": 2720,
+   "w": 1440,
+   "h": 2596,
+   "title": "Fig. W — states, 3 Slice open · 1440",
+   "page": "site-workflow",
+   "is_interactive": true
+  },
+  "site/Workflow-Gates-1440.dc.html": {
+   "x": 1990,
+   "y": 5440,
+   "w": 1440,
+   "h": 2896,
+   "title": "What must pass — all four · 1440",
+   "page": "site-workflow",
+   "is_interactive": true
+  },
+  "site/Workflow-Loop-States-390.dc.html": {
+   "x": 3510,
+   "y": 4020,
+   "w": 390,
+   "h": 3489,
+   "title": "Fig. W — states, 3 Slice open · 390",
+   "page": "site-workflow",
+   "is_interactive": true
+  },
+  "site/Workflow-Proto-1440.dc.html": {
+   "x": 4500,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "Loop motion + check picker — 1440 · dark · press Play",
+   "page": "site-workflow",
+   "is_interactive": true
+  },
+  "site/Workflow-Proto-390.dc.html": {
+   "x": 6020,
+   "y": 0,
+   "w": 390,
+   "h": 900,
+   "title": "Loop motion + check picker — 390 · dark",
+   "page": "site-workflow",
+   "is_interactive": true
+  },
+  "site/Workflow-Proto-1440-Light.dc.html": {
+   "x": 4500,
+   "y": 1120,
+   "w": 1440,
+   "h": 1000,
+   "title": "Loop motion + check picker — 1440 · light",
+   "page": "site-workflow",
+   "is_interactive": true
+  },
+  "site/Workflow-Proto-390-Light.dc.html": {
+   "x": 6020,
+   "y": 1120,
+   "w": 390,
+   "h": 900,
+   "title": "Loop motion + check picker — 390 · light",
+   "page": "site-workflow",
+   "is_interactive": true
+  },
+  "site/Workflow-Later-1440.dc.html": {
+   "x": 0,
+   "y": 8800,
+   "w": 1440,
+   "h": 2087,
+   "title": "later · Ask how this site was built + By the numbers · 1440",
+   "page": "site-workflow"
+  },
+  "site/Workflow-Later-390.dc.html": {
+   "x": 1520,
+   "y": 8800,
+   "w": 390,
+   "h": 3407,
+   "title": "later · 390",
+   "page": "site-workflow"
+  },
+  "site/Workflow-Loop-States-1440-Light.dc.html": {
+   "x": 2560,
+   "y": 2980,
+   "w": 1440,
+   "h": 2596,
+   "title": "Fig. W — states · 1440 · light",
+   "page": "site-light-ee"
+  },
+  "site/Workflow-Gates-1440-Light.dc.html": {
+   "x": 4080,
+   "y": 2980,
+   "w": 1440,
+   "h": 2896,
+   "title": "What must pass — all four · light",
+   "page": "site-light-ee"
+  },
+  "site/Workflow-Loop-States-390-Light.dc.html": {
+   "x": 5600,
+   "y": 2980,
+   "w": 390,
+   "h": 3489,
+   "title": "Fig. W — states · 390 · light",
+   "page": "site-light-ee"
+  },
+  "site/Workflow-Later-1440-Light.dc.html": {
+   "x": 6070,
+   "y": 2980,
+   "w": 1440,
+   "h": 2087,
+   "title": "later · 1440 · light",
+   "page": "site-light-ee"
+  },
+  "site/Workflow-Later-390-Light.dc.html": {
+   "x": 7590,
+   "y": 2980,
+   "w": 390,
+   "h": 3407,
+   "title": "later · 390 · light",
+   "page": "site-light-ee"
+  },
+  "site/Audit-3.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1680,
+   "title": "Audit 10 · Workflow + Home § 02",
+   "page": "audit"
   }
  },
  "order": [
@@ -1716,7 +1849,22 @@
   "site/Motion-Storyboard-Code-390-Light.dc.html",
   "site/Audit-2.dc.html",
   "site/Code-Edge-Text-1440.dc.html",
-  "site/Code-Edge-Text-1440-Light.dc.html"
+  "site/Code-Edge-Text-1440-Light.dc.html",
+  "site/Workflow-Loop-States-1440.dc.html",
+  "site/Workflow-Gates-1440.dc.html",
+  "site/Workflow-Loop-States-390.dc.html",
+  "site/Workflow-Proto-1440.dc.html",
+  "site/Workflow-Proto-390.dc.html",
+  "site/Workflow-Proto-1440-Light.dc.html",
+  "site/Workflow-Proto-390-Light.dc.html",
+  "site/Workflow-Later-1440.dc.html",
+  "site/Workflow-Later-390.dc.html",
+  "site/Workflow-Loop-States-1440-Light.dc.html",
+  "site/Workflow-Gates-1440-Light.dc.html",
+  "site/Workflow-Loop-States-390-Light.dc.html",
+  "site/Workflow-Later-1440-Light.dc.html",
+  "site/Workflow-Later-390-Light.dc.html",
+  "site/Audit-3.dc.html"
  ],
  "notes": {
   "tA": {
@@ -1791,7 +1939,7 @@
   "hm1": {
    "x": 4000,
    "y": 520,
-   "text": "Motion · section reveals\n\nScroll-driven view(), entry 0→30%, opacity + --motion-rise 8px (token since 1.3; components keep --motion-settle 4px). §02 sheets use M3 instead: 16px + --rotate-sheet −0.6° → flat. Default CSS = final state; off under reduced motion and the site Motion switch.",
+   "text": "Motion · section reveals\n\nScroll-driven view(), entry 0→30%, opacity + --motion-rise 8px (token since 1.3; components keep --motion-settle 4px). The engineering sheets use M3 instead: 16px + --rotate-sheet −0.6° → flat. Default CSS = final state; off under reduced motion and the site Motion switch.",
    "w": 380,
    "fill": "blue",
    "page": "site-home"
@@ -1865,7 +2013,7 @@
    "y": -300,
    "text": "Site · Workflow",
    "kind": "title1",
-   "maxW": 3900,
+   "maxW": 6400,
    "page": "site-workflow"
   },
   "t-site-labs-system": {
@@ -1914,7 +2062,7 @@
    "w": 380,
    "fill": "blue",
    "page": "site-workflow",
-   "text": "Fig. W is interactive\n\nEach stage is a button (aria-expanded) controlling one detail region; ←/→ move between stages. Strokes draw in on scroll; reduced motion = final drawing. Stage 5 shown expanded.\n\nHuman checkpoints are black stamps with icon + word — never colour-only. Public-safe: no employer, client, repo or ticket names."
+   "text": "Fig. W is one loop with two ends\n\nEach stage is a native disclosure, one open at a time. The figure is complete with all of them closed.\n\nMy words, please check: the Why lines, the toolbox descriptions, and which checks run for each kind of change.\n\nIn [brackets]: file links, and three level names.\n\n“Five browser setups” turns from Solo to Both by changing one word."
   },
   "t-ai": {
    "x": 0,
@@ -1951,9 +2099,9 @@
   "t-audit": {
    "x": 0,
    "y": -300,
-   "text": "Audit · rev 4.5",
+   "text": "Audit · rev 4.6",
    "kind": "title1",
-   "maxW": 2960,
+   "maxW": 4480,
    "page": "audit"
   },
   "tLightEE": {
@@ -2067,6 +2215,14 @@
    "fill": "blue",
    "page": "motion",
    "text": "How to try it\n\nPress Play. Pick Code. Scroll: lower parts draw as they arrive. Hover or Tab to a label, open it, pick a note, go Next, go Back.\n\nSpeed 1/5 slows every step. Motion: off shows the reduced version. New reading changes two values in the strip.\n\n390: on the site the toggle sits in “This site talks to agents.” It is in the grey bar here only so you can reach it."
+  },
+  "t-wf-later": {
+   "x": 0,
+   "y": 8500,
+   "text": "Later",
+   "kind": "title1",
+   "maxW": 1900,
+   "page": "site-workflow"
   }
  },
  "designSystems": []

@@ -238,6 +238,7 @@
   --motion-rise: 8px;
   --motion-settle: 4px;
   --rotate-sheet: -0.6deg;
+  --rotate-annotation: -1.5deg; /* the human stamp, never above 2 */
   --scale-overlay-in: 0.96;
   --scale-menu-in: 0.97;
   --scale-tooltip-in: 0.98;
