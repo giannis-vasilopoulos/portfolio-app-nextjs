@@ -15,7 +15,7 @@ Every PR must pass the "PR size" check: at most 200 changed lines, counted by `b
 ## Mode B: splitting an existing branch
 
 1. Run `bash ~/.claude/scripts/pr-size.sh ${ARGUMENTS:-origin/master}` to see the counted size and the per-file table.
-2. Read the diff (`git diff <base>` plus untracked files) and group the files into slices using the rules below. If one file alone is over 200, split it by hunks (stage parts) or flag it for the `size/override` label (renames, file moves only).
+2. Read the diff (`git diff <base>` plus untracked files) and group the files into slices using the rules below. If one file alone is over 200, split it by hunks (stage parts) or, if it fits a case below, flag it for the `size/override` label.
 3. Present the slice table and wait for approval. Don't touch git until approved.
 4. After approval, build stacked branches without losing work:
    - First save everything on a backup branch (not a stash): `git switch -c backup/<branch>-<date>`, commit all changes including untracked files.
@@ -29,7 +29,18 @@ Every PR must pass the "PR size" check: at most 200 changed lines, counted by `b
 - **Order by dependency**: data/types → utilities → primitives → components → pages → deletion of legacy.
 - **One concern per PR**: the title says it in one conventional-commit line.
 - Tests, stories and docs ride with the code they cover (they don't count toward the limit).
-- **Unsplittable changes** (several shadcn components added by `pnpm dlx shadcn add`, generated code, pure moves/renames): their own PR, containing only that part. Mark the row `override` in the table, and tell the owner: it's over the limit by N lines, why it can't be split, and to push it with the `size/override` label. Say the same in the PR description.
+- **At most 5 PRs in a stack.** More slices → start the next stack after this one merges.
+- **Unsplittable changes** (cases below): their own PR, containing only that part. Mark the row `override` in the table, and tell the owner: it's over the limit by N lines, why it can't be split, and to push it with the `size/override` label. Say the same in the PR description.
+
+### When a PR may go over the limit
+
+Only these cases. "Too much work to split" isn't one.
+
+- Generated or exported files: several shadcn components from the CLI, design tokens from the canvas (#154).
+- One mechanical pass, such as a reformat (#143).
+- Deleting code nothing uses (#223).
+- A lint rule with the fixes it forces (#174).
+- Pure moves or renames.
 
 ## Output
 

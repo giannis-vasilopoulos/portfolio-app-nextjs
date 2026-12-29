@@ -62,7 +62,7 @@ Never mix a split with a behaviour change in one PR.
 ## Conventions
 
 - **Conventional Commits**, enforced by commitlint on commits (husky) and on PR titles (CI).
-- **PRs ≤ 200 counted lines** (tests, Markdown, YAML, lock files, license files, `docs/` excluded). Plan splits with `/split-prs`. An unsplittable PR (generated code, pure moves) needs the `size/override` label, which the owner adds.
+- **PRs ≤ 200 counted lines** (tests, Markdown, YAML, lock files, license files, `docs/` excluded). Plan splits with `/split-prs`. A stack holds at most 5 PRs. An unsplittable PR needs the `size/override` label, which the owner adds; `/split-prs` lists the allowed cases.
 - **Comments**: one line, the why only, in every language (TS/TSX, CSS, YAML, shell); see conventions D10.
 - **UI steps**: after the reviews, run `/visual-qa` (1440/390, light/dark) against the canvas before handing over; tests and reviews don't count as a visual check.
 - CI on every PR: format:check, lint, typecheck, knip, unit tests (Vitest), build, e2e (Playwright + axe; page specs also in Firefox, WebKit, iPhone and Pixel), PR size, commitlint, Workflow lint (actionlint + zizmor), GitGuardian.

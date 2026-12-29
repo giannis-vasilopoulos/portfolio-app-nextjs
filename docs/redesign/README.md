@@ -58,11 +58,12 @@ Sources: [GreatFrontEnd](https://www.greatfrontend.com/blog/frontend-developer-p
    - A switch in the header morphs the page (with a view transition) into what an agent sees: the markdown, the JSON-LD, the WebMCP tool list and the MCP manifest.
    - Very eye-catching, and it explains AI-native web design in one click.
 5. **"How I build with AI" page (`/workflow`)**
-   - An interactive diagram of your real agentic pipeline: ticket → plan (grilled, ADR when warranted) → slice into ≤200-line stacked PRs → implement (ponytail + graphify + Context7) → Stop-hook review (`/ponytail-review` → `/code-review`) → `/perf-check` → PR prep → ship → feedback. See the Prompt 4 `/WORKFLOW` spec.
-   - Show real `CLAUDE.md` and skill snippets, and the hooks.
-   - A **quality gates** stage in three layers: pre-commit (gitleaks, oxlint, oxfmt, typecheck, related unit tests, actionlint, zizmor), pre-push (knip, all tests) and CI (the same checks plus build, e2e, pr-size, commitlint and GitGuardian). This shows that AI output passes the same gates as human code.
-   - Add metrics if you track them (PR size, review findings caught, cycle time).
-   - Open-source your skills and link them. This is what separates "uses ChatGPT" from "AI-enabled senior engineer".
+   - One loop with two ends: the same method alone and in a team. Solo starts from an idea and a design canvas; a team starts from a ticket. The middle is shared. Four stamps show where a person decides.
+   - One real PR from plan to lesson, including what QA failed after the visual check passed.
+   - A gate picker (riskier change, more checks), what the agent does in a team, how a repeated miss becomes a rule or a hook, and the toolbox with links to the public files.
+   - Readable by agents too: markdown, `llms.txt` and a `get_workflow` MCP tool. A short section on Home links to it.
+   - Later, when their data exists: "By the numbers" (Prompt 9), "Ask how this site was built" (Prompt 8), "Caught in review" (Prompt 4b).
+   - Design: Prompt 11, which replaces the `/WORKFLOW` block of Prompt 4.
 6. **On-device AI demo**
    - Chrome built-in AI (Summarizer and Prompt API) gives a "TL;DR this case study" button that runs locally.
    - Feature-detect it and fall back to the server. This shows you know the platform's AI too, not just APIs.
@@ -102,7 +103,7 @@ Sources: [GreatFrontEnd](https://www.greatfrontend.com/blog/frontend-developer-p
 | Toolchain and quality gates | **oxlint** (type-aware via `oxlint-tsgolint`; react, nextjs, jsx-a11y, import, vitest plugins) and **oxfmt** (built-in Tailwind class sorting incl. `cn`) replace ESLint and Prettier. **commitlint** (Conventional Commits) runs in husky and CI. Git hooks also run gitleaks, typecheck, related tests, actionlint and zizmor before a commit, and knip and all tests before a push. CI repeats them and adds GitGuardian (ADR-0002, amendment of 2026-12-13). A **pr-size** CI check enforces ≤200 changed lines (additions + deletions) (`size/override` label to bypass). **Vitest** covers units, hooks and AI route handlers (with a mocked model); **Playwright** covers e2e, visual snapshots and axe a11y. Also Lighthouse CI budgets, TS strict, and `next-devtools-mcp` in `.mcp.json`. See [ADR-0002](../adr/0002-toolchain-and-quality-gates.md). |
 | Analytics                   | Remove the dead UA beacon. Use cookieless analytics plus real-user Web Vitals so you can drop Cookiebot.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 
-Rollout (≤200 counted lines per PR; updated 2026-12-27, see ADRs 0004–0006 and 0015): quick fixes on the live site (robots policy) → foundation (ADRs, Vitest + Playwright, GV tokens + fonts, shadcn init, App Router shell with metadata, robots and sitemap) → content (MDX via content-collections) → analytics (PostHog cookieless, drop GTM/Cookiebot) → home on App Router (legacy deps deleted) → agent layer (llms.txt, CV, real MCP, Agent View) → first case study → Under the hood (ADR-0015) → other case studies → Ask Giannis → /workflow, /system, writing, ⌘K, labs.
+Rollout (≤200 counted lines per PR; updated 2026-12-28, see ADRs 0004–0006 and 0015): quick fixes on the live site (robots policy) → foundation (ADRs, Vitest + Playwright, GV tokens + fonts, shadcn init, App Router shell with metadata, robots and sitemap) → content (MDX via content-collections) → analytics (PostHog cookieless, drop GTM/Cookiebot) → home on App Router (legacy deps deleted) → agent layer (llms.txt, CV, real MCP, Agent View) → first case study → /workflow (Prompt 11) → Under the hood (ADR-0015) → other case studies → Ask Giannis → /system, writing, ⌘K, labs.
 
 ---
 
@@ -211,6 +212,8 @@ Implementation: shadcn/ui (Base UI flavor) + Tailwind v4.
 ```
 
 ### Prompt 4: Full site redesign
+
+The `/WORKFLOW` block is superseded by Prompt 11 (2026-12-28): it mixed the solo and the team setup.
 
 ```
 Redesign my whole portfolio with GV System and the component library. High fidelity, desktop 1440 + mobile 390 for every page, dark mode primary with light mode for Home.
@@ -544,3 +547,98 @@ Update the Audit page (contrast on highlighted lines, focus, hit targets, 320 re
 - When the source fails to load, the text is "The source did not load. The page itself is fine." It doesn't blame GitHub, because the source comes from this site.
 - File and client component names come from the build, not from the artboards: the prototypes and state sheets still show early guesses (`IntroSection`, `NowSheet`, `PrinciplesSheet`).
 - The "How I build with AI" link is left-aligned, as on `Code-Home-1440`; other Home artboards still centre it.
+
+### Prompt 11: How I build with AI, solo and in a team (2026-12-28)
+
+Paste in the same Claude Design project, after Prompt 10. It replaces the `/WORKFLOW` block of Prompt 4. The numbers were counted on 2026-12-28 from this repo and its merged PRs, without Dependabot.
+
+```
+Redesign /workflow, "How I build with AI", and add a small Home section for it. The current Workflow artboards mix two setups without saying so: how I work alone and how I work in a team. Show them as one loop with two ends. Replace the content; keep the visual language.
+
+Audience, in order: a hiring manager who skims for 20 seconds, then a senior engineer who checks whether it's true. The first must get two things without clicking: agents do the work while checks and a person decide what ships, and the same method works alone and in a team.
+
+Rules: B · Drafting Table and GV System 1.3.2. Existing tokens only; if one is missing, add it in gv/ and log it in the changelog. Every artboard at 1440 and 390, graphite (dark) and paper (light). WCAG 2.2 AA: 44px targets, visible focus, never colour-only. Motion budget B1–B8. Use the copy below as written. Don't add tools, commands, numbers or stages. Keep it public-safe: no employer, client or ticket names. No terminal, no robot or brain imagery, no glowing gradients.
+
+1. Header (site/Workflow-1440 and -390).
+   Label "§ Workflow". H1 "How I build with AI". Lede: "Agents do the work. Checks and I decide what ships. The same loop on my own and in a team."
+   Below it a three-cell strip in the ProofStrip style, captioned "Measured on this site's repository":
+   "112 of 117" / "pull requests at or under 200 lines" / "since 28 Nov 2026 · the other 5 are labelled exceptions"
+   "15" / "written decisions" / "2 reversed later"
+   "8" / "QA runs logged" / "2 found failures"
+   No "Copy my setup" button.
+
+2. § 01 "The loop", Fig. W. This is the main figure. One shared trunk with two entrances and two exits, like a rail line that splits at both ends. Both branches are always visible and have equal weight; there is no switch.
+   Entrances, stage 1 "Start":
+     Solo: "An idea and a design canvas."
+     In a team: "A ticket, its links and related tickets."
+   Trunk, stages 2 to 6, the same for both:
+     2 Plan: "Checks current docs, writes plan and risk, asks until nothing is assumed." Stamp "I approve the plan"
+     3 Slice: "Small pull requests, in stacks of up to 5." Two small limits: "Solo 200 changed lines", "Team 250 added lines"
+     4 Build: "One slice at a time."
+     5 Review: "Checks and reviews by risk." Stamp "I decide open findings"
+     6 QA: "A separate agent tests, never fixes."
+   Exits, stage 7 "Ship". This is one checkpoint, drawn once on each branch:
+     Solo: "Git hooks, then CI." Stamp "I read the diff and merge"
+     In a team: "Drafts the PR text and replies to reviewers." Stamp "I commit, push and post the replies"
+   The open detail of 3 Slice also holds a short list, "When a pull request may go over the limit":
+     "Generated or exported files" (#154)
+     "One mechanical pass, such as a reformat" (#143)
+     "Deleting code nothing uses" (#223)
+     "A lint rule with the fixes it forces" (#174)
+     "Pure moves or renames"
+     Closing line: "Only I add the label. 5 of 117 used it: 4 fit a rule, 1 should have been split."
+     Use this detail for the "open" state artboards, because it is the longest one.
+   The exits join again at 8 Learn: "Proposes lessons." Stamp "I approve what is saved". A return line runs back to Start, labelled "the next change starts with better rules".
+   The stamps are the HumanCheckpoint component and the most visible marks in the figure.
+   Each stage opens a detail directly under its own row or column: What, Why, and one link to a real file where it is public. It is a native disclosure: one open at a time, all closed at first, and the figure must be complete with all of them closed. Show default, hover, focus and open.
+   At 390 it is one vertical list. Start and Ship each show a "Solo" line and an "In a team" line under one heading; no side-by-side columns.
+
+3. § 02 "One real change". A vertical trace of one pull request, always open, drawn like a revision log. Label "PR #263 · switch any page between Human and Agent". Entries:
+   PLAN: "Planned as one pull request of about 140 lines. It came out at 293."
+   SLICE: "Over the limit, so split in two: 178 and 194 lines."
+   REVIEW: "The visual check passed. It compares final states."
+   QA, failed: "2 of 12 use cases failed. The sweep animation never played."
+   BUILD: "Fixed. A test now reads the animation midway."
+   QA, failed: "The fix had a side effect: Home's numbers replayed on return."
+   QA, passed: "3 of 3."
+   LEARN: "Saved: check animations midway, not only at the end."
+   The first failed entry is the visual peak of the page. Failed and passed use an icon and a word, not only colour. Links: "Pull request", "QA log", "The test".
+
+4. § 03 "What must pass". Lede: "A riskier change has to pass more, alone or in a team." A radio group with four choices: "Fix a few lines", "Adjust a component", "Add a page section", "Touch auth or secrets". Next to it the full list of checks; the ones this change needs are marked "runs", the others stay visible but quiet, marked "not needed". A line names the level: "Level: Normal · 100 lines or more". The list never changes height. It always ends with three fixed rows: "I read the diff", "Git hooks", "CI".
+   Checks, in order: web platform guides · format, lint, types, tests, unused code · conventions scan · ponytail review (is every line needed?) · simplify · code review (low, medium or high) · security review · visual check against the design · five browser setups · QA agent · deploy risk checked again · retro.
+   Show all four selections at 1440, and one at 390.
+
+5. § 04 "In a team". Lede: "Same loop. Other people depend on it, so the agent drafts and I post." Six rows, drawn as a spec sheet, not as cards. Each row: the job, the command in mono, and what the agent does.
+   "Understand a ticket" /jira: "Reads the ticket and related tickets, finds the code, drafts a comment."
+   "Stress-test the plan" grilling: "Asks in rounds, each question with a recommended answer."
+   "Answer reviewers" /pr-feedback: "Sorts comments into Fix, No change needed and Your call. Drafts the replies."
+   "Review a colleague's pull request" /pr-review: "Checks bugs, security, performance and conventions, then verifies each finding."
+   "Update dependencies" /dependabot-prs: "Reports likely breaks. Merges only the ones I name."
+   "Watch performance" web-probe: "Measures the running app against a saved baseline."
+   Footnote: "grilling comes from Matt Pocock's public skills. The other commands live in a private repository."
+
+6. § 05 "How it improves". Lede: "A mistake that comes back moves up a step, until a tool prevents it." Four rungs drawn as a rising stair:
+   Memory: "Check animations midway." (#263)
+   Rule: "Find tab panels by name. It came back a day later." (#249)
+   Skill step: "Double the estimate for UI code." (#252)
+   Enforcement: "Reviews were skipped, so a hook now blocks the handover." (#261)
+   At 390 the stair becomes a list and keeps its order.
+
+7. § 06 "The toolbox". A dense reference sheet, the quietest section on the page. Reuse LayerStack and CommandReference from gvc/10. Rows grouped by stage. Each row: name, what it does in up to eight words, a setup mark ("Solo", "Team" or "Both"), an origin ("Mine" or "Adopted"), and a link when it is public, otherwise the word "private". Marks use text, not only colour. No totals. grilling, domain-modeling and diagnosing-bugs link to their source, github.com/mattpocock/skills.
+   Start and plan: /design-review (solo), /refresh-design (solo), /jira (team), grilling (team, adopted), domain-modeling (team, adopted), impact (team), graphify (both, adopted), Context7 (both, adopted), decision records (both).
+   Slice and build: /split-prs (solo), gh stack (both, adopted), PR size meter (team), conventions (both), /split-scan (both), modern web guidance (both, adopted).
+   Review and QA: /visual-qa (solo), five browser setups (solo; may become "Both" later, so the mark must be easy to swap), web-probe (team), security-audit (team, adopted), diagnosing-bugs (team, adopted), step gate (both), /conventions-scan (both), ponytail-review (both, adopted), code review (both, adopted), QA agent (both).
+   Ship: public CI (solo), /small-commits, /pr, /pr-feedback, /pr-review, /pr-review-large, /dependabot-prs, /handoff (all team), PR size check (both).
+   Learn: /retro (both), /memory-audit (both).
+   At 390 each group is one closed disclosure with its name; at 1440 all groups are open.
+
+8. Home, new § 02 after "This site talks to agents." (site/Home-*). Title "How I build with AI." The loop as one line of eight words with the four stamps as small marks and a legend "● I decide". Two sentences: "The same loop on my own and in a team." and "On one pull request the visual check passed and QA still found an animation that never played." Link "See the whole loop →", left-aligned. Shorter than the agents section. Experience becomes § 03, Contact § 04. Remove the older "How I build with AI" link from the agents section.
+
+9. Navigation: "Workflow" in the header from 768 up, and in the footer. Not in the 390 header.
+
+10. Motion, existing tokens only. The loop's lines draw once when it scrolls into view (--duration-draw, --ease-plot): both entrances together, then the trunk, then both exits. The stamps then settle in order, 600ms in total. The return line draws last. The gate picker swaps its marks with --duration-fast and nothing moves. Everything else uses the normal section reveal. Reduced motion: final state at once.
+
+11. Mark as "later" and move off the main artboards, don't delete: "By the numbers" and "Ask how this site was built". Remove the nine-stage table and the hook code sample. Update PipelineStage (it now has a split variant), HumanCheckpoint, LayerStack and CommandReference in gvc/10.
+
+Update the Audit page (contrast, focus, hit targets, 320 reflow, motion against B1–B8), show me the changed and new artboards, and wait.
+```
