@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, userEvent, waitFor } from 'storybook/test';
 import { SiteFooter } from 'components/layout/site-footer/SiteFooter';
 import { AgentViewProvider } from 'components/signature/agent-view-provider/AgentViewProvider';
+import { preloadAgentViewPage } from '../signature/preload-agent-view-page';
 
 const meta = {
   title: 'Components/Layout/SiteFooter',
@@ -51,6 +52,7 @@ export const WithoutCommitSha: Story = {
 };
 
 export const OpensAgentView: Story = {
+  beforeEach: preloadAgentViewPage,
   decorators: [
     (Story) => (
       <AgentViewProvider>

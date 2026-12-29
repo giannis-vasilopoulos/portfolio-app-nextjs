@@ -2,10 +2,12 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, userEvent, waitFor } from 'storybook/test';
 import { AgentToggle } from 'components/signature/agent-toggle/AgentToggle';
 import { AgentViewProvider } from 'components/signature/agent-view-provider/AgentViewProvider';
+import { preloadAgentViewPage } from './preload-agent-view-page';
 
 const meta = {
   title: 'Components/Signature/AgentToggle',
   component: AgentToggle,
+  beforeEach: preloadAgentViewPage,
   decorators: [
     (Story) => (
       <AgentViewProvider>
