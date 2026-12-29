@@ -5,6 +5,7 @@ import { AgentToggle } from 'components/signature/agent-toggle/AgentToggle';
 import { AgentViewProvider } from 'components/signature/agent-view-provider/AgentViewProvider';
 import { ViewSheet } from 'components/signature/view-sheet/ViewSheet';
 import { mockMarkdownFetch } from './mock-markdown-fetch';
+import { preloadAgentViewPage } from './preload-agent-view-page';
 
 const person = { '@type': 'Person', name: 'Ada Lovelace' };
 
@@ -20,7 +21,7 @@ const meta = {
       </>
     ),
   },
-  beforeEach: mockMarkdownFetch,
+  beforeEach: [mockMarkdownFetch, preloadAgentViewPage],
   decorators: [
     (Story) => (
       <AgentViewProvider>

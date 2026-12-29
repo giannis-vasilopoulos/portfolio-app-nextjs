@@ -4,6 +4,7 @@ import { expect, userEvent, waitFor } from 'storybook/test';
 import { AgentToggle } from 'components/signature/agent-toggle/AgentToggle';
 import { AgentViewProvider } from 'components/signature/agent-view-provider/AgentViewProvider';
 import { useAgentView } from 'lib/agent/use-agent-view';
+import { preloadAgentViewPage } from './preload-agent-view-page';
 
 // Stands in for the site: a tall page, a short agent view, and a link that leaves it.
 const Site = (): JSX.Element => {
@@ -37,6 +38,7 @@ const meta = {
   title: 'Components/Signature/AgentViewProvider',
   component: AgentViewProvider,
   args: { children: <Site /> },
+  beforeEach: preloadAgentViewPage,
 } satisfies Meta<typeof AgentViewProvider>;
 
 export default meta;
