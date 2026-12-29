@@ -130,6 +130,24 @@ test('the source link sits in the header from 768px, and in the menu and footer 
   ).toBeVisible();
 });
 
+test('the dashed timeline line is painted down to the last dot', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const line = page
+    .getByRole('list', { name: 'Experience' })
+    .getByRole('listitem')
+    .nth(-2)
+    .locator('.gv-spine');
+  await line.evaluate((element) => element.scrollIntoView({ block: 'center' }));
+  const { x, y, width, height } = (await line.boundingBox())!;
+  // The lower half: iPhone WebKit painted only the first dash of a 1.5px dashed border.
+  const clip = { x: x - 2, y: y + height / 2, width: width + 4, height: height / 4 };
+  const painted = await page.screenshot({ clip });
+  await line.evaluate((element) => element.style.setProperty('visibility', 'hidden'));
+  // Polled: the first screenshot can come before the repaint.
+  await expect.poll(async () => painted.equals(await page.screenshot({ clip }))).toBe(false);
+});
+
 test('home carries WebSite JSON-LD authored by the person', async ({ page }) => {
   await page.goto('/');
   const json = await page.locator('script[type="application/ld+json"]').textContent();
