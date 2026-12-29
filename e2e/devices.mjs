@@ -1,9 +1,10 @@
 // Real iOS Safari and Android Chrome: `pnpm e2e:safari`, after a build. Look at the screenshots.
 /* oxlint-disable no-await-in-loop -- a device does one thing at a time */
-import { execFileSync, spawn } from 'node:child_process';
+import { execFile, execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
+import { promisify } from 'node:util';
 
 const PAGES = { home: '/', about: '/about' };
 const OUT = 'test-results/devices';
@@ -57,7 +58,8 @@ const openSafari = async () => {
     cleanups.push(() => run('xcrun', 'simctl', 'shutdown', phone.udid));
   }
 
-  run('xcrun', 'simctl', 'bootstatus', phone.udid);
+  // Not `run`: it would hold up Android until the iPhone has started.
+  await promisify(execFile)('xcrun', ['simctl', 'bootstatus', phone.udid], { timeout: 120_000 });
   start('safaridriver', '-p', DRIVER_PORT);
   const send = async (method, path, body) => {
     const response = await fetch(`http://localhost:${DRIVER_PORT}/session${path}`, {
@@ -97,7 +99,8 @@ const openChrome = async () => {
   if (run('adb', 'devices').includes(serial)) throw new Error(`${serial} is already running`);
 
   // Read-only: the permission and flags below don't stay on the emulator.
-  const quiet = ['-read-only', '-no-window', '-no-audio', '-no-snapshot-save'];
+  // Without a window the emulator draws in software unless told to use the GPU.
+  const quiet = ['-read-only', '-no-window', '-no-audio', '-no-snapshot-save', '-gpu', 'host'];
   start('emulator', '-avd', avd, '-port', EMULATOR_PORT, ...quiet);
   cleanups.push(() => adb('emu', 'kill'));
   await waitFor('Android', () => adb('shell', 'getprop', 'sys.boot_completed').includes('1'));
