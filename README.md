@@ -15,7 +15,7 @@ Lead Frontend Engineer with nearly 10 years in React and Next.js. I led the fron
 
 > **At a glance**
 >
-> - **Architecture-led:** 13 [Architecture Decision Records](docs/adr/), each with the options considered, the trade-offs and the consequences. One of them was later reversed on evidence.
+> - **Architecture-led:** 15 [Architecture Decision Records](docs/adr/), each with the options considered, the trade-offs and the consequences. Two of them were later reversed on evidence.
 > - **Incremental migration:** a strangler-fig move from Pages Router + Bootstrap + Emotion to the App Router, React Server Components, Tailwind v4 and shadcn/ui on Base UI. The home and `/about` run on the new stack, and the legacy Pages Router code and its dependencies are gone. The site stays shippable after every PR.
 > - **Standards as code:** conventions, review rules and size limits are enforced by tooling and CI, not by memory.
 > - **AI-enabled SDLC:** coding agents work inside the same guardrails as engineers. The workflow itself is versioned and improved like any other part of the system.
@@ -29,7 +29,7 @@ The practices this repo runs on, and where to find them:
 | Practice                       | Where                                                                                                                                                                                                                                                                                                                                                       |
 | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Decisions on the record**    | [ADRs](docs/adr/) with options, trade-offs and consequences. Superseded and amended decisions stay in the log, so the reasoning survives.                                                                                                                                                                                                                   |
-| **Reviewable change**          | Every PR is ≤200 changed lines and has one concern. The check runs in CI; generated code needs an explicit `size/override` label.                                                                                                                                                                                                                           |
+| **Reviewable change**          | Every PR is ≤200 changed lines and has one concern. The check runs in CI; the few allowed exceptions ([list](.claude/skills/split-prs/SKILL.md#when-a-pr-may-go-over-the-limit)) need an explicit `size/override` label.                                                                                                                                    |
 | **Standards as code**          | [Conventions](.claude/rules/conventions.md) have stable IDs, and type-aware oxlint enforces most of them. Commitlint, knip and component-size hooks cover the rest.                                                                                                                                                                                         |
 | **Platform thinking**          | One design-token source feeds the new App Router pages, Storybook and the `/system` page. One content source will feed every surface, both human and machine.                                                                                                                                                                                               |
 | **Risk-managed modernisation** | Strangler-fig migration route by route. The legacy stack is gone, removed by a written dependency plan ([dependencies.md](docs/redesign/dependencies.md)).                                                                                                                                                                                                  |
@@ -55,12 +55,12 @@ The diagram is the end state. Each bullet below is marked ✅ live, 🔄 partly 
 
 - 🔄 **Single source of truth:** content will live in the repo as MDX with zod schemas, so bad content fails the build. Every surface (pages, SEO, `llms.txt`, MCP, WebMCP, the chat) will read the same generated collections, so they cannot drift ([ADR-0004](docs/adr/0004-content-source-mdx.md)). The Writing section is the exception: it stays on Contentful, fetched at runtime so posts go live without a deploy ([ADR-0009](docs/adr/0009-contentful-for-writing.md)). Live: the profile (YAML) and the first case study (MDX) in `content/`; the home, `/about`, the `/` markdown, the WebMCP tools and the metadata read the profile.
 - 🔄 **Rendering:** Server Components by default, with `"use client"` only in interactive leaf components, which keeps the client bundle small. Live: every route, on the App Router.
-- 🔄 **Component strategy:** shadcn/ui on Base UI for commodity primitives, re-themed through GV System tokens; signature components (ChatDock, Agent View, HUD, timeline) hand-built on `@base-ui/react`; no runtime CSS-in-JS ([ADR-0001](docs/adr/0001-ui-component-strategy.md)). Live: GV tokens, fonts, shadcn `Button`, the first signature components (ProofStrip, StackSpecSheet, Timeline); Emotion and Bootstrap are removed.
+- 🔄 **Component strategy:** shadcn/ui on Base UI for commodity primitives, re-themed through GV System tokens; signature components (ChatDock, Agent View, Code view, timeline) hand-built on `@base-ui/react`; no runtime CSS-in-JS ([ADR-0001](docs/adr/0001-ui-component-strategy.md)). Live: GV tokens, fonts, shadcn `Button`, the first signature components (ProofStrip, StackSpecSheet, Timeline); Emotion and Bootstrap are removed.
 - 🔜 **AI layer:** Vercel AI SDK route handlers will call Claude: Haiku 5.5 for chat, Sonnet 5.5 for job-description analysis. Questions about me are grounded in the ~20K-token profile corpus, held in a **cached system prompt with no retrieval**; the estimate is about $0.0005 per answer, to be measured once live. Questions outside the content get a refusal ([ADR-0006](docs/adr/0006-ai-chat-vercel-ai-sdk.md)).
 - 🔜 **Evidence engine (proposed):** RAG where the corpus earns it. The repo's own history (merged PRs, review threads, ADRs, commits and source, ~90K tokens) is indexed in Postgres, with pgvector and full-text search fused in one SQL query and Voyage embeddings via AI Gateway. Answers cite the PR, commit or line. The engine is served as MCP tools on `/api/mcp`, and Ask Giannis consumes them through an MCP client like any other agent ([ADR-0010](docs/adr/0010-evidence-engine-rag-over-mcp.md)).
 - 🔜 **AI security and cost (proposed):** a threat model covering prompt injection, denial of wallet, output handling and the MCP transport. Every threat has at least two independent guards, and none relies on the model behaving. Spend has a hard ceiling in code (at most $0.50 a day, $1.50 a month) below AI Gateway's soft budget, inside a €1–2 a month envelope ([ADR-0011](docs/adr/0011-ai-security-and-cost-guards.md)).
 - 🔜 **Data and backend (proposed):** one Postgres database on Neon Free with Drizzle, with three jobs: the evidence index, engineering metrics for `/workflow` from a signed GitHub webhook, and a public read API (`/api/v1`) with an OpenAPI document. Least-privilege roles, migrations in CI only, a database branch per PR and PGlite in tests ([ADR-0012](docs/adr/0012-postgres-neon-drizzle.md)).
-- 🔜 **Go tooling (proposed):** Go runs outside the Vercel runtime: `gv`, a terminal MCP client for the site, and an hourly uptime checker in GitHub Actions that writes to Postgres and feeds the HUD ([ADR-0013](docs/adr/0013-go-tooling-outside-vercel.md)).
+- 🔜 **Go tooling (proposed):** Go runs outside the Vercel runtime: `gv`, a terminal MCP client for the site, and an hourly uptime checker in GitHub Actions that writes to Postgres and feeds the "Under the hood" status strip ([ADR-0013](docs/adr/0013-go-tooling-outside-vercel.md)).
 - 🔄 **Agent-readable web:** live: `/llms.txt`, `/cv.md`, `/cv.pdf`, an MCP server with three read-only tools ([ADR-0014](docs/adr/0014-mcp-server-sdk-v2.md)) and markdown negotiation on `/` and `/about`, all built from the profile; `proxy.ts` advertises an API catalog and an MCP server card via `Link` headers; `robots` allows search and answer crawlers while blocking AI-training crawlers. Planned: the Human ⇄ Agent view.
 - 🔄 **Privacy by design:** analytics run on cookieless PostHog (EU) through a first-party `/ingest` proxy: no cookies, no storage, no third-party scripts, so no cookie banner ([ADR-0005](docs/adr/0005-analytics-posthog-cookieless.md)). Live: pageviews and real-user Core Web Vitals; an e2e test fails if anything sets a cookie or storage entry. Planned: LLM cost and latency with the chat.
 
@@ -82,6 +82,7 @@ The diagram is the end state. Each bullet below is marked ✅ live, 🔄 partly 
 | [0012](docs/adr/0012-postgres-neon-drizzle.md)           | Postgres on Neon with Drizzle                                     | Cold starts and a shared free-tier compute budget, in exchange for one database for search, metrics and a public API at €0 | Proposed                           |
 | [0013](docs/adr/0013-go-tooling-outside-vercel.md)       | Go tooling outside the Vercel runtime                             | No Go on the request path, so no risk to deploys; Go proven in a CLI and scheduled jobs instead                            | Proposed                           |
 | [0014](docs/adr/0014-mcp-server-sdk-v2.md)               | MCP server on the TypeScript SDK v2                               | A new major version, in exchange for serving both protocol eras statelessly from one route                                 | Accepted                           |
+| [0015](docs/adr/0015-under-the-hood-code-view.md)        | "Under the hood": a Code view of the live page                    | A registry and notes to maintain, in exchange for always showing the deployed code, with no highlighter in the browser     | Accepted                           |
 
 ## AI-enabled SDLC
 
@@ -149,6 +150,7 @@ Four layers, cheapest first. Hooks give feedback in seconds. CI is the gate that
 | `/security-review`                                      | –                    | –                 | –              | ✅              |
 | `/visual-qa` against the design                         | UI                   | UI                | UI             | UI              |
 | `pnpm e2e:browsers`, five browser setups                | UI                   | UI                | UI             | UI              |
+| `pnpm e2e:safari`, iOS Safari and Android Chrome        | –                    | UI                | UI             | UI              |
 | `qa-tester`                                             | –                    | API writes        | UI, API writes | ✅              |
 | Deploy risk checked again                               | –                    | ✅                | ✅             | ✅              |
 | `/retro`                                                | –                    | ✅                | ✅             | ✅              |
@@ -182,21 +184,22 @@ UI, TS and API writes mean: only when the change touches them.
 
 Full brief: [docs/redesign/](docs/redesign/README.md).
 
-| Phase                                                                                                      | Status     |
-| ---------------------------------------------------------------------------------------------------------- | ---------- |
-| Toolchain: oxlint, oxfmt, commitlint, knip, PR-size gate, TypeScript 7                                     | ✅ Done    |
-| Foundation: ADRs, Testing Trophy, GV tokens + fonts, shadcn on Base UI, App Router shell, sitemap + robots | ✅ Done    |
-| Storybook 11 with Design Kit, deployed at storybook.giannis-vasilopoulos.com                               | ✅ Done    |
-| Experimental Go route handler (`/api/build-info`), exited back to TypeScript                               | ✅ Done    |
-| Content: profile and case studies in MDX via content-collections; Contentful kept for Writing              | ✅ Done    |
-| Analytics: cookieless PostHog, GTM and Cookiebot removed                                                   | ✅ Done    |
-| Home page on the App Router; legacy stack deleted                                                          | ✅ Done    |
-| Agent layer: `llms.txt`, CV, a real MCP server, a Human ⇄ Agent view toggle                                | ⬜ Planned |
-| AI guards, then the **evidence engine**: RAG over the repo history in Postgres, served as MCP tools        | ⬜ Planned |
-| Full-stack proof: Postgres + Drizzle (metrics, `/api/v1` + OpenAPI), Go `gv` CLI and uptime checker        | ⬜ Planned |
-| **Ask Giannis**: grounded chat with citations, generative UI, rate and spend limits, evals                 | ⬜ Planned |
-| **JD fit report**: requirement-to-evidence mapping with honest gaps                                        | ⬜ Planned |
-| Case studies, `/workflow` (the AI SDLC, interactive), `/system`, writing, ⌘K, "Under the hood" HUD, labs   | ⬜ Planned |
+| Phase                                                                                                      | Status         |
+| ---------------------------------------------------------------------------------------------------------- | -------------- |
+| Toolchain: oxlint, oxfmt, commitlint, knip, PR-size gate, TypeScript 7                                     | ✅ Done        |
+| Foundation: ADRs, Testing Trophy, GV tokens + fonts, shadcn on Base UI, App Router shell, sitemap + robots | ✅ Done        |
+| Storybook 11 with Design Kit, deployed at storybook.giannis-vasilopoulos.com                               | ✅ Done        |
+| Experimental Go route handler (`/api/build-info`), exited back to TypeScript                               | ✅ Done        |
+| Content: profile and case studies in MDX via content-collections; Contentful kept for Writing              | ✅ Done        |
+| Analytics: cookieless PostHog, GTM and Cookiebot removed                                                   | ✅ Done        |
+| Home page on the App Router; legacy stack deleted                                                          | ✅ Done        |
+| Agent layer: `llms.txt`, CV, a real MCP server, a Human ⇄ Agent view toggle                                | 🔄 Partly live |
+| First case study, then `/workflow` (how I build with AI, solo and in a team), then the Under the hood view | ⬜ Planned     |
+| AI guards, then the **evidence engine**: RAG over the repo history in Postgres, served as MCP tools        | ⬜ Planned     |
+| Full-stack proof: Postgres + Drizzle (metrics, `/api/v1` + OpenAPI), Go `gv` CLI and uptime checker        | ⬜ Planned     |
+| **Ask Giannis**: grounded chat with citations, generative UI, rate and spend limits, evals                 | ⬜ Planned     |
+| **JD fit report**: requirement-to-evidence mapping with honest gaps                                        | ⬜ Planned     |
+| Other case studies, `/system`, writing, ⌘K, labs                                                           | ⬜ Planned     |
 
 ## Run locally
 
@@ -208,6 +211,7 @@ cp .env.local.example .env.local   # optional: PostHog key
 pnpm dev                           # http://localhost:3000
 pnpm storybook                     # http://localhost:6006
 pnpm test && pnpm e2e              # Vitest, then Playwright + axe
+pnpm build && pnpm e2e:safari      # iOS Safari + Android Chrome, needs Xcode and the Android SDK
 ```
 
 To build or refresh the local knowledge graph (needs [graphify](https://graphify.com)):

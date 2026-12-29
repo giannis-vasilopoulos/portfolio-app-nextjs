@@ -8,9 +8,11 @@ export const formatRequest = ({ method, params }: McpRequest): string =>
 export const formatReply = (reply: McpReply | undefined): string => {
   if (!reply) return NO_REPLY;
 
-  if (reply.error) return `error ${reply.error.code} · ${reply.error.message}`;
+  const { error, result } = reply;
 
-  return reply.result?.tools ? `result · ${reply.result.tools.length} tools` : 'result';
+  if (error) return `error ${error.code} · ${error.message}`;
+
+  return result?.tools ? `result · ${result.tools.length} tools` : 'result';
 };
 
 export const formatNote = ({ ms, reply }: Exchange): string => {

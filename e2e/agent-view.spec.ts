@@ -1,22 +1,33 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { getAxeViolations } from './axe';
+import {
+  MAX_LAYOUT_SHIFT,
+  getLayoutShift,
+  getSlowestInteraction,
+  reportTiming,
+  slowDown,
+} from './vitals';
 
-// The header toggle starts at `md`; phones get their entry points with the home section.
+// The header toggle starts at `md`; home.spec covers the entry points phones have.
 test.skip(({ isMobile }) => isMobile);
 
 const getAgentHeading = (page: Page): Locator =>
   page.getByRole('heading', { level: 1, name: 'Agent View' });
 
+// Home has a second toggle, in its agents section.
+const getHeaderRadio = (page: Page, name: 'Human' | 'Agent'): Locator =>
+  page.getByRole('banner').getByRole('radio', { name });
+
 const openAgentView = async (page: Page): Promise<void> => {
-  await page.getByRole('radio', { name: 'Agent' }).click();
+  await getHeaderRadio(page, 'Agent').click();
   await expect(getAgentHeading(page)).toBeVisible();
 };
 
 test('the toggle swaps the page for what agents read, and back', async ({ page }) => {
   await page.goto('/about');
   await openAgentView(page);
-  await expect(page.getByRole('radio', { name: 'Agent' })).toBeFocused();
+  await expect(getHeaderRadio(page, 'Agent')).toBeFocused();
   await expect(page.getByRole('heading', { name: 'Experience' })).toBeHidden();
   await expect(page.getByRole('tabpanel', { name: 'Markdown' })).toContainText(
     '# Giannis Vasilopoulos',
@@ -31,8 +42,67 @@ test('the toggle swaps the page for what agents read, and back', async ({ page }
 
   await page.getByRole('button', { name: 'Back to Human view' }).click();
   await expect(page.getByRole('heading', { name: 'Experience' })).toBeVisible();
-  await expect(page.getByRole('radio', { name: 'Human' })).toBeChecked();
+  await expect(getHeaderRadio(page, 'Human')).toBeChecked();
   await expect(page.locator('#main')).toBeFocused();
+});
+
+test('the footer stays out of view while the markdown loads', async ({ page }) => {
+  await page.goto('/about');
+  const gate = Promise.withResolvers<void>();
+  await page.route('**/about', async (route) => {
+    await gate.promise;
+    await route.continue();
+  });
+  await openAgentView(page);
+  const panel = page.getByRole('tabpanel', { name: 'Markdown' });
+  await expect(panel).toContainText('Loading…');
+  await expect(page.getByRole('contentinfo')).not.toBeInViewport();
+
+  gate.resolve();
+  await expect(panel).toContainText('# Giannis Vasilopoulos');
+  await expect(page.getByRole('contentinfo')).not.toBeInViewport();
+});
+
+test('opening Agent View does not shift the page', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'only Chromium reports these timings');
+  await page.goto('/', { waitUntil: 'networkidle' });
+  // After the load: on a slowed `next dev` the click comes before hydration and is lost.
+  await slowDown(page);
+  await openAgentView(page);
+  await expect(page.getByRole('tabpanel', { name: 'Markdown' })).toContainText(
+    '# Giannis Vasilopoulos',
+  );
+  expect(await getLayoutShift(page)).toBeLessThan(MAX_LAYOUT_SHIFT);
+
+  await page.getByRole('tab', { name: 'MCP tools' }).click();
+  await expect(page.getByRole('button', { name: 'Call get_cv' })).toBeVisible();
+  await page.getByRole('button', { name: 'Back to Human view' }).click();
+  await expect(getAgentHeading(page)).toBeHidden();
+  // Report only, until the CI runners' normal range is known.
+  const slowest = await getSlowestInteraction(page);
+  reportTiming(`Agent View, slowest interaction, limit 200ms: ${slowest || 'under 104'}ms`);
+});
+
+test('the MCP tools do not push the wire log down on a phone', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'only Chromium reports layout shifts');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const gate = Promise.withResolvers<void>();
+  await page.route('**/api/mcp', async (route) => {
+    await gate.promise;
+    await route.continue();
+  });
+  await page.getByRole('contentinfo').getByRole('button', { name: 'Agent View' }).click();
+  await page.getByRole('tab', { name: 'MCP tools' }).click();
+  const panel = page.getByRole('tabpanel', { name: 'MCP tools' });
+  await expect(panel).toContainText('Loading…');
+  // The tab's own swap of content is not what this test is about.
+  const shiftBefore = await getLayoutShift(page);
+
+  gate.resolve();
+  await expect(panel.getByRole('region', { name: 'Wire log' })).toContainText('3 tools');
+  // The jump measured 0.10 to 0.13, too close to MAX_LAYOUT_SHIFT; without it, 0.
+  expect((await getLayoutShift(page)) - shiftBefore).toBeLessThan(0.05);
 });
 
 test('the human page keeps its scroll position', async ({ page }) => {
@@ -41,7 +111,7 @@ test('the human page keeps its scroll position', async ({ page }) => {
   await openAgentView(page);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 
-  await page.getByRole('radio', { name: 'Human' }).click();
+  await getHeaderRadio(page, 'Human').click();
   await expect(getAgentHeading(page)).toBeHidden();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(600);
 });
@@ -65,7 +135,7 @@ test('the stats on Home do not replay after a visit to Agent View', async ({ pag
     });
   });
   await openAgentView(page);
-  await page.getByRole('radio', { name: 'Human' }).click();
+  await getHeaderRadio(page, 'Human').click();
   await expect(page.getByText('site performance ranking')).toBeInViewport();
   await expect.poll(isMeasured).toBe(true);
   await expect(page.locator('body')).toHaveAttribute('data-replays', '0');
@@ -149,9 +219,9 @@ test('a failed download keeps the page, and the next try works', async ({ page, 
   await page.goto('/', { waitUntil: 'networkidle' });
   await context.setOffline(true);
   const failed = page.waitForEvent('requestfailed');
-  await page.getByRole('radio', { name: 'Agent' }).click();
+  await getHeaderRadio(page, 'Agent').click();
   await failed;
-  await expect(page.getByRole('radio', { name: 'Human' })).toBeChecked();
+  await expect(getHeaderRadio(page, 'Human')).toBeChecked();
   await expect(page.getByRole('heading', { name: 'Giannis Vasilopoulos' })).toBeVisible();
 
   await context.setOffline(false);
@@ -166,7 +236,7 @@ test('a link followed while the panel loads wins over the switch', async ({ page
     await route.continue();
   });
   const requested = page.waitForRequest('**/_next/static/chunks/**');
-  await page.getByRole('radio', { name: 'Agent' }).click();
+  await getHeaderRadio(page, 'Agent').click();
   const chunk = await requested;
   await page.getByRole('navigation', { name: 'Primary' }).getByText('Contact').click();
   await expect(page).toHaveURL(/#contact$/);
@@ -176,5 +246,5 @@ test('a link followed while the panel loads wins over the switch', async ({ page
   // Long enough for a pending switch to show.
   await page.waitForTimeout(300);
   await expect(getAgentHeading(page)).toBeHidden();
-  await expect(page.getByRole('radio', { name: 'Human' })).toBeChecked();
+  await expect(getHeaderRadio(page, 'Human')).toBeChecked();
 });

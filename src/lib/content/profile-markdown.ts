@@ -7,8 +7,10 @@ const getYearsSince = (since: string, now: Date): number => {
   return now.getFullYear() - year - (isBeforeAnniversary ? 1 : 0);
 };
 
-export const formatBio = (profile: Pick<Profile, 'bio' | 'since'>, now = new Date()): string =>
-  profile.bio.replaceAll('{years}', String(getYearsSince(profile.since, now)));
+export const formatBio = (
+  { bio, since }: Pick<Profile, 'bio' | 'since'>,
+  now = new Date(),
+): string => bio.replaceAll('{years}', String(getYearsSince(since, now)));
 
 const formatAvailability = ({ availability }: Omit<Profile, '_meta'>): readonly string[] =>
   availability
@@ -49,25 +51,35 @@ const formatLanguages = ({ languages = [] }: Omit<Profile, '_meta'>): readonly s
     ? ['## Languages', languages.map(({ name, level }) => `- **${name}:** ${level}`).join('\n')]
     : [];
 
-export const profileToMarkdown = (profile: Omit<Profile, '_meta'>, now = new Date()): string =>
-  [
-    `# ${profile.name} — ${profile.role}`,
+export const profileToMarkdown = (profile: Omit<Profile, '_meta'>, now = new Date()): string => {
+  const {
+    name,
+    role,
+    stack,
+    contactNote,
+    email,
+    links: { website, github, linkedin },
+  } = profile;
+
+  return [
+    `# ${name} — ${role}`,
     '## About',
     formatBio(profile, now),
     ...formatAvailability(profile),
     ...formatExperience(profile),
     '## Stack',
-    profile.stack.map(({ group, items }) => `- **${group}:** ${items.join(', ')}`).join('\n'),
+    stack.map(({ group, items }) => `- **${group}:** ${items.join(', ')}`).join('\n'),
     ...formatEducation(profile),
     ...formatLanguages(profile),
-    ...(profile.contactNote ? ['## Contact', profile.contactNote] : []),
+    ...(contactNote ? ['## Contact', contactNote] : []),
     '## Links',
     [
-      profile.email && `- Email: ${profile.email}`,
-      `- Website: ${profile.links.website}`,
-      `- GitHub: ${profile.links.github}`,
-      `- LinkedIn: ${profile.links.linkedin}`,
+      email && `- Email: ${email}`,
+      `- Website: ${website}`,
+      `- GitHub: ${github}`,
+      `- LinkedIn: ${linkedin}`,
     ]
       .filter(Boolean)
       .join('\n'),
   ].join('\n\n');
+};

@@ -80,3 +80,31 @@ export const Phone: Story = {
   ...CallsATool,
   globals: { viewport: { value: 'phone' } },
 };
+
+const mockSlowList = (): void => {
+  const { 'tools/list': _, ...results } = RESULTS;
+  mockServer(results);
+};
+
+export const Loading: Story = {
+  beforeEach: mockSlowList,
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByText('tools/list')).toBeVisible();
+    await expect(canvas.getByText('Loading…')).toBeVisible();
+  },
+};
+
+// The log waits for the tools above it, so it doesn't jump when they arrive.
+export const PhoneLoading: Story = {
+  beforeEach: mockSlowList,
+  globals: { viewport: { value: 'phone' } },
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByText('tools/list')).not.toBeVisible();
+    await expect(canvas.getByText('Loading…')).toBeVisible();
+  },
+};
+
+export const PhoneFailed: Story = {
+  ...Failed,
+  globals: { viewport: { value: 'phone' } },
+};

@@ -19,6 +19,7 @@
     "test:watch": "vitest",
     "e2e": "playwright test",
     "e2e:browsers": "next build && CI=1 PORT=3100 playwright test",
+    "e2e:safari": "node e2e/devices.mjs",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "content": "content-collections build"

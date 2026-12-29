@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect } from 'storybook/test';
+import { expect, userEvent, waitFor } from 'storybook/test';
 import { SiteFooter } from 'components/layout/site-footer/SiteFooter';
+import { AgentViewProvider } from 'components/signature/agent-view-provider/AgentViewProvider';
 
 const meta = {
   title: 'Components/Layout/SiteFooter',
@@ -24,6 +25,12 @@ export const Default: Story = {
       'href',
       '/#contact',
     );
+    const source = canvas.getByRole('link', { name: 'Source on GitHub' });
+    await expect(source).toHaveAttribute(
+      'href',
+      'https://github.com/giannis-vasilopoulos/portfolio-app-nextjs',
+    );
+    await expect(source).toHaveAttribute('target', '_blank');
     await expect(canvas.getByRole('button', { name: 'Download CV (PDF)' })).toHaveAttribute(
       'aria-haspopup',
       'menu',
@@ -31,6 +38,7 @@ export const Default: Story = {
     await expect(canvas.getByText('Updated December 2026')).toBeVisible();
     await expect(canvas.getByText(/no cookies, no storage/)).toBeVisible();
     await expect(canvas.getByRole('cell', { name: '4 · 3d40bed' })).toBeVisible();
+    await expect(canvas.getByRole('rowheader', { name: 'READ BY' })).toBeVisible();
   },
 };
 
@@ -39,5 +47,20 @@ export const WithoutCommitSha: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('rowheader', { name: 'REV' })).toBeVisible();
     await expect(canvas.getByRole('cell', { name: '4' })).toBeVisible();
+  },
+};
+
+export const OpensAgentView: Story = {
+  decorators: [
+    (Story) => (
+      <AgentViewProvider>
+        <Story />
+      </AgentViewProvider>
+    ),
+  ],
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Agent View' }));
+    // Already there, so the entry goes away.
+    await waitFor(() => expect(canvas.queryByRole('button', { name: 'Agent View' })).toBeNull());
   },
 };

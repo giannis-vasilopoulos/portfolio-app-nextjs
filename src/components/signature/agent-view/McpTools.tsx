@@ -1,4 +1,5 @@
 import type { JSX } from 'react';
+import { cn } from 'cn';
 import { ToolRow } from './ToolRow';
 import { useMcpLog } from './use-mcp-log';
 import { getLogStatus } from './wire-log.utils';
@@ -8,6 +9,7 @@ export const McpTools = (): JSX.Element => {
   const { exchanges, callTool } = useMcpLog();
   const tools = exchanges.flatMap(({ reply }) => reply?.result?.tools ?? []);
   const hasFailed = tools.length === 0 && getLogStatus(exchanges) === 'error';
+  const isLoading = tools.length === 0 && !hasFailed;
 
   return (
     <div className="grid items-start gap-4 p-3 lg:grid-cols-2">
@@ -21,7 +23,7 @@ export const McpTools = (): JSX.Element => {
           </p>
         ) : (
           <p className="font-mono text-mono-xs text-fg-muted">
-            {tools.length > 0 ? `TOOLS · ${tools.length}` : 'Loading…'}
+            {isLoading ? 'Loading…' : `TOOLS · ${tools.length}`}
           </p>
         )}
         {tools.length > 0 && (
@@ -42,7 +44,10 @@ export const McpTools = (): JSX.Element => {
           </ul>
         )}
       </div>
-      <WireLog exchanges={exchanges} />
+      {/* Below `lg` it sits under the tools, and would jump down when they arrive. */}
+      <div className={cn('min-w-0', isLoading && 'max-lg:hidden')}>
+        <WireLog exchanges={exchanges} />
+      </div>
     </div>
   );
 };

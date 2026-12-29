@@ -31,24 +31,28 @@ export const WireLog = ({ exchanges }: WireLogProps): JSX.Element => {
         </span>
       </div>
       <ol className="divide-y divide-border">
-        {exchanges.map((exchange) => (
-          <Fragment key={exchange.request.id}>
-            <WireFrame
-              direction="sent"
-              label={formatRequest(exchange.request)}
-              payload={exchange.request}
-              note={formatNote(exchange)}
-            />
-            {exchange.reply && (
+        {exchanges.map((exchange) => {
+          const { request, reply } = exchange;
+
+          return (
+            <Fragment key={request.id}>
               <WireFrame
-                direction="received"
-                label={formatReply(exchange.reply)}
-                payload={exchange.reply}
-                isError={!!exchange.reply.error}
+                direction="sent"
+                label={formatRequest(request)}
+                payload={request}
+                note={formatNote(exchange)}
               />
-            )}
-          </Fragment>
-        ))}
+              {reply && (
+                <WireFrame
+                  direction="received"
+                  label={formatReply(reply)}
+                  payload={reply}
+                  isError={!!reply.error}
+                />
+              )}
+            </Fragment>
+          );
+        })}
       </ol>
       {/* Not on the list: opening a frame there would read its whole payload out. */}
       <output className="sr-only">

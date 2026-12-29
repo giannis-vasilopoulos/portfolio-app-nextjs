@@ -1,6 +1,6 @@
 # ADR-0007: Testing strategy, the Testing Trophy
 
-- **Status:** Accepted. E2E browsers amended 2026-12-25 (see the amendment).
+- **Status:** Accepted. E2E browsers amended 2026-12-25, real phone browsers 2026-12-29 (see the amendments).
 - **Date:** 2026-11-30
 - **Related:** [ADR-0002](0002-toolchain-and-quality-gates.md) (this ADR replaces its "Tests" section), [ADR-0001](0001-ui-component-strategy.md), [ADR-0006](0006-ai-chat-vercel-ai-sdk.md)
 
@@ -126,3 +126,25 @@ Two kinds, both run by Vitest:
 - Three more CI jobs per PR, each with its own browser install and build. Running all projects in the Build job took 2m38s instead of about 50 s.
 - Playwright's WebKit is a patched build, not Safari: a Safari-only bug can still get through, and touch feel and real speed on a phone stay untested.
 - The phone projects run the same flows on a small screen. Layout states are still covered by the Storybook viewport stories, not by extra e2e tests.
+
+## Amendment (2026-12-29): iOS Safari and Android Chrome, on a local simulator
+
+**Context.** A dashed line on Home was missing on iPhones. Playwright's iPhone project has the same bug, but no test looked at whether the line was painted.
+
+**Decision.**
+
+- A bug Playwright can reproduce gets a Playwright test: it runs in CI, on every PR.
+- `pnpm e2e:safari` (after `pnpm build`) opens Home and About in Safari on an iPhone simulator and in Chrome on an Android emulator. It fails on sideways scrolling and saves screenshots of the whole page in `test-results/devices/`, to look at. Local only: it needs Xcode and the Android SDK.
+- The step gate runs it for every UI step from 20 added lines. Under that, run it by hand when the change touches what a phone browser does differently:
+  - drawing: borders, masks, gradients, filters, blend modes
+  - scroll-linked motion, sticky or fixed elements
+  - viewport units, safe areas, the on-screen keyboard
+  - a new page or a new page layout
+
+**Consequences.**
+
+- About 45 s and a busy CPU per run, so it isn't part of `e2e:browsers`.
+- Android starts from the emulator's saved state only if that was made with the same renderer; otherwise a run takes about 10 s longer. To save it: `emulator -avd <name> -no-window -gpu host`, wait until it has started, then `adb emu kill`.
+- Chrome on iPhone isn't covered by its own run: there is no ready-made simulator build, only Chromium built from source. It draws pages with the same WebKit as Safari; only its toolbars differ.
+- iOS 27.3 by default (`IOS_VERSION=26.1` or `18.6` for older ones). It needs macOS 27.3: on 27.2.1 the simulator stayed on the Apple logo.
+- A real phone stays untested: touch feel and speed.

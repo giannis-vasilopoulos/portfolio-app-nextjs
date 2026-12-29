@@ -10,12 +10,12 @@ This folder is a read-only snapshot of it, so code work can reference the design
 | [`tokens.json`](tokens.json)     | GV System design tokens (DTCG format), exported earlier from the canvas               |
 | [`gv-system.css`](gv-system.css) | GV System CSS variables, exported earlier from the canvas                             |
 
-Snapshot: canvas version `1797539607-7ed5`, taken 2026-12-18.
+Snapshot: canvas version `1798398609-7edf`, taken 2026-12-27.
 
 ## Decisions already made on the canvas
 
 - Three directions were explored (A Signal, B Drafting Table, C Readout). **B · Drafting Table is locked.**
-- B grew into **GV System 1.3** (tokens, code, components, signature motion) and full-site page designs.
+- B grew into **GV System 1.3.2** (tokens, code, components, signature motion) and full-site page designs.
 - The canvas opens on the **Audit** page (design + WCAG 2.2 AA, rev 4.4).
 
 ## Where to look
@@ -31,11 +31,12 @@ Snapshot: canvas version `1797539607-7ed5`, taken 2026-12-18.
 | GV System · Components                | `gvc/01`–`13b`                                                                 | Component library, signature, AI, guards, MCP App, data & backend                                     |
 | Site · Home … Site · Global           | `site/<Page>-1440`, `site/<Page>-390` (`-Light` variants import dark)          | Page layouts, desktop and mobile                                                                      |
 | Site · AI flows (prototypes)          | `site/Proto-Chat-*`, `site/Proto-Fit-*`                                        | Ask Giannis chat, JD → Fit Report                                                                     |
-| Audit · design + WCAG                 | `site/Audit`                                                                   | Open issues and contrast checks                                                                       |
+| Audit · design + WCAG                 | `site/Audit`, `site/Audit-2`                                                   | Open issues and contrast checks; `Audit-2` covers the Code view                                       |
 | Site · Light (evidence engine + data) | `site/<Page>-Light` for the pages added with the evidence engine and data work | Light-theme variants of those pages                                                                   |
 | Site · API docs · Case study (data)   | `site/Api-*`, `site/Case-DB-*`                                                 | API docs page, case study "One database, three jobs"                                                  |
 | Site · Work · Labs (geospatial)       | `site/Case-Geo-*`, `site/Lab-Geo-*`                                            | Case study "real-time 3D geospatial" (fig. 02), lab "Earthquakes in 3D" (interactive state rail)      |
-| Motion · signature (GV 1.3)           | `site/Motion-Proto-*`, `site/Motion-Components-*`, `site/Motion-Storyboard-*`  | Interactive motion prototypes (M1–M6), component micro-motion, 3-frame storyboards                    |
+| Motion · signature (GV 1.3)           | `site/Motion-Proto-*`, `site/Motion-Components-*`, `site/Motion-Storyboard-*`  | Interactive motion prototypes (M1–M7), component micro-motion, 3-frame storyboards                    |
+| Under the hood · Code view (+ light)  | `site/Code-*`                                                                  | Labelled page, workbench, states; `-A`/`-B` are earlier takes. Final choices: redesign Prompt 10      |
 
 `[BRACKETED]` text in artboards is placeholder content, not copy to ship.
 

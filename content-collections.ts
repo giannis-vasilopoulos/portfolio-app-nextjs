@@ -36,7 +36,8 @@ const profileSchema = z.object({
         role: z.string(),
         company: z.string(),
         outcome: z.string(),
-        logo: z.string().optional(),
+        homeOutcome: z.string().optional(),
+        logo: z.enum(['nvisionist', 'better-collective', 'vodafone', 'nelios']).optional(),
       }),
     )
     .optional(),
