@@ -8,14 +8,17 @@ import { buttonVariants } from 'components/ui/button';
 import { cn } from 'cn';
 import { formatMonth } from 'lib/content/format-month';
 import { getSectionTimelineStyle, sectionTimelineClass } from 'lib/section-timeline';
+import { AgentLog } from './AgentLog';
 import { splitAround } from './hero-section.utils';
 
-type HeroSectionProps = Readonly<
+interface HeroSectionProps extends Readonly<
   Pick<
     Profile,
     'name' | 'role' | 'since' | 'headline' | 'headlineHighlight' | 'availability' | 'cv'
   >
->;
+> {
+  readonly toolNames: readonly string[];
+}
 
 const ctaClasses = 'max-md:w-full max-md:justify-between';
 
@@ -27,6 +30,7 @@ export const HeroSection = ({
   headlineHighlight,
   availability,
   cv,
+  toolNames,
 }: HeroSectionProps): JSX.Element => {
   const headlineParts = splitAround(headline, headlineHighlight);
 
@@ -35,7 +39,7 @@ export const HeroSection = ({
       aria-labelledby="hero-title"
       style={getSectionTimelineStyle(0)}
       className={cn(
-        'px-5 pt-6 pb-10 md:px-16 md:pt-16 md:pb-20 lg:grid lg:grid-cols-12 lg:gap-x-6',
+        'flex flex-col gap-5 px-5 pt-6 pb-10 md:gap-6 md:px-16 md:pt-16 md:pb-20 lg:grid lg:grid-cols-12 lg:items-center',
         sectionTimelineClass,
       )}
     >
@@ -84,6 +88,7 @@ export const HeroSection = ({
         </div>
         {availability && <AvailabilityStatus {...availability} />}
       </div>
+      <AgentLog toolNames={toolNames} />
     </section>
   );
 };

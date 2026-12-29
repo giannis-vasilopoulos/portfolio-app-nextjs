@@ -912,9 +912,10 @@ html[data-motion='reduce'] {
       animation: gv-fade var(--duration-fast) steps(2, jump-none) both;
       animation-delay: 600ms;
     }
-    & .gv-drafting .agent-log {
-      animation: gv-type var(--duration-type) steps(var(--chars, 40), end) both;
-      animation-delay: 760ms;
+    /* jump-none: iOS Safari never paints the end state that steps(n, end) reaches only as it finishes */
+    & .gv-drafting .log-line {
+      animation: gv-type calc(var(--duration-type) / 3) steps(var(--chars, 30), jump-none) both;
+      animation-delay: calc(760ms + var(--n, 0) * 400ms);
     }
     @supports (animation-timeline: scroll()) {
       /* M2 scroll ruler */
