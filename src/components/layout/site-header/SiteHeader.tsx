@@ -58,9 +58,9 @@ export const SiteHeader = ({ cv }: SiteHeaderProps): JSX.Element => (
         >
           CV
         </CvMenu>
-        <ViewMenu className="md:hidden" />
+        <ViewMenu className="group-has-data-status-page/shell:hidden md:hidden" />
         <SiteMenu />
-        <AgentToggle className="max-md:hidden" />
+        <AgentToggle className="group-has-data-status-page/shell:hidden max-md:hidden" />
       </div>
     </header>
   </>

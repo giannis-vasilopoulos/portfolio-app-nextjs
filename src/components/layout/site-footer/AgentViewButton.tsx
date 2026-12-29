@@ -10,7 +10,7 @@ export const AgentViewButton = (): JSX.Element | null => {
   if (isAgentView) return null;
 
   return (
-    <>
+    <span className="contents group-has-data-status-page/shell:hidden">
       <button
         type="button"
         className="min-h-11 cursor-pointer underline"
@@ -19,6 +19,6 @@ export const AgentViewButton = (): JSX.Element | null => {
         Agent View
       </button>
       <span aria-hidden="true">·</span>
-    </>
+    </span>
   );
 };

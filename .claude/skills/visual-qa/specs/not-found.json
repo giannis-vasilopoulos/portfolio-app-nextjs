@@ -1,0 +1,119 @@
+{
+  "name": "NotFound",
+  "views": [
+    {
+      "width": 1440,
+      "artboard": "site/404-1440.dc.html",
+      "path": "/nope",
+      "pairs": [
+        {
+          "name": "page",
+          "design": "main > section",
+          "impl": "main section"
+        },
+        {
+          "name": "caption",
+          "design": "main > section > div > div:first-child",
+          "impl": "main section > div > p:first-child"
+        },
+        {
+          "name": "title",
+          "design": "main h1",
+          "impl": "main h1"
+        },
+        {
+          "name": "text",
+          "design": "main h1 + p",
+          "impl": "main h1 + p"
+        },
+        {
+          "name": "links",
+          "design": "main section > div > div:last-child",
+          "impl": "main section > div > div:last-child"
+        },
+        {
+          "name": "home link",
+          "design": "main section > div > div:last-child > a",
+          "impl": "main section > div > div:last-child > a"
+        },
+        {
+          "name": "figure",
+          "design": "main figure",
+          "impl": "main figure"
+        },
+        {
+          "name": "drawing",
+          "design": "main figure svg",
+          "impl": "main figure svg"
+        },
+        {
+          "name": "figcaption",
+          "design": "main figcaption",
+          "impl": "main figcaption"
+        },
+        {
+          "name": "figcaption label",
+          "design": "main figcaption span",
+          "impl": "main figcaption span"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "artboard": "site/404-390.dc.html",
+      "path": "/nope",
+      "pairs": [
+        {
+          "name": "page",
+          "design": "main > section",
+          "impl": "main section"
+        },
+        {
+          "name": "caption",
+          "design": "main > section > div > div:first-child",
+          "impl": "main section > div > p:first-child"
+        },
+        {
+          "name": "title",
+          "design": "main h1",
+          "impl": "main h1"
+        },
+        {
+          "name": "text",
+          "design": "main h1 + p",
+          "impl": "main h1 + p"
+        },
+        {
+          "name": "links",
+          "design": "main section > div > div:last-child",
+          "impl": "main section > div > div:last-child"
+        },
+        {
+          "name": "home link",
+          "design": "main section > div > div:last-child > a",
+          "impl": "main section > div > div:last-child > a"
+        },
+        {
+          "name": "figure",
+          "design": "main figure",
+          "impl": "main figure"
+        },
+        {
+          "name": "drawing",
+          "design": "main figure svg",
+          "impl": "main figure svg"
+        },
+        {
+          "name": "figcaption",
+          "design": "main figcaption",
+          "impl": "main figcaption"
+        },
+        {
+          "name": "figcaption label",
+          "design": "main figcaption span",
+          "impl": "main figcaption span"
+        }
+      ]
+    }
+  ]
+}
