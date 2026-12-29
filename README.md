@@ -150,6 +150,7 @@ Four layers, cheapest first. Hooks give feedback in seconds. CI is the gate that
 | `/security-review`                                      | –                    | –                 | –              | ✅              |
 | `/visual-qa` against the design                         | UI                   | UI                | UI             | UI              |
 | `pnpm e2e:browsers`, five browser setups                | UI                   | UI                | UI             | UI              |
+| `pnpm e2e:safari`, iOS Safari and Android Chrome        | –                    | UI                | UI             | UI              |
 | `qa-tester`                                             | –                    | API writes        | UI, API writes | ✅              |
 | Deploy risk checked again                               | –                    | ✅                | ✅             | ✅              |
 | `/retro`                                                | –                    | ✅                | ✅             | ✅              |
@@ -209,6 +210,7 @@ cp .env.local.example .env.local   # optional: PostHog key
 pnpm dev                           # http://localhost:3000
 pnpm storybook                     # http://localhost:6006
 pnpm test && pnpm e2e              # Vitest, then Playwright + axe
+pnpm build && pnpm e2e:safari      # iOS Safari + Android Chrome, needs Xcode and the Android SDK
 ```
 
 To build or refresh the local knowledge graph (needs [graphify](https://graphify.com)):
