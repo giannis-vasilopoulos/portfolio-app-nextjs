@@ -47,7 +47,7 @@ export const Default: Story = {
     await expect(canvas.getByText(/^Available ·/)).toBeVisible();
     await expect(canvas.getByText('AI-native')).toHaveClass('text-brand-ink');
 
-    await expect(canvas.getByRole('figure')).toHaveTextContent('what an agent sees (sample lines)');
+    await expect(canvas.getByRole('figure')).toHaveTextContent('AGENT LOG · this site');
     const lines = getLogLines(canvasElement);
     await expect(lines).toHaveLength(2);
     await expect(lines[0]).toHaveTextContent('GET /llms.txt200');
