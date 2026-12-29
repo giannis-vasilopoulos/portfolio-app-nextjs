@@ -143,7 +143,8 @@ Two kinds, both run by Vitest:
 
 **Consequences.**
 
-- About 75 s and a busy CPU per run, so it isn't part of `e2e:browsers`.
+- About 45 s and a busy CPU per run, so it isn't part of `e2e:browsers`.
+- Android starts from the emulator's saved state only if that was made with the same renderer; otherwise a run takes about 10 s longer. To save it: `emulator -avd <name> -no-window -gpu host`, wait until it has started, then `adb emu kill`.
 - Chrome on iPhone isn't covered by its own run: there is no ready-made simulator build, only Chromium built from source. It draws pages with the same WebKit as Safari; only its toolbars differ.
 - iOS 27.3 by default (`IOS_VERSION=26.1` or `18.6` for older ones). It needs macOS 27.3: on 27.2.1 the simulator stayed on the Apple logo.
 - A real phone stays untested: touch feel and speed.
