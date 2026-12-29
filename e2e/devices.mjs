@@ -7,8 +7,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 
 const PAGES = { home: '/', about: '/about' };
 const OUT = 'test-results/devices';
-// 27.3 stays on the Apple logo (Xcode 27.3 on macOS 27.2.1, 2026-12-29).
-const IOS = process.env.IOS_VERSION ?? '26.1';
+const IOS = process.env.IOS_VERSION ?? '27.3';
 const [PORT, DRIVER_PORT, CDP_PORT, EMULATOR_PORT] = ['3100', '4567', '9333', '5580'];
 const base = `http://localhost:${PORT}`;
 const cleanups = [];
