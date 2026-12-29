@@ -13,7 +13,7 @@ See `scripts` in `package.json` (pnpm). Beyond those:
 
 ## Stack today
 
-- Next.js 16 **App Router** (`app/`, no `pages/`), React 19, TypeScript 7. TS 7 is installed as `@typescript/native` (`tsc`); the `typescript` package is TS 6 (`tsc6`) because Storybook docgen needs its compiler API.
+- Next.js 16 **App Router** (`app/`, no `pages/`), React 19, TypeScript 7.
 - Tailwind v4 with GV tokens (`src/styles/design-system.css`) and shadcn/ui on Base UI. Contentful returns for Writing only (ADR-0009); no client in the repo yet.
 - New content lives in `content/` via content-collections (`content-collections.ts`, generated into `.content-collections/`); `pnpm install` generates it (`postinstall`), so lint, typecheck and tests resolve `content-collections`; `pnpm content` regenerates it by hand.
 - Imports resolve through `tsconfig` `paths` (`components/*`, `lib/*`, `styles/*`, … → `src/*`), not `baseUrl`.
