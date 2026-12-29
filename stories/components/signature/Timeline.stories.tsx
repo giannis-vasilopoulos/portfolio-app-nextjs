@@ -58,11 +58,9 @@ export const Default: Story = {
       'gv-spine',
     );
     // Dashed only where the entry asks for it.
-    await expect(getComputedStyle(previous.querySelector('.gv-spine')!).borderLeftStyle).toBe(
-      'solid',
-    );
-    await expect(getComputedStyle(dashed.querySelector('.gv-spine')!).borderLeftStyle).toBe(
-      'dashed',
+    await expect(getComputedStyle(previous.querySelector('.gv-spine')!).maskImage).toBe('none');
+    await expect(getComputedStyle(dashed.querySelector('.gv-spine')!).maskImage).toContain(
+      'repeating-linear-gradient',
     );
     // The last rail runs under the last dot, so no gap shows between them.
     const lastRail = dashed.querySelector<HTMLElement>('.gv-spine')!;

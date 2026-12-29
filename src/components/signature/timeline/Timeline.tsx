@@ -42,7 +42,8 @@ export const Timeline = ({ entries, label = 'Experience' }: TimelineProps): JSX.
             <span
               className={cn(
                 'gv-spine absolute top-1 -bottom-1.5 border-l-[1.5px] border-line group-last:hidden',
-                isLineDashed && 'border-dashed',
+                // Not border-dashed: iPhone WebKit paints only its first dash at 1.5px.
+                isLineDashed && 'mask-[repeating-linear-gradient(black_0_3px,transparent_3px_6px)]',
               )}
             />
             <span
