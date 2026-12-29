@@ -36,7 +36,12 @@
         { "name": "header", "design": "header", "impl": "header" },
         { "name": "home link", "design": "header > a", "impl": "header > a" },
         { "name": "G.V.", "design": "header > a", "impl": "header > a > span:first-child" },
-        { "name": "cv menu", "design": "header a[download]", "impl": "header button" }
+        { "name": "cv menu", "design": "header a[download]", "impl": "header button" },
+        {
+          "name": "menu button",
+          "design": "header button[aria-label='Open menu']",
+          "impl": "header button[aria-label=Menu]"
+        }
       ]
     }
   ]

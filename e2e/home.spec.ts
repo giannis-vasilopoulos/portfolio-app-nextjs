@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { getAxeViolations } from './axe';
+import { followNavLink, openSiteNav } from './site-nav';
 
 test('home renders the App Router sections inside the site chrome', async ({ page }) => {
   await page.goto('/');
@@ -32,23 +33,22 @@ test('Get in touch jumps to the contact section', async ({ page }) => {
 
 test('Contact scrolls again when the URL already ends in #contact', async ({ page }) => {
   const contact = page.getByRole('heading', { level: 2, name: /build something precise/ });
-  const nav = page.getByRole('navigation', { name: 'Primary' });
   // Instant scrolls: a smooth one still running carries over into the next page.
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await nav.getByRole('link', { name: 'Contact' }).click();
+  await followNavLink(page, 'Contact');
   await expect(page).toHaveURL(/#contact$/);
   await expect(contact).toBeInViewport();
 
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await expect(contact).not.toBeInViewport();
   const historyLength = await page.evaluate(() => window.history.length);
-  await nav.getByRole('link', { name: 'Contact' }).click();
+  await followNavLink(page, 'Contact');
   await expect(contact).toBeInViewport();
   expect(await page.evaluate(() => window.history.length)).toBe(historyLength);
 
   // If the second click reached Next, it would keep the hash and open the next page scrolled down.
-  await nav.getByRole('link', { name: 'About' }).click();
+  await followNavLink(page, 'About');
   await expect(page).toHaveURL(/\/about$/);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 });
@@ -58,10 +58,7 @@ test('Back from About returns to Home after Get in touch', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Get in touch' }).click();
   await expect(page).toHaveURL(/\/#contact$/);
-  await page
-    .getByRole('navigation', { name: 'Primary' })
-    .getByRole('link', { name: 'About' })
-    .click();
+  await followNavLink(page, 'About');
   await expect(page).toHaveURL(/\/about$/);
   await expect(page.locator('#contact')).toHaveCount(0);
 
@@ -75,20 +72,19 @@ test('Back from About returns to Home after Get in touch', async ({ page }) => {
 
 test('Contact keeps the query string and still scrolls', async ({ page }) => {
   const contact = page.getByRole('heading', { level: 2, name: /build something precise/ });
-  const nav = page.getByRole('navigation', { name: 'Primary' });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/?utm=x');
-  await nav.getByRole('link', { name: 'Contact' }).click();
+  await followNavLink(page, 'Contact');
   await expect(page).toHaveURL(/\/\?utm=x#contact$/);
   await expect(contact).toBeInViewport();
 
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await expect(contact).not.toBeInViewport();
-  await nav.getByRole('link', { name: 'Contact' }).click();
+  await followNavLink(page, 'Contact');
   await expect(contact).toBeInViewport();
 
   // A hash Next never scrolled to would leave the next page scrolled down.
-  await nav.getByRole('link', { name: 'About' }).click();
+  await followNavLink(page, 'About');
   await expect(page).toHaveURL(/\/about$/);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 });
@@ -116,7 +112,7 @@ test('the agents section and the footer open Agent View', async ({ page }) => {
   await expect(footerEntry).toBeInViewport();
 });
 
-test('the source link sits in the header from 768px, and in the footer on phones too', async ({
+test('the source link sits in the header from 768px, and in the menu and footer on phones', async ({
   page,
 }) => {
   const headerLink = page.getByRole('banner').getByRole('link', { name: 'Source on GitHub' });
@@ -128,6 +124,10 @@ test('the source link sits in the header from 768px, and in the footer on phones
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(headerLink).toBeHidden();
   await expect(footerLink).toBeVisible();
+  await openSiteNav(page);
+  await expect(
+    page.getByRole('dialog').getByRole('link', { name: 'Source on GitHub' }),
+  ).toBeVisible();
 });
 
 test('home carries WebSite JSON-LD authored by the person', async ({ page }) => {
