@@ -21,7 +21,11 @@
           "design": "#hero > div:first-child",
           "impl": "section[aria-labelledby=hero-title] > div > p:first-child"
         },
-        { "name": "h1", "design": "#hero h1", "impl": "#hero-title" },
+        {
+          "name": "h1",
+          "design": "#hero h1",
+          "impl": "#hero-title"
+        },
         {
           "name": "headline",
           "design": "#hero > p",
@@ -46,6 +50,46 @@
           "name": "cv note",
           "design": "#hero > div:last-child > div > p",
           "impl": "section[aria-labelledby=hero-title] > div > div > p"
+        },
+        {
+          "name": "agent log figure",
+          "design": "section[aria-labelledby=hero] figure",
+          "impl": "section[aria-labelledby=hero-title] figure"
+        },
+        {
+          "name": "agent log box",
+          "design": "[role=log]",
+          "impl": "section[aria-labelledby=hero-title] figure > div"
+        },
+        {
+          "name": "agent log title",
+          "design": "[role=log] > div:first-child",
+          "impl": "section[aria-labelledby=hero-title] figure > div > p"
+        },
+        {
+          "name": "agent log line",
+          "design": "[role=log] > div:last-child > div:first-child",
+          "impl": "section[aria-labelledby=hero-title] figure li:first-child"
+        },
+        {
+          "name": "agent log prefix",
+          "design": "[role=log] > div:last-child > div:first-child > span:first-child",
+          "impl": "section[aria-labelledby=hero-title] figure li:first-child > span:first-child"
+        },
+        {
+          "name": "agent log tools",
+          "design": "[role=log] > div:last-child > div:nth-child(2) > span:nth-child(2)",
+          "impl": "section[aria-labelledby=hero-title] figure li:nth-child(2) > span:nth-child(2)"
+        },
+        {
+          "name": "agent log status",
+          "design": "[role=log] > div:last-child > div:first-child > span:last-child",
+          "impl": "section[aria-labelledby=hero-title] figure li:first-child > span:last-child"
+        },
+        {
+          "name": "agent log caption",
+          "design": "section[aria-labelledby=hero] figcaption",
+          "impl": "section[aria-labelledby=hero-title] figure figcaption"
         }
       ]
     },
@@ -64,7 +108,11 @@
           "design": "section[aria-labelledby=hero] > div:first-child",
           "impl": "section[aria-labelledby=hero-title] > div > p:first-child"
         },
-        { "name": "h1", "design": "#hero h1", "impl": "#hero-title" },
+        {
+          "name": "h1",
+          "design": "#hero h1",
+          "impl": "#hero-title"
+        },
         {
           "name": "headline",
           "design": "section[aria-labelledby=hero] > p:nth-of-type(1)",
@@ -89,6 +137,41 @@
           "name": "cv note",
           "design": "section[aria-labelledby=hero] > div:nth-of-type(3) > p",
           "impl": "section[aria-labelledby=hero-title] > div > div > p"
+        },
+        {
+          "name": "agent log figure",
+          "design": "section[aria-labelledby=hero] figure",
+          "impl": "section[aria-labelledby=hero-title] figure"
+        },
+        {
+          "name": "agent log box",
+          "design": "[role=log]",
+          "impl": "section[aria-labelledby=hero-title] figure > div"
+        },
+        {
+          "name": "agent log title",
+          "design": "[role=log] > div:first-child",
+          "impl": "section[aria-labelledby=hero-title] figure > div > p"
+        },
+        {
+          "name": "agent log line",
+          "design": "[role=log] > div:last-child > div:first-child",
+          "impl": "section[aria-labelledby=hero-title] figure li:first-child"
+        },
+        {
+          "name": "agent log prefix",
+          "design": "[role=log] > div:last-child > div:first-child > span:first-child",
+          "impl": "section[aria-labelledby=hero-title] figure li:first-child > span:first-child"
+        },
+        {
+          "name": "agent log tools",
+          "design": "[role=log] > div:last-child > div:nth-child(2) > span:nth-child(2)",
+          "impl": "section[aria-labelledby=hero-title] figure li:nth-child(2) > span:nth-child(2)"
+        },
+        {
+          "name": "agent log caption",
+          "design": "section[aria-labelledby=hero] figcaption",
+          "impl": "section[aria-labelledby=hero-title] figure figcaption"
         }
       ]
     }

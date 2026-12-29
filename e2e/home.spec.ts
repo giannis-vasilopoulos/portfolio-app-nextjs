@@ -6,6 +6,9 @@ test('home renders the App Router sections inside the site chrome', async ({ pag
   await page.goto('/');
   await expect(page).toHaveTitle('Giannis Vasilopoulos');
   await expect(page.getByRole('heading', { level: 1, name: 'Giannis Vasilopoulos' })).toBeVisible();
+  await expect(page.getByRole('figure')).toContainText(
+    'tools/list → get_profile · get_experience · get_cv',
+  );
   await expect(page.getByRole('region', { name: 'Proof' })).toBeVisible();
   await expect(
     page.getByRole('heading', { level: 2, name: 'This site talks to agents.' }),
