@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test';
 
 export const getAxeViolations = async (
   page: Page,
-  exclude?: string,
+  include?: string,
 ): Promise<Awaited<ReturnType<AxeBuilder['analyze']>>['violations']> => {
   // Ends entry and scroll-linked animations: axe reads half-faded text as low contrast.
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -15,7 +15,7 @@ export const getAxeViolations = async (
     'wcag22aa',
   ]);
 
-  if (exclude) builder.exclude(exclude);
+  if (include) builder.include(include);
 
   const { violations } = await builder.analyze();
   return violations;

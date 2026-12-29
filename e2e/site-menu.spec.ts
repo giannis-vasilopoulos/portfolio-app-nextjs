@@ -66,7 +66,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await page.goto('/about');
     await openSiteNav(page);
     await expect(page.getByRole('dialog', { name: 'Menu' })).toHaveCSS('opacity', '1');
-    // Base UI's focus guards are nameless buttons in WebKit: they hand focus on as soon as they get it.
-    expect(await getAxeViolations(page, '[data-base-ui-focus-guard]')).toEqual([]);
+    // The menu only: on CI's Linux WebKit axe reads the page behind it as black text.
+    expect(await getAxeViolations(page, '[role=dialog]')).toEqual([]);
   });
 }
