@@ -61,7 +61,7 @@ The diagram is the end state. Each bullet below is marked ✅ live, 🔄 partly 
 - 🔜 **AI security and cost (proposed):** a threat model covering prompt injection, denial of wallet, output handling and the MCP transport. Every threat has at least two independent guards, and none relies on the model behaving. Spend has a hard ceiling in code (at most $0.50 a day, $1.50 a month) below AI Gateway's soft budget, inside a €1–2 a month envelope ([ADR-0011](docs/adr/0011-ai-security-and-cost-guards.md)).
 - 🔜 **Data and backend (proposed):** one Postgres database on Neon Free with Drizzle, with three jobs: the evidence index, engineering metrics for `/workflow` from a signed GitHub webhook, and a public read API (`/api/v1`) with an OpenAPI document. Least-privilege roles, migrations in CI only, a database branch per PR and PGlite in tests ([ADR-0012](docs/adr/0012-postgres-neon-drizzle.md)).
 - 🔜 **Go tooling (proposed):** Go runs outside the Vercel runtime: `gv`, a terminal MCP client for the site, and an hourly uptime checker in GitHub Actions that writes to Postgres and feeds the "Under the hood" status strip ([ADR-0013](docs/adr/0013-go-tooling-outside-vercel.md)).
-- 🔄 **Agent-readable web:** live: `/llms.txt`, `/cv.md`, `/cv.pdf`, an MCP server with three read-only tools ([ADR-0014](docs/adr/0014-mcp-server-sdk-v2.md)) and markdown negotiation on `/` and `/about`, all built from the profile; `proxy.ts` advertises an API catalog and an MCP server card via `Link` headers; `robots` allows search and answer crawlers while blocking AI-training crawlers. Planned: the Human ⇄ Agent view.
+- ✅ **Agent-readable web:** `/llms.txt`, `/cv.md`, `/cv.pdf`, a Human ⇄ Agent view toggle, an MCP server with three read-only tools ([ADR-0014](docs/adr/0014-mcp-server-sdk-v2.md)) and markdown negotiation on `/` and `/about`, all built from the profile; `proxy.ts` advertises an API catalog and an MCP server card via `Link` headers; `robots` allows search and answer crawlers while blocking AI-training crawlers.
 - 🔄 **Privacy by design:** analytics run on cookieless PostHog (EU) through a first-party `/ingest` proxy: no cookies, no storage, no third-party scripts, so no cookie banner ([ADR-0005](docs/adr/0005-analytics-posthog-cookieless.md)). Live: pageviews and real-user Core Web Vitals; an e2e test fails if anything sets a cookie or storage entry. Planned: LLM cost and latency with the chat.
 
 ## Decision log
@@ -184,22 +184,22 @@ UI, TS and API writes mean: only when the change touches them.
 
 Full brief: [docs/redesign/](docs/redesign/README.md).
 
-| Phase                                                                                                      | Status         |
-| ---------------------------------------------------------------------------------------------------------- | -------------- |
-| Toolchain: oxlint, oxfmt, commitlint, knip, PR-size gate, TypeScript 7                                     | ✅ Done        |
-| Foundation: ADRs, Testing Trophy, GV tokens + fonts, shadcn on Base UI, App Router shell, sitemap + robots | ✅ Done        |
-| Storybook 11 with Design Kit, deployed at storybook.giannis-vasilopoulos.com                               | ✅ Done        |
-| Experimental Go route handler (`/api/build-info`), exited back to TypeScript                               | ✅ Done        |
-| Content: profile and case studies in MDX via content-collections; Contentful kept for Writing              | ✅ Done        |
-| Analytics: cookieless PostHog, GTM and Cookiebot removed                                                   | ✅ Done        |
-| Home page on the App Router; legacy stack deleted                                                          | ✅ Done        |
-| Agent layer: `llms.txt`, CV, a real MCP server, a Human ⇄ Agent view toggle                                | 🔄 Partly live |
-| First case study, then `/workflow` (how I build with AI, solo and in a team), then the Under the hood view | ⬜ Planned     |
-| AI guards, then the **evidence engine**: RAG over the repo history in Postgres, served as MCP tools        | ⬜ Planned     |
-| Full-stack proof: Postgres + Drizzle (metrics, `/api/v1` + OpenAPI), Go `gv` CLI and uptime checker        | ⬜ Planned     |
-| **Ask Giannis**: grounded chat with citations, generative UI, rate and spend limits, evals                 | ⬜ Planned     |
-| **JD fit report**: requirement-to-evidence mapping with honest gaps                                        | ⬜ Planned     |
-| Other case studies, `/system`, writing, ⌘K, labs                                                           | ⬜ Planned     |
+| Phase                                                                                                      | Status     |
+| ---------------------------------------------------------------------------------------------------------- | ---------- |
+| Toolchain: oxlint, oxfmt, commitlint, knip, PR-size gate, TypeScript 7                                     | ✅ Done    |
+| Foundation: ADRs, Testing Trophy, GV tokens + fonts, shadcn on Base UI, App Router shell, sitemap + robots | ✅ Done    |
+| Storybook 11 with Design Kit, deployed at storybook.giannis-vasilopoulos.com                               | ✅ Done    |
+| Experimental Go route handler (`/api/build-info`), exited back to TypeScript                               | ✅ Done    |
+| Content: profile and case studies in MDX via content-collections; Contentful kept for Writing              | ✅ Done    |
+| Analytics: cookieless PostHog, GTM and Cookiebot removed                                                   | ✅ Done    |
+| Home page on the App Router; legacy stack deleted                                                          | ✅ Done    |
+| Agent layer: `llms.txt`, CV, a real MCP server, a Human ⇄ Agent view toggle                                | ✅ Done    |
+| First case study, then `/workflow` (how I build with AI, solo and in a team), then the Under the hood view | ⬜ Planned |
+| AI guards, then the **evidence engine**: RAG over the repo history in Postgres, served as MCP tools        | ⬜ Planned |
+| Full-stack proof: Postgres + Drizzle (metrics, `/api/v1` + OpenAPI), Go `gv` CLI and uptime checker        | ⬜ Planned |
+| **Ask Giannis**: grounded chat with citations, generative UI, rate and spend limits, evals                 | ⬜ Planned |
+| **JD fit report**: requirement-to-evidence mapping with honest gaps                                        | ⬜ Planned |
+| Other case studies, `/system`, writing, ⌘K, labs                                                           | ⬜ Planned |
 
 ## Run locally
 
