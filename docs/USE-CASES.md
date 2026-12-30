@@ -97,10 +97,11 @@ What each role can do, the expected result, and what covers it. Tracked in git i
 
 ## Analytics
 
-| ID    | Role | Trigger                                          | Expected                                                                              | Covered by                                                      |
-| ----- | ---- | ------------------------------------------------ | ------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| ANA-1 | V    | Page load, build with `NEXT_PUBLIC_POSTHOG_KEY`  | `POST /ingest/…` goes out; no cookies, no local or session storage, no other trackers | e2e: analytics (skipped without the key at build and test time) |
-| ANA-2 | V    | Page load, build without the key (dev, previews) | No `/ingest` request                                                                  | manual                                                          |
+| ID    | Role | Trigger                                                      | Expected                                                                                          | Covered by                                                      |
+| ----- | ---- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| ANA-1 | V    | Page load, build with `NEXT_PUBLIC_POSTHOG_KEY`              | A pageview goes out through `/ingest`; no cookies, no local or session storage, no other trackers | e2e: analytics (skipped without the key at build and test time) |
+| ANA-2 | V    | Page load, build without the key (dev, previews)             | No `/ingest` request                                                                              | manual                                                          |
+| ANA-3 | V    | Click a header link, then stay 5 seconds, build with the key | The click, the new page's view and Web Vitals go out through `/ingest`                            | e2e: analytics                                                  |
 
 ## Known gaps (not fixed here)
 

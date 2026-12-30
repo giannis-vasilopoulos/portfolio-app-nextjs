@@ -1,6 +1,6 @@
 # ADR-0005: Analytics, PostHog in cookieless mode
 
-- **Status:** Accepted
+- **Status:** Accepted. Slim SDK since 2026-12-30 (see the amendment).
 - **Date:** 2026-11-30
 - **Related:** [docs/redesign/README.md](../redesign/README.md) (audit items 4 and 5)
 
@@ -44,3 +44,16 @@ Use **PostHog** (EU cloud) with **`cookieless_mode: 'always'`**, and remove GTM,
 
 - Add a short privacy note to the footer: what is collected and that no cookies are set.
 - Verify in DevTools → Application that no cookies or storage entries appear.
+
+## Amendment (2026-12-30): the slim SDK
+
+**Context.** `posthog-js` was the largest script on every page (118 KB of 349 KB of JavaScript). Most of it is features this site doesn't use: session replay, surveys, feature flags, error tracking, logs and the toolbar.
+
+**Decision.** `src/lib/init-posthog.ts` loads `posthog-js/dist/module.slim` and adds back only `AnalyticsExtensions`: pageviews, clicks (autocapture) and Web Vitals, plus heatmaps and dead clicks, which stay off in the project settings. That saves 44 KB per page.
+
+**Consequences.**
+
+- Turning on another feature in the PostHog project does nothing until its extension is added here, for example `ErrorTrackingExtensions`.
+- This is PostHog's documented setup ("Tree shaking with the slim bundle" in the [JavaScript docs](https://posthog.com/docs/libraries/js)). Every import of `posthog-js` must use the same `dist/module.slim` path, or both SDKs end up in the bundle.
+- `e2e/analytics.spec.ts` checks that pageviews, clicks and Web Vitals go out. It runs on every PR, Dependabot's included.
+- That spec used to pass without a pageview: PostHog drops events from automated browsers, and the test matched a feature-flag request instead. It now reads the events.
