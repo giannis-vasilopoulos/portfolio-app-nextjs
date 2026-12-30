@@ -33,7 +33,7 @@ plugin in `~/.claude/lint`, from dotclaude's `install.sh`; skipped when missing,
 reading; drop rows for the Next.js names A1 exempts, such as `proxy`, `robots`, `sitemap`),
 C9 (`? … : null` in JSX), D1 (no blank line before / after an `if`),
 D10 (multi-line comments), B7 (mutable array types; judgment: drop the row if the array is
-mutated or a library wants `T[]`), X1 (exports/types no other file uses, via `npx fallow@3.58.0`,
+mutated or a library wants `T[]`), X1 (exports/types no other file uses, via `npx fallow@4.1.0`,
 whole repo: knip misses types used only in signatures; drop the `export`). In diff mode each row
 ends `[new]` (line added on this branch) or `[old]` (already there).
 

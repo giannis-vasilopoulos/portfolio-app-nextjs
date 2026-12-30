@@ -106,5 +106,7 @@ grep -nHE ':[[:space:]]*[A-Za-z_<>]+\[\]' "${files[@]}" | grep -v 'readonly ' \
 
 echo; echo "## X1 unused exports/types (fallow, whole repo: knip skips types used only in signatures)"
 # Whole repo, not just the scanned files: a diff that drops the last importer makes another file's export dead.
-npx -y fallow@3.58.0 dead-code --unused-exports --unused-types --format compact 2>/dev/null \
-  | awk -F: '/^unused-(export|type):/ { print $2 ":" $3 " [X1] " $1 " " $4 " → drop export (or remove if unused in-file)" }' | tag
+x1=$(npx -y fallow@4.1.0 dead-code --only-rules unused-export,unused-type --format compact 2>/dev/null); code=$?
+# Findings can exit non-zero too; a failure prints no rows.
+[[ $code -ne 0 && -z $x1 ]] && echo "X1 skipped: fallow failed (exit $code), run it by hand to see why"
+awk -F: '/^unused-(export|type):/ { print $2 ":" $3 " [X1] " $1 " " $4 " → drop export (or remove if unused in-file)" }' <<<"$x1" | tag

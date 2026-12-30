@@ -130,15 +130,15 @@ Requirements:
 | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | `ignorePatterns`                                | `docs/`, `content/`, `plans/` and `.claude/` aren't app source. content-collections loads `content/`, which fallow can't follow |
 | `ignoreDependencies: shadcn`                    | Only a build-time CSS `@import` in `design-system.css`, so it stays a dev dependency                                            |
-| `ignoredClones`                                 | Three small clones where sharing the code would cost more than it saves                                                         |
+| `ignoredClones`                                 | One small clone where sharing the code would cost more than it saves                                                            |
 | `tailwindIgnorePatterns: grid-cols-[…]`         | Grid tracks have no design token                                                                                                |
-| `complexity-crap: off`                          | CRAP needs a coverage file. Without one, fallow guesses. The cyclomatic and cognitive limits stay on                            |
-| `security-sink: off` for `agent-view.utils.ts`  | The `fetch` runs in the browser on the current page's path, so it isn't server-side request forgery                             |
+| `high-crap-score: off`                          | CRAP needs a coverage file. Without one, fallow guesses. The cyclomatic and cognitive limits stay on                            |
+| `security-sinks: off` for `agent-view.utils.ts` | The `fetch` runs in the browser on the current page's path, so it isn't server-side request forgery                             |
 | `css-dead-surface: off` for `design-system.css` | It mirrors the GV System export, including tokens and classes no page uses yet                                                  |
 
 **Consequences.**
 
 - An ignored clone is reported again when its code or its number of copies changes.
-- Complex code without tests isn't flagged. Turn `complexity-crap` back on if the repo starts to generate a coverage file.
+- Complex code without tests isn't flagged. Turn `high-crap-score` back on if the repo starts to generate a coverage file.
 - fallow won't say when `shadcn` becomes unused.
 - A new exception needs a row in this table.
