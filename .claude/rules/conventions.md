@@ -312,6 +312,21 @@ helper needing a flag per caller → inline it back. Vary markup with `children`
 <Card className="p-4"><h3>Order</h3></Card>  // ✅
 ```
 
+**C13 — Big client code loads when it's first needed, not with the page.** In this order:
+1. Can it be a Server Component? Then it ships no JS.
+2. On screen at load, or under ~20 KB gzip → import it normally. The header's menus too: loading
+   them on the first tap would slow that tap.
+3. Big and hidden until an action → `import()` it from a client component on that action, and
+   handle a failed load. Likely to be opened → start the import on hover or focus.
+
+*Splitting a chunk that still loads with the page saves nothing, and each extra file costs a
+request · checked by the weight limits in `e2e/web-vitals.spec.ts`*
+```tsx
+import { AgentViewPage } from './AgentViewPage';  // ❌ every visitor downloads it
+const AgentViewPage = lazy(loadAgentViewPage);    // ✅ loads on the first switch
+const Hero = dynamic(() => import('./Hero'));     // ❌ on screen at load: only adds a request
+```
+
 ## D. Behaviour
 
 **D1 — Blank line around `if` blocks.**
