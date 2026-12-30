@@ -39,7 +39,7 @@ export const SiteFooter = ({ cv, commitSha }: SiteFooterProps): JSX.Element => {
   return (
     <footer className="flex flex-col gap-6 border-t border-border px-5 pt-8 pb-10 md:flex-row md:items-end md:justify-between md:gap-10 md:px-16 md:pt-10 md:pb-14">
       <div className="flex flex-col gap-3">
-        <span className="font-display text-[1.625rem] leading-[1.2] font-extrabold tracking-[-0.04em]">
+        <span className="font-display text-[1.625rem] leading-[1.2] font-bold tracking-[-0.04em]">
           Giannis Vasilopoulos
         </span>
         <nav

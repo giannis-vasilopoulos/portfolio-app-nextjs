@@ -7,7 +7,7 @@ export const MAX_LAYOUT_SHIFT = 0.1;
 
 // Heaviest page + 5%, gzipped by `next start`. Lower them when a page gets lighter; say why in the PR to raise one.
 export const MAX_SCRIPT_KB = 321;
-export const MAX_PAGE_KB = 534;
+export const MAX_PAGE_KB = 495;
 
 // A mid-range phone on slow 4G, with nothing cached from the page before.
 export const slowDown = async (page: Page): Promise<void> => {
