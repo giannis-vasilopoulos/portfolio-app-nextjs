@@ -93,12 +93,12 @@ More features also cost more. This is Home in the same lab test:
 | ------------------------------- | ------ | ------ |
 | First content a visitor can see | 3.5 s  | 0.9 s  |
 | Main content painted (LCP)      | 0.5 s  | 0.9 s  |
-| JavaScript                      | 163 KB | 228 KB |
-| Page weight                     | 247 KB | 438 KB |
+| JavaScript                      | 292 KB | 300 KB |
+| Page weight                     | 376 KB | 442 KB |
 
-The new Home is about 60% longer on a phone. It adds 136 KB of web fonts, where the old one used
-system fonts, and 65 KB of JavaScript. The old page's better LCP is misleading: a full-screen loader
-hid the text for about three seconds, and LCP counts text painted underneath it.
+The new Home is about 60% longer on a phone, with 8 KB more JavaScript. The largest addition is
+92 KB of web fonts, where the old one used system fonts. The old page's better LCP is misleading: a
+full-screen loader hid the text for about three seconds, and LCP counts text painted underneath it.
 
 ## Shipped in small pieces
 
@@ -129,8 +129,8 @@ stays out of git from day one.
 
 [^lab]:
     Median of five runs per page on 30 December 2026: production builds on the same laptop, Chromium
-    at 390 px, slow 4G, a processor slowed four times, empty cache, no scrolling, no analytics. A lab
-    test, not real visitors.
+    at 390 px, slow 4G, a processor slowed four times, empty cache, no scrolling. Both pages load
+    the analytics script, but its own requests are blocked. A lab test, not real visitors.
 
 [^median]:
     115 PRs with counted lines, merged from 28 November to 30 December 2026, bots left out. Tests,
