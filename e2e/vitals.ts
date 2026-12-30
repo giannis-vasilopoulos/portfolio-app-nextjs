@@ -5,9 +5,9 @@ import type { Page } from '@playwright/test';
 // Google's limit for a good CLS.
 export const MAX_LAYOUT_SHIFT = 0.1;
 
-// Heaviest page + 5%, gzipped by `next start`. Lower them when a page gets lighter; say why in the PR to raise one.
-export const MAX_SCRIPT_KB = 321;
-export const MAX_PAGE_KB = 545;
+// Gzipped by `next start`: scripts fit a 3 s load on a mid-range phone (ADR-0002), total is the heaviest page + 5%. Say why in the PR to raise one.
+export const MAX_SCRIPT_KB = 315;
+export const MAX_PAGE_KB = 495;
 
 // A mid-range phone on slow 4G, with nothing cached from the page before.
 export const slowDown = async (page: Page): Promise<void> => {

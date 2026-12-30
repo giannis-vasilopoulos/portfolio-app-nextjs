@@ -1,7 +1,7 @@
 /* GV System — Drafting Table · v1.2
  * Next.js 16 + Tailwind CSS v4. Import once in app/globals.css.
- * Fonts via next/font/google (app/layout.tsx), each with `variable` set to the names below:
- *   Bricolage_Grotesque({ subsets: ['latin'], axes: ['opsz'], variable: '--font-bricolage' })   // display only; 700 + 800 (hero name)
+ * Fonts via next/font (src/styles/fonts.ts), each with `variable` set to the names below:
+ *   Bricolage Grotesque, a local file with weight 700 and the opsz axis, variable: '--font-bricolage'   // display only
  *   IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-plex-sans' })
  *   IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], style: ['normal', 'italic'], variable: '--font-plex-mono' })  // italic = captions
  * Themes: light-dark() everywhere. <html class="light|dark"> forces a theme; no class = follows the OS.
@@ -279,7 +279,7 @@
   ); /* 50→100px · Hero name only */
   --text-display-2xl--line-height: 0.88;
   --text-display-2xl--letter-spacing: -0.05em;
-  --text-display-2xl--font-weight: 800;
+  --text-display-2xl--font-weight: 700;
   --text-display-xl: clamp(2.75rem, 1.6357rem + 4.5714vw, 5.75rem); /* 44→92px · Page title */
   --text-display-xl--line-height: 0.92;
   --text-display-xl--letter-spacing: -0.045em;

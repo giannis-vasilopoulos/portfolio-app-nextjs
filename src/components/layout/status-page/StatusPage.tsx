@@ -25,7 +25,7 @@ export const StatusPage = ({
       <p className="font-mono text-mono text-fg-muted">{caption}</p>
       <h1
         id="status-title"
-        className="font-display text-display-xl font-extrabold text-balance"
+        className="font-display text-display-xl text-balance"
       >
         {title}
       </h1>

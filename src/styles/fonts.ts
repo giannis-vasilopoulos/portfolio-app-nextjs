@@ -1,9 +1,11 @@
-import { Bricolage_Grotesque, IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google';
+import { IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google';
+import localFont from 'next/font/local';
 import './font-fallbacks.css';
 
-const display = Bricolage_Grotesque({
-  subsets: ['latin'],
-  axes: ['opsz'],
+// Google's file with weight 700 and every optical size: half the bytes, but next/font/google can't ask for it.
+const display = localFont({
+  src: '../../assets/fonts/BricolageGrotesque-Bold.woff2',
+  weight: '700',
   variable: '--font-bricolage',
 });
 const sans = IBM_Plex_Sans({

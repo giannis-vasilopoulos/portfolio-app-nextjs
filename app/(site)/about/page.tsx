@@ -41,7 +41,7 @@ export default function AboutPage(): JSX.Element {
           )}
         >
           <p className="font-mono text-mono text-fg-muted">§ About</p>
-          <h1 className="w-min font-display text-display-xl font-extrabold">{profile.name}</h1>
+          <h1 className="w-min font-display text-display-xl">{profile.name}</h1>
           <p className="max-w-[68ch] text-body-lg text-pretty">{formatBio(profile)}</p>
           <div className="flex flex-col items-start gap-1.5">
             <CvMenu className="px-4" />

@@ -157,6 +157,18 @@ test('header links leave Agent View, a hash on the same page included', async ({
   await contactLink.click();
   await expect(contact).toBeInViewport();
 
+  // From partway down, so the old position is restored before the scroll.
+  await page.evaluate(() => window.scrollTo({ top: 1000, behavior: 'instant' }));
+  await openAgentView(page);
+  await contactLink.click();
+  await expect(contact).toBeInViewport();
+
+  // The saved scroll position is now the contact section.
+  await openAgentView(page);
+  await page.getByRole('banner').getByRole('link', { name: /home/ }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Giannis Vasilopoulos' })).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+
   await openAgentView(page);
   await page.getByRole('contentinfo').getByRole('link', { name: 'About' }).click();
   await expect(page).toHaveURL(/\/about$/);
