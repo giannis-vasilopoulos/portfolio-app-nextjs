@@ -105,6 +105,21 @@ test('the logo on Home scrolls to the top without a request', async ({ page }) =
   expect(requested.filter((url) => url.includes('_rsc='))).toEqual([]);
 });
 
+test('Contact on Home scrolls without a request', async ({ page }) => {
+  const requested: string[] = [];
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const nav = await openSiteNav(page);
+  page.on('request', (request) => requested.push(request.url()));
+  await nav.getByRole('link', { name: 'Contact' }).click();
+  await expect(page).toHaveURL(/\/#contact$/);
+  await expect(
+    page.getByRole('heading', { level: 2, name: /build something precise/ }),
+  ).toBeInViewport();
+  // About is prefetched when a link to it scrolls into view.
+  const own = requested.filter((url) => url.includes('_rsc=') && new URL(url).pathname === '/');
+  expect(own).toEqual([]);
+});
+
 test('the logo on /#contact drops the hash, and Back returns to it', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/#contact');
