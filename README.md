@@ -168,7 +168,7 @@ UI, TS and API writes mean: only when the change touches them.
 | Layer     | Choice                                                                                                                       | Status                                                  |
 | --------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
 | Framework | Next.js 16, React 19; App Router + RSC                                                                                       | ✅ Live                                                 |
-| Language  | TypeScript 7 (`@typescript/native`, the Go port of `tsc`)                                                                    | ✅ Live                                                 |
+| Language  | TypeScript 7 (the Go port of `tsc`)                                                                                          | ✅ Live                                                 |
 | UI        | Tailwind CSS v4 (`@theme`, OKLCH tokens), shadcn/ui on `@base-ui/react`, `cva`                                               | ✅ Live                                                 |
 | Content   | MDX + zod via content-collections; Contentful for Writing                                                                    | 🔄 Profile and case studies live; Writing not built yet |
 | Workbench | Storybook 11 (Next.js + Vite) with the a11y, docs and Vitest addons                                                          | ✅ Live                                                 |
