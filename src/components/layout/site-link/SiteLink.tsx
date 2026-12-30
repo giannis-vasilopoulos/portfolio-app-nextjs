@@ -2,7 +2,7 @@
 
 import { useCallback, type ComponentProps, type JSX } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { flushSync } from 'react-dom';
 import { useAgentView } from 'lib/agent/use-agent-view';
 
@@ -15,6 +15,7 @@ interface SiteLinkProps extends Omit<LinkProps, 'href' | 'onNavigate'> {
 // Always lands on the human page: the site chrome stays up in Agent View.
 export const SiteLink = ({ href, ...props }: SiteLinkProps): JSX.Element => {
   const router = useRouter();
+  const currentPath = usePathname();
   const { showHumanView } = useAgentView();
 
   const handleNavigate = useCallback<NonNullable<LinkProps['onNavigate']>>(
@@ -35,10 +36,15 @@ export const SiteLink = ({ href, ...props }: SiteLinkProps): JSX.Element => {
     [href, router, showHumanView],
   );
 
+  const [path] = href.split(/[?#]/);
+  // Next prefetches every visible link, even one to the page already open.
+  const prefetch = path === currentPath ? false : 'auto';
+
   return (
     <Link
       {...props}
       href={href}
+      prefetch={prefetch}
       onNavigate={handleNavigate}
     />
   );
