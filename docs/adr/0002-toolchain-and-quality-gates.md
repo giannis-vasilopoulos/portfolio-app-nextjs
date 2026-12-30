@@ -1,6 +1,6 @@
 # ADR-0002: Toolchain and quality gates (oxlint, oxfmt, commitlint, pr-size, Vitest, Playwright)
 
-- **Status:** Accepted. The "Tests" section is superseded by [ADR-0007](0007-testing-strategy-testing-trophy.md). Git hooks amended 2026-12-13, fallow added as a local report 2026-12-25 (see the amendments).
+- **Status:** Accepted. The "Tests" section is superseded by [ADR-0007](0007-testing-strategy-testing-trophy.md). Git hooks amended 2026-12-13, fallow added as a local report 2026-12-25, page weight limits 2026-12-30 (see the amendments).
 - **Date:** 2026-11-26
 - **Related:** [ADR-0001](0001-ui-component-strategy.md), [docs/redesign/README.md](../redesign/README.md)
 
@@ -57,7 +57,7 @@ Requirements:
   1. parallel: commitlint, pr-size, `oxfmt --check`, `oxlint`, `tsc --noEmit`, Vitest;
   2. Next build;
   3. Playwright against the build, uploading traces on failure;
-  4. Lighthouse CI budgets.
+  4. Lighthouse CI budgets. Replaced for page weight by the 2026-12-30 amendment.
 - **Remove:** `eslint`, `eslint-config-next`, `eslint-config-prettier`, `eslint-plugin-import`, `eslint-plugin-jsx-a11y`, `@typescript-eslint/*`, `prettier`, `prettier-plugin-tailwindcss`, `eslint.config.mjs`, `.prettierrc` and `.prettierignore`.
 
 ## Consequences
@@ -142,3 +142,20 @@ Requirements:
 - Complex code without tests isn't flagged. Turn `high-crap-score` back on if the repo starts to generate a coverage file.
 - fallow won't say when `shadcn` becomes unused.
 - A new exception needs a row in this table.
+
+## Amendment (2026-12-30): page weight limits in e2e
+
+**Context.** The live Home weighed 586 KB on a phone, 378 KB of it JavaScript, and no check would have noticed it growing.
+
+**Decision.** `e2e/web-vitals.spec.ts` loads every page in the sitemap at 390px against the production build. It fails when a page downloads more than `MAX_SCRIPT_KB` of JavaScript or `MAX_PAGE_KB` in total (`e2e/vitals.ts`).
+
+- The limits start 5% above the heaviest page. A PR that makes pages lighter lowers them; a PR that raises one says why.
+- The failure lists the largest scripts and points to convention C13 (lazy loading).
+- It runs in the required `Build` check, so there is no new job and no new dependency. `size-limit` was not chosen: it measures built files, so it misses what a page really loads, such as route prefetches.
+
+**Consequences.**
+
+- The numbers don't match the live site exactly. `next start` compresses with gzip and the live site mostly with Brotli, and the test leaves out what PostHog loads through `/ingest`.
+- The PostHog SDK counts only when the build has a key, as in CI.
+- Only the first load counts: files that load on scroll or on a click are left out.
+- Files from another domain can count as 0 KB, because the browser hides their size. The site loads none today.
