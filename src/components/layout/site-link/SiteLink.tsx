@@ -2,7 +2,7 @@
 
 import { useCallback, type ComponentProps, type JSX } from 'react';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { flushSync } from 'react-dom';
 import { useAgentView } from 'lib/agent/use-agent-view';
 
@@ -14,9 +14,8 @@ interface SiteLinkProps extends Omit<LinkProps, 'href' | 'onNavigate'> {
 
 // Always lands on the human page: the site chrome stays up in Agent View.
 export const SiteLink = ({ href, ...props }: SiteLinkProps): JSX.Element => {
-  const router = useRouter();
   const currentPath = usePathname();
-  const { showHumanView } = useAgentView();
+  const { isAgentView, showHumanView } = useAgentView();
 
   const handleNavigate = useCallback<NonNullable<LinkProps['onNavigate']>>(
     (event) => {
@@ -25,15 +24,22 @@ export const SiteLink = ({ href, ...props }: SiteLinkProps): JSX.Element => {
       const { pathname, search, hash } = window.location;
       const target = new URL(href, window.location.href);
 
-      if (!target.hash || target.pathname !== pathname) return;
+      if (target.pathname !== pathname) return;
 
-      // Next scrolls to a hash on the same page only when the hash is all that changes.
+      // Next would request the open page again, and scroll only when the hash changes.
       event.preventDefault();
 
-      if (target.hash === hash) document.getElementById(hash.slice(1))?.scrollIntoView();
-      else router.push(`${pathname}${search}${target.hash}`);
+      if (target.hash !== hash) {
+        window.history.pushState(null, '', `${pathname}${search}${target.hash}`);
+      }
+
+      // Safari can stop a smooth scroll while the page settles after Agent View.
+      const behavior = isAgentView ? 'instant' : 'auto';
+
+      if (target.hash) document.getElementById(target.hash.slice(1))?.scrollIntoView({ behavior });
+      else window.scrollTo({ top: 0, behavior });
     },
-    [href, router, showHumanView],
+    [href, isAgentView, showHumanView],
   );
 
   const [path] = href.split(/[?#]/);

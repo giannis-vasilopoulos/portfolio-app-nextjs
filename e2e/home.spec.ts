@@ -92,6 +92,51 @@ test('Contact keeps the query string and still scrolls', async ({ page }) => {
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 });
 
+test('the logo on Home scrolls to the top without a request', async ({ page }) => {
+  const requested: string[] = [];
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.evaluate(() => window.scrollTo({ top: 1500, behavior: 'instant' }));
+  const historyLength = await page.evaluate(() => window.history.length);
+  page.on('request', (request) => requested.push(request.url()));
+  // Motion stays on: Safari can drop a smooth scroll.
+  await page.getByRole('banner').getByRole('link', { name: /home/ }).click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  expect(await page.evaluate(() => window.history.length)).toBe(historyLength);
+  expect(requested.filter((url) => url.includes('_rsc='))).toEqual([]);
+});
+
+test('Contact on Home scrolls without a request', async ({ page }) => {
+  const requested: string[] = [];
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const nav = await openSiteNav(page);
+  page.on('request', (request) => requested.push(request.url()));
+  await nav.getByRole('link', { name: 'Contact' }).click();
+  await expect(page).toHaveURL(/\/#contact$/);
+  await expect(
+    page.getByRole('heading', { level: 2, name: /build something precise/ }),
+  ).toBeInViewport();
+  // About is prefetched when a link to it scrolls into view.
+  const own = requested.filter((url) => url.includes('_rsc=') && new URL(url).pathname === '/');
+  expect(own).toEqual([]);
+});
+
+test('the logo on /#contact drops the hash, and Back returns to it', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/#contact');
+  await expect(
+    page.getByRole('heading', { level: 2, name: /build something precise/ }),
+  ).toBeInViewport();
+  await page.getByRole('banner').getByRole('link', { name: /home/ }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+
+  await page.goBack();
+  await expect(page).toHaveURL(/\/#contact$/);
+  await followNavLink(page, 'About');
+  await expect(page).toHaveURL(/\/about$/);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
+
 test('home prefetches About, but not itself', async ({ page }) => {
   test.skip(!process.env.CI, 'next dev never prefetches');
   const prefetched: string[] = [];

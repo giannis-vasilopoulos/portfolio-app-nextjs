@@ -7,9 +7,13 @@ outcome: 'This site: App Router + RSC, an MCP server, WebMCP tools and llms.txt.
 deck: >-
   This site, rebuilt for two readers: the person skimming for ten seconds, and the tools they use
   to shortlist. Same content, three agent surfaces, one Next.js codebase.
-tech: [Next.js App Router, RSC, TypeScript, Contentful, MDX, MCP]
+tldr: >-
+  One typed content source feeds the pages and every agent surface, so they can't disagree.
+team: Solo, with Claude Code
+timeline: { start: Nov 2026 }
+tech: [Next.js App Router, RSC, TypeScript, Tailwind CSS, MDX, MCP]
 category: Architecture
-# Some copy describes surfaces still in progress (/api/chat); publish with the page.
+# Publish with the case-study page.
 draft: true
 ---
 
@@ -21,57 +25,94 @@ alongside the pages people see.
 
 ## Constraints
 
-- **Always shippable.** The live site moves route by route (a strangler-fig migration) from the
+- **Always shippable.** The live site moved route by route (a strangler-fig migration) from the
   Pages Router, Bootstrap and Emotion to the App Router, Server Components and Tailwind v4.
-- **Frozen legacy.** The old stack gets minimal fixes only, and a written plan says which
-  dependencies go.
-- **Reviewable change.** Every PR has one concern and stays at or under 200 changed lines.
+- **Frozen legacy.** The old stack got minimal fixes only, and a written plan said which
+  dependencies would go.
+- **Reviewable change.** Every PR has one concern and at most 200 changed lines. The few exceptions
+  carry a label.
 - **Bad content fails the build.** zod checks every content file when the site builds.
 
 ## One codebase, drawn once
 
-Everything routes through the App Router (B). Pages are server components that stream[^rsc] to the
-browser (A); copy comes from Contentful and MDX (C). The chat at `/api/chat` (D) calls Claude (E). The same content
-feeds the agent surfaces (G), and the page itself registers tools through WebMCP (F)[^webmcp].
+Everything routes through the App Router (B). Its pages are server components, rendered to HTML at
+build time[^rsc] and sent to the browser (A). The words come from MDX and YAML files in the repo (C).
+
+The same files feed the agent surfaces (D): an MCP server at `/api/mcp`, `/llms.txt` and `/cv.md`. AI
+clients (F) read those directly. The open page also registers the same tools through WebMCP
+(E)[^webmcp].
 
 ## Key decisions
 
 Each decision is an ADR in the repo, with the options considered, the trade-offs and the
 consequences.
 
-- **One typed content source** (ADR-0004): content-collections validates the content with zod and
+- **One typed content source** ([ADR-0004](https://github.com/giannis-vasilopoulos/portfolio-app-nextjs/blob/master/docs/adr/0004-content-source-mdx.md)): content-collections validates the content with zod and
   generates its types, so every surface reads the same data and none can drift.
-- **Owned UI** (ADR-0001): shadcn/ui on Base UI for the commodity parts, re-themed through the GV
-  System tokens; the signature parts (chat dock, Agent View, timeline) are built by hand. No runtime
+- **Owned UI** ([ADR-0001](https://github.com/giannis-vasilopoulos/portfolio-app-nextjs/blob/master/docs/adr/0001-ui-component-strategy.md)): shadcn/ui on Base UI for the commodity parts, re-themed through the GV
+  System tokens; the signature parts (Agent View, timeline, scroll ruler) are built by hand. No runtime
   CSS-in-JS.
-- **Grounded chat** (ADR-0006): route handlers on the Vercel AI SDK call Claude with a per-IP rate
-  limit, output caps and a spend limit. The corpus sits in a cached system prompt instead of a
-  vector database.
-- **A bounded experiment** (ADR-0008): Go route handlers only for small dynamic endpoints such as
+- **One tool list for agents** ([ADR-0014](https://github.com/giannis-vasilopoulos/portfolio-app-nextjs/blob/master/docs/adr/0014-mcp-server-sdk-v2.md)): the MCP server and
+  WebMCP register the same read-only tools from one file. The server keeps no sessions and answers
+  clients of both the 2025 and the 2026 protocol.
+- **A bounded experiment** ([ADR-0008](https://github.com/giannis-vasilopoulos/portfolio-app-nextjs/blob/master/docs/adr/0008-experimental-go-route-handlers.md)): Go route handlers only for small dynamic endpoints such as
   `/api/build-info`, with an exit plan. The plan got used: Vercel stores each Go build as a
   container image, the registry hit its cap and blocked every deploy, and the route went back to
   TypeScript in one small PR.
 
 ## Trade-offs
 
-| Chose                         | Gained                                                      | Gave up                                                                |
-| ----------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------- |
-| oxlint and oxfmt (ADR-0002)   | Much faster checks, which agents run constantly             | A younger ecosystem than ESLint and Prettier                           |
-| Vercel AI SDK (ADR-0006)      | Streaming, tool calls and retries; a one-line provider swap | One more dependency, with a direct-provider fallback                   |
-| Cookieless PostHog (ADR-0005) | No cookie banner, no third-party scripts                    | Session replay and returning-visitor data                              |
-| Go route handlers (ADR-0008)  | A real test of a new runtime, on a low-risk endpoint        | Retired: per-build images filled Vercel's registry and blocked deploys |
+| Chose                                                                                                                                                    | Gained                                               | Gave up                                                                |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------- |
+| oxlint and oxfmt ([ADR-0002](https://github.com/giannis-vasilopoulos/portfolio-app-nextjs/blob/master/docs/adr/0002-toolchain-and-quality-gates.md))     | Much faster checks, which agents run constantly      | A younger ecosystem than ESLint and Prettier                           |
+| MCP server without sessions ([ADR-0014](https://github.com/giannis-vasilopoulos/portfolio-app-nextjs/blob/master/docs/adr/0014-mcp-server-sdk-v2.md))    | Nothing to store, and any client can call it         | No memory between calls, no live updates                               |
+| Cookieless PostHog ([ADR-0005](https://github.com/giannis-vasilopoulos/portfolio-app-nextjs/blob/master/docs/adr/0005-analytics-posthog-cookieless.md))  | No cookie banner, no third-party scripts             | Session replay and returning-visitor data                              |
+| Go route handlers ([ADR-0008](https://github.com/giannis-vasilopoulos/portfolio-app-nextjs/blob/master/docs/adr/0008-experimental-go-route-handlers.md)) | A real test of a new runtime, on a low-risk endpoint | Retired: per-build images filled Vercel's registry and blocked deploys |
+
+## Results
+
+This isn't a like-for-like comparison. The old site was one small, simple page: an introduction, a
+list of skills and tools, and a short bio. The new one does much more. What the rebuild won:
+
+- **Content 2.6 seconds sooner.** On a slow phone, visitors see the first content after 0.9 s, down
+  from 3.5 s[^lab].
+- **Agents get real answers.** The old MCP endpoint only replied "MCP server running". The new one has
+  three working tools, with the profile, the work history and the CV.
+- **One version of the facts.** Agents used to read a separate, hand-written page with its own job
+  title and skills. Now people and agents read the same files.
+- **From no automated tests to 195**, plus browser tests in five desktop and phone setups. Automated
+  accessibility checks (WCAG 2.2 AA) cover every page in light and dark.
+- **No cookie banner.** Google Tag Manager and Cookiebot are gone, and analytics store nothing in the
+  browser.
+- **Changes small enough to review.** The median pull request changes 64 lines[^median]. Since the
+  size check exists, five went over 200, each with the label.
+
+More features also cost more. This is Home in the same lab test:
+
+| Home on a phone                 | Old    | New    |
+| ------------------------------- | ------ | ------ |
+| First content a visitor can see | 3.5 s  | 0.9 s  |
+| Main content painted (LCP)      | 0.5 s  | 0.9 s  |
+| JavaScript                      | 163 KB | 228 KB |
+| Page weight                     | 247 KB | 438 KB |
+
+The new Home is about 60% longer on a phone. It adds 136 KB of web fonts, where the old one used
+system fonts, and 65 KB of JavaScript. The old page's better LCP is misleading: a full-screen loader
+hid the text for about three seconds, and LCP counts text painted underneath it.
 
 ## Shipped in small pieces
 
-Each change starts in Claude Code (a), passes local hooks (b) and a size gate (c)[^size], then CI
-(d) and review (e) before it merges with its decision record (f). Small diffs keep review honest,
-for people and for the automated reviewer.
+Each change starts in Claude Code and passes local hooks: a secret scan, lint, types and tests. CI
+then runs the checks again, adds browser and accessibility tests, and counts the changed
+lines[^size]. Review comes before the merge, and an architecture decision ships with its record.
+Small diffs keep review honest, for people and for the automated reviewer.
 
 ## What I'd do differently
 
 I first committed the codebase knowledge graph so every clone could query it. It cost more than it
 gave: every PR carried a regenerated graph that buried the real change, and two open PRs always
-conflicted on the same files. It is now local only (ADR-0003). Next time, generated agent context
+conflicted on the same files. It is now local only
+([ADR-0003](https://github.com/giannis-vasilopoulos/portfolio-app-nextjs/blob/master/docs/adr/0003-graphify-knowledge-graph.md)). Next time, generated agent context
 stays out of git from day one.
 
 [^llms]:
@@ -79,11 +120,22 @@ stays out of git from day one.
     models.
 
 [^rsc]:
-    Server components render on the server and stream HTML; only interactive parts ship client
+    Server components run on the server, here during the build. Only interactive parts ship client
     JavaScript.
 
 [^webmcp]:
     WebMCP exposes tools from the open page via `document.modelContext`, so an in-browser agent can
     call them instead of scraping.
 
-[^size]: 200 changed lines per PR, enforced in GitHub Actions; larger changes are split before review.
+[^lab]:
+    Median of five runs per page on 30 December 2026: production builds on the same laptop, Chromium
+    at 390 px, slow 4G, a processor slowed four times, empty cache, no scrolling, no analytics. A lab
+    test, not real visitors.
+
+[^median]:
+    115 PRs with counted lines, merged from 28 November to 30 December 2026, bots left out. Tests,
+    docs, YAML and generated files don't count.
+
+[^size]:
+    At most 200 counted lines, enforced in GitHub Actions. Larger changes are split before review,
+    unless they can't be, such as a bulk reformat.
