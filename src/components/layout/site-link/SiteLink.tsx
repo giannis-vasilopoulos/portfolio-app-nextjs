@@ -16,7 +16,7 @@ interface SiteLinkProps extends Omit<LinkProps, 'href' | 'onNavigate'> {
 export const SiteLink = ({ href, ...props }: SiteLinkProps): JSX.Element => {
   const router = useRouter();
   const currentPath = usePathname();
-  const { showHumanView } = useAgentView();
+  const { isAgentView, showHumanView } = useAgentView();
 
   const handleNavigate = useCallback<NonNullable<LinkProps['onNavigate']>>(
     (event) => {
@@ -25,15 +25,23 @@ export const SiteLink = ({ href, ...props }: SiteLinkProps): JSX.Element => {
       const { pathname, search, hash } = window.location;
       const target = new URL(href, window.location.href);
 
-      if (!target.hash || target.pathname !== pathname) return;
+      if (target.pathname !== pathname) return;
 
-      // Next scrolls to a hash on the same page only when the hash is all that changes.
+      // Next leaves the scroll alone on the open page, unless the hash is all that changes.
       event.preventDefault();
 
-      if (target.hash === hash) document.getElementById(hash.slice(1))?.scrollIntoView();
-      else router.push(`${pathname}${search}${target.hash}`);
+      if (!target.hash) {
+        if (hash) window.history.pushState(null, '', `${pathname}${search}`);
+
+        // Safari drops a smooth scroll right after Agent View restores the old position.
+        window.scrollTo({ top: 0, behavior: isAgentView ? 'instant' : 'auto' });
+      } else if (target.hash === hash) {
+        document.getElementById(hash.slice(1))?.scrollIntoView();
+      } else {
+        router.push(`${pathname}${search}${target.hash}`);
+      }
     },
-    [href, router, showHumanView],
+    [href, isAgentView, router, showHumanView],
   );
 
   const [path] = href.split(/[?#]/);
