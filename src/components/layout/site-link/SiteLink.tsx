@@ -2,7 +2,7 @@
 
 import { useCallback, type ComponentProps, type JSX } from 'react';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { flushSync } from 'react-dom';
 import { useAgentView } from 'lib/agent/use-agent-view';
 
@@ -14,7 +14,6 @@ interface SiteLinkProps extends Omit<LinkProps, 'href' | 'onNavigate'> {
 
 // Always lands on the human page: the site chrome stays up in Agent View.
 export const SiteLink = ({ href, ...props }: SiteLinkProps): JSX.Element => {
-  const router = useRouter();
   const currentPath = usePathname();
   const { isAgentView, showHumanView } = useAgentView();
 
@@ -27,21 +26,20 @@ export const SiteLink = ({ href, ...props }: SiteLinkProps): JSX.Element => {
 
       if (target.pathname !== pathname) return;
 
-      // Next leaves the scroll alone on the open page, unless the hash is all that changes.
+      // Next would request the open page again, and scroll only when the hash changes.
       event.preventDefault();
 
-      if (!target.hash) {
-        if (hash) window.history.pushState(null, '', `${pathname}${search}`);
-
-        // Safari drops a smooth scroll right after Agent View restores the old position.
-        window.scrollTo({ top: 0, behavior: isAgentView ? 'instant' : 'auto' });
-      } else if (target.hash === hash) {
-        document.getElementById(hash.slice(1))?.scrollIntoView();
-      } else {
-        router.push(`${pathname}${search}${target.hash}`);
+      if (target.hash !== hash) {
+        window.history.pushState(null, '', `${pathname}${search}${target.hash}`);
       }
+
+      // Safari can stop a smooth scroll while the page settles after Agent View.
+      const behavior = isAgentView ? 'instant' : 'auto';
+
+      if (target.hash) document.getElementById(target.hash.slice(1))?.scrollIntoView({ behavior });
+      else window.scrollTo({ top: 0, behavior });
     },
-    [href, isAgentView, router, showHumanView],
+    [href, isAgentView, showHumanView],
   );
 
   const [path] = href.split(/[?#]/);
