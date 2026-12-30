@@ -12,6 +12,9 @@ updates:
       - 'dependencies'
     open-pull-requests-limit: 5
     groups:
+      # Own PR, listed first to win: the image tag in ci.yml must be bumped by hand with it.
+      playwright:
+        patterns: ['@playwright/test']
       minor-and-patch:
         update-types: ['minor', 'patch']
     ignore:
