@@ -28,7 +28,7 @@ export const SiteHeader = ({ cv }: SiteHeaderProps): JSX.Element => (
         href="/"
         className="flex min-h-11 items-center gap-2 text-fg"
       >
-        <span className="font-display text-xl font-extrabold tracking-[-0.04em] md:text-[1.375rem]">
+        <span className="font-display text-xl font-bold tracking-[-0.04em] md:text-[1.375rem]">
           G.V.
         </span>
         <span className="sr-only">home</span>

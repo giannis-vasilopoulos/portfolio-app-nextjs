@@ -149,7 +149,9 @@ Requirements:
 
 **Decision.** `e2e/web-vitals.spec.ts` loads every page in the sitemap at 390px against the production build. It fails when a page downloads more than `MAX_SCRIPT_KB` of JavaScript or `MAX_PAGE_KB` in total (`e2e/vitals.ts`).
 
-- The limits start 5% above the heaviest page. A PR that makes pages lighter lowers them; a PR that raises one says why.
+- JavaScript: 315 KB, the 0.3 MiB that [Alex Russell's 2026 budget](https://infrequently.org/2025/11/performance-inequality-gap-2026/) allows for a 3-second load on a mid-range phone (Galaxy A24, 9 Mbps), when scripts are 15% of the page. The source rounds it, so read it as "about 315".
+- Total: 5% above the heaviest page, only to catch regressions. That budget would allow about 2,100 KB. A PR that makes pages lighter lowers this limit.
+- A PR that raises either limit says why.
 - The failure lists the largest scripts and points to convention C13 (lazy loading).
 - It runs in the required `Build` check, so there is no new job and no new dependency. `size-limit` was not chosen: it measures built files, so it misses what a page really loads, such as route prefetches.
 
