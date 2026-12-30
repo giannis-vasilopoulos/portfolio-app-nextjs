@@ -105,17 +105,19 @@ jobs:
   e2e:
     name: E2E (${{ matrix.project }})
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # Browsers and libs are baked in: apt's mirror stalled for minutes. Bump the tag with @playwright/test.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { project: firefox, browser: firefox }
-          - { project: webkit, browser: webkit }
-          - { project: iphone, browser: webkit }
+        project: [firefox, webkit, iphone]
     env:
+      # Firefox won't start when $HOME belongs to another user.
+      HOME: /root
       NEXT_TELEMETRY_DISABLED: 1
       PROJECT: ${{ matrix.project }}
-      BROWSER: ${{ matrix.browser }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -125,8 +127,6 @@ jobs:
         with:
           cache: true
           require-lockfile: true
-      - run: pnpm exec playwright install --with-deps "$BROWSER"
-
       - run: pnpm build
 
       - run: pnpm e2e --project="$PROJECT"

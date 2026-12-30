@@ -118,7 +118,7 @@ Two kinds, both run by Vitest:
 
 **Decision.** The page specs (`home`, `about`, `cv`, `system`) also run in four more Playwright projects: Firefox and WebKit on desktop, an iPhone (WebKit) and a Pixel (Chromium). The other specs stay on desktop Chromium: they test endpoints, metadata and analytics, where the engine makes no difference. A new page spec joins the `pageSpecs` pattern in `playwright.config.ts`.
 
-`pnpm e2e:browsers` builds and runs all projects on port 3100, next to a running `next dev`. In CI the Build job runs desktop Chromium and the Pixel; Firefox, WebKit and the iPhone each get their own parallel job, `E2E (<project>)`.
+`pnpm e2e:browsers` builds and runs all projects on port 3100, next to a running `next dev`. In CI the Build job runs desktop Chromium and the Pixel; Firefox, WebKit and the iPhone each get their own parallel job, `E2E (<project>)`. Those jobs run in Playwright's Docker image, because installing the system packages with apt stalled for minutes on a slow mirror; its tag in `ci.yml` must match the `@playwright/test` version.
 
 **Consequences.**
 
