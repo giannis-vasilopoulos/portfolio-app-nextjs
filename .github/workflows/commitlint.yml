@@ -19,6 +19,8 @@ jobs:
       - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
           cache: true
+          # Quality in ci.yml saves the same store.
+          save-cache: false
           require-lockfile: true
 
       - name: Lint PR commits
