@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
-import type { APIRequestContext, Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { getSitemapPaths } from './sitemap';
 import {
   MAX_LAYOUT_SHIFT,
   MAX_PAGE_KB,
@@ -21,17 +22,6 @@ const scrollToEnd = (page: Page): Promise<void> =>
       });
     }
   });
-
-// A page added to the sitemap is covered without a change here.
-const getSitemapPaths = async (request: APIRequestContext): Promise<readonly string[]> => {
-  const sitemap = await (await request.get('/sitemap.xml')).text();
-  const paths = [...sitemap.matchAll(/<loc>(.+?)<\/loc>/g)].map(
-    ([, url = '']) => new URL(url).pathname,
-  );
-  expect(paths).toContain('/');
-
-  return paths;
-};
 
 for (const width of [390, 1440]) {
   test(`no page shifts at ${width}px`, async ({ page, request }) => {
