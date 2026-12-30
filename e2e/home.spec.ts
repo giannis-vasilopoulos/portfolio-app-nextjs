@@ -92,6 +92,22 @@ test('Contact keeps the query string and still scrolls', async ({ page }) => {
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 });
 
+test('home prefetches About, but not itself', async ({ page }) => {
+  test.skip(!process.env.CI, 'next dev never prefetches');
+  const prefetched: string[] = [];
+  page.on('request', (request) => {
+    const { pathname, searchParams } = new URL(request.url());
+
+    if (searchParams.has('_rsc')) prefetched.push(pathname);
+  });
+  await page.goto('/');
+  await page
+    .getByRole('link', { name: 'Full history and stack on About' })
+    .scrollIntoViewIfNeeded();
+  await expect.poll(() => prefetched).toContain('/about');
+  expect(prefetched).not.toContain('/');
+});
+
 test('the agents section and the footer open Agent View', async ({ page }) => {
   const heading = page.getByRole('heading', { level: 1, name: 'Home — Agent View' });
   const back = page.getByRole('button', { name: 'Back to Human view' });
