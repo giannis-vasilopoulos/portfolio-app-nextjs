@@ -16,6 +16,7 @@ jobs:
   quality:
     name: Quality
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -56,6 +57,7 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     env:
       NEXT_TELEMETRY_DISABLED: 1
       # Dummy key so the build inits PostHog; e2e stubs /ingest, nothing reaches PostHog.
@@ -68,6 +70,8 @@ jobs:
       - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
           cache: true
+          # Quality saves the same store; every copy counts toward the 10 GB cache limit.
+          save-cache: false
           require-lockfile: true
       # Headless shell's only lib missing on ubuntu-24.04; skips --with-deps' CJK/Thai font installs.
       - name: Install Playwright (background)
@@ -126,6 +130,8 @@ jobs:
       - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
           cache: true
+          # The image keeps its store in another folder, so one job here saves it for all three.
+          save-cache: ${{ matrix.project == 'firefox' }}
           require-lockfile: true
       - run: pnpm build
 
