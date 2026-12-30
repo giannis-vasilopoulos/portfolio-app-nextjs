@@ -35,6 +35,7 @@ The site is moving to App Router + Tailwind v4 + shadcn/ui on Base UI. Read befo
 - [ADR-0013](docs/adr/0013-go-tooling-outside-vercel.md): Go only outside the Vercel runtime (ADR-0008's registry cap): `gv` CLI (Go MCP client) and an hourly uptime checker in GitHub Actions, in `tools/go/`
 - [ADR-0014](docs/adr/0014-mcp-server-sdk-v2.md): MCP server on `@modelcontextprotocol/server` 2.x: stateless, both protocol eras, transport guards in the route
 - [ADR-0015](docs/adr/0015-under-the-hood-code-view.md): "Under the hood" is a third view, Code: labels on the live page, then a workbench with source highlighted at build time; replaces the HUD
+- [ADR-0016](docs/adr/0016-content-security-policy-without-nonces.md): basic Content Security Policy in `next.config.ts`, no nonces so pages stay static; a new external origin needs an addition there
 - [ADR-0005](docs/adr/0005-analytics-posthog-cookieless.md): PostHog cookieless, no cookie banner; GTM and Cookiebot go
 - [ADR-0006](docs/adr/0006-ai-chat-vercel-ai-sdk.md): AI features on the Vercel AI SDK + Claude, with cost and abuse guards
 - [ADR-0007](docs/adr/0007-testing-strategy-testing-trophy.md): Testing Trophy: mostly integration (Storybook stories, route handlers), few unit/property tests, thin e2e, no snapshots
