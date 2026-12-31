@@ -33,7 +33,7 @@ Add the record Vercel asks for:
 | ----- | ----------- | ---------------------- | ------------ |
 | CNAME | `storybook` | `cname.vercel-dns.com` | DNS only     |
 
-DNS only is what Vercel recommends, and it lets Vercel issue the certificate. (`www` is already set up this way; the apex goes through the Cloudflare proxy.)
+DNS only is what Vercel recommends, and it lets Vercel issue the certificate. (The apex and `www` go through the Cloudflare proxy instead; `www` redirects to the apex with a 301.)
 
 ## Search engines
 
