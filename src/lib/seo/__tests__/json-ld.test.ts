@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildPersonJsonLd, serializeJsonLd } from '../json-ld';
+import { siteUrl } from 'lib/site';
+import { buildCaseStudyJsonLd, buildPersonJsonLd, serializeJsonLd } from '../json-ld';
 
 const profile = {
   name: 'Ada Example',
@@ -26,6 +27,29 @@ describe('buildPersonJsonLd', () => {
       url: 'https://example.com/',
       knowsAbout: ['TypeScript', 'JavaScript', 'GraphQL'],
       sameAs: ['https://github.com/ada', 'https://www.linkedin.com/in/ada/'],
+    });
+  });
+});
+
+describe('buildCaseStudyJsonLd', () => {
+  it('maps a case study to a schema.org CreativeWork by the profile owner', () => {
+    const caseStudy = {
+      slug: 'faster-home',
+      title: 'A faster Home',
+      outcome: 'Home loads in one second.',
+      year: 2025,
+      tech: ['Next.js', 'React'],
+    };
+
+    expect(buildCaseStudyJsonLd(caseStudy, profile)).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'CreativeWork',
+      name: 'A faster Home',
+      description: 'Home loads in one second.',
+      url: new URL('/work/faster-home', siteUrl).href,
+      dateCreated: '2025',
+      keywords: ['Next.js', 'React'],
+      author: buildPersonJsonLd(profile),
     });
   });
 });

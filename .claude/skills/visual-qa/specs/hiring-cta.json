@@ -1,0 +1,79 @@
+{
+  "name": "HiringCta",
+  "views": [
+    {
+      "width": 1440,
+      "artboard": "site/Case-1440.dc.html",
+      "story": "components-work-hiringcta--default",
+      "pairs": [
+        {
+          "name": "section",
+          "design": "section[aria-label=Hiring]",
+          "impl": "#storybook-root section"
+        },
+        {
+          "name": "frame",
+          "design": "section[aria-label=Hiring] > div",
+          "impl": "#storybook-root section > div"
+        },
+        {
+          "name": "title",
+          "design": "section[aria-label=Hiring] p",
+          "impl": "#storybook-root section h2"
+        },
+        {
+          "name": "actions",
+          "design": "section[aria-label=Hiring] > div > div",
+          "impl": "#storybook-root section > div > div"
+        },
+        {
+          "name": "primary button",
+          "design": "section[aria-label=Hiring] a:first-of-type",
+          "impl": "#storybook-root section a"
+        },
+        {
+          "name": "CV button",
+          "design": "section[aria-label=Hiring] a[download]",
+          "impl": "#storybook-root section button"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "artboard": "site/Case-390-2.dc.html",
+      "story": "components-work-hiringcta--default",
+      "pairs": [
+        {
+          "name": "section",
+          "design": "section[aria-label=Hiring]",
+          "impl": "#storybook-root section"
+        },
+        {
+          "name": "frame",
+          "design": "section[aria-label=Hiring] > div",
+          "impl": "#storybook-root section > div"
+        },
+        {
+          "name": "title",
+          "design": "section[aria-label=Hiring] p",
+          "impl": "#storybook-root section h2"
+        },
+        {
+          "name": "actions",
+          "design": "section[aria-label=Hiring] > div > div",
+          "impl": "#storybook-root section > div > div"
+        },
+        {
+          "name": "primary button",
+          "design": "section[aria-label=Hiring] a:first-of-type",
+          "impl": "#storybook-root section a"
+        },
+        {
+          "name": "CV button",
+          "design": "section[aria-label=Hiring] a[download]",
+          "impl": "#storybook-root section button"
+        }
+      ]
+    }
+  ]
+}
