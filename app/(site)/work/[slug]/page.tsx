@@ -10,7 +10,9 @@ import { HiringCta } from 'components/work/hiring-cta/HiringCta';
 import { getCaseStudy, getPublishedCaseStudies } from 'lib/content/case-studies';
 import { buildCaseStudyJsonLd } from 'lib/seo/json-ld';
 
-type CaseStudyPageProps = PageProps<'/work/[slug]'>;
+interface CaseStudyPageProps {
+  readonly params: Promise<Pick<CaseStudy, 'slug'>>;
+}
 
 const FIGURES: Readonly<Record<string, ReactNode>> = {
   'agent-readable-portfolio': <SiteArchitectureFigure />,
