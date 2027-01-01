@@ -1,5 +1,5 @@
 import type { JSX } from 'react';
-import { cn } from 'cn';
+import { cn } from 'lib/cn';
 import { ToolRow } from './ToolRow';
 import { useMcpLog } from './use-mcp-log';
 import { getLogStatus } from './wire-log.utils';

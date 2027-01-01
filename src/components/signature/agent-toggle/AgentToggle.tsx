@@ -4,7 +4,7 @@ import type { JSX } from 'react';
 import { Radio } from '@base-ui/react/radio';
 import { RadioGroup } from '@base-ui/react/radio-group';
 import { Icon } from 'components/common/icon/Icon';
-import { cn } from 'cn';
+import { cn } from 'lib/cn';
 import { useAgentView } from 'lib/agent/use-agent-view';
 import { VIEWS } from 'components/signature/views';
 

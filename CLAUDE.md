@@ -56,7 +56,7 @@ Each component has its own kebab-case folder holding `<Name>.tsx`, imported by t
 - **`<name>.types.ts`** (e.g. `site-header.types.ts`): types used by 2+ files or exported to consumers. Single-file props stay inline.
 - **`<name>.constants.ts`**: used by 2+ files, or config blocks over ~10 lines. Small single-use constants stay at the top of the file.
 - **`<name>.utils.ts`**: pure non-React functions, reused or unit-tested alone (test in `__tests__/`).
-- **Styling**: Tailwind utilities with GV tokens; variants go in `cva` (as in `src/components/ui/`), class merging through `cn`. Inline `style` only for runtime values, set as a CSS variable that a class reads.
+- **Styling**: Tailwind utilities with GV tokens; variants go in `cva` (as in `src/components/ui/`), class merging through `cn` from `lib/cn` (not from the package: it drops GV text sizes); after changing an `@theme` token run `pnpm cn:tables`. Inline `style` only for runtime values, set as a CSS variable that a class reads.
 
 Never mix a split with a behaviour change in one PR.
 

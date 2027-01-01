@@ -1,5 +1,5 @@
 import type { JSX } from 'react';
-import { cn } from 'cn';
+import { cn } from 'lib/cn';
 
 interface TimelineEntry {
   readonly from: string;

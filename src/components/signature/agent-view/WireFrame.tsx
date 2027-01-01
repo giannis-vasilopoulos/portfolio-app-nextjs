@@ -1,5 +1,5 @@
 import type { JSX } from 'react';
-import { cn } from 'cn';
+import { cn } from 'lib/cn';
 
 interface WireFrameProps {
   readonly direction: 'sent' | 'received';

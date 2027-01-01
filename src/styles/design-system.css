@@ -12,6 +12,8 @@
 @import 'shadcn/tailwind.css';
 /* Prism marks markdown tables `token table`; a generated .table{display:table} breaks every ```md block in the docs. */
 @source not inline('table');
+/* The generated class tables are data, not markup. */
+@source not '../lib/cn-tables.ts';
 
 @custom-variant dark (&:where(.dark, .dark *));
 /* motion allowed: the OS setting and the site switch (html[data-motion="reduce"] turns it off) */

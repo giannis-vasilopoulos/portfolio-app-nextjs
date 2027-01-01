@@ -5,7 +5,7 @@ import { CvMenu } from 'components/common/cv-menu/CvMenu';
 import { Icon } from 'components/common/icon/Icon';
 import { SiteLink } from 'components/layout/site-link/SiteLink';
 import { buttonVariants } from 'components/ui/button';
-import { cn } from 'cn';
+import { cn } from 'lib/cn';
 
 type HiringCtaProps = Readonly<Pick<Profile, 'calLink'>>;
 

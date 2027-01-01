@@ -1,5 +1,5 @@
 import { Fragment, type JSX } from 'react';
-import { cn } from 'cn';
+import { cn } from 'lib/cn';
 import type { Exchange } from './agent-view.types';
 import { formatNote, formatReply, formatRequest, getLogStatus } from './wire-log.utils';
 import { WireFrame } from './WireFrame';

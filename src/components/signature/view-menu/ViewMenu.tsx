@@ -11,7 +11,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from 'components/ui/dropdown-menu';
-import { cn } from 'cn';
+import { cn } from 'lib/cn';
 import { useAgentView } from 'lib/agent/use-agent-view';
 
 interface ViewMenuProps {

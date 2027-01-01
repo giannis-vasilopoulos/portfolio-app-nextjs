@@ -2,6 +2,7 @@
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "ignorePatterns": [
     ".content-collections/**",
+    "src/lib/cn-tables.ts",
     "docs/design/canvas/**",
     ".claude/skills/vercel-react-best-practices/**",
     ".claude/rules/**"

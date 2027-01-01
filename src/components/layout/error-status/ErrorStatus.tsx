@@ -1,7 +1,7 @@
 'use client';
 
 import type { JSX } from 'react';
-import { cn } from 'cn';
+import { cn } from 'lib/cn';
 import { StatusPage } from 'components/layout/status-page/StatusPage';
 import { Button, buttonVariants } from 'components/ui/button';
 

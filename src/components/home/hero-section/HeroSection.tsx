@@ -5,7 +5,7 @@ import { CvMenu } from 'components/common/cv-menu/CvMenu';
 import { Icon } from 'components/common/icon/Icon';
 import { SiteLink } from 'components/layout/site-link/SiteLink';
 import { buttonVariants } from 'components/ui/button';
-import { cn } from 'cn';
+import { cn } from 'lib/cn';
 import { formatMonth } from 'lib/content/format-month';
 import { getSectionTimelineStyle, sectionTimelineClass } from 'lib/section-timeline';
 import { AgentLog } from './AgentLog';

@@ -24,7 +24,14 @@
   "options": {
     "typeAware": true
   },
-  "ignorePatterns": [".next/**", ".content-collections/**", "out/**", "build/**", "next-env.d.ts"],
+  "ignorePatterns": [
+    ".next/**",
+    ".content-collections/**",
+    "src/lib/cn-tables.ts",
+    "out/**",
+    "build/**",
+    "next-env.d.ts"
+  ],
   "rules": {
     "react/rules-of-hooks": "error",
     "react/exhaustive-deps": "warn",
@@ -101,6 +108,10 @@
         "react/jsx-no-target-blank": "error",
         "unicorn/no-document-cookie": "warn",
         "no-console": ["warn", { "allow": ["warn", "error"] }],
+        "no-restricted-imports": [
+          "error",
+          { "name": "cn", "message": "Import cn from 'lib/cn': the package drops GV text sizes." }
+        ],
         // React Compiler rules: off until the compiler is adopted.
         "react/incompatible-library": "off",
         "react/refs": "off"
