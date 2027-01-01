@@ -5,7 +5,41 @@ import { SiteArchitectureThumbnail } from 'components/signature/site-architectur
 const meta = {
   title: 'Components/Signature/SiteArchitectureThumbnail',
   component: SiteArchitectureThumbnail,
-  // The width it gets in a card on a 390px phone.
+} satisfies Meta<typeof SiteArchitectureThumbnail>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+const getOverflowingLabels = async (canvasElement: HTMLElement): Promise<readonly string[]> => {
+  // The fallback font has other widths.
+  await document.fonts.ready;
+
+  return [...canvasElement.querySelectorAll('g:has(rect)')].flatMap((group) => {
+    const box = group.querySelector('rect')!.getBoundingClientRect();
+
+    return [...group.querySelectorAll('text')]
+      .filter((text) => {
+        const { width, left, right, top, bottom } = text.getBoundingClientRect();
+        const isInside =
+          left >= box.left + 2 && right <= box.right - 2 && top >= box.top && bottom <= box.bottom;
+
+        return width > 0 && !isInside;
+      })
+      .map((text) => text.textContent);
+  });
+};
+
+const SUBTITLES = [
+  'people, recruiters',
+  'React Server Components',
+  'MDX, YAML, zod',
+  '/api/mcp · /llms.txt · /cv.md',
+  'document.modelContext',
+  'assistants, crawlers',
+];
+
+// The width it gets in a card on a 390px phone.
+export const Phone: Story = {
   decorators: [
     (Story) => (
       <div className="w-73">
@@ -13,23 +47,27 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof SiteArchitectureThumbnail>;
+  play: async ({ canvas, canvasElement }) => {
+    await Promise.all(
+      SUBTITLES.map((subtitle) => expect(canvas.getByText(subtitle)).not.toBeVisible()),
+    );
+    await expect(await getOverflowingLabels(canvasElement)).toEqual([]);
+  },
+};
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
-  play: async ({ canvasElement }) => {
-    // The fallback font has other widths.
-    await document.fonts.ready;
-    const overflowing = [...canvasElement.querySelectorAll('g:has(rect)')]
-      .filter((group) => {
-        const box = group.querySelector('rect')!.getBoundingClientRect();
-        const text = group.querySelector('text')!.getBoundingClientRect();
-
-        return text.left < box.left + 2 || text.right > box.right - 2;
-      })
-      .map((group) => group.textContent);
-    await expect(overflowing).toEqual([]);
+// The narrowest width with subtitles.
+export const WithSubtitles: Story = {
+  decorators: [
+    (Story) => (
+      <div className="w-md">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvas, canvasElement }) => {
+    await Promise.all(
+      SUBTITLES.map((subtitle) => expect(canvas.getByText(subtitle)).toBeVisible()),
+    );
+    await expect(await getOverflowingLabels(canvasElement)).toEqual([]);
   },
 };
