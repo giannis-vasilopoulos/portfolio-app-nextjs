@@ -1,0 +1,82 @@
+{
+  "name": "CaseStudyBody",
+  "views": [
+    {
+      "width": 1440,
+      "artboard": "site/Case-1440.dc.html",
+      "story": "components-work-casestudybody--default",
+      "pairs": [
+        {
+          "name": "constraints section",
+          "design": "section[aria-labelledby=constraints]",
+          "impl": "#storybook-root > div"
+        },
+        {
+          "name": "section number",
+          "design": "section[aria-labelledby=constraints] > div > div",
+          "impl": "#storybook-root p.text-mono"
+        },
+        {
+          "name": "section title",
+          "design": "#constraints",
+          "impl": "#storybook-root #constraints"
+        },
+        {
+          "name": "paragraph",
+          "design": "section[aria-labelledby=problem] > p",
+          "impl": "#storybook-root p.max-w-prose"
+        },
+        { "name": "footnote marker", "design": "sup a", "impl": "#storybook-root sup a" },
+        {
+          "name": "table header",
+          "design": "section[aria-labelledby=trade-offs] thead th",
+          "impl": "#storybook-root thead th"
+        },
+        {
+          "name": "table first cell",
+          "design": "section[aria-labelledby=trade-offs] tbody th",
+          "impl": "#storybook-root tbody th"
+        },
+        {
+          "name": "table cell",
+          "design": "section[aria-labelledby=trade-offs] tbody td",
+          "impl": "#storybook-root tbody td"
+        },
+        { "name": "notes title", "design": "#notes", "impl": "#storybook-root #footnote-label" },
+        {
+          "name": "notes list",
+          "design": "section[aria-labelledby=notes] ol",
+          "impl": "#storybook-root section ol"
+        },
+        {
+          "name": "back link",
+          "design": "section[aria-labelledby=notes] li a",
+          "impl": "#storybook-root section li a[data-footnote-backref]"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "artboard": "site/Case-390.dc.html",
+      "story": "components-work-casestudybody--default",
+      "pairs": [
+        {
+          "name": "constraints section",
+          "design": "section[aria-labelledby=constraints]",
+          "impl": "#storybook-root > div"
+        },
+        {
+          "name": "section title",
+          "design": "#constraints",
+          "impl": "#storybook-root #constraints"
+        },
+        {
+          "name": "paragraph",
+          "design": "section[aria-labelledby=problem] > p",
+          "impl": "#storybook-root p.max-w-prose"
+        },
+        { "name": "footnote marker", "design": "sup a", "impl": "#storybook-root sup a" }
+      ]
+    }
+  ]
+}
