@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { getAgentTools } from '../tools';
 
-const PROFILE: Parameters<typeof getAgentTools>[0] = {
+type Params = Parameters<typeof getAgentTools>[0];
+
+const PROFILE: Params['profile'] = {
   name: 'Ada Example',
   role: 'Engineer',
   headline: 'Builds fast interfaces.',
@@ -16,8 +18,18 @@ const PROFILE: Parameters<typeof getAgentTools>[0] = {
   },
 };
 
+const CASE_STUDY = {
+  slug: 'faster-home',
+  title: 'A faster Home',
+  outcome: 'Home loads in one second.',
+  role: 'Lead',
+  year: 2025,
+  tech: ['Next.js'],
+  content: 'The full text.',
+};
+
 const NOW = new Date('2026-12-24');
-const tools = getAgentTools(PROFILE, NOW);
+const tools = getAgentTools({ profile: PROFILE, caseStudies: [CASE_STUDY], now: NOW });
 
 const getResult = (name: string) => tools.find((tool) => tool.name === name)?.result;
 
@@ -33,10 +45,13 @@ describe('getAgentTools', () => {
 
   it('leaves the fields only Home uses out of the experience entries', () => {
     const entry = { from: '2020-05', role: 'Engineer', company: 'Acme', outcome: 'Shipped it.' };
-    const [, experienceTool] = getAgentTools(
-      { ...PROFILE, experience: [{ ...entry, logo: 'vodafone', homeOutcome: 'Promoted.' }] },
-      NOW,
-    );
+    const [, experienceTool] = getAgentTools({
+      profile: {
+        ...PROFILE,
+        experience: [{ ...entry, logo: 'vodafone', homeOutcome: 'Promoted.' }],
+      },
+      caseStudies: [],
+    });
 
     expect(experienceTool.result).toEqual({ experience: [entry] });
   });
@@ -45,5 +60,13 @@ describe('getAgentTools', () => {
     expect(getResult('get_cv')?.url).toBe('https://example.com/cv.md');
     expect(getResult('get_cv')?.pdfUrl).toBe('https://example.com/cv.pdf');
     expect(getResult('get_cv')?.markdown).toMatch(/^# Ada Example — Engineer/);
+  });
+
+  it('lists the case studies with absolute URLs and without their text', () => {
+    const { slug: _slug, content: _content, ...summary } = CASE_STUDY;
+
+    expect(getResult('list_case_studies')).toEqual({
+      caseStudies: [{ ...summary, url: 'https://example.com/work/faster-home' }],
+    });
   });
 });

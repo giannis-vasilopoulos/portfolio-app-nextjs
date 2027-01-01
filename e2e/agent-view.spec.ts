@@ -46,6 +46,17 @@ test('the toggle swaps the page for what agents read, and back', async ({ page }
   await expect(page.locator('#main')).toBeFocused();
 });
 
+test('a case study shows its own text and data in Agent View', async ({ page }) => {
+  await page.goto('/work/agent-readable-portfolio');
+  await openAgentView(page);
+  await expect(page.getByRole('tabpanel', { name: 'Markdown' })).toContainText(
+    '# An agent-readable portfolio',
+  );
+
+  await page.getByRole('tab', { name: 'JSON-LD' }).click();
+  await expect(page.getByRole('tabpanel', { name: 'JSON-LD' })).toContainText('CreativeWork');
+});
+
 test('the footer stays out of view while the markdown loads', async ({ page }) => {
   await page.goto('/about');
   const gate = Promise.withResolvers<void>();
@@ -100,7 +111,7 @@ test('the MCP tools do not push the wire log down on a phone', async ({ page, br
   const shiftBefore = await getLayoutShift(page);
 
   gate.resolve();
-  await expect(panel.getByRole('region', { name: 'Wire log' })).toContainText('3 tools');
+  await expect(panel.getByRole('region', { name: 'Wire log' })).toContainText('4 tools');
   // The jump measured 0.10 to 0.13, too close to MAX_LAYOUT_SHIFT; without it, 0.
   expect((await getLayoutShift(page)) - shiftBefore).toBeLessThan(0.05);
 });

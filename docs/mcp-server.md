@@ -5,7 +5,7 @@
 
 ## Add or change a tool
 
-1. Edit `getAgentTools`. The route and WebMCP pick it up.
+1. Edit `getAgentTools`. The route and WebMCP pick it up. Every result goes to every page, so keep it small: `list_case_studies` links the full text instead of returning it.
 2. Update the tests, stories and use cases that name the tools: `git grep -l get_cv`.
 3. A tool that takes input, spends money or returns private data needs ADR-0011's guards first.
 

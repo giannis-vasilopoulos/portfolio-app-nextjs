@@ -5,10 +5,11 @@ import 'styles/design-system.css';
 import { siteUrl } from 'lib/site';
 import { profile } from 'content-collections';
 import { getAgentTools } from 'lib/agent/tools';
+import { getPublishedCaseStudies } from 'lib/content/case-studies';
 import { WebMcpTools } from 'components/common/web-mcp-tools/WebMcpTools';
 
 const { name: siteName } = profile;
-const agentTools = getAgentTools(profile);
+const agentTools = getAgentTools({ profile, caseStudies: getPublishedCaseStudies() });
 // Public by design; expires 2027-05-25, renewal steps in docs/mcp-server.md.
 const WEBMCP_ORIGIN_TRIAL =
   'AlfjyFVv4UIB96AD4Lob/6JFDqtrcDQqul8OnslwQh7gN3KexpXc5hIkEUMwc6X3KTWuMmkHbQYzSqgaA9IKxgkAAABYeyJvcmlnaW4iOiJodHRwczovL2dpYW5uaXMtdmFzaWxvcG91bG9zLmNvbTo0NDMiLCJmZWF0dXJlIjoiV2ViTUNQIiwiZXhwaXJ5IjoxODExMjAzMjAwfQ==';

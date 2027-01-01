@@ -7,6 +7,7 @@ const request = (path: string, accept = 'text/html') =>
   new NextRequest(`https://giannis-vasilopoulos.com${path}`, { headers: { accept } });
 
 const MARKDOWN = 'text/markdown; charset=utf-8';
+const CASE_STUDY_PATH = '/work/agent-readable-portfolio';
 
 describe('proxy', () => {
   it.each(['/', '/about'])('serves markdown on %s when the client asks for it', async (path) => {
@@ -16,6 +17,22 @@ describe('proxy', () => {
     expect(response.headers.get('vary')).toBe('Accept');
     expect(await response.text()).toMatch(/^# Giannis Vasilopoulos/);
   });
+
+  it('serves the case study as markdown on its own path', async () => {
+    const response = proxy(request(CASE_STUDY_PATH, 'text/markdown'));
+
+    expect(response.headers.get('content-type')).toBe(MARKDOWN);
+    expect(await response.text()).toMatch(/^# An agent-readable portfolio\n/);
+  });
+
+  it.each(['svenskafans-rebuild', 'nope'])(
+    'serves no markdown for the draft or unknown slug "%s"',
+    (slug) => {
+      const response = proxy(request(`/work/${slug}`, 'text/markdown'));
+
+      expect(response.headers.get('content-type')).toBeNull();
+    },
+  );
 
   it('passes HTML requests through with the agent discovery Link header', () => {
     const response = proxy(request('/'));
@@ -43,7 +60,9 @@ describe('proxy', () => {
   const otherPath = fc
     .webPath()
     .filter(
-      (path) => path.startsWith('/') && !['/', '/about'].includes(request(path).nextUrl.pathname),
+      (path) =>
+        path.startsWith('/') &&
+        !['/', '/about', CASE_STUDY_PATH].includes(request(path).nextUrl.pathname),
     );
 
   test.prop([otherPath])('never serves markdown on any other path', (path) => {

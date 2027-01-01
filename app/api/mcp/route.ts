@@ -7,6 +7,7 @@ import {
 } from '@modelcontextprotocol/server';
 import { profile } from 'content-collections';
 import { getAgentTools } from 'lib/agent/tools';
+import { getPublishedCaseStudies } from 'lib/content/case-studies';
 import { siteUrl } from 'lib/site';
 
 export const maxDuration = 10;
@@ -19,7 +20,9 @@ const createServer = (): McpServer => {
     { capabilities: { tools: { listChanged: false } } },
   );
 
-  getAgentTools(profile).forEach(({ name, title, description, result }) => {
+  const tools = getAgentTools({ profile, caseStudies: getPublishedCaseStudies() });
+
+  tools.forEach(({ name, title, description, result }) => {
     server.registerTool(
       name,
       { title, description, annotations: { readOnlyHint: true, openWorldHint: false } },

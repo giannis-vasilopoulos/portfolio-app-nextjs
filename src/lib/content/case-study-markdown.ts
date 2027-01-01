@@ -1,0 +1,20 @@
+import type { CaseStudy } from 'content-collections';
+import { buildSpecRows } from './case-study-spec';
+
+type MarkdownFields = Pick<
+  CaseStudy,
+  'title' | 'deck' | 'tldr' | 'role' | 'team' | 'timeline' | 'tech' | 'content'
+>;
+
+export const caseStudyToMarkdown = (caseStudy: MarkdownFields): string => {
+  const { title, deck, content } = caseStudy;
+
+  return [
+    `# ${title}`,
+    deck,
+    buildSpecRows(caseStudy)
+      .map(({ label, value }) => `- **${label}:** ${value}`)
+      .join('\n'),
+    content,
+  ].join('\n\n');
+};
