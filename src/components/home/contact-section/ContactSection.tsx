@@ -1,10 +1,9 @@
 import type { JSX } from 'react';
 import type { Profile } from 'content-collections';
+import { BookCallLink } from 'components/common/book-call-link/BookCallLink';
 import { CopyField } from 'components/common/copy-field/CopyField';
 import { Icon } from 'components/common/icon/Icon';
 import { Section } from 'components/layout/section/Section';
-import { buttonVariants } from 'components/ui/button';
-import { cn } from 'cn';
 
 interface ContactSectionProps extends Readonly<
   Pick<Profile, 'email' | 'contactNote' | 'links' | 'calLink'>
@@ -51,25 +50,7 @@ export const ContactSection = ({
             </Icon>
           </a>
         ))}
-        {calLink && (
-          <a
-            href={calLink}
-            // cn drops the base border-transparent, which the outline border would otherwise lose to.
-            className={cn(buttonVariants({ variant: 'outline' }))}
-          >
-            Book a call
-            <Icon>
-              <rect
-                x="4"
-                y="5"
-                width="16"
-                height="15"
-                rx="1"
-              />
-              <path d="M4 10h16M9 3v4M15 3v4" />
-            </Icon>
-          </a>
-        )}
+        {calLink && <BookCallLink href={calLink} />}
       </div>
     </div>
   </Section>
