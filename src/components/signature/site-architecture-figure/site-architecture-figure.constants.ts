@@ -18,6 +18,8 @@ interface FigureEdge {
   readonly y: number;
 }
 
+export const VIEW_BOX = '0 0 712 444';
+
 // The case study's text refers to these letters.
 export const NODES: readonly LetteredNode[] = [
   {

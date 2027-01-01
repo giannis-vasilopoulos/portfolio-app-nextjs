@@ -32,6 +32,23 @@ test('a case study carries CreativeWork JSON-LD by the person', async ({ page })
   });
 });
 
+test('the breadcrumb opens Home at Selected work', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(PATH);
+  await page
+    .getByRole('navigation', { name: 'Breadcrumb' })
+    .getByRole('link', { name: 'work' })
+    .click();
+  await expect(page).toHaveURL(/\/#work$/);
+  const heading = page.getByRole('heading', { level: 2, name: 'Selected work' });
+  await expect(heading).toBeInViewport();
+  // In the viewport isn't enough: the sticky header can cover it.
+  const header = (await page.getByRole('banner').boundingBox())!;
+  await expect
+    .poll(async () => (await heading.boundingBox())!.y)
+    .toBeGreaterThan(header.y + header.height);
+});
+
 test('a footnote marker jumps to its note, and the note back', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(PATH);

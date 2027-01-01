@@ -6,7 +6,7 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { promisify } from 'node:util';
 
-const PAGES = { home: '/', about: '/about' };
+const PAGES = { home: '/', about: '/about', work: '/work/agent-readable-portfolio' };
 const OUT = 'test-results/devices';
 const IOS = process.env.IOS_VERSION ?? '27.3';
 const [PORT, DRIVER_PORT, CDP_PORT, EMULATOR_PORT] = ['3100', '4567', '9333', '5580'];

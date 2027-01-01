@@ -1,6 +1,6 @@
 import type { JSX } from 'react';
 import { ArrowMarker } from './ArrowMarker';
-import { DESCRIPTION, EDGES, NODES, PARTS } from './site-architecture-figure.constants';
+import { DESCRIPTION, EDGES, NODES, PARTS, VIEW_BOX } from './site-architecture-figure.constants';
 
 const ARROW_ID = 'site-architecture-arrow';
 
@@ -14,7 +14,7 @@ export const SiteArchitectureFigure = (): JSX.Element => (
     >
       {/* As wide as the viewBox at least, so the text never gets smaller than 13px. */}
       <svg
-        viewBox="0 0 712 444"
+        viewBox={VIEW_BOX}
         role="img"
         aria-label={DESCRIPTION}
         className="mx-auto block h-auto w-full max-w-245 min-w-178 fill-none stroke-line stroke-(length:--figure-stroke-width) [&_text]:stroke-none"

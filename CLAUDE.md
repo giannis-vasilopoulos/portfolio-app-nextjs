@@ -8,7 +8,7 @@ See `scripts` in `package.json` (pnpm). Beyond those:
 - PR size: `bash ~/.claude/scripts/pr-size.sh origin/master` (limit 200).
 - A `next dev` started before a route was added or removed keeps stale `.next/dev/types`, so `pnpm typecheck` (and the pre-commit hook) fails: restart it. If it isn't yours to restart, run the gates in a scratch worktree.
 - `pnpm e2e:browsers` builds, then runs every Playwright project against that build on port 3100, so a `next dev` on 3000 isn't in the way. Other port: `CI=1 PORT=<port> pnpm e2e` after `pnpm build`.
-- `pnpm e2e:safari` (after `pnpm build`) screenshots Home and About in iOS Safari and Android Chrome into `test-results/devices/`: look at them. `step-gate.py browsers` runs it for UI steps from 20 added lines; under that, run it when the change touches drawing (borders, masks, gradients), scroll motion, sticky/fixed or viewport units (ADR-0007).
+- `pnpm e2e:safari` (after `pnpm build`) screenshots Home, About and the case study in iOS Safari and Android Chrome into `test-results/devices/`: look at them. `step-gate.py browsers` runs it for UI steps from 20 added lines; under that, run it when the change touches drawing (borders, masks, gradients), scroll motion, sticky/fixed or viewport units (ADR-0007).
 - Browser debugging and profiling: the Chrome DevTools CLI, `npx -y -p chrome-devtools-mcp@1.16.0 chrome-devtools <tool>` (no MCP server). `start --idleTimeout=10m` first and `stop` after; `performance_start_trace <pageId> --reload true --autoStop true` for lab + CrUX metrics, `lighthouse_audit <pageId> --outputDirPath <dir>` for a11y/SEO/best practices. `--help` on any tool lists its flags.
 
 ## Stack today

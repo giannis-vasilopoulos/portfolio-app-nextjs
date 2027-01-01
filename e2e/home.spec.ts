@@ -2,6 +2,10 @@ import { expect, test } from '@playwright/test';
 import { getAxeViolations } from './axe';
 import { followNavLink, openSiteNav } from './site-nav';
 
+// Other pages are prefetched when a link to them scrolls into view.
+const getHomeRequests = (urls: readonly string[]): readonly string[] =>
+  urls.filter((url) => url.includes('_rsc=') && new URL(url).pathname === '/');
+
 test('home renders the App Router sections inside the site chrome', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveTitle('Giannis Vasilopoulos');
@@ -10,6 +14,7 @@ test('home renders the App Router sections inside the site chrome', async ({ pag
     'tools/list → get_profile · get_experience · get_cv · list_case_studies',
   );
   await expect(page.getByRole('region', { name: 'Proof' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Selected work' })).toBeVisible();
   await expect(
     page.getByRole('heading', { level: 2, name: 'This site talks to agents.' }),
   ).toBeVisible();
@@ -32,6 +37,22 @@ test('Get in touch jumps to the contact section', async ({ page }) => {
   await expect(
     page.getByRole('heading', { level: 2, name: /build something precise/ }),
   ).toBeInViewport();
+});
+
+test('a project card opens its case study, and Back returns to Home', async ({ page }) => {
+  const card = page.getByRole('article').filter({ hasText: 'An agent-readable portfolio' });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  // Near the edge, not on the title: the link covers the whole card.
+  await card.click({ position: { x: 16, y: 16 } });
+  await expect(page).toHaveURL(/\/work\/agent-readable-portfolio$/);
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'An agent-readable portfolio' }),
+  ).toBeVisible();
+
+  await page.goBack();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(card).toBeVisible();
 });
 
 test('Contact scrolls again when the URL already ends in #contact', async ({ page }) => {
@@ -102,7 +123,7 @@ test('the logo on Home scrolls to the top without a request', async ({ page }) =
   await page.getByRole('banner').getByRole('link', { name: /home/ }).click();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   expect(await page.evaluate(() => window.history.length)).toBe(historyLength);
-  expect(requested.filter((url) => url.includes('_rsc='))).toEqual([]);
+  expect(getHomeRequests(requested)).toEqual([]);
 });
 
 test('Contact on Home scrolls without a request', async ({ page }) => {
@@ -115,9 +136,7 @@ test('Contact on Home scrolls without a request', async ({ page }) => {
   await expect(
     page.getByRole('heading', { level: 2, name: /build something precise/ }),
   ).toBeInViewport();
-  // About is prefetched when a link to it scrolls into view.
-  const own = requested.filter((url) => url.includes('_rsc=') && new URL(url).pathname === '/');
-  expect(own).toEqual([]);
+  expect(getHomeRequests(requested)).toEqual([]);
 });
 
 test('the logo on /#contact drops the hash, and Back returns to it', async ({ page }) => {

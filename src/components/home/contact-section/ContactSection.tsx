@@ -22,8 +22,7 @@ export const ContactSection = ({
     id="contact"
     number={number}
     title="Let’s build something precise."
-    // Clears the sticky header and the § kicker when /#contact scrolls here.
-    titleClassName="max-w-190 text-display-lg text-wrap scroll-mt-[calc(var(--header-height)+2.5rem)]"
+    titleClassName="max-w-190 text-display-lg text-wrap"
     lede={contactNote}
     className="gap-6 border-t border-border py-12 md:py-24"
   >

@@ -45,7 +45,11 @@ export const Section = ({
         <p className="font-mono text-mono text-fg-muted">§ {formatSectionNumber(number)}</p>
         <h2
           id={id}
-          className={cn('font-display text-heading-lg text-balance', titleClassName)}
+          // A link to the section stops clear of the sticky header and the § kicker.
+          className={cn(
+            'scroll-mt-[calc(var(--header-height)+2.5rem)] font-display text-heading-lg text-balance',
+            titleClassName,
+          )}
         >
           {title}
         </h2>

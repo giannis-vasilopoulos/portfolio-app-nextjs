@@ -194,7 +194,8 @@ Full brief: [docs/redesign/](docs/redesign/README.md).
 | Analytics: cookieless PostHog, GTM and Cookiebot removed                                                   | ✅ Done    |
 | Home page on the App Router; legacy stack deleted                                                          | ✅ Done    |
 | Agent layer: `llms.txt`, CV, a real MCP server, a Human ⇄ Agent view toggle                                | ✅ Done    |
-| First case study, then `/workflow` (how I build with AI, solo and in a team), then the Under the hood view | ⬜ Planned |
+| First case study: this site, linked from Home                                                              | ✅ Done    |
+| `/workflow` (how I build with AI, solo and in a team), then the Under the hood view                        | ⬜ Planned |
 | AI guards, then the **evidence engine**: RAG over the repo history in Postgres, served as MCP tools        | ⬜ Planned |
 | Full-stack proof: Postgres + Drizzle (metrics, `/api/v1` + OpenAPI), Go `gv` CLI and uptime checker        | ⬜ Planned |
 | **Ask Giannis**: grounded chat with citations, generative UI, rate and spend limits, evals                 | ⬜ Planned |
