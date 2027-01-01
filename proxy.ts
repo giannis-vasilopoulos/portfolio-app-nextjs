@@ -1,24 +1,35 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { profile } from 'content-collections';
+import { DESCRIPTION } from 'components/signature/site-architecture-figure/site-architecture-figure.constants';
 import { getPublishedCaseStudies } from 'lib/content/case-studies';
 import { caseStudyToMarkdown } from 'lib/content/case-study-markdown';
 import { getCaseStudyPath } from 'lib/content/case-study-path';
 import { profileToMarkdown } from 'lib/content/profile-markdown';
+import { formatWork } from 'lib/content/work-markdown';
 
 const LINK_HEADER =
   '</.well-known/api-catalog>; rel="api-catalog", </.well-known/mcp/server-card.json>; rel="mcp-server-card"';
 
-const PROFILE_PATHS: ReadonlySet<string> = new Set(['/', '/about']);
+// The text names the letters in the figure, which markdown can't show.
+const FIGURE_DESCRIPTIONS: Readonly<Record<string, string>> = {
+  'agent-readable-portfolio': DESCRIPTION,
+};
 
 const getMarkdown = (pathname: string): string | undefined => {
-  if (PROFILE_PATHS.has(pathname)) return profileToMarkdown(profile);
+  if (pathname === '/about') return profileToMarkdown(profile);
 
-  const caseStudy = getPublishedCaseStudies().find(
-    ({ slug }) => getCaseStudyPath(slug) === pathname,
-  );
+  const caseStudies = getPublishedCaseStudies();
 
-  return caseStudy && caseStudyToMarkdown(caseStudy);
+  if (pathname === '/') {
+    return [profileToMarkdown(profile), formatWork(caseStudies, profile.links.website)]
+      .filter(Boolean)
+      .join('\n\n');
+  }
+
+  const caseStudy = caseStudies.find(({ slug }) => getCaseStudyPath(slug) === pathname);
+
+  return caseStudy && caseStudyToMarkdown(caseStudy, FIGURE_DESCRIPTIONS[caseStudy.slug]);
 };
 
 export const proxy = (request: NextRequest): NextResponse => {

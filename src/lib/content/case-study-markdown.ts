@@ -6,7 +6,10 @@ type MarkdownFields = Pick<
   'title' | 'deck' | 'tldr' | 'role' | 'team' | 'timeline' | 'tech' | 'content'
 >;
 
-export const caseStudyToMarkdown = (caseStudy: MarkdownFields): string => {
+export const caseStudyToMarkdown = (
+  caseStudy: MarkdownFields,
+  figureDescription?: string,
+): string => {
   const { title, deck, content } = caseStudy;
 
   return [
@@ -15,6 +18,9 @@ export const caseStudyToMarkdown = (caseStudy: MarkdownFields): string => {
     buildSpecRows(caseStudy)
       .map(({ label, value }) => `- **${label}:** ${value}`)
       .join('\n'),
+    figureDescription && `**Fig. 1:** ${figureDescription}`,
     content,
-  ].join('\n\n');
+  ]
+    .filter(Boolean)
+    .join('\n\n');
 };

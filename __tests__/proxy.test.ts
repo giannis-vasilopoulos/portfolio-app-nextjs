@@ -18,11 +18,20 @@ describe('proxy', () => {
     expect(await response.text()).toMatch(/^# Giannis Vasilopoulos/);
   });
 
-  it('serves the case study as markdown on its own path', async () => {
+  it('links the case study from Home only, as the pages do', async () => {
+    const link = `](https://giannis-vasilopoulos.com${CASE_STUDY_PATH}): `;
+
+    expect(await proxy(request('/', 'text/markdown')).text()).toContain(link);
+    expect(await proxy(request('/about', 'text/markdown')).text()).not.toContain(link);
+  });
+
+  it('serves the case study as markdown on its own path, with Fig. 1 in words', async () => {
     const response = proxy(request(CASE_STUDY_PATH, 'text/markdown'));
+    const markdown = await response.text();
 
     expect(response.headers.get('content-type')).toBe(MARKDOWN);
-    expect(await response.text()).toMatch(/^# An agent-readable portfolio\n/);
+    expect(markdown).toMatch(/^# An agent-readable portfolio\n/);
+    expect(markdown).toContain('**Fig. 1:** Architecture of this site.');
   });
 
   it.each(['svenskafans-rebuild', 'nope'])(
