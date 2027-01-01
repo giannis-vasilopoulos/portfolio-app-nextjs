@@ -1,6 +1,6 @@
 # ADR-0007: Testing strategy, the Testing Trophy
 
-- **Status:** Accepted. E2E browsers amended 2026-12-25, real phone browsers 2026-12-29 (see the amendments).
+- **Status:** Accepted. E2E browsers amended 2026-12-25, real phone browsers 2026-12-29, live site 2027-01-02 (see the amendments).
 - **Date:** 2026-11-30
 - **Related:** [ADR-0002](0002-toolchain-and-quality-gates.md) (this ADR replaces its "Tests" section), [ADR-0001](0001-ui-component-strategy.md), [ADR-0006](0006-ai-chat-vercel-ai-sdk.md)
 
@@ -148,3 +148,19 @@ Two kinds, both run by Vitest:
 - Chrome on iPhone isn't covered by its own run: there is no ready-made simulator build, only Chromium built from source. It draws pages with the same WebKit as Safari; only its toolbars differ.
 - iOS 27.3 by default (`IOS_VERSION=26.1` or `18.6` for older ones). It needs macOS 27.3: on 27.2.1 the simulator stayed on the Apple logo.
 - A real phone stays untested: touch feel and speed.
+
+## Amendment (2027-01-02): share previews and structured data on the live site
+
+**Context.** After a release, the owner checked LinkedIn's Post Inspector and Google's Rich Results Test by hand. Neither offers a public API for this. The tests on a PR don't see what only production has: the real domain, and Cloudflare in front of it.
+
+**Decision.**
+
+- `e2e/share.spec.ts` checks the same things for every page in the sitemap: the share tags, the image, and the JSON-LD fields each type needs. It runs on every PR, like the other specs.
+- `.github/workflows/live.yml` runs the same file on the live site after each production deploy (`LIVE_URL`). It first waits until the domain serves the new build.
+- Only specs that send plain requests run there: no browser to install, and no visits in PostHog.
+
+**Consequences.**
+
+- A failure comes after the release: it marks the run as failed and doesn't roll anything back.
+- How LinkedIn draws the card stays a manual check: the Open Graph tab of a deployment in Vercel, when the share image changes.
+- The workflow is tied to the name of the Vercel project, through the deployment's environment name.

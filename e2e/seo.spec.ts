@@ -39,25 +39,6 @@ test('robots.txt blocks AI training crawlers but not search', async ({ request }
   );
 });
 
-test('pages share the generated Open Graph image', async ({ page, request }) => {
-  await page.goto('/about');
-  const imageUrl = await page.locator('meta[property="og:image"]').getAttribute('content');
-  await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute(
-    'content',
-    'Giannis Vasilopoulos — Lead Frontend Engineer · Frontend Architecture',
-  );
-  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
-    'content',
-    imageUrl ?? '',
-  );
-
-  const { pathname, search } = new URL(imageUrl ?? '');
-  expect(pathname).toBe('/opengraph-image');
-  const response = await request.get(`${pathname}${search}`);
-  expect(response.ok()).toBe(true);
-  expect(response.headers()['content-type']).toBe('image/png');
-});
-
 test('pages link the GV favicon, SVG icon and Apple touch icon', async ({ page, request }) => {
   await page.goto('/about');
   const icons = [

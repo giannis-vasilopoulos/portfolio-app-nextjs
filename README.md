@@ -128,7 +128,7 @@ I treat the development workflow as a product. It has an architecture, guardrail
 
 ## Quality gates
 
-Four layers, cheapest first. Hooks give feedback in seconds. CI is the gate that counts, because hooks can be skipped.
+Five layers, cheapest first. Hooks give feedback in seconds. CI is the gate that counts, because hooks can be skipped.
 
 | When                                      | Checks                                                                                                                                                                                                                                                                                                                                                                                           |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -136,6 +136,7 @@ Four layers, cheapest first. Hooks give feedback in seconds. CI is the gate that
 | **Pre-commit** (~4 s, staged files)       | gitleaks (secrets) · oxlint `--fix` + oxfmt · `typecheck` · unit tests related to the staged files · content schema · actionlint + zizmor on workflow files                                                                                                                                                                                                                                      |
 | **Pre-push** (~9 s)                       | `knip` · all Vitest tests + every Storybook story                                                                                                                                                                                                                                                                                                                                                |
 | **Every PR** (CI)                         | `format:check` · `lint` (oxlint, type-aware, warnings are errors) · `typecheck` (tsc 7) · `knip` · Vitest unit tests + every Storybook story in real Chromium · `next build` · Playwright e2e + axe in Chromium; page specs also in Firefox, WebKit, iPhone and Pixel sizes · PR size ≤200 · commitlint on commits and PR titles · Workflow lint (actionlint + zizmor) · GitGuardian secret scan |
+| **Every release**                         | share previews and structured data of every page, on the live site                                                                                                                                                                                                                                                                                                                               |
 
 **The step gate** asks for these steps before a change is handed to me. Lines are added lines, without tests, docs and generated files. Critical means a path about auth, sessions, secrets, permissions, crypto, payments or migrations, at any size.
 
