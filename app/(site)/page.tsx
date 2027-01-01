@@ -6,6 +6,7 @@ import { ContactSection } from 'components/home/contact-section/ContactSection';
 import { ExperienceSection } from 'components/home/experience-section/ExperienceSection';
 import { HeroSection } from 'components/home/hero-section/HeroSection';
 import { ProofSection } from 'components/home/proof-section/ProofSection';
+import { SelectedWorkSection } from 'components/home/selected-work-section/SelectedWorkSection';
 import { ScrollRuler } from 'components/layout/scroll-ruler/ScrollRuler';
 import { getAgentTools } from 'lib/agent/tools';
 import { getPublishedCaseStudies } from 'lib/content/case-studies';
@@ -20,12 +21,11 @@ const websiteJsonLd = {
   author: buildPersonJsonLd(profile),
 };
 
-// Hero, Agents, Experience, Contact
-const RULER_SECTIONS = [0, 1, 2, 3];
+// Hero, Selected work, Agents, Experience, Contact
+const RULER_SECTIONS = [0, 1, 2, 3, 4];
 const MCP_URL = new URL('/api/mcp', siteUrl).href;
-const TOOL_NAMES = getAgentTools({ profile, caseStudies: getPublishedCaseStudies() }).map(
-  ({ name }) => name,
-);
+const caseStudies = getPublishedCaseStudies();
+const TOOL_NAMES = getAgentTools({ profile, caseStudies }).map(({ name }) => name);
 
 // Title and description come from the root layout's defaults (name, headline).
 export default function HomePage(): JSX.Element {
@@ -44,17 +44,21 @@ export default function HomePage(): JSX.Element {
           toolNames={TOOL_NAMES}
         />
         <ProofSection metrics={profile.metrics} />
-        <AgentsSection
+        <SelectedWorkSection
           number={1}
+          caseStudies={caseStudies}
+        />
+        <AgentsSection
+          number={2}
           mcpUrl={MCP_URL}
         />
         <ExperienceSection
-          number={2}
+          number={3}
           experience={profile.experience}
           stack={profile.stack}
         />
         <ContactSection
-          number={3}
+          number={4}
           email={profile.email}
           contactNote={profile.contactNote}
           links={profile.links}

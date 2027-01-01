@@ -134,7 +134,7 @@ Two kinds, both run by Vitest:
 **Decision.**
 
 - A bug Playwright can reproduce gets a Playwright test: it runs in CI, on every PR.
-- `pnpm e2e:safari` (after `pnpm build`) opens Home and About in Safari on an iPhone simulator and in Chrome on an Android emulator. It fails on sideways scrolling and saves screenshots of the whole page in `test-results/devices/`, to look at. Local only: it needs Xcode and the Android SDK.
+- `pnpm e2e:safari` (after `pnpm build`) opens Home, About and the case study in Safari on an iPhone simulator and in Chrome on an Android emulator. It fails on sideways scrolling and saves screenshots of the whole page in `test-results/devices/`, to look at. Local only: it needs Xcode and the Android SDK.
 - The step gate runs it for every UI step from 20 added lines. Under that, run it by hand when the change touches what a phone browser does differently:
   - drawing: borders, masks, gradients, filters, blend modes
   - scroll-linked motion, sticky or fixed elements
