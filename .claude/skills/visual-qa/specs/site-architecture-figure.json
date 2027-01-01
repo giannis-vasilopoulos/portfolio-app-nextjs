@@ -1,0 +1,79 @@
+{
+  "name": "SiteArchitectureFigure",
+  "views": [
+    {
+      "width": 1440,
+      "artboard": "b/Case-Study.dc.html",
+      "story": "components-signature-sitearchitecturefigure--default",
+      "pairs": [
+        {
+          "name": "figure",
+          "design": "main figure:has(svg[aria-label^='Architecture'])",
+          "impl": "#storybook-root figure"
+        },
+        {
+          "name": "scroll area",
+          "design": "figure div[role=region]",
+          "impl": "#storybook-root section"
+        },
+        {
+          "name": "drawing",
+          "design": "svg[aria-label^='Architecture']",
+          "impl": "#storybook-root svg"
+        },
+        {
+          "name": "letter",
+          "design": "svg[aria-label^='Architecture'] circle + text",
+          "impl": "#storybook-root svg circle + text"
+        },
+        {
+          "name": "node name",
+          "design": "svg[aria-label^='Architecture'] circle + text + text",
+          "impl": "#storybook-root svg circle + text + text"
+        },
+        {
+          "name": "caption",
+          "design": "figure:has(svg[aria-label^='Architecture']) figcaption",
+          "impl": "#storybook-root figcaption"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "artboard": "b/Case-Study.dc.html",
+      "story": "components-signature-sitearchitecturefigure--default",
+      "pairs": [
+        {
+          "name": "figure",
+          "design": "main figure:has(svg[aria-label^='Architecture'])",
+          "impl": "#storybook-root figure"
+        },
+        {
+          "name": "scroll area",
+          "design": "figure div[role=region]",
+          "impl": "#storybook-root section"
+        },
+        {
+          "name": "drawing",
+          "design": "svg[aria-label^='Architecture']",
+          "impl": "#storybook-root svg"
+        },
+        {
+          "name": "letter",
+          "design": "svg[aria-label^='Architecture'] circle + text",
+          "impl": "#storybook-root svg circle + text"
+        },
+        {
+          "name": "node name",
+          "design": "svg[aria-label^='Architecture'] circle + text + text",
+          "impl": "#storybook-root svg circle + text + text"
+        },
+        {
+          "name": "caption",
+          "design": "figure:has(svg[aria-label^='Architecture']) figcaption",
+          "impl": "#storybook-root figcaption"
+        }
+      ]
+    }
+  ]
+}
