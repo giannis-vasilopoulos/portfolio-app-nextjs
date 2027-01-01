@@ -1,0 +1,70 @@
+{
+  "name": "CaseStudyHeader",
+  "views": [
+    {
+      "width": 1440,
+      "artboard": "site/Case-1440.dc.html",
+      "story": "components-work-casestudyheader--default",
+      "pairs": [
+        { "name": "header", "design": "main > header", "impl": "#storybook-root header" },
+        {
+          "name": "breadcrumb link",
+          "design": "nav[aria-label=Breadcrumb] a",
+          "impl": "#storybook-root nav a"
+        },
+        {
+          "name": "current page",
+          "design": "nav[aria-label=Breadcrumb] li[aria-current]",
+          "impl": "#storybook-root li[aria-current]"
+        },
+        {
+          "name": "kicker",
+          "design": "main > header div:has(+ h1)",
+          "impl": "#storybook-root p:has(+ h1)"
+        },
+        { "name": "title", "design": "main > header h1", "impl": "#storybook-root h1" },
+        { "name": "deck", "design": "main > header h1 + p", "impl": "#storybook-root h1 + p" },
+        {
+          "name": "sheet caption",
+          "design": "main > header caption",
+          "impl": "#storybook-root p:has(+ dl)"
+        },
+        { "name": "sheet", "design": "main > header table", "impl": "#storybook-root dl" },
+        { "name": "sheet label", "design": "main > header tbody th", "impl": "#storybook-root dt" },
+        { "name": "sheet value", "design": "main > header tbody td", "impl": "#storybook-root dd" }
+      ]
+    },
+    {
+      "width": 390,
+      "artboard": "site/Case-390.dc.html",
+      "story": "components-work-casestudyheader--default",
+      "pairs": [
+        { "name": "header", "design": "main > header", "impl": "#storybook-root header" },
+        {
+          "name": "breadcrumb link",
+          "design": "nav[aria-label=Breadcrumb] a",
+          "impl": "#storybook-root nav a"
+        },
+        {
+          "name": "kicker",
+          "design": "main > header div:has(+ h1)",
+          "impl": "#storybook-root p:has(+ h1)"
+        },
+        { "name": "title", "design": "main > header h1", "impl": "#storybook-root h1" },
+        { "name": "deck", "design": "main > header h1 + p", "impl": "#storybook-root h1 + p" },
+        {
+          "name": "sheet caption",
+          "design": "main > header div:has(+ dl)",
+          "impl": "#storybook-root p:has(+ dl)"
+        },
+        {
+          "name": "sheet row",
+          "design": "main > header dl > div",
+          "impl": "#storybook-root dl > div"
+        },
+        { "name": "sheet label", "design": "main > header dt", "impl": "#storybook-root dt" },
+        { "name": "sheet value", "design": "main > header dd", "impl": "#storybook-root dd" }
+      ]
+    }
+  ]
+}
