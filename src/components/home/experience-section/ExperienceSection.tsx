@@ -1,6 +1,7 @@
 import type { JSX } from 'react';
 import type { Profile } from 'content-collections';
 import Link from 'next/link';
+import { LearnMoreArrow } from 'components/common/learn-more-arrow/LearnMoreArrow';
 import { Section } from 'components/layout/section/Section';
 import { StackSpecSheet } from 'components/signature/stack-spec-sheet/StackSpecSheet';
 import { Timeline } from 'components/signature/timeline/Timeline';
@@ -44,23 +45,7 @@ export const ExperienceSection = ({
           className="inline-flex min-h-6 gv-arrow items-center gap-1.5 self-end font-mono text-mono-sm font-normal text-brand-ink underline"
         >
           Full history and stack on About
-          <svg
-            viewBox="0 0 18 14"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            aria-hidden="true"
-            className="h-[0.875em] overflow-visible"
-          >
-            <path
-              className="arrow-shaft"
-              d="M2 7H15"
-            />
-            <path
-              className="arrow-head"
-              d="M10 2l5 5-5 5"
-            />
-          </svg>
+          <LearnMoreArrow />
         </Link>
       </div>
     </div>
