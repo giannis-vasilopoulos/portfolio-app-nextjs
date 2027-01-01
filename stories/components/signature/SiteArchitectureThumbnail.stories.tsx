@@ -30,7 +30,7 @@ const getOverflowingLabels = async (canvasElement: HTMLElement): Promise<readonl
 };
 
 const SUBTITLES = [
-  'people, recruiters',
+  'people',
   'React Server Components',
   'MDX, YAML, zod',
   '/api/mcp · /llms.txt · /cv.md',

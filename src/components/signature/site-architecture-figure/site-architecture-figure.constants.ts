@@ -25,7 +25,7 @@ export const NODES: readonly LetteredNode[] = [
   {
     letter: 'A',
     name: 'Browser',
-    detail: 'people, recruiters',
+    detail: 'people',
     x: 20,
     y: 24,
     width: 220,
