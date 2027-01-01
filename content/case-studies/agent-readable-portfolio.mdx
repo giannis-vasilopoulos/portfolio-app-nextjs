@@ -24,13 +24,12 @@ alongside the pages people see.
 
 ## Constraints
 
-- **Always shippable.** The live site moved route by route (a strangler-fig migration) from the
-  Pages Router, Bootstrap and Emotion to the App Router, Server Components and Tailwind v4.
-- **Frozen legacy.** The old stack got minimal fixes only, and a written plan said which
-  dependencies would go.
-- **Reviewable change.** Every PR has one concern and at most 200 changed lines. The few exceptions
-  carry a label.
-- **Bad content fails the build.** zod checks every content file when the site builds.
+| Constraint                  | What it meant                                                                                                                                                     |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Always shippable            | The live site moved route by route (a strangler-fig migration) from the Pages Router, Bootstrap and Emotion to the App Router, Server Components and Tailwind v4. |
+| Frozen legacy               | The old stack got minimal fixes only, and a written plan said which dependencies would go.                                                                        |
+| Reviewable change           | Every PR has one concern and at most 200 changed lines. The few exceptions carry a label.                                                                         |
+| Bad content fails the build | zod checks every content file when the site builds.                                                                                                               |
 
 ## One codebase, drawn once
 

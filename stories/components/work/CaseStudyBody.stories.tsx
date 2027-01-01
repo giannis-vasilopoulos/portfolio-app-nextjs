@@ -27,6 +27,7 @@ export const Default: Story = {
       'id',
       'key-decisions',
     );
+    await expect(canvas.getByRole('rowheader', { name: 'Always shippable' })).toBeVisible();
     await expect(canvas.getByRole('columnheader', { name: 'Chose' })).toBeVisible();
     await expect(canvas.getByRole('rowheader', { name: 'JavaScript' })).toBeVisible();
     await expect(canvas.getByRole('link', { name: 'Back to reference 1' })).toHaveTextContent('↑');
