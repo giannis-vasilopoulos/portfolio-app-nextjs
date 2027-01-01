@@ -1,5 +1,5 @@
 import type { CaseStudy, Profile } from 'content-collections';
-import { getCaseStudyPath } from 'lib/content/case-study-path';
+import { formatWork } from 'lib/content/work-markdown';
 
 // Lists only what is live; each new agent surface adds its own line.
 export const buildLlmsTxt = (
@@ -11,10 +11,8 @@ export const buildLlmsTxt = (
   caseStudies: readonly Pick<CaseStudy, 'slug' | 'title' | 'outcome'>[],
 ): string => {
   const getUrl = (path: string): string => new URL(path, website).href;
-  const workLines = caseStudies.map(
-    ({ slug, title, outcome }) => `- [${title}](${getUrl(getCaseStudyPath(slug))}): ${outcome}`,
-  );
-  const work = workLines.length > 0 ? `## Work\n\n${workLines.join('\n')}\n\n` : '';
+  const workSection = formatWork(caseStudies, website);
+  const work = workSection && `${workSection}\n\n`;
 
   return `# ${name}
 
@@ -26,7 +24,7 @@ The home, About and case study pages return markdown when requested with \`Accep
 
 - [CV](${getUrl('/cv.md')}): Experience, stack, education, languages and contact details, as markdown
 - [CV (PDF)](${getUrl('/cv.pdf')}): The CV as a PDF, for people
-- [Home](${getUrl('/')}): Introduction, experience and contact
+- [Home](${getUrl('/')}): Introduction, selected work, experience and contact
 - [About](${getUrl('/about')}): Bio, experience and the full stack
 
 ${work}## Agents
