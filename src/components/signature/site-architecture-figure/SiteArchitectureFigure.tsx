@@ -1,4 +1,5 @@
 import type { JSX } from 'react';
+import { ArrowMarker } from './ArrowMarker';
 import { DESCRIPTION, EDGES, NODES, PARTS } from './site-architecture-figure.constants';
 
 const ARROW_ID = 'site-architecture-arrow';
@@ -19,17 +20,7 @@ export const SiteArchitectureFigure = (): JSX.Element => (
         className="mx-auto block h-auto w-full max-w-245 min-w-178 fill-none stroke-line stroke-(length:--figure-stroke-width) [&_text]:stroke-none"
       >
         <defs>
-          <marker
-            id={ARROW_ID}
-            viewBox="0 0 10 10"
-            refX="9"
-            refY="5"
-            markerWidth="7"
-            markerHeight="7"
-            orient="auto"
-          >
-            <path d="M0 1L9 5L0 9" />
-          </marker>
+          <ArrowMarker id={ARROW_ID} />
         </defs>
         {NODES.map(({ letter, name, detail, ...box }) => (
           <g key={letter}>
