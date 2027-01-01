@@ -10,6 +10,10 @@ test('a case study shows its text and figure inside the site chrome', async ({ p
     'href',
     `https://giannis-vasilopoulos.com${PATH}`,
   );
+  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute(
+    'content',
+    /^This site, rebuilt for two readers/,
+  );
   await expect(
     page.getByRole('heading', { level: 1, name: 'An agent-readable portfolio' }),
   ).toBeVisible();
