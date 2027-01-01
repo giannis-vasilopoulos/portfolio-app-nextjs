@@ -9,7 +9,11 @@ test('sitemap.xml lists the indexable pages', async ({ request }) => {
   expect(xml).toContain('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"');
   expect(xml).toContain('<loc>https://giannis-vasilopoulos.com/</loc>');
   expect(xml).toContain('<loc>https://giannis-vasilopoulos.com/about</loc>');
+  expect(xml).toContain(
+    '<loc>https://giannis-vasilopoulos.com/work/agent-readable-portfolio</loc>',
+  );
   expect(xml).not.toContain('/system');
+  expect(xml, 'a draft').not.toContain('/work/svenskafans-rebuild');
 });
 
 test('robots.txt points crawlers at the sitemap', async ({ request }) => {

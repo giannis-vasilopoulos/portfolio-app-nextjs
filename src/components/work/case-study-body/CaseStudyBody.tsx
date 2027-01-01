@@ -43,10 +43,11 @@ const Paragraph = (props: ComponentProps<'p'>): JSX.Element => (
   />
 );
 
-const BulletList = (props: ComponentProps<'ul'>): JSX.Element => (
+// Each item opens with a bold phrase, which becomes the card's title.
+const CardList = (props: ComponentProps<'ul'>): JSX.Element => (
   <ul
     {...props}
-    className="flex max-w-prose list-disc flex-col gap-3 pl-5 marker:text-fg-muted"
+    className="grid gap-4 md:grid-cols-2 [&>li]:min-w-0 [&>li]:border-[1.5px] [&>li]:border-title-block-border [&>li]:bg-title-block-bg [&>li]:p-3 md:[&>li]:p-4 [&>li>strong:first-child]:text-heading-sm"
   />
 );
 
@@ -143,7 +144,7 @@ const Notes = (props: ComponentProps<'section'>): JSX.Element => (
 const mdxComponents = {
   h2: Heading,
   p: Paragraph,
-  ul: BulletList,
+  ul: CardList,
   strong: Strong,
   code: InlineCode,
   a: Anchor,

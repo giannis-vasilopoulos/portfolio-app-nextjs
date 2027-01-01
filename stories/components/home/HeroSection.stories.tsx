@@ -15,7 +15,7 @@ const meta = {
     headlineHighlight: 'AI-native',
     availability: { roleType: 'Staff Frontend', location: 'Remote', from: 'March 2027' },
     cv: { updated: '2026-12-07', size: '169 KB' },
-    toolNames: ['get_profile', 'get_experience', 'get_cv'],
+    toolNames: ['get_profile', 'get_experience', 'get_cv', 'list_case_studies'],
   },
 } satisfies Meta<typeof HeroSection>;
 
@@ -52,7 +52,7 @@ export const Default: Story = {
     await expect(lines).toHaveLength(2);
     await expect(lines[0]).toHaveTextContent('GET /llms.txt200');
     await expect(lines[1]).toHaveTextContent(
-      'tools/list → get_profile · get_experience · get_cvok',
+      'tools/list → get_profile · get_experience · get_cv · list_case_studiesok',
     );
     // Halfway through it is half typed: without an end keyframe the line pops in whole.
     const [typing] = lines[1].getAnimations();

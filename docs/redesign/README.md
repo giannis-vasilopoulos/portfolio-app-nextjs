@@ -51,7 +51,7 @@ Sources: [GreatFrontEnd](https://www.greatfrontend.com/blog/frontend-developer-p
    - Maps each requirement to evidence (project, metric, link), flags honest gaps and generates a tailored one-page CV PDF.
    - The most recruiter-useful AI feature you can build.
 3. **Make the agent layer real and visible**
-   - Implement `/api/mcp` with `@modelcontextprotocol/server` ([ADR-0014](../adr/0014-mcp-server-sdk-v2.md)) over Streamable HTTP. Tools: `get_profile`, `get_experience`, `search_projects`, `get_case_study`, `get_cv`.
+   - Implement `/api/mcp` with `@modelcontextprotocol/server` ([ADR-0014](../adr/0014-mcp-server-sdk-v2.md)) over Streamable HTTP. Tools: `get_profile`, `get_experience`, `get_cv`, `list_case_studies`.
    - An **"Add me to your AI"** section with copy buttons: `claude mcp add giannis https://giannis-vasilopoulos.com/api/mcp`, plus Cursor and ChatGPT config.
    - Generate `llms.txt` and `llms-full.txt`, the markdown negotiation, WebMCP tools and the MCP from **one content source**, so they never drift again.
 4. **Human ⇄ Agent view toggle**
@@ -430,7 +430,7 @@ Rules: stay in B · Drafting Table and GV System 1.1. Existing tokens only. If a
 
 4. Eval scoreboard (site/System-*): a spec sheet "Retrieval evals": recall@5, recall@20, MRR, faithfulness, golden-set size, indexed commit, last run, pass/fail against thresholds, and a small 30-run trend per metric (sparkline plus the latest value in words). States: passing, regressed (one metric under threshold), stale (no run in 48 h).
 
-5. Agent View MCP tab (site/AgentView-* and gvc/08): the tool list grows to get_profile, get_experience, search_projects, get_case_study, get_cv, search_evidence, check_fit, plus a "Prompts" group with evaluate_fit. Each row: name, one-line description, input schema on expand, Call button. Add a live wire log below: JSON-RPC frames in order (→ initialize, ← result, → tools/list, → tools/call search_evidence, ← result) with direction, method, timing, and an expandable payload with copy. States: idle, running, error frame, rate-limited (429).
+5. Agent View MCP tab (site/AgentView-* and gvc/08): the tool list grows to get_profile, get_experience, get_cv, list_case_studies, search_evidence, check_fit, plus a "Prompts" group with evaluate_fit. Each row: name, one-line description, input schema on expand, Call button. Add a live wire log below: JSON-RPC frames in order (→ initialize, ← result, → tools/list, → tools/call search_evidence, ← result) with direction, method, timing, and an expandable payload with copy. States: idle, running, error frame, rate-limited (429).
 
 6. Labs experiment "Full context vs RAG" (site/Labs-* card plus a new artboard site/Lab-RAG-1440/390): one question input, two columns run side by side (left: full repo history in the prompt; right: retrieval). Each column shows the streamed answer, citations, input tokens, cost, time to first token and total latency. A verdict row says which won on each measure, in words. A footnote explains the crossover: "full context gets slower and costlier with every merge; retrieval stays flat." On 390 the columns become tabs, with a sticky comparison table.
 

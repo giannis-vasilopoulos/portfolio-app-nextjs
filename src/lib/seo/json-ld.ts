@@ -1,4 +1,5 @@
 import type { CaseStudy, Profile } from 'content-collections';
+import { getCaseStudyPath } from 'lib/content/case-study-path';
 import { siteUrl } from 'lib/site';
 
 interface PersonJsonLd {
@@ -54,7 +55,7 @@ export const buildCaseStudyJsonLd = (
   '@type': 'CreativeWork',
   name: title,
   description: outcome,
-  url: new URL(`/work/${slug}`, siteUrl).href,
+  url: new URL(getCaseStudyPath(slug), siteUrl).href,
   dateCreated: String(year),
   keywords: tech,
   author: buildPersonJsonLd(author),

@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
   "name": "com.giannis-vasilopoulos/portfolio",
   "title": "Giannis Vasilopoulos portfolio",
-  "description": "Read-only tools for Giannis Vasilopoulos's profile, work history and CV.",
+  "description": "Read-only tools for Giannis Vasilopoulos's profile, work history, CV and case studies.",
   "version": "1.0.0",
   "websiteUrl": "https://giannis-vasilopoulos.com/",
   "remotes": [

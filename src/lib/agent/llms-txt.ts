@@ -1,18 +1,26 @@
-import type { Profile } from 'content-collections';
+import type { CaseStudy, Profile } from 'content-collections';
+import { getCaseStudyPath } from 'lib/content/case-study-path';
 
 // Lists only what is live; each new agent surface adds its own line.
-export const buildLlmsTxt = ({
-  name,
-  headline,
-  links: { website, github, linkedin },
-}: Pick<Profile, 'name' | 'headline' | 'links'>): string => {
+export const buildLlmsTxt = (
+  {
+    name,
+    headline,
+    links: { website, github, linkedin },
+  }: Pick<Profile, 'name' | 'headline' | 'links'>,
+  caseStudies: readonly Pick<CaseStudy, 'slug' | 'title' | 'outcome'>[],
+): string => {
   const getUrl = (path: string): string => new URL(path, website).href;
+  const workLines = caseStudies.map(
+    ({ slug, title, outcome }) => `- [${title}](${getUrl(getCaseStudyPath(slug))}): ${outcome}`,
+  );
+  const work = workLines.length > 0 ? `## Work\n\n${workLines.join('\n')}\n\n` : '';
 
   return `# ${name}
 
 > ${headline}
 
-The home and About pages return markdown when requested with \`Accept: text/markdown\`.
+The home, About and case study pages return markdown when requested with \`Accept: text/markdown\`.
 
 ## Profile
 
@@ -21,9 +29,9 @@ The home and About pages return markdown when requested with \`Accept: text/mark
 - [Home](${getUrl('/')}): Introduction, experience and contact
 - [About](${getUrl('/about')}): Bio, experience and the full stack
 
-## Agents
+${work}## Agents
 
-- [MCP server](${getUrl('/.well-known/mcp/server-card.json')}): Read-only tools for the profile, work history and CV, over Streamable HTTP at ${getUrl('/api/mcp')}
+- [MCP server](${getUrl('/.well-known/mcp/server-card.json')}): Read-only tools for the profile, work history, CV and case studies, over Streamable HTTP at ${getUrl('/api/mcp')}
 
 ## Elsewhere
 

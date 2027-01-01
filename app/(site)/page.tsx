@@ -8,6 +8,7 @@ import { HeroSection } from 'components/home/hero-section/HeroSection';
 import { ProofSection } from 'components/home/proof-section/ProofSection';
 import { ScrollRuler } from 'components/layout/scroll-ruler/ScrollRuler';
 import { getAgentTools } from 'lib/agent/tools';
+import { getPublishedCaseStudies } from 'lib/content/case-studies';
 import { buildPersonJsonLd } from 'lib/seo/json-ld';
 import { siteUrl } from 'lib/site';
 
@@ -22,7 +23,9 @@ const websiteJsonLd = {
 // Hero, Agents, Experience, Contact
 const RULER_SECTIONS = [0, 1, 2, 3];
 const MCP_URL = new URL('/api/mcp', siteUrl).href;
-const TOOL_NAMES = getAgentTools(profile).map(({ name }) => name);
+const TOOL_NAMES = getAgentTools({ profile, caseStudies: getPublishedCaseStudies() }).map(
+  ({ name }) => name,
+);
 
 // Title and description come from the root layout's defaults (name, headline).
 export default function HomePage(): JSX.Element {

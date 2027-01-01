@@ -23,7 +23,14 @@ test('llms.txt is a plain-text index whose site links all resolve', async ({ req
 
   const urls = [...(await response.text()).matchAll(/\]\((.+?)\)/g)].map(([, url]) => new URL(url));
   const paths = urls.filter(({ origin }) => origin === SITE_URL).map(({ pathname }) => pathname);
-  expect(paths).toEqual(['/cv.md', '/cv.pdf', '/', '/about', '/.well-known/mcp/server-card.json']);
+  expect(paths).toEqual([
+    '/cv.md',
+    '/cv.pdf',
+    '/',
+    '/about',
+    '/work/agent-readable-portfolio',
+    '/.well-known/mcp/server-card.json',
+  ]);
 
   await expectAllOk(request, paths);
 });
@@ -39,12 +46,16 @@ test('cv.md serves the whole profile as markdown', async ({ request }) => {
   expect(markdown).toContain('## Education');
 });
 
-for (const path of ['/', '/about']) {
+for (const [path, title] of [
+  ['/', '# Giannis Vasilopoulos'],
+  ['/about', '# Giannis Vasilopoulos'],
+  ['/work/agent-readable-portfolio', '# An agent-readable portfolio'],
+] as const) {
   test(`${path} answers in markdown or HTML by Accept`, async ({ request }) => {
     const markdown = await request.get(path, { headers: { accept: 'text/markdown' } });
     expect(markdown.headers()['content-type']).toBe('text/markdown; charset=utf-8');
     expect(markdown.headers().vary).toMatch(/\baccept\b(?!-)/i);
-    expect(await markdown.text()).toMatch(/^# Giannis Vasilopoulos/);
+    expect((await markdown.text()).startsWith(title)).toBe(true);
 
     const html = await request.get(path, { headers: { accept: 'text/html' } });
     expect(html.headers()['content-type']).toContain('text/html');

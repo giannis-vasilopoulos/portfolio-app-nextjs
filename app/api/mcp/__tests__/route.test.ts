@@ -1,5 +1,6 @@
 import { profile } from 'content-collections';
 import { getAgentTools } from 'lib/agent/tools';
+import { getPublishedCaseStudies } from 'lib/content/case-studies';
 import { describe, expect, it } from 'vitest';
 import { POST } from '../route';
 
@@ -61,18 +62,26 @@ describe('POST /api/mcp', () => {
           { name: 'get_profile', annotations },
           { name: 'get_experience', annotations },
           { name: 'get_cv', annotations },
+          { name: 'list_case_studies', annotations },
         ],
       },
     });
   });
 
-  it('returns the same data as text and as structured content', async () => {
-    const cv = getAgentTools(profile).find(({ name }) => name === 'get_cv')?.result;
-    const response = await sendModern('tools/call', { name: 'get_cv', arguments: {} });
-    expect(await response.json()).toMatchObject({
-      result: { content: [{ type: 'text', text: JSON.stringify(cv) }], structuredContent: cv },
-    });
-  });
+  it.each(['get_cv', 'list_case_studies'])(
+    'returns the same %s data as text and as structured content',
+    async (toolName) => {
+      const tools = getAgentTools({ profile, caseStudies: getPublishedCaseStudies() });
+      const data = tools.find(({ name }) => name === toolName)?.result;
+      const response = await sendModern('tools/call', { name: toolName, arguments: {} });
+      expect(await response.json()).toMatchObject({
+        result: {
+          content: [{ type: 'text', text: JSON.stringify(data) }],
+          structuredContent: data,
+        },
+      });
+    },
+  );
 
   it('answers the initialize handshake of a 2025 client', async () => {
     const response = await send({
