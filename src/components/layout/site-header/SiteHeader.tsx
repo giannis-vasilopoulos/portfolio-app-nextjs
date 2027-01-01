@@ -5,7 +5,7 @@ import { SiteLink } from 'components/layout/site-link/SiteLink';
 import { AgentToggle } from 'components/signature/agent-toggle/AgentToggle';
 import { ViewMenu } from 'components/signature/view-menu/ViewMenu';
 import { buttonVariants } from 'components/ui/button';
-import { cn } from 'cn';
+import { cn } from 'lib/cn';
 import { formatMonth } from 'lib/content/format-month';
 import { REPO_URL } from 'lib/repo-url';
 import { GitHubIcon } from './GitHubIcon';

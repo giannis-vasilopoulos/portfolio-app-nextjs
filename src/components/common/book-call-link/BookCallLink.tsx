@@ -1,7 +1,7 @@
 import type { JSX } from 'react';
 import { Icon } from 'components/common/icon/Icon';
 import { buttonVariants } from 'components/ui/button';
-import { cn } from 'cn';
+import { cn } from 'lib/cn';
 
 interface BookCallLinkProps {
   readonly href: string;

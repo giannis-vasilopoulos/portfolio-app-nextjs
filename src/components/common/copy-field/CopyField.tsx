@@ -4,7 +4,7 @@ import type { JSX } from 'react';
 import { Icon } from 'components/common/icon/Icon';
 import { useCopy } from 'components/common/use-copy';
 import { Button } from 'components/ui/button';
-import { cn } from 'cn';
+import { cn } from 'lib/cn';
 
 interface CopyFieldProps {
   readonly value: string;

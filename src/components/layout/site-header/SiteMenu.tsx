@@ -7,7 +7,7 @@ import { Icon } from 'components/common/icon/Icon';
 import { SiteLink } from 'components/layout/site-link/SiteLink';
 import { buttonVariants } from 'components/ui/button';
 import { popupClasses } from 'components/ui/dropdown-menu';
-import { cn } from 'cn';
+import { cn } from 'lib/cn';
 import { REPO_URL } from 'lib/repo-url';
 import { GitHubIcon } from './GitHubIcon';
 import { NAV_LINKS } from './site-header.constants';

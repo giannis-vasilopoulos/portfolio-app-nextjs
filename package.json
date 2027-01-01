@@ -22,7 +22,8 @@
     "e2e:safari": "node e2e/devices.mjs",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "content": "content-collections build"
+    "content": "content-collections build",
+    "cn:tables": "cn build --full --css src/styles/design-system.css --out src/lib/cn-tables.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

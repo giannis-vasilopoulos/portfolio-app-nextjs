@@ -7,7 +7,7 @@ import { ScrollRuler } from 'components/layout/scroll-ruler/ScrollRuler';
 import { Section } from 'components/layout/section/Section';
 import { StackSpecSheet } from 'components/signature/stack-spec-sheet/StackSpecSheet';
 import { Timeline } from 'components/signature/timeline/Timeline';
-import { cn } from 'cn';
+import { cn } from 'lib/cn';
 import { formatMonth } from 'lib/content/format-month';
 import { formatBio } from 'lib/content/profile-markdown';
 import { getSectionTimelineStyle, sectionTimelineClass } from 'lib/section-timeline';

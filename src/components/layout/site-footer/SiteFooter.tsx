@@ -2,7 +2,7 @@ import type { JSX } from 'react';
 import type { Profile } from 'content-collections';
 import { CvMenu } from 'components/common/cv-menu/CvMenu';
 import { SiteLink } from 'components/layout/site-link/SiteLink';
-import { cn } from 'cn';
+import { cn } from 'lib/cn';
 import { formatMonth } from 'lib/content/format-month';
 import { REPO_URL } from 'lib/repo-url';
 import { AgentViewButton } from './AgentViewButton';

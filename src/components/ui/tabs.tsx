@@ -1,7 +1,7 @@
 'use client';
 
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
-import { cn } from 'cn';
+import { cn } from 'lib/cn';
 
 // GV: horizontal only, and one underline style, so shadcn's pill and vertical variants are gone.
 function Tabs(props: Omit<TabsPrimitive.Root.Props, 'orientation'>) {
