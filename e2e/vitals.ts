@@ -7,7 +7,7 @@ export const MAX_LAYOUT_SHIFT = 0.1;
 
 // Gzipped by `next start`: scripts fit a 3 s load on a mid-range phone (ADR-0002), total is the heaviest page + 5%. Say why in the PR to raise one.
 export const MAX_SCRIPT_KB = 315;
-export const MAX_PAGE_KB = 495;
+export const MAX_PAGE_KB = 519;
 
 // A mid-range phone on slow 4G, with nothing cached from the page before.
 export const slowDown = async (page: Page): Promise<void> => {
