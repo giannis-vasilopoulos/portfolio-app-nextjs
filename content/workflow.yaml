@@ -2,11 +2,12 @@
 title: How I build with AI
 lede: Agents do the work. Checks and I decide what ships. The same loop on my own and in a team.
 
+# Count them again with `node scripts/workflow-stats.mjs`.
 numbers:
   caption: Measured on this site's repository
   measured: '2027-01-02'
   items:
-    - value: 166 of 171
+    - value: 167 of 172
       label: pull requests at or under 200 lines
       context: since 28 Nov 2026 · the other 5 are labelled exceptions
     - value: '16'
@@ -76,7 +77,7 @@ loop:
       - { label: Deleting code nothing uses, pr: 223 }
       - { label: A lint rule with the fixes it forces, pr: 174 }
       - { label: Pure moves or renames }
-    note: 'Only I add the label. 5 of 171 went over: 4 fit a rule, 1 should have been split.'
+    note: 'Only I add the label. 5 of 172 went over: 4 fit a rule, 1 should have been split.'
 
 example:
   title: One real change
