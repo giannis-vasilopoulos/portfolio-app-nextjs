@@ -168,11 +168,12 @@ UI, TS and API writes mean: only when the change touches them.
 
 Planned work stays in my plans. Issues hold only what has no plan yet, and only collaborators can open them.
 
-| Issue                                                                                | Opened by                                                                                                           | Closed by                              |
-| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| **Failed live checks:** the site broke one of its checks after a release             | [`live.yml`](.github/workflows/live.yml), assigned to me; while it stays open, later failures become comments on it | me, once a release passes              |
-| **Known gaps:** small bugs I accepted for now                                        | me, or an agent after I approve it                                                                                  | the PR that fixes it, with `Closes #N` |
-| **Findings outside a change:** a review finds a problem the PR shouldn't grow to fix | me, or an agent after I approve it                                                                                  | the PR that fixes it, with `Closes #N` |
+| Issue                                                                                                       | Opened by                                                                                                           | Closed by                              |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| **Failed live checks:** the site broke one of its checks after a release                                    | [`live.yml`](.github/workflows/live.yml), assigned to me; while it stays open, later failures become comments on it | me, once a release passes              |
+| **Known gaps:** small bugs I accepted for now                                                               | me, or an agent after I approve it                                                                                  | the PR that fixes it, with `Closes #N` |
+| **Findings outside a change:** a review finds a problem the PR shouldn't grow to fix                        | me, or an agent after I approve it                                                                                  | the PR that fixes it, with `Closes #N` |
+| **Questions and side tasks:** something that comes up next to the planned work and would get lost in a plan | me, or an agent after I approve it                                                                                  | my answer, or the PR that does it      |
 
 Not for plan steps or one issue per PR: that would be a second place to keep up to date.
 

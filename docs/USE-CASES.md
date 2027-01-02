@@ -118,8 +118,8 @@ What each role can do, the expected result, and what covers it. Tracked in git i
 
 ## Known gaps (not fixed here)
 
-- Firefox, browser Back to a taller page (e.g. About to `/#contact`): the page is right, but the scroll stops at the shorter page's end. Next restores the page after the browser restores the scroll.
-- Firefox with reduced motion on, back from Agent View (any entry point): the page opens at the top instead of the old scroll position.
+- Firefox, browser Back to a taller page (e.g. About to `/#contact`): the page is right, but the scroll stops at the shorter page's end. Next restores the page after the browser restores the scroll. [#342](https://github.com/giannis-vasilopoulos/portfolio-app-nextjs/issues/342)
+- Firefox with reduced motion on, back from Agent View (any entry point): the page opens at the top instead of the old scroll position. [#343](https://github.com/giannis-vasilopoulos/portfolio-app-nextjs/issues/343)
 
 ## QA log
 
