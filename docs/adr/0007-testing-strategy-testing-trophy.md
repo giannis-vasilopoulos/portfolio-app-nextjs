@@ -158,10 +158,10 @@ Two kinds, both run by Vitest:
 - `e2e/share.spec.ts` checks the same things for every page in the sitemap: the share tags, the image, and the JSON-LD fields each type needs. It runs on every PR, like the other specs.
 - `.github/workflows/live.yml` runs every test tagged `@live` on the live site after each production deploy (`LIVE_URL`): share previews, structured data, sitemap, robots, the agent endpoints, the CV and the security headers, plus the redirects to the domain, which only exist there. It first waits until the domain serves the new build.
 - A `@live` test only sends plain requests, never opens a `page`: no browser to install, and no visits in PostHog.
-- A failure opens a GitHub issue assigned to the owner, or comments on the one still open. GitHub emails whoever started a run, and here that is Vercel's bot.
+- A failure opens a GitHub issue assigned to the owner, or comments on the one still open. GitHub emails whoever started a run, and here that is Vercel's bot. The issue is locked, so only collaborators can comment, and the next release that passes closes it.
 
 **Consequences.**
 
-- A failure comes after the release: it doesn't roll anything back. Close the issue by hand once a release passes.
+- A failure comes after the release: it doesn't roll anything back.
 - How LinkedIn draws the card stays a manual check: the Open Graph tab of a deployment in Vercel, when the share image changes.
 - The workflow is tied to the name of the Vercel project, through the deployment's environment name.
