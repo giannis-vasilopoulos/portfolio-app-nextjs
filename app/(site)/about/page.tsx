@@ -15,7 +15,7 @@ import { buildPersonJsonLd } from 'lib/seo/json-ld';
 
 export const metadata: Metadata = {
   title: 'About',
-  description: `Bio, experience and stack of ${profile.name}, ${profile.role}.`,
+  description: `Bio, work experience and stack of ${profile.name}, ${profile.role}.`,
 };
 
 const profilePageJsonLd = {

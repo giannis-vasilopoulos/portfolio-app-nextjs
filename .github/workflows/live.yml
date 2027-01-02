@@ -1,0 +1,49 @@
+name: Live site
+
+# After Vercel deploys production: the share previews and structured data on the real domain.
+
+on:
+  deployment_status:
+
+# State and environment are in the group, so a preview's event never cancels a production check.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.deployment.environment }}-${{ github.event.deployment_status.state }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  share:
+    name: Share previews and structured data
+    if: >-
+      github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'Production – portfolio-app-nextjs-qmno'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      LIVE_URL: https://giannis-vasilopoulos.com
+      RELEASE_URL: ${{ github.event.deployment_status.environment_url }}
+    steps:
+      # The domain can switch after this event; compares /about because Cloudflare changes Home's HTML.
+      - name: Wait for the release on the domain
+        timeout-minutes: 10
+        run: |
+          curl -fsS -m 10 "$RELEASE_URL/about" -o "$RUNNER_TEMP/release.html"
+          until curl -fsS -m 10 "$LIVE_URL/about" | cmp -s - "$RUNNER_TEMP/release.html"; do
+            sleep 10
+          done
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Installs pnpm + Node (from .nvmrc) and runs a frozen-lockfile install.
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          cache: true
+          save-cache: false
+          require-lockfile: true
+
+      # Requests only, so no browser to install.
+      - run: pnpm e2e e2e/share.spec.ts --project=chromium
