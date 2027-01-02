@@ -16,26 +16,32 @@ const listTools = (request: APIRequestContext, origin: string): Promise<APIRespo
     data: { jsonrpc: '2.0', id: 1, method: 'tools/list' },
   });
 
-test('llms.txt is a plain-text index whose site links all resolve', async ({ request }) => {
-  const response = await request.get('/llms.txt');
-  expect(response.status()).toBe(200);
-  expect(response.headers()['content-type']).toBe('text/plain; charset=utf-8');
+test(
+  'llms.txt is a plain-text index whose site links all resolve',
+  { tag: '@live' },
+  async ({ request }) => {
+    const response = await request.get('/llms.txt');
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toBe('text/plain; charset=utf-8');
 
-  const urls = [...(await response.text()).matchAll(/\]\((.+?)\)/g)].map(([, url]) => new URL(url));
-  const paths = urls.filter(({ origin }) => origin === SITE_URL).map(({ pathname }) => pathname);
-  expect(paths).toEqual([
-    '/cv.md',
-    '/cv.pdf',
-    '/',
-    '/about',
-    '/work/agent-readable-portfolio',
-    '/.well-known/mcp/server-card.json',
-  ]);
+    const urls = [...(await response.text()).matchAll(/\]\((.+?)\)/g)].map(
+      ([, url]) => new URL(url),
+    );
+    const paths = urls.filter(({ origin }) => origin === SITE_URL).map(({ pathname }) => pathname);
+    expect(paths).toEqual([
+      '/cv.md',
+      '/cv.pdf',
+      '/',
+      '/about',
+      '/work/agent-readable-portfolio',
+      '/.well-known/mcp/server-card.json',
+    ]);
 
-  await expectAllOk(request, paths);
-});
+    await expectAllOk(request, paths);
+  },
+);
 
-test('cv.md serves the whole profile as markdown', async ({ request }) => {
+test('cv.md serves the whole profile as markdown', { tag: '@live' }, async ({ request }) => {
   const response = await request.get('/cv.md');
   expect(response.status()).toBe(200);
   expect(response.headers()['content-type']).toBe('text/markdown; charset=utf-8');
@@ -51,7 +57,7 @@ for (const [path, title] of [
   ['/about', '# Giannis Vasilopoulos'],
   ['/work/agent-readable-portfolio', '# An agent-readable portfolio'],
 ] as const) {
-  test(`${path} answers in markdown or HTML by Accept`, async ({ request }) => {
+  test(`${path} answers in markdown or HTML by Accept`, { tag: '@live' }, async ({ request }) => {
     const markdown = await request.get(path, { headers: { accept: 'text/markdown' } });
     expect(markdown.headers()['content-type']).toBe('text/markdown; charset=utf-8');
     expect(markdown.headers().vary).toMatch(/\baccept\b(?!-)/i);
@@ -62,34 +68,39 @@ for (const [path, title] of [
   });
 }
 
-test('the API catalog is a linkset whose targets resolve', async ({ request }) => {
-  const response = await request.get('/.well-known/api-catalog');
-  expect(response.headers()['content-type']).toContain('application/linkset+json');
+test(
+  'the API catalog is a linkset whose targets resolve',
+  { tag: '@live' },
+  async ({ request }) => {
+    const response = await request.get('/.well-known/api-catalog');
+    expect(response.headers()['content-type']).toContain('application/linkset+json');
 
-  const serverCard = '/.well-known/mcp/server-card.json';
-  expect(await response.json()).toEqual({
-    linkset: [
-      {
-        anchor: `${SITE_URL}/api/mcp`,
-        'service-desc': [{ href: `${SITE_URL}${serverCard}`, type: 'application/json' }],
-        'service-doc': [{ href: `${SITE_URL}/llms.txt`, type: 'text/plain' }],
-      },
-    ],
-  });
-  await expectAllOk(request, [serverCard, '/llms.txt']);
-});
+    const serverCard = '/.well-known/mcp/server-card.json';
+    expect(await response.json()).toEqual({
+      linkset: [
+        {
+          anchor: `${SITE_URL}/api/mcp`,
+          'service-desc': [{ href: `${SITE_URL}${serverCard}`, type: 'application/json' }],
+          'service-doc': [{ href: `${SITE_URL}/llms.txt`, type: 'text/plain' }],
+        },
+      ],
+    });
+    await expectAllOk(request, [serverCard, '/llms.txt']);
+  },
+);
 
-test('the MCP server lists its tools over HTTP, to its own origin only', async ({
-  request,
-  baseURL,
-}) => {
-  const response = await listTools(request, new URL(baseURL ?? '').origin);
-  expect(response.status()).toBe(200);
-  expect(await response.text()).toContain('"name":"get_profile"');
+test(
+  'the MCP server lists its tools over HTTP, to its own origin only',
+  { tag: '@live' },
+  async ({ request, baseURL }) => {
+    const response = await listTools(request, new URL(baseURL ?? '').origin);
+    expect(response.status()).toBe(200);
+    expect(await response.text()).toContain('"name":"get_profile"');
 
-  expect((await listTools(request, 'https://evil.example')).status()).toBe(403);
-  expect((await request.get('/api/mcp')).status()).toBe(405);
-});
+    expect((await listTools(request, 'https://evil.example')).status()).toBe(403);
+    expect((await request.get('/api/mcp')).status()).toBe(405);
+  },
+);
 
 test('a WebMCP browser gets the tools the MCP server lists', async ({ page, request }) => {
   const registered: object[] = [];

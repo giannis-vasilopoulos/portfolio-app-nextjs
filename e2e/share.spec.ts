@@ -2,7 +2,6 @@ import { expect, test } from '@playwright/test';
 import { z } from 'zod';
 import { getSitemapPaths } from './sitemap';
 
-// live.yml also runs this file on the live site after a release: requests only, no browser.
 const SITE_URL = 'https://giannis-vasilopoulos.com';
 
 test.use({
@@ -48,7 +47,7 @@ const getJsonLd = (html: string): readonly z.infer<typeof jsonLdSchema>[] =>
     ([, json = '']) => jsonLdSchema.parse(JSON.parse(json)),
   );
 
-test('every page has a complete social preview', async ({ request }) => {
+test('every page has a complete social preview', { tag: '@live' }, async ({ request }) => {
   for (const path of await getSitemapPaths(request)) {
     // oxlint-disable-next-line no-await-in-loop -- one page after the other, so a failure names its page
     await test.step(path, async () => {
@@ -78,21 +77,25 @@ test('every page has a complete social preview', async ({ request }) => {
   }
 });
 
-test('every page has structured data with the fields its type needs', async ({ request }) => {
-  for (const path of await getSitemapPaths(request)) {
-    // oxlint-disable-next-line no-await-in-loop -- one page after the other, so a failure names its page
-    await test.step(path, async () => {
-      const blocks = getJsonLd(await (await request.get(path)).text());
-      expect(blocks).not.toHaveLength(0);
+test(
+  'every page has structured data with the fields its type needs',
+  { tag: '@live' },
+  async ({ request }) => {
+    for (const path of await getSitemapPaths(request)) {
+      // oxlint-disable-next-line no-await-in-loop -- one page after the other, so a failure names its page
+      await test.step(path, async () => {
+        const blocks = getJsonLd(await (await request.get(path)).text());
+        expect(blocks).not.toHaveLength(0);
 
-      for (const block of blocks) {
-        const type = block['@type'];
-        expect(Object.keys(REQUIRED_FIELDS)).toContain(type);
-        expect(block).toMatchObject({
-          '@context': 'https://schema.org',
-          ...REQUIRED_FIELDS[type],
-        });
-      }
-    });
-  }
-});
+        for (const block of blocks) {
+          const type = block['@type'];
+          expect(Object.keys(REQUIRED_FIELDS)).toContain(type);
+          expect(block).toMatchObject({
+            '@context': 'https://schema.org',
+            ...REQUIRED_FIELDS[type],
+          });
+        }
+      });
+    }
+  },
+);

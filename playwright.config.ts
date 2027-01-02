@@ -7,7 +7,7 @@ const liveUrl = process.env.LIVE_URL;
 const baseURL = liveUrl ?? `http://localhost:${process.env.PORT ?? 3000}`;
 // API specs stay on Chromium: the engine makes no difference there (ADR-0007).
 const pageSpecs =
-  /(home|about|work|agent-view|view-menu|site-menu|cv|not-found|system|security-headers)\.spec\.ts/;
+  /(home|about|work|agent-view|view-menu|site-menu|cv|not-found|system|content-security-policy)\.spec\.ts/;
 
 export default defineConfig({
   testDir: 'e2e',

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('sitemap.xml lists the indexable pages', async ({ request }) => {
+test('sitemap.xml lists the indexable pages', { tag: '@live' }, async ({ request }) => {
   const response = await request.get('/sitemap.xml');
   expect(response.ok()).toBe(true);
   expect(response.headers()['content-type']).toContain('xml');
@@ -16,28 +16,32 @@ test('sitemap.xml lists the indexable pages', async ({ request }) => {
   expect(xml, 'a draft').not.toContain('/work/svenskafans-rebuild');
 });
 
-test('robots.txt points crawlers at the sitemap', async ({ request }) => {
+test('robots.txt points crawlers at the sitemap', { tag: '@live' }, async ({ request }) => {
   const robots = await (await request.get('/robots.txt')).text();
   expect(robots).toContain('Sitemap: https://giannis-vasilopoulos.com/sitemap.xml');
 });
 
-test('robots.txt blocks AI training crawlers but not search', async ({ request }) => {
-  const robots = await (await request.get('/robots.txt')).text();
-  expect(robots).toContain(
-    'User-Agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=no\n',
-  );
-  const training = [
-    'GPTBot',
-    'ClaudeBot',
-    'Google-Extended',
-    'Applebot-Extended',
-    'CCBot',
-    'Meta-ExternalAgent',
-  ];
-  expect(robots).toContain(
-    `${training.map((bot) => `User-Agent: ${bot}`).join('\n')}\nDisallow: /\n`,
-  );
-});
+test(
+  'robots.txt blocks AI training crawlers but not search',
+  { tag: '@live' },
+  async ({ request }) => {
+    const robots = await (await request.get('/robots.txt')).text();
+    expect(robots).toContain(
+      'User-Agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=no\n',
+    );
+    const training = [
+      'GPTBot',
+      'ClaudeBot',
+      'Google-Extended',
+      'Applebot-Extended',
+      'CCBot',
+      'Meta-ExternalAgent',
+    ];
+    expect(robots).toContain(
+      `${training.map((bot) => `User-Agent: ${bot}`).join('\n')}\nDisallow: /\n`,
+    );
+  },
+);
 
 test('pages link the GV favicon, SVG icon and Apple touch icon', async ({ page, request }) => {
   await page.goto('/about');
