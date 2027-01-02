@@ -41,6 +41,8 @@ Snapshot: canvas version `1798582668-183f`, taken 2026-12-30.
 
 `[BRACKETED]` text in artboards is placeholder content, not copy to ship.
 
+For UI that is already live, the code wins over the canvas. Known old drawings: the header, hero agent log, 404 figure, agents section and the wire log's `initialize`, also where the `Code-*` artboards repeat them.
+
 The Home fold is specified by `site/Motion-Proto-*`, not only `site/Home-*`: the static Home artboards show the agent log ("what an agent sees") but omit the Fig. 0 drawing ("this site, drawn to scale") that sits above it in the prototype. Build the fold from both.
 
 ## Refreshing the snapshot
