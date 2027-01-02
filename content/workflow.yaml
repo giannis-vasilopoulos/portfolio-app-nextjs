@@ -1,0 +1,383 @@
+# `file`: a path in this repo, checked by a test. `url`: somewhere else. Neither: private.
+title: How I build with AI
+lede: Agents do the work. Checks and I decide what ships. The same loop on my own and in a team.
+
+numbers:
+  caption: Measured on this site's repository
+  measured: '2027-01-02'
+  items:
+    - value: 166 of 171
+      label: pull requests at or under 200 lines
+      context: since 28 Nov 2026 · the other 5 are labelled exceptions
+    - value: '16'
+      label: written decisions
+      context: 2 reversed later · 4 still proposals
+    - value: '19'
+      label: QA runs logged
+      context: 2 found failures
+
+loop:
+  title: The loop
+  returnLine: the next change starts with better rules
+  stages:
+    - id: start
+      name: Start
+      solo: { what: An idea and a design canvas. }
+      team: { what: 'A ticket, its links and related tickets.' }
+      why: The work begins from what is written down, not from a guess.
+      file: docs/design/README.md
+    - id: plan
+      name: Plan
+      what: Checks current docs, writes plan and risk, asks until nothing is assumed.
+      checkpoint: I approve the plan
+      why: A wrong assumption costs least before there is code.
+      file: docs/adr
+    - id: slice
+      name: Slice
+      what: Small pull requests, in stacks of up to 5.
+      limits: { solo: 200 changed lines, team: 250 added lines }
+      why: A small change is one a person can really read.
+      file: .claude/skills/split-prs/SKILL.md
+    - id: build
+      name: Build
+      what: One slice at a time.
+      why: Each slice can be checked and undone on its own.
+      file: .claude/rules/conventions.md
+    - id: review
+      name: Review
+      what: Checks and reviews by risk.
+      checkpoint: I decide open findings
+      why: A risky change needs more eyes than a small one.
+      file: README.md#quality-gates
+    - id: qa
+      name: QA
+      what: A separate agent tests, never fixes.
+      why: Whoever wrote the code should not be the one to pass it.
+      file: docs/USE-CASES.md
+    - id: ship
+      name: Ship
+      solo: { what: 'Git hooks, then CI.', checkpoint: I read the diff and merge }
+      team:
+        what: Drafts the PR text and replies to reviewers.
+        checkpoint: I commit, push and post the replies
+      why: The last look is mine, because I answer for what ships.
+      file: .github/workflows/ci.yml
+    - id: learn
+      name: Learn
+      what: Proposes lessons.
+      checkpoint: I approve what is saved
+      why: The same mistake should not cost twice.
+      file: README.md#ai-enabled-sdlc
+  overLimit:
+    title: When a pull request may go over the limit
+    cases:
+      - { label: Generated or exported files, pr: 154 }
+      - { label: 'One mechanical pass, such as a reformat', pr: 143 }
+      - { label: Deleting code nothing uses, pr: 223 }
+      - { label: A lint rule with the fixes it forces, pr: 174 }
+      - { label: Pure moves or renames }
+    note: 'Only I add the label. 5 of 171 went over: 4 fit a rule, 1 should have been split.'
+
+example:
+  title: One real change
+  pr: 263
+  label: switch any page between Human and Agent
+  entries:
+    - { stage: plan, text: Planned as one pull request of about 140 lines. It came out at 293. }
+    - { stage: slice, text: 'Over the limit, so split in two: 178 and 194 lines.' }
+    - { stage: review, text: The visual check passed. It compares final states. }
+    - stage: qa
+      result: failed
+      text: Both parts together, 2 of 12 use cases failed. The sweep animation never played.
+    - { stage: build, text: Fixed. A test now reads the animation midway. }
+    - stage: qa
+      result: failed
+      text: "The fix had a side effect: Home's numbers replayed on return."
+    - { stage: qa, result: passed, text: 3 of 3. }
+    - { stage: learn, text: 'Saved: check animations midway, not only at the end.' }
+  links:
+    - { label: QA log, file: docs/USE-CASES.md }
+    - { label: The test, file: e2e/agent-view.spec.ts }
+
+gates:
+  title: What must pass
+  lede: A riskier change has to pass more, alone or in a team.
+  checks:
+    - { id: guides, label: Web platform guides }
+    - { id: checks, label: 'Format, lint, types, tests, unused code' }
+    - { id: conventions, label: Conventions scan }
+    - { id: ponytail, label: Ponytail review (is every line needed?) }
+    - { id: simplify, label: Simplify }
+    - { id: code-review, label: Code review }
+    - { id: security, label: Security review }
+    - { id: visual, label: Visual check against the design }
+    - { id: browsers, label: Five browser setups }
+    - { id: phones, label: iOS Safari and Android Chrome }
+    - { id: qa, label: QA agent }
+    - { id: deploy-risk, label: Deploy risk checked again }
+    - { id: retro, label: Retro }
+  always: [I read the diff, Git hooks, CI]
+  presets:
+    - label: Fix a few lines
+      level: Follow-up
+      size: under 20 lines
+      codeReview: low
+      runs: [checks, ponytail, code-review]
+    - label: Adjust a component
+      level: Small
+      size: under 100 lines
+      codeReview: medium
+      runs:
+        - guides
+        - checks
+        - conventions
+        - ponytail
+        - code-review
+        - visual
+        - browsers
+        - phones
+        - deploy-risk
+        - retro
+    - label: Add a page section
+      level: Normal
+      size: 100 lines or more
+      codeReview: medium
+      runs:
+        - guides
+        - checks
+        - conventions
+        - simplify
+        - code-review
+        - visual
+        - browsers
+        - phones
+        - qa
+        - deploy-risk
+        - retro
+    - label: Touch auth or secrets
+      level: Critical
+      size: any size · shown for under 100 lines
+      codeReview: high
+      runs: [checks, conventions, ponytail, code-review, security, qa, deploy-risk, retro]
+
+team:
+  title: In a team
+  lede: Same loop. Other people depend on it, so the agent drafts and I post.
+  jobs:
+    - job: Understand a ticket
+      command: /jira
+      what: Reads the ticket and related tickets, finds the code, drafts a comment.
+    - job: Stress-test the plan
+      command: grilling
+      what: Asks in rounds, each question with a recommended answer.
+    - job: Answer reviewers
+      command: /pr-feedback
+      what: Sorts comments into Fix, No change needed and Your call. Drafts the replies.
+    - job: Review a colleague's pull request
+      command: /pr-review
+      what: Checks bugs, security, performance and conventions, then verifies each finding.
+    - job: Update dependencies
+      command: /dependabot-prs
+      what: Reports likely breaks. Merges only the ones I name.
+    - job: Watch performance
+      command: web-probe
+      what: Measures the running app against a saved baseline.
+  note: grilling comes from Matt Pocock's public skills. The other commands live in a private repository.
+
+ladder:
+  title: How it improves
+  lede: A mistake that comes back moves up a step, until a tool prevents it.
+  rungs:
+    - { name: Memory, example: Check animations midway., pr: 263 }
+    - { name: Rule, example: Find tab panels by name. It came back a day later., pr: 249 }
+    - { name: Skill step, example: Double the estimate for UI code., pr: 252 }
+    - name: Enforcement
+      example: Reviews were skipped, so a hook now blocks the handover.
+      pr: 261
+
+toolbox:
+  title: The toolbox
+  groups:
+    - name: Start and plan
+      tools:
+        - name: /design-review
+          what: Measures the design before I give feedback
+          setup: solo
+          origin: mine
+          file: .claude/skills/design-review/SKILL.md
+        - name: /refresh-design
+          what: Downloads the latest design and lists changes
+          setup: solo
+          origin: mine
+          file: .claude/skills/refresh-design/SKILL.md
+        - name: /jira
+          what: Maps a ticket onto the code
+          setup: team
+          origin: mine
+        - name: grilling
+          what: Questions a plan until it holds
+          setup: team
+          origin: adopted
+          url: https://github.com/mattpocock/skills
+        - name: domain-modeling
+          what: Keeps terms and decisions consistent
+          setup: team
+          origin: adopted
+          url: https://github.com/mattpocock/skills
+        - name: impact
+          what: Shows what a change could break
+          setup: team
+          origin: mine
+        - name: graphify
+          what: Maps the code, so agents search less
+          setup: both
+          origin: adopted
+          url: https://graphify.com
+        - name: Context7
+          what: Gives agents current library docs
+          setup: both
+          origin: adopted
+          url: https://context7.com
+        - name: Decision records
+          what: Write down each choice and its cost
+          setup: both
+          origin: mine
+          file: docs/adr
+    - name: Slice and build
+      tools:
+        - name: /split-prs
+          what: Plans the work as small pull requests
+          setup: solo
+          origin: mine
+          file: .claude/skills/split-prs/SKILL.md
+        - name: PR size meter
+          what: Counts added lines while the agent works
+          setup: team
+          origin: mine
+        - name: gh stack
+          what: Keeps dependent pull requests in order
+          setup: both
+          origin: adopted
+          url: https://github.com/github/gh-stack
+        - name: Conventions
+          what: Code rules with IDs, most of them linted
+          setup: both
+          origin: mine
+          file: .claude/rules/conventions.md
+        - name: /split-scan
+          what: Finds components that grew too big
+          setup: both
+          origin: mine
+          file: .claude/skills/split-scan/SKILL.md
+        - name: Modern web guidance
+          what: Chrome team's guides, read before UI work
+          setup: both
+          origin: adopted
+          url: https://github.com/GoogleChrome/modern-web-guidance
+    - name: Review and QA
+      tools:
+        - name: /visual-qa
+          what: Compares the build with the design
+          setup: solo
+          origin: mine
+          file: .claude/skills/visual-qa/SKILL.md
+        - name: Five browser setups
+          what: Chromium, Firefox, WebKit, iPhone and Pixel
+          setup: solo
+          origin: mine
+          file: playwright.config.ts
+        - name: web-probe
+          what: Measures speed and accessibility in Chrome
+          setup: team
+          origin: mine
+        - name: security-audit
+          what: Looks for ways past a trust boundary
+          setup: team
+          origin: adopted
+          url: https://github.com/cloudflare/security-audit-skill
+        - name: diagnosing-bugs
+          what: Reproduces a hard bug before fixing it
+          setup: team
+          origin: adopted
+          url: https://github.com/mattpocock/skills
+        - name: Step gate
+          what: Blocks the handover while a check is missing
+          setup: both
+          origin: mine
+        - name: /conventions-scan
+          what: Checks a diff against the conventions
+          setup: both
+          origin: mine
+          file: .claude/skills/conventions-scan/SKILL.md
+        - name: ponytail-review
+          what: Asks whether every line is needed
+          setup: both
+          origin: adopted
+          url: https://github.com/DietrichGebert/ponytail
+        - name: Code review
+          what: Claude Code's own bug hunt, by level
+          setup: both
+          origin: adopted
+          url: https://code.claude.com/docs
+        - name: QA agent
+          what: Tests the use cases, never fixes
+          setup: both
+          origin: mine
+    - name: Ship
+      tools:
+        - name: Public CI
+          what: Runs every check again, in the open
+          setup: solo
+          origin: mine
+          file: .github/workflows/ci.yml
+        - name: /small-commits
+          what: Splits changes into small, clear commits
+          setup: team
+          origin: mine
+        - name: /pr
+          what: Drafts the title and description
+          setup: team
+          origin: mine
+        - name: /pr-feedback
+          what: Sorts review comments, drafts replies
+          setup: team
+          origin: mine
+        - name: /pr-review
+          what: Reviews a colleague's pull request
+          setup: team
+          origin: mine
+        - name: /pr-review-large
+          what: Splits a big review into parts
+          setup: team
+          origin: mine
+        - name: /dependabot-prs
+          what: Reports which updates could break something
+          setup: team
+          origin: mine
+        - name: /handoff
+          what: Sums up a session for the next
+          setup: team
+          origin: mine
+        - name: PR size check
+          what: Fails a pull request over the limit
+          setup: both
+          origin: mine
+          file: .github/workflows/pr-size.yml
+    - name: Learn
+      tools:
+        - name: /retro
+          what: Proposes up to three lessons per step
+          setup: both
+          origin: mine
+        - name: /memory-audit
+          what: Removes or promotes old lessons
+          setup: both
+          origin: mine
+
+home:
+  title: How I build with AI.
+  lines:
+    - The same loop on my own and in a team.
+    - On one pull request the visual check passed and QA still found an animation that never played.
+  legend: I decide
+  link: See the whole loop
