@@ -1,6 +1,7 @@
 import type { JSX } from 'react';
 import type { Workflow } from 'content-collections';
 import { cn } from 'lib/cn';
+import { SPINE_CLASS } from './workflow-loop.constants';
 
 interface LoopRailProps {
   readonly id: Workflow['loop']['stages'][number]['id'];
@@ -19,10 +20,11 @@ export const LoopRail = ({ id, number }: LoopRailProps): JSX.Element => {
   const branches = BRANCHES[id];
 
   return (
-    <div className="absolute inset-y-0 left-0 w-11 @4xl:left-1/2 @4xl:w-40 @4xl:-translate-x-1/2">
+    <span className="absolute inset-y-0 left-0 w-11 @4xl:left-1/2 @4xl:w-40 @4xl:-translate-x-1/2">
       <span
         className={cn(
-          'gv-spine absolute left-1/2 -translate-x-1/2 border-l-[2.5px] border-line @4xl:border-l-3',
+          SPINE_CLASS,
+          'left-1/2',
           id === 'start' ? 'top-11' : '-top-px',
           id === 'learn' ? 'h-5.5 @4xl:h-1/2' : 'bottom-0',
           branches && '@4xl:hidden',
@@ -59,6 +61,6 @@ export const LoopRail = ({ id, number }: LoopRailProps): JSX.Element => {
       >
         {number}
       </span>
-    </div>
+    </span>
   );
 };

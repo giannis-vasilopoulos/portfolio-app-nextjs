@@ -1,0 +1,69 @@
+{
+  "name": "WorkflowLoopOpen",
+  "views": [
+    {
+      "width": 1440,
+      "artboard": "site/Workflow-Loop-States-1440.dc.html",
+      "story": "components-signature-workflowloop--open",
+      "pairs": [
+        {
+          "name": "panel",
+          "design": "details[name=s4] .det",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(2) details > div > div"
+        },
+        {
+          "name": "term",
+          "design": "details[name=s4] .det dt",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(2) details > div > div dt"
+        },
+        {
+          "name": "text",
+          "design": "details[name=s4] .det dd",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(2) details > div > div dd"
+        },
+        {
+          "name": "file link",
+          "design": "details[name=s4] .det a",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(2) details > div > div a"
+        },
+        {
+          "name": "open mark",
+          "design": "details[name=s4] summary .pm",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(2) summary > span:nth-child(2) > span:first-child > span"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "artboard": "site/Workflow-Loop-States-390.dc.html",
+      "story": "components-signature-workflowloop--open-phone",
+      "pairs": [
+        {
+          "name": "panel",
+          "design": "details[name=s4] .det",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(2) details > div > div"
+        },
+        {
+          "name": "term",
+          "design": "details[name=s4] .det dt",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(2) details > div > div dt"
+        },
+        {
+          "name": "text",
+          "design": "details[name=s4] .det dd",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(2) details > div > div dd"
+        },
+        {
+          "name": "file link",
+          "design": "details[name=s4] .det a",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(2) details > div > div a"
+        },
+        {
+          "name": "open mark",
+          "design": "details[name=s4] summary .pm",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(2) summary > span:nth-child(2) > span:first-child > span"
+        }
+      ]
+    }
+  ]
+}

@@ -15,7 +15,7 @@ Lead Frontend Engineer with nearly 10 years in React and Next.js. I led the fron
 
 > **At a glance**
 >
-> - **Architecture-led:** 15 [Architecture Decision Records](docs/adr/), each with the options considered, the trade-offs and the consequences. Two of them were later reversed on evidence.
+> - **Architecture-led:** 16 [Architecture Decision Records](docs/adr/), each with the options considered, the trade-offs and the consequences. Two of them were later reversed on evidence.
 > - **Incremental migration:** a strangler-fig move from Pages Router + Bootstrap + Emotion to the App Router, React Server Components, Tailwind v4 and shadcn/ui on Base UI. The home and `/about` run on the new stack, and the legacy Pages Router code and its dependencies are gone. The site stays shippable after every PR.
 > - **Standards as code:** conventions, review rules and size limits are enforced by tooling and CI, not by memory.
 > - **AI-enabled SDLC:** coding agents work inside the same guardrails as engineers. That harness (the rules, tools and checks around the model) is versioned and improved like any other part of the system.
