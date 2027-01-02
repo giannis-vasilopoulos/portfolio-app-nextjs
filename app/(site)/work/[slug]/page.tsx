@@ -31,9 +31,9 @@ const loadCaseStudy = async (params: CaseStudyPageProps['params']): Promise<Case
 };
 
 export const generateMetadata = async ({ params }: CaseStudyPageProps): Promise<Metadata> => {
-  const { title, outcome } = await loadCaseStudy(params);
+  const { title, deck } = await loadCaseStudy(params);
 
-  return { title, description: outcome };
+  return { title, description: deck };
 };
 
 export default async function CaseStudyPage({ params }: CaseStudyPageProps): Promise<JSX.Element> {
