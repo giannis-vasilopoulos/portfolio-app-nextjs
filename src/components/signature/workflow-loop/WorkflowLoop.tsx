@@ -1,6 +1,7 @@
 import type { JSX } from 'react';
 import type { Workflow } from 'content-collections';
 import { LoopStage } from './LoopStage';
+import { StageDetails } from './StageDetails';
 
 interface WorkflowLoopProps {
   readonly loop: Pick<Workflow['loop'], 'stages' | 'returnLine'>;
@@ -14,11 +15,16 @@ export const WorkflowLoop = ({ loop: { stages, returnLine } }: WorkflowLoopProps
       <span className="absolute top-7.5 left-2.5 size-2.5 rotate-45 border-t-2 border-r-2 border-line-muted @4xl:top-13 @4xl:left-[calc(50%+1.25rem)] @4xl:-rotate-135" />
       <ol className="@4xl:pb-7">
         {stages.map((stage, index) => (
-          <LoopStage
-            key={stage.id}
-            number={index + 1}
-            stage={stage}
-          />
+          <li key={stage.id}>
+            <h3 className="sr-only">{stage.name}</h3>
+            <details className="group">
+              <LoopStage
+                number={index + 1}
+                stage={stage}
+              />
+              <StageDetails stage={stage} />
+            </details>
+          </li>
         ))}
       </ol>
       <p className="relative pb-3.5 pl-2.5 text-body italic @4xl:absolute @4xl:right-18 @4xl:bottom-4 @4xl:bg-surface @4xl:px-3 @4xl:py-0">

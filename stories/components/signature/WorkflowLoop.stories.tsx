@@ -1,6 +1,6 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/nextjs-vite';
 import { workflow } from 'content-collections';
-import { expect, waitFor, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { WorkflowLoop } from 'components/signature/workflow-loop/WorkflowLoop';
 
 const meta = {
@@ -37,7 +37,7 @@ const getStamps = (root: HTMLElement): readonly HTMLElement[] => [
   ...root.querySelectorAll<HTMLElement>('.gv-reveal'),
 ];
 
-// Stamps fade in with the scroll: at the bottom every one has arrived, so axe reads full contrast.
+// Stamps fade in with the scroll: at the bottom every one has arrived, so axe reads full contrast. Call it last.
 const showStamps = async (root: HTMLElement): Promise<void> => {
   window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' });
   await waitFor(() =>
@@ -66,6 +66,47 @@ export const Default: Story = {
     await expect(solo.top).toBe(team.top);
     await expect(solo.right).toBeLessThan(team.left);
 
+    await showStamps(canvasElement);
+  },
+};
+
+const getTop = (element: Element): number => element.getBoundingClientRect().top;
+
+const openStage = async (stage: HTMLElement, name: string): Promise<void> =>
+  userEvent.click(within(stage).getByText(name, { selector: 'summary *' }));
+
+// Ends with Plan open, as on the artboard.
+export const Open: Story = {
+  decorators: [renderInBox('w-328')],
+  play: async ({ canvas, canvasElement }) => {
+    const [start, plan] = within(canvas.getByRole('list')).getAllByRole('listitem');
+    const startWhat = within(start).getByText('Solo:');
+    const planWhy = within(plan).getByText('A wrong assumption costs least before there is code.');
+    const planNumber = within(plan).getByText('2');
+    const numberOffset = getTop(planNumber) - getTop(plan);
+    await expect(planWhy).not.toBeVisible();
+
+    await openStage(start, 'Start');
+    await expect(startWhat).toBeVisible();
+
+    await openStage(plan, 'Plan');
+    await expect(planWhy).toBeVisible();
+    // Closing Start here would move the tapped row away.
+    await expect(startWhat).toBeVisible();
+    await expect(getTop(planNumber) - getTop(plan)).toBe(numberOffset);
+    await expect(within(plan).getByRole('link', { name: 'docs/adr on GitHub' })).toHaveAttribute(
+      'href',
+      'https://github.com/giannis-vasilopoulos/portfolio-app-nextjs/blob/master/docs/adr',
+    );
+    await showStamps(canvasElement);
+  },
+};
+
+export const OpenPhone: Story = {
+  decorators: [renderInBox('w-87.5')],
+  play: async ({ canvas, canvasElement }) => {
+    const [, plan] = within(canvas.getByRole('list')).getAllByRole('listitem');
+    await openStage(plan, 'Plan');
     await showStamps(canvasElement);
   },
 };
