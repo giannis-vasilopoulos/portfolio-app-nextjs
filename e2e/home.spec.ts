@@ -88,10 +88,9 @@ test('Back from About returns to Home after Get in touch', async ({ page }) => {
 
   await page.goBack();
   await expect(page).toHaveURL(/\/#contact$/);
-  // Not toBeInViewport: Firefox restores the scroll before the taller page is back.
   await expect(
     page.getByRole('heading', { level: 2, name: /build something precise/ }),
-  ).toBeVisible();
+  ).toBeInViewport();
 });
 
 test('Contact keeps the query string and still scrolls', async ({ page }) => {

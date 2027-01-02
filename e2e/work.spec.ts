@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { getAxeViolations } from './axe';
+import { followNavLink } from './site-nav';
 
 const PATH = '/work/agent-readable-portfolio';
 
@@ -51,6 +52,26 @@ test('the breadcrumb opens Home at Selected work', async ({ page }) => {
   await expect
     .poll(async () => (await heading.boundingBox())!.y)
     .toBeGreaterThan(header.y + header.height);
+});
+
+// Motion stays on: with reduced motion Firefox never had the bug.
+test('Back from a shorter page returns to the same place', async ({ page }) => {
+  await page.goto(PATH, { waitUntil: 'networkidle' });
+  await page.evaluate(() => window.scrollTo({ top: 5000, behavior: 'instant' }));
+  const top = await page.evaluate(() => window.scrollY);
+  await followNavLink(page, 'About');
+  await expect(page).toHaveURL(/\/about$/);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  const aboutEnd = await page.evaluate(
+    () => document.documentElement.scrollHeight - window.innerHeight,
+  );
+  expect(top).toBeGreaterThan(aboutEnd);
+
+  await page.goBack();
+  await expect(page).toHaveURL(new RegExp(`${PATH}$`));
+  await expect
+    .poll(async () => Math.abs((await page.evaluate(() => window.scrollY)) - top))
+    .toBeLessThan(2);
 });
 
 test('a footnote marker jumps to its note, and the note back', async ({ page }) => {
