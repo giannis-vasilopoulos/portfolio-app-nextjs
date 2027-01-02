@@ -197,6 +197,7 @@ ladder:
 
 toolbox:
   title: The toolbox
+  lede: 'Together they form the harness: the tools, rules and checks around the model.'
   groups:
     - name: Start and plan
       tools:

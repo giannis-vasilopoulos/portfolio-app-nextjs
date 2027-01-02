@@ -140,6 +140,7 @@ const workflowSchema = z.object({
   }),
   toolbox: z.object({
     title: z.string(),
+    lede: z.string(),
     groups: z.array(
       z.object({
         name: z.string(),
