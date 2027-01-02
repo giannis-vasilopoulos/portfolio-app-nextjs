@@ -62,6 +62,116 @@ const profile = defineSingleton({
   schema: profileSchema,
 });
 
+const stageId = z.enum(['start', 'plan', 'slice', 'build', 'review', 'qa', 'ship', 'learn']);
+const setupStep = z.strictObject({ what: z.string(), checkpoint: z.string().optional() });
+const stageBase = { id: stageId, name: z.string(), why: z.string(), file: z.string() };
+const toolBase = {
+  name: z.string(),
+  what: z.string(),
+  setup: z.enum(['solo', 'team', 'both']),
+};
+
+// Strict where a field is optional: a typo in its name would otherwise drop it without an error.
+const workflowSchema = z.object({
+  title: z.string(),
+  lede: z.string(),
+  numbers: z.object({
+    caption: z.string(),
+    measured: z.iso.date(),
+    items: z.array(z.object({ value: z.string(), label: z.string(), context: z.string() })),
+  }),
+  loop: z.object({
+    title: z.string(),
+    returnLine: z.string(),
+    stages: z.array(
+      z.union([
+        z.strictObject({
+          ...stageBase,
+          ...setupStep.shape,
+          limits: z.object({ solo: z.string(), team: z.string() }).optional(),
+        }),
+        z.strictObject({ ...stageBase, solo: setupStep, team: setupStep }),
+      ]),
+    ),
+    overLimit: z.object({
+      title: z.string(),
+      cases: z.array(z.strictObject({ label: z.string(), pr: z.int().positive().optional() })),
+      note: z.string(),
+    }),
+  }),
+  example: z.object({
+    title: z.string(),
+    pr: z.int().positive(),
+    label: z.string(),
+    entries: z.array(
+      z.strictObject({
+        stage: stageId,
+        result: z.enum(['passed', 'failed']).optional(),
+        text: z.string(),
+      }),
+    ),
+    links: z.array(z.object({ label: z.string(), file: z.string() })),
+  }),
+  gates: z.object({
+    title: z.string(),
+    lede: z.string(),
+    checks: z.array(z.object({ id: z.string(), label: z.string() })),
+    always: z.array(z.string()),
+    presets: z.array(
+      z.object({
+        label: z.string(),
+        level: z.string(),
+        size: z.string(),
+        codeReview: z.enum(['low', 'medium', 'high']),
+        runs: z.array(z.string()).min(1),
+      }),
+    ),
+  }),
+  team: z.object({
+    title: z.string(),
+    lede: z.string(),
+    jobs: z.array(z.object({ job: z.string(), command: z.string(), what: z.string() })),
+    note: z.string(),
+  }),
+  ladder: z.object({
+    title: z.string(),
+    lede: z.string(),
+    rungs: z.array(z.object({ name: z.string(), example: z.string(), pr: z.int().positive() })),
+  }),
+  toolbox: z.object({
+    title: z.string(),
+    lede: z.string(),
+    groups: z.array(
+      z.object({
+        name: z.string(),
+        tools: z.array(
+          z.discriminatedUnion('origin', [
+            z.strictObject({
+              ...toolBase,
+              origin: z.literal('mine'),
+              file: z.string().optional(),
+            }),
+            z.strictObject({ ...toolBase, origin: z.literal('adopted'), url: z.httpUrl() }),
+          ]),
+        ),
+      }),
+    ),
+  }),
+  home: z.object({
+    title: z.string(),
+    lines: z.array(z.string()),
+    legend: z.string(),
+    link: z.string(),
+  }),
+});
+
+const workflow = defineSingleton({
+  name: 'workflow',
+  filePath: 'content/workflow.yaml',
+  parser: 'yaml',
+  schema: workflowSchema,
+});
+
 const caseStudies = defineCollection({
   name: 'caseStudies',
   directory: 'content/case-studies',
@@ -90,5 +200,5 @@ const caseStudies = defineCollection({
 });
 
 export default defineConfig({
-  content: [profile, caseStudies],
+  content: [profile, workflow, caseStudies],
 });
