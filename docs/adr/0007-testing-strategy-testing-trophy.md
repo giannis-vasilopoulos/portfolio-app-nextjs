@@ -149,18 +149,19 @@ Two kinds, both run by Vitest:
 - iOS 27.3 by default (`IOS_VERSION=26.1` or `18.6` for older ones). It needs macOS 27.3: on 27.2.1 the simulator stayed on the Apple logo.
 - A real phone stays untested: touch feel and speed.
 
-## Amendment (2027-01-02): share previews and structured data on the live site
+## Amendment (2027-01-02): checks on the live site
 
 **Context.** After a release, the owner checked LinkedIn's Post Inspector and Google's Rich Results Test by hand. Neither offers a public API for this. The tests on a PR don't see what only production has: the real domain, and Cloudflare in front of it.
 
 **Decision.**
 
 - `e2e/share.spec.ts` checks the same things for every page in the sitemap: the share tags, the image, and the JSON-LD fields each type needs. It runs on every PR, like the other specs.
-- `.github/workflows/live.yml` runs the same file on the live site after each production deploy (`LIVE_URL`). It first waits until the domain serves the new build.
-- Only specs that send plain requests run there: no browser to install, and no visits in PostHog.
+- `.github/workflows/live.yml` runs every test tagged `@live` on the live site after each production deploy (`LIVE_URL`): share previews, structured data, sitemap, robots, the agent endpoints, the CV and the security headers, plus the redirects to the domain, which only exist there. It first waits until the domain serves the new build.
+- A `@live` test only sends plain requests, never opens a `page`: no browser to install, and no visits in PostHog.
+- A failure opens a GitHub issue assigned to the owner, or comments on the one still open. GitHub emails whoever started a run, and here that is Vercel's bot.
 
 **Consequences.**
 
-- A failure comes after the release: it marks the run as failed and doesn't roll anything back.
+- A failure comes after the release: it doesn't roll anything back. Close the issue by hand once a release passes.
 - How LinkedIn draws the card stays a manual check: the Open Graph tab of a deployment in Vercel, when the share image changes.
 - The workflow is tied to the name of the Vercel project, through the deployment's environment name.

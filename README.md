@@ -136,7 +136,7 @@ Five layers, cheapest first. Hooks give feedback in seconds. CI is the gate that
 | **Pre-commit** (~4 s, staged files)       | gitleaks (secrets) · oxlint `--fix` + oxfmt · `typecheck` · unit tests related to the staged files · content schema · actionlint + zizmor on workflow files                                                                                                                                                                                                                                      |
 | **Pre-push** (~9 s)                       | `knip` · all Vitest tests + every Storybook story                                                                                                                                                                                                                                                                                                                                                |
 | **Every PR** (CI)                         | `format:check` · `lint` (oxlint, type-aware, warnings are errors) · `typecheck` (tsc 7) · `knip` · Vitest unit tests + every Storybook story in real Chromium · `next build` · Playwright e2e + axe in Chromium; page specs also in Firefox, WebKit, iPhone and Pixel sizes · PR size ≤200 · commitlint on commits and PR titles · Workflow lint (actionlint + zizmor) · GitGuardian secret scan |
-| **Every release**                         | share previews and structured data of every page, on the live site                                                                                                                                                                                                                                                                                                                               |
+| **Every release**                         | on the live site: share previews, structured data, sitemap, robots, agent endpoints, CV, security headers and redirects; a failure opens an issue                                                                                                                                                                                                                                                |
 
 **The step gate** asks for these steps before a change is handed to me. Lines are added lines, without tests, docs and generated files. Critical means a path about auth, sessions, secrets, permissions, crypto, payments or migrations, at any size.
 
@@ -163,6 +163,18 @@ UI, TS and API writes mean: only when the change touches them.
 **fallow** is a local report, not a gate: the VS Code extension shows duplicate code, complexity, security candidates and styling drift. knip stays the dead-code gate. [`.fallowrc.json`](.fallowrc.json) silences the reviewed false alarms, and ADR-0002 (amendment of 2026-12-25) gives the reason for each.
 
 **Testing Trophy** ([ADR-0007](docs/adr/0007-testing-strategy-testing-trophy.md)), the strategy each new feature follows: static analysis first (types, lint, zod at every trust boundary); unit and fast-check property tests only for pure logic; integration as the biggest layer (stories, route handlers with a mocked model for AI evals); a thin e2e layer; no snapshots.
+
+## GitHub issues
+
+Planned work stays in my plans. Issues hold only what has no plan yet, and only collaborators can open them.
+
+| Issue                                                                                | Opened by                                                                                                           | Closed by                              |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| **Failed live checks:** the site broke one of its checks after a release             | [`live.yml`](.github/workflows/live.yml), assigned to me; while it stays open, later failures become comments on it | me, once a release passes              |
+| **Known gaps:** small bugs I accepted for now                                        | me, or an agent after I approve it                                                                                  | the PR that fixes it, with `Closes #N` |
+| **Findings outside a change:** a review finds a problem the PR shouldn't grow to fix | me, or an agent after I approve it                                                                                  | the PR that fixes it, with `Closes #N` |
+
+Not for plan steps or one issue per PR: that would be a second place to keep up to date.
 
 ## Stack
 

@@ -33,7 +33,7 @@ test('the header menu opens the CV in a new tab from the keyboard', async ({ pag
   await expect(page).toHaveURL('/');
 });
 
-test('cv.pdf is served as a PDF', async ({ request }) => {
+test('cv.pdf is served as a PDF', { tag: '@live' }, async ({ request }) => {
   const response = await request.get('/cv.pdf');
   expect(response.status()).toBe(200);
   expect(response.headers()['content-type']).toBe('application/pdf');

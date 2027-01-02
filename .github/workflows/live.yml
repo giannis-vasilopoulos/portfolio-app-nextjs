@@ -1,6 +1,6 @@
 name: Live site
 
-# After Vercel deploys production: the share previews and structured data on the real domain.
+# After Vercel deploys production: the e2e tests tagged @live, on the real domain.
 
 on:
   deployment_status:
@@ -13,13 +13,13 @@ concurrency:
 permissions: {}
 
 jobs:
-  share:
-    name: Share previews and structured data
+  checks:
+    name: Live checks
     if: >-
       github.event.deployment_status.state == 'success' &&
       github.event.deployment.environment == 'Production – portfolio-app-nextjs-qmno'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions:
       contents: read
     env:
@@ -45,5 +45,32 @@ jobs:
           save-cache: false
           require-lockfile: true
 
-      # Requests only, so no browser to install.
-      - run: pnpm e2e e2e/share.spec.ts --project=chromium
+      # Tests tagged @live only send requests, so no browser to install.
+      - run: pnpm e2e --grep @live --project=chromium
+        # A step's timeout is a failure, a job's is a cancel, which opens no issue.
+        timeout-minutes: 5
+
+  # Its own job, so the one that runs the repo's code can't write.
+  report:
+    name: Open an issue
+    needs: checks
+    if: failure()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: Live site checks failed
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      # One open issue at a time: the next failure becomes a comment on it.
+      - run: |
+          body="Release ${GITHUB_SHA:0:7} failed the live checks: $RUN_URL"
+          number=$(gh issue list --app github-actions --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "$TITLE" --body "$body" --label bug --assignee "$GITHUB_REPOSITORY_OWNER"
+          fi
