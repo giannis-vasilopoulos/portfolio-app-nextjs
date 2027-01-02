@@ -1,0 +1,109 @@
+{
+  "name": "WorkflowLoopOverLimit",
+  "views": [
+    {
+      "width": 1440,
+      "artboard": "site/Workflow-Loop-States-1440.dc.html",
+      "story": "components-signature-workflowloop--over-limit",
+      "pairs": [
+        {
+          "name": "panel",
+          "design": "details:has(h4) .det",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(3) details > div > div"
+        },
+        {
+          "name": "title",
+          "design": "details:has(h4) .det h4",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(3) details h4"
+        },
+        {
+          "name": "list",
+          "design": "details:has(h4) .det ul",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(3) details ul"
+        },
+        {
+          "name": "row",
+          "design": "details:has(h4) .det li",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(3) details li"
+        },
+        {
+          "name": "row label",
+          "design": "details:has(h4) .det li span",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(3) details li span"
+        },
+        {
+          "name": "pull request link",
+          "design": "details:has(h4) .det li a",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(3) details li a"
+        },
+        {
+          "name": "note",
+          "design": "details:has(h4) .det h4 ~ p",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(3) details h4 ~ p"
+        },
+        {
+          "name": "text",
+          "design": "details:has(h4) .det dd",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(3) details dd"
+        },
+        {
+          "name": "file link",
+          "design": "details:has(h4) .det dl ~ a",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(3) details dl ~ a"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "artboard": "site/Workflow-Loop-States-390.dc.html",
+      "story": "components-signature-workflowloop--over-limit-phone",
+      "pairs": [
+        {
+          "name": "panel",
+          "design": "details:has(h4) .det",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(3) details > div > div"
+        },
+        {
+          "name": "title",
+          "design": "details:has(h4) .det h4",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(3) details h4"
+        },
+        {
+          "name": "list",
+          "design": "details:has(h4) .det ul",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(3) details ul"
+        },
+        {
+          "name": "row",
+          "design": "details:has(h4) .det li",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(3) details li"
+        },
+        {
+          "name": "row label",
+          "design": "details:has(h4) .det li span",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(3) details li span"
+        },
+        {
+          "name": "pull request link",
+          "design": "details:has(h4) .det li a",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(3) details li a"
+        },
+        {
+          "name": "note",
+          "design": "details:has(h4) .det h4 ~ p",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(3) details h4 ~ p"
+        },
+        {
+          "name": "text",
+          "design": "details:has(h4) .det dd",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(3) details dd"
+        },
+        {
+          "name": "file link",
+          "design": "details:has(h4) .det dl ~ a",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(3) details dl ~ a"
+        }
+      ]
+    }
+  ]
+}

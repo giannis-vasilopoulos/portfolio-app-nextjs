@@ -1,13 +1,16 @@
 import type { JSX } from 'react';
 import type { Workflow } from 'content-collections';
 import { LoopStage } from './LoopStage';
+import { OverLimitCases } from './OverLimitCases';
 import { StageDetails } from './StageDetails';
 
 interface WorkflowLoopProps {
-  readonly loop: Pick<Workflow['loop'], 'stages' | 'returnLine'>;
+  readonly loop: Pick<Workflow['loop'], 'stages' | 'returnLine' | 'overLimit'>;
 }
 
-export const WorkflowLoop = ({ loop: { stages, returnLine } }: WorkflowLoopProps): JSX.Element => (
+export const WorkflowLoop = ({
+  loop: { stages, returnLine, overLimit },
+}: WorkflowLoopProps): JSX.Element => (
   <figure className="@container flex flex-col gap-6 md:gap-8">
     <div className="relative border border-border bg-surface pt-3 pr-3 pl-4 @4xl:px-18 @4xl:pt-10">
       {/* The way back from Learn to Start: along the left edge in the list, along the right in the drawing. */}
@@ -22,7 +25,9 @@ export const WorkflowLoop = ({ loop: { stages, returnLine } }: WorkflowLoopProps
                 number={index + 1}
                 stage={stage}
               />
-              <StageDetails stage={stage} />
+              <StageDetails stage={stage}>
+                {stage.id === 'slice' && <OverLimitCases overLimit={overLimit} />}
+              </StageDetails>
             </details>
           </li>
         ))}

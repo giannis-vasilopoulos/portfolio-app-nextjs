@@ -20,6 +20,11 @@ const renderInBox =
     </div>
   );
 
+// The stages only: Slice's panel holds a list of its own.
+const getStages = (root: HTMLElement): readonly HTMLElement[] => [
+  ...root.querySelectorAll<HTMLElement>('ol > li'),
+];
+
 const isInside = (inner: Element, outer: Element): boolean => {
   const innerBox = inner.getBoundingClientRect();
   const outerBox = outer.getBoundingClientRect();
@@ -48,7 +53,7 @@ const showStamps = async (root: HTMLElement): Promise<void> => {
 export const Default: Story = {
   decorators: [renderInBox('w-328')],
   play: async ({ canvas, canvasElement }) => {
-    const stages = within(canvas.getByRole('list')).getAllByRole('listitem');
+    const stages = getStages(canvasElement);
     await expect(stages).toHaveLength(8);
     await expect(
       canvas.getAllByRole('heading', { level: 3 }).map(({ textContent }) => textContent),
@@ -78,8 +83,8 @@ const openStage = async (stage: HTMLElement, name: string): Promise<void> =>
 // Ends with Plan open, as on the artboard.
 export const Open: Story = {
   decorators: [renderInBox('w-328')],
-  play: async ({ canvas, canvasElement }) => {
-    const [start, plan] = within(canvas.getByRole('list')).getAllByRole('listitem');
+  play: async ({ canvasElement }) => {
+    const [start, plan] = getStages(canvasElement);
     const startWhat = within(start).getByText('Solo:');
     const planWhy = within(plan).getByText('A wrong assumption costs least before there is code.');
     const planNumber = within(plan).getByText('2');
@@ -104,9 +109,56 @@ export const Open: Story = {
 
 export const OpenPhone: Story = {
   decorators: [renderInBox('w-87.5')],
-  play: async ({ canvas, canvasElement }) => {
-    const [, plan] = within(canvas.getByRole('list')).getAllByRole('listitem');
+  play: async ({ canvasElement }) => {
+    const [, plan] = getStages(canvasElement);
     await openStage(plan, 'Plan');
+    await showStamps(canvasElement);
+  },
+};
+
+const { title, cases, note } = workflow.loop.overLimit;
+
+export const OverLimit: Story = {
+  decorators: [renderInBox('w-328')],
+  play: async ({ canvas, canvasElement }) => {
+    const slice = getStages(canvasElement)[2];
+    await openStage(slice, 'Slice');
+
+    const heading = within(slice).getByRole('heading', { level: 4, name: title });
+    await expect(heading).toBeVisible();
+    await expect(within(slice).getByText(note)).toBeVisible();
+    // Only Slice has the list.
+    await expect(canvas.getAllByText(title)).toHaveLength(1);
+
+    const rows = within(slice).getAllByRole('listitem');
+    await expect(rows.map((row) => within(row).queryByRole('link')?.getAttribute('href'))).toEqual(
+      cases.map(({ pr }) =>
+        pr ? `https://github.com/giannis-vasilopoulos/portfolio-app-nextjs/pull/${pr}` : undefined,
+      ),
+    );
+    await expect(rows.map(({ textContent }) => textContent)).toEqual(
+      cases.map(({ label, pr }) => `${label}${pr ? `Pull request #${pr}` : ''}`),
+    );
+
+    // Beside the reason, not under it.
+    const why = within(slice).getByText('A small change is one a person can really read.');
+    await expect(why.getBoundingClientRect().right).toBeLessThan(
+      heading.getBoundingClientRect().left,
+    );
+    await showStamps(canvasElement);
+  },
+};
+
+export const OverLimitPhone: Story = {
+  decorators: [renderInBox('w-87.5')],
+  play: async ({ canvasElement }) => {
+    const slice = getStages(canvasElement)[2];
+    await openStage(slice, 'Slice');
+
+    const file = within(slice).getByRole('link', { name: /on GitHub$/ });
+    await expect(getTop(within(slice).getByText(title))).toBeGreaterThan(
+      file.getBoundingClientRect().bottom,
+    );
     await showStamps(canvasElement);
   },
 };
@@ -120,13 +172,16 @@ export const Phone: Story = {
 export const Narrow: Story = {
   decorators: [renderInBox('w-70')],
   play: async ({ canvas, canvasElement }) => {
-    const [start] = within(canvas.getByRole('list')).getAllByRole('listitem');
+    const [start, , slice] = getStages(canvasElement);
     const solo = within(start).getByText('Solo').getBoundingClientRect();
     const team = within(start).getByText('In a team').getBoundingClientRect();
     await expect(team.top).toBeGreaterThan(solo.bottom);
 
+    await openStage(slice, 'Slice');
     await showStamps(canvasElement);
     const figure = canvas.getByRole('figure');
+    const links = within(slice).getAllByRole('link');
+    await expect(links.filter((link) => !isInside(link, figure))).toEqual([]);
 
     await expect(getStamps(canvasElement).filter((stamp) => !isInside(stamp, figure))).toEqual([]);
   },
