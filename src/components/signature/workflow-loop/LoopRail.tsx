@@ -7,14 +7,14 @@ interface LoopRailProps {
   readonly number: number;
 }
 
-const SPLIT = { edge: 'top-0', path: 'M80 0V12Q80 58 34 58H0M80 0V12Q80 58 126 58H160' };
+const SPLIT = { edge: '-top-px', path: 'M80 0V12Q80 58 34 58H0M80 0V12Q80 58 126 58H160' };
 const JOIN = { edge: 'bottom-0', path: 'M0 2H34Q80 2 80 48V60M160 2H126Q80 2 80 48V60' };
 const BRANCHES: Partial<Record<LoopRailProps['id'], readonly (typeof JOIN)[]>> = {
   start: [JOIN],
   ship: [SPLIT, JOIN],
 };
 
-// The lines are empty boxes, not one drawing, so they stretch with each stage's text.
+// Empty boxes, not one drawing, so they stretch with each stage's text; the 1px overlap hides seams at 125-175% scale.
 export const LoopRail = ({ id, number }: LoopRailProps): JSX.Element => {
   const branches = BRANCHES[id];
 
@@ -23,7 +23,7 @@ export const LoopRail = ({ id, number }: LoopRailProps): JSX.Element => {
       <span
         className={cn(
           'gv-spine absolute left-1/2 -translate-x-1/2 border-l-[2.5px] border-line @4xl:border-l-3',
-          id === 'start' ? 'top-11' : 'top-0',
+          id === 'start' ? 'top-11' : '-top-px',
           id === 'learn' ? 'h-5.5 @4xl:h-1/2' : 'bottom-0',
           branches && '@4xl:hidden',
         )}
