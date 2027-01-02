@@ -1,0 +1,129 @@
+{
+  "name": "WorkflowLoop",
+  "views": [
+    {
+      "width": 1440,
+      "artboard": "site/Workflow-1440.dc.html",
+      "story": "components-signature-workflowloop--default",
+      "pairs": [
+        {
+          "name": "box",
+          "design": "section[aria-labelledby=the-loop] .loop",
+          "impl": "#storybook-root figure > div"
+        },
+        {
+          "name": "node",
+          "design": "section[aria-labelledby=the-loop] .loop > ol > li:nth-child(2) summary > span > span:nth-child(2) > span",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(2) > div:first-child > span:last-child"
+        },
+        {
+          "name": "plate",
+          "design": "section[aria-labelledby=the-loop] .loop > ol > li:nth-child(2) summary .plate",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(2) > div:nth-child(2)"
+        },
+        {
+          "name": "heading",
+          "design": "section[aria-labelledby=the-loop] .loop > ol > li:nth-child(2) summary h3",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(2) h3"
+        },
+        {
+          "name": "what",
+          "design": "section[aria-labelledby=the-loop] .loop > ol > li:nth-child(4) summary .plate > span:last-child",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(4) > div:nth-child(2) > p"
+        },
+        {
+          "name": "setup label",
+          "design": "section[aria-labelledby=the-loop] .loop > ol > li:nth-child(1) summary strong",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(1) strong"
+        },
+        {
+          "name": "stamp",
+          "design": "section[aria-labelledby=the-loop] .loop > ol > li:nth-child(2) summary .stp",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(2) .gv-reveal"
+        },
+        {
+          "name": "stamp kicker",
+          "design": "section[aria-labelledby=the-loop] .loop > ol > li:nth-child(2) summary .stp > span:last-child > span:first-child",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(2) .gv-reveal > span:last-child > span"
+        },
+        {
+          "name": "stamp text block",
+          "design": "section[aria-labelledby=the-loop] .loop > ol > li:nth-child(2) summary .stp > span:last-child",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(2) .gv-reveal > span:last-child"
+        },
+        {
+          "name": "limit chip",
+          "design": "section[aria-labelledby=the-loop] .loop > ol > li:nth-child(3) summary > span > span:last-child > span",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(3) > p > span"
+        },
+        {
+          "name": "return line",
+          "design": "section[aria-labelledby=the-loop] .loop > span.r4e",
+          "impl": "#storybook-root figure > div > p"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "artboard": "site/Workflow-390.dc.html",
+      "story": "components-signature-workflowloop--phone",
+      "pairs": [
+        {
+          "name": "box",
+          "design": "section[aria-labelledby=the-loop] .loop",
+          "impl": "#storybook-root figure > div"
+        },
+        {
+          "name": "node",
+          "design": "section[aria-labelledby=the-loop] .loop > ol > li:nth-child(2) summary > span > span:nth-child(2) > span",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(2) > div:first-child > span:last-child"
+        },
+        {
+          "name": "plate",
+          "design": "section[aria-labelledby=the-loop] .loop > ol > li:nth-child(2) summary .plate",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(2) > div:nth-child(2)"
+        },
+        {
+          "name": "heading",
+          "design": "section[aria-labelledby=the-loop] .loop > ol > li:nth-child(2) summary h3",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(2) h3"
+        },
+        {
+          "name": "what",
+          "design": "section[aria-labelledby=the-loop] .loop > ol > li:nth-child(4) summary .plate > span:last-child",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(4) > div:nth-child(2) > p"
+        },
+        {
+          "name": "setup label",
+          "design": "section[aria-labelledby=the-loop] .loop > ol > li:nth-child(1) summary strong",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(1) strong"
+        },
+        {
+          "name": "stamp",
+          "design": "section[aria-labelledby=the-loop] .loop > ol > li:nth-child(2) summary .stp",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(2) .gv-reveal"
+        },
+        {
+          "name": "stamp kicker",
+          "design": "section[aria-labelledby=the-loop] .loop > ol > li:nth-child(2) summary .stp > span:last-child > span:first-child",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(2) .gv-reveal > span:last-child > span"
+        },
+        {
+          "name": "stamp text block",
+          "design": "section[aria-labelledby=the-loop] .loop > ol > li:nth-child(2) summary .stp > span:last-child",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(2) .gv-reveal > span:last-child"
+        },
+        {
+          "name": "limit chip",
+          "design": "section[aria-labelledby=the-loop] .loop > ol > li:nth-child(3) summary .plate > span:last-child > span > span",
+          "impl": "#storybook-root figure > div > ol > li:nth-child(3) > p > span"
+        },
+        {
+          "name": "return line",
+          "design": "section[aria-labelledby=the-loop] .loop > p",
+          "impl": "#storybook-root figure > div > p"
+        }
+      ]
+    }
+  ]
+}
